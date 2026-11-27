@@ -1,17 +1,24 @@
 {
   "changed": [
-    " M sext_closeout_evidence.md",
     " M sext_repo_evidence.json",
-    " M sext_system_state.json"
+    "ProjectAurelius: M benchmarks/benchmark_unified.py",
+    "ProjectAurelius: M benchmarks/results/unified_benchmark.json",
+    "ProjectAurelius: M benchmarks/results/unified_benchmark.md",
+    "ProjectAurelius: M benchmarks/results/validated_candidates.json",
+    "ProjectAurelius: M src/aurelius/agent/experiment_suggester.py",
+    "ProjectAurelius: M src/aurelius/oracle_api.py",
+    "ProjectAurelius: M src/aurelius/scoring/oracle/__init__.py",
+    "ProjectAurelius: M src/aurelius/scoring/oracle/gc.py",
+    "ProjectAurelius:?? scripts/build_validated_candidates.py"
   ],
   "qed_build_ok": true,
   "tolerances_met": true,
   "sorry_free": true,
   "axioms_pinned": true,
   "heads": {
-    "tether": "a80e6f1397180d263ef827e571f7baa6df80d43e",
+    "tether": "b8cc9f28abb1c7d82ff71edd507be0ae598ceb15",
     "QED": "4005eb90c4417b6dbca438ce245054b156e03eeb",
-    "ProjectAurelius": "b3a81595020f14c0d56151ffcac6eb489ddb6e9d",
+    "ProjectAurelius": "33f6e190cdc015af23c7c1b3031dcacf9ed9043e",
     "DRIFT": "f91eee80930cfe7314f4244ce95dc8386f6fdeb3",
     "Emergentia": "6f7aee45e72a452c049a37c885539e74d8c32fbb",
     "VeriTrial": "cc5d4efe91fbc84894d19e9498775438637525d8"
@@ -22,10 +29,12 @@
       "Emergentia": "clean",
       "VeriTrial": "clean",
       "QED": "clean",
-      "ProjectAurelius": "clean",
+      "ProjectAurelius": "dirty",
       "tether": "dirty"
     },
-    "novelty_min_5seeds": 1.0,
+    "benchmark_json_mtime": 1795736396.7001603,
+    "benchmark_code_mtime": 1795728073.637411,
+    "novelty_min_5seeds": 0.9635,
     "novelty_seeds": [
       42,
       123,
@@ -33,16 +42,54 @@
       2024,
       99
     ],
-    "rediscovery_seeded_exact": 0.6875,
+    "rediscovery_seeded_exact": 0.8067,
     "min_retrosynthetic_depth": 2,
     "mixtures_tested": 15,
     "mixtures_valid": 15,
+    "timing": {
+      "seed": 42,
+      "wall_seconds": 8.667,
+      "throughput_mols_per_sec": 14.3064,
+      "n_screened": 124,
+      "stage_profile": {
+        "generate": {
+          "total_s": 0.4444,
+          "calls": 3,
+          "mean_s_per_call": 0.1481,
+          "share": 0.0513
+        },
+        "filter": {
+          "total_s": 0.0056,
+          "calls": 3,
+          "mean_s_per_call": 0.0019,
+          "share": 0.0007
+        },
+        "evaluate": {
+          "total_s": 8.1544,
+          "calls": 3,
+          "mean_s_per_call": 2.7181,
+          "share": 0.9408
+        },
+        "select": {
+          "total_s": 0.0989,
+          "calls": 3,
+          "mean_s_per_call": 0.033,
+          "share": 0.0114
+        },
+        "record": {
+          "total_s": 0.0343,
+          "calls": 3,
+          "mean_s_per_call": 0.0114,
+          "share": 0.004
+        }
+      }
+    },
     "per_seed_table": [
       {
         "seed": 42,
-        "novel_scaffold_ratio": 1.0,
-        "rediscovery_exact_rate": 0.6875,
-        "score_gap": 41.43,
+        "novel_scaffold_ratio": 0.964945,
+        "rediscovery_exact_rate": 0.811609,
+        "score_gap": 40.82,
         "n_duplicates_top50": 0,
         "trivial_hits_top50": [],
         "trivial_hits_count": 0,
@@ -50,9 +97,9 @@
       },
       {
         "seed": 123,
-        "novel_scaffold_ratio": 1.0,
-        "rediscovery_exact_rate": 0.6875,
-        "score_gap": 40.98,
+        "novel_scaffold_ratio": 0.963527,
+        "rediscovery_exact_rate": 0.807327,
+        "score_gap": 38.03,
         "n_duplicates_top50": 0,
         "trivial_hits_top50": [],
         "trivial_hits_count": 0,
@@ -60,9 +107,9 @@
       },
       {
         "seed": 7,
-        "novel_scaffold_ratio": 1.0,
-        "rediscovery_exact_rate": 0.6875,
-        "score_gap": 36.72,
+        "novel_scaffold_ratio": 0.963643,
+        "rediscovery_exact_rate": 0.807096,
+        "score_gap": 37.53,
         "n_duplicates_top50": 0,
         "trivial_hits_top50": [],
         "trivial_hits_count": 0,
@@ -70,9 +117,9 @@
       },
       {
         "seed": 2024,
-        "novel_scaffold_ratio": 1.0,
-        "rediscovery_exact_rate": 0.6875,
-        "score_gap": 36.19,
+        "novel_scaffold_ratio": 0.966574,
+        "rediscovery_exact_rate": 0.811377,
+        "score_gap": 33.88,
         "n_duplicates_top50": 0,
         "trivial_hits_top50": [],
         "trivial_hits_count": 0,
@@ -80,79 +127,84 @@
       },
       {
         "seed": 99,
-        "novel_scaffold_ratio": 1.0,
-        "rediscovery_exact_rate": 0.6875,
-        "score_gap": 39.65,
+        "novel_scaffold_ratio": 0.964502,
+        "rediscovery_exact_rate": 0.806714,
+        "score_gap": 36.76,
         "n_duplicates_top50": 0,
         "trivial_hits_top50": [],
         "trivial_hits_count": 0,
         "min_retrosynthetic_depth_top10": 2
       }
     ],
-    "min_novel_scaffold_seed": 42,
+    "min_novel_scaffold_seed": 123,
     "per_seed_novelty_values": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
+      0.964945,
+      0.963527,
+      0.963643,
+      0.966574,
+      0.964502
     ],
     "per_seed_rediscovery_values": [
-      0.6875,
-      0.6875,
-      0.6875,
-      0.6875,
-      0.6875
+      0.811609,
+      0.807327,
+      0.807096,
+      0.811377,
+      0.806714
     ],
     "per_seed_score_gaps": [
-      41.43,
-      40.98,
-      36.72,
-      36.19,
-      39.65
+      40.82,
+      38.03,
+      37.53,
+      33.88,
+      36.76
     ],
-    "seeds_distinct_novelty_count": 1,
-    "seeds_distinct_rediscovery_count": 1,
+    "seeds_distinct_novelty_count": 5,
+    "seeds_distinct_rediscovery_count": 5,
     "seeds_distinct_score_gap_count": 5,
-    "candidate_overlap_mean": 0.8078,
-    "screened_overlap_mean": 0.8969,
-    "novel_overlap_mean": 0.8152,
+    "candidate_overlap_mean": 0.6515,
+    "screened_overlap_mean": 0.7906,
+    "fringe_overlap_mean": 0.674,
+    "novel_overlap_mean": 0.6479,
     "jaccard_table": [
       {
         "pair": [
           42,
           123
         ],
-        "top50_jaccard": 0.9024,
-        "screened_jaccard": 0.9062,
-        "novel_jaccard": 0.8974
+        "top50_jaccard": 0.7021,
+        "screened_jaccard": 0.7604,
+        "fringe_jaccard": 0.6349,
+        "novel_jaccard": 0.6818
       },
       {
         "pair": [
           42,
           7
         ],
-        "top50_jaccard": 0.6875,
-        "screened_jaccard": 0.8667,
-        "novel_jaccard": 0.7317
+        "top50_jaccard": 0.6531,
+        "screened_jaccard": 0.7629,
+        "fringe_jaccard": 0.6406,
+        "novel_jaccard": 0.6087
       },
       {
         "pair": [
           42,
           2024
         ],
-        "top50_jaccard": 0.6875,
-        "screened_jaccard": 0.8667,
-        "novel_jaccard": 0.7317
+        "top50_jaccard": 0.6275,
+        "screened_jaccard": 0.8605,
+        "fringe_jaccard": 0.7736,
+        "novel_jaccard": 0.6512
       },
       {
         "pair": [
           42,
           99
         ],
-        "top50_jaccard": 0.7727,
-        "screened_jaccard": 0.8913,
-        "novel_jaccard": 0.775
+        "top50_jaccard": 0.8,
+        "screened_jaccard": 0.9176,
+        "fringe_jaccard": 0.8654,
+        "novel_jaccard": 0.8049
       },
       {
         "pair": [
@@ -160,53 +212,59 @@
           7
         ],
         "top50_jaccard": 0.7234,
-        "screened_jaccard": 0.8387,
-        "novel_jaccard": 0.7317
+        "screened_jaccard": 0.828,
+        "fringe_jaccard": 0.7333,
+        "novel_jaccard": 0.6818
       },
       {
         "pair": [
           123,
           2024
         ],
-        "top50_jaccard": 0.7234,
-        "screened_jaccard": 0.8387,
-        "novel_jaccard": 0.7317
+        "top50_jaccard": 0.4821,
+        "screened_jaccard": 0.6737,
+        "fringe_jaccard": 0.5,
+        "novel_jaccard": 0.4792
       },
       {
         "pair": [
           123,
           99
         ],
-        "top50_jaccard": 0.814,
-        "screened_jaccard": 0.9032,
-        "novel_jaccard": 0.775
+        "top50_jaccard": 0.62,
+        "screened_jaccard": 0.7419,
+        "fringe_jaccard": 0.6,
+        "novel_jaccard": 0.6087
       },
       {
         "pair": [
           7,
           2024
         ],
-        "top50_jaccard": 1.0,
-        "screened_jaccard": 1.0,
-        "novel_jaccard": 1.0
+        "top50_jaccard": 0.5849,
+        "screened_jaccard": 0.75,
+        "fringe_jaccard": 0.6102,
+        "novel_jaccard": 0.6136
       },
       {
         "pair": [
           7,
           99
         ],
-        "top50_jaccard": 0.8837,
-        "screened_jaccard": 0.9286,
-        "novel_jaccard": 0.8889
+        "top50_jaccard": 0.6078,
+        "screened_jaccard": 0.7447,
+        "fringe_jaccard": 0.6066,
+        "novel_jaccard": 0.5745
       },
       {
         "pair": [
           2024,
           99
         ],
-        "top50_jaccard": 0.8837,
-        "screened_jaccard": 0.9286,
-        "novel_jaccard": 0.8889
+        "top50_jaccard": 0.7143,
+        "screened_jaccard": 0.8659,
+        "fringe_jaccard": 0.7755,
+        "novel_jaccard": 0.775
       }
     ],
     "recovered_sets_identical": true,
@@ -224,11 +282,11 @@
       "dielectric_commercial_mae": 1.8016356925763126,
       "dielectric_verified_max_err": 43.0976,
       "dielectric_verified_p95_err": 12.4903,
-      "viscosity_rho": 0.5624029609947085,
+      "viscosity_rho": 0.5736002625152272,
       "donor_rho": 0.1885404131090909,
       "ml_baseline": {
         "HOMO": {
-          "oracle_rho": 0.568,
+          "oracle_rho": 0.6332,
           "oracle_wins": true
         },
         "LUMO": {
@@ -236,11 +294,11 @@
           "oracle_wins": true
         },
         "Dielectric": {
-          "oracle_rho": 0.6417,
+          "oracle_rho": 0.7362,
           "oracle_wins": true
         },
         "Viscosity": {
-          "oracle_rho": 0.6359,
+          "oracle_rho": 0.6535,
           "oracle_wins": true
         },
         "Donor Number": {
@@ -266,8 +324,8 @@
       "tier1_sound",
       "weightvec_mono"
     ],
-    "closed_loop_permutation_p": 0.000260658297933338,
-    "closed_loop_mean_gap": 0.01585467976142601,
+    "closed_loop_permutation_p": 0.0009274846394884373,
+    "closed_loop_mean_gap": 0.017068088076111206,
     "solution_ea_status": "gated_out_with_pin",
     "solution_ea_calibration": [
       1.0,
@@ -281,7 +339,7 @@
     "ea_budget_table": {
       "20": {
         "ea_vs_random_p": 6.103515625e-05,
-        "ea_vs_random_top_k_p": 6.103515625e-05
+        "ea_vs_random_top_k_p": 0.0006103515625
       },
       "40": {
         "ea_vs_random_p": 6.103515625e-05,
@@ -296,7 +354,8 @@
       20,
       40,
       60
-    ]
+    ],
+    "benchmark_exit_zero": true
   },
   "failures": []
 }
