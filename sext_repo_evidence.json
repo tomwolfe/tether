@@ -1,24 +1,36 @@
 {
   "changed": [
     " M sext_repo_evidence.json",
-    "ProjectAurelius: M benchmarks/benchmark_unified.py",
-    "ProjectAurelius: M benchmarks/results/unified_benchmark.json",
-    "ProjectAurelius: M benchmarks/results/unified_benchmark.md",
-    "ProjectAurelius: M benchmarks/results/validated_candidates.json",
-    "ProjectAurelius: M src/aurelius/agent/experiment_suggester.py",
-    "ProjectAurelius: M src/aurelius/oracle_api.py",
-    "ProjectAurelius: M src/aurelius/scoring/oracle/__init__.py",
-    "ProjectAurelius: M src/aurelius/scoring/oracle/gc.py",
-    "ProjectAurelius:?? scripts/build_validated_candidates.py"
+    "tether:C:sext_repo_evidence.json",
+    "QED:C:AureliusExport.lean",
+    "ProjectAurelius:C:QED/AureliusExport.lean",
+    "ProjectAurelius:C:benchmarks/ablate_acquisition.py",
+    "ProjectAurelius:C:benchmarks/benchmark_unified.py",
+    "ProjectAurelius:C:benchmarks/results/selection_ablation.json",
+    "ProjectAurelius:C:benchmarks/results/unified_benchmark.json",
+    "ProjectAurelius:C:benchmarks/results/unified_benchmark.md",
+    "ProjectAurelius:C:benchmarks/results/validated_candidates.json",
+    "ProjectAurelius:C:benchmarks/time_discovery_loop.py",
+    "ProjectAurelius:C:scripts/build_validated_candidates.py",
+    "ProjectAurelius:C:scripts/export_aurelius_to_qed.py",
+    "ProjectAurelius:C:scripts/verify_aurelius_qed.py",
+    "ProjectAurelius:C:src/aurelius/agent/selection.py",
+    "ProjectAurelius:C:src/aurelius/oracle_api.py",
+    "ProjectAurelius:C:src/aurelius/scoring/oracle/__init__.py",
+    "ProjectAurelius:C:src/aurelius/scoring/oracle/gc.py",
+    "ProjectAurelius:C:tests/test_gc_cross_terms_calibrated.py",
+    "ProjectAurelius:C:tests/test_reduction_oracle.py",
+    "ProjectAurelius:C:tests/test_selection.py",
+    "ProjectAurelius:C:tests/test_v12_improvements.py"
   ],
   "qed_build_ok": true,
   "tolerances_met": true,
   "sorry_free": true,
   "axioms_pinned": true,
   "heads": {
-    "tether": "b8cc9f28abb1c7d82ff71edd507be0ae598ceb15",
-    "QED": "4005eb90c4417b6dbca438ce245054b156e03eeb",
-    "ProjectAurelius": "33f6e190cdc015af23c7c1b3031dcacf9ed9043e",
+    "tether": "308203e8261c07a679e2018d9ada8c6c6bb71537",
+    "QED": "d7748a918623909a9c77cbad32020a201fb17e2a",
+    "ProjectAurelius": "38e47746f485f1eeb9358ccddf7056f2823839b7",
     "DRIFT": "f91eee80930cfe7314f4244ce95dc8386f6fdeb3",
     "Emergentia": "6f7aee45e72a452c049a37c885539e74d8c32fbb",
     "VeriTrial": "cc5d4efe91fbc84894d19e9498775438637525d8"
@@ -29,12 +41,12 @@
       "Emergentia": "clean",
       "VeriTrial": "clean",
       "QED": "clean",
-      "ProjectAurelius": "dirty",
+      "ProjectAurelius": "clean",
       "tether": "dirty"
     },
-    "benchmark_json_mtime": 1795736396.7001603,
-    "benchmark_code_mtime": 1795728073.637411,
-    "novelty_min_5seeds": 0.9635,
+    "benchmark_json_mtime": 1795761895.8838058,
+    "benchmark_code_mtime": 1795755070.4996605,
+    "novelty_min_5seeds": 0.9637,
     "novelty_seeds": [
       42,
       123,
@@ -87,18 +99,8 @@
     "per_seed_table": [
       {
         "seed": 42,
-        "novel_scaffold_ratio": 0.964945,
+        "novel_scaffold_ratio": 0.965644,
         "rediscovery_exact_rate": 0.811609,
-        "score_gap": 40.82,
-        "n_duplicates_top50": 0,
-        "trivial_hits_top50": [],
-        "trivial_hits_count": 0,
-        "min_retrosynthetic_depth_top10": 2
-      },
-      {
-        "seed": 123,
-        "novel_scaffold_ratio": 0.963527,
-        "rediscovery_exact_rate": 0.807327,
         "score_gap": 38.03,
         "n_duplicates_top50": 0,
         "trivial_hits_top50": [],
@@ -106,10 +108,20 @@
         "min_retrosynthetic_depth_top10": 2
       },
       {
-        "seed": 7,
-        "novel_scaffold_ratio": 0.963643,
+        "seed": 123,
+        "novel_scaffold_ratio": 0.964938,
         "rediscovery_exact_rate": 0.807096,
-        "score_gap": 37.53,
+        "score_gap": 31.51,
+        "n_duplicates_top50": 0,
+        "trivial_hits_top50": [],
+        "trivial_hits_count": 0,
+        "min_retrosynthetic_depth_top10": 2
+      },
+      {
+        "seed": 7,
+        "novel_scaffold_ratio": 0.963748,
+        "rediscovery_exact_rate": 0.807327,
+        "score_gap": 34.7,
         "n_duplicates_top50": 0,
         "trivial_hits_top50": [],
         "trivial_hits_count": 0,
@@ -117,9 +129,9 @@
       },
       {
         "seed": 2024,
-        "novel_scaffold_ratio": 0.966574,
-        "rediscovery_exact_rate": 0.811377,
-        "score_gap": 33.88,
+        "novel_scaffold_ratio": 0.965955,
+        "rediscovery_exact_rate": 0.811609,
+        "score_gap": 31.44,
         "n_duplicates_top50": 0,
         "trivial_hits_top50": [],
         "trivial_hits_count": 0,
@@ -129,142 +141,142 @@
         "seed": 99,
         "novel_scaffold_ratio": 0.964502,
         "rediscovery_exact_rate": 0.806714,
-        "score_gap": 36.76,
+        "score_gap": 31.93,
         "n_duplicates_top50": 0,
         "trivial_hits_top50": [],
         "trivial_hits_count": 0,
         "min_retrosynthetic_depth_top10": 2
       }
     ],
-    "min_novel_scaffold_seed": 123,
+    "min_novel_scaffold_seed": 7,
     "per_seed_novelty_values": [
-      0.964945,
-      0.963527,
-      0.963643,
-      0.966574,
+      0.965644,
+      0.964938,
+      0.963748,
+      0.965955,
       0.964502
     ],
     "per_seed_rediscovery_values": [
       0.811609,
-      0.807327,
       0.807096,
-      0.811377,
+      0.807327,
+      0.811609,
       0.806714
     ],
     "per_seed_score_gaps": [
-      40.82,
       38.03,
-      37.53,
-      33.88,
-      36.76
+      31.51,
+      34.7,
+      31.44,
+      31.93
     ],
     "seeds_distinct_novelty_count": 5,
-    "seeds_distinct_rediscovery_count": 5,
+    "seeds_distinct_rediscovery_count": 4,
     "seeds_distinct_score_gap_count": 5,
-    "candidate_overlap_mean": 0.6515,
-    "screened_overlap_mean": 0.7906,
-    "fringe_overlap_mean": 0.674,
-    "novel_overlap_mean": 0.6479,
+    "candidate_overlap_mean": 0.6771,
+    "screened_overlap_mean": 0.8171,
+    "fringe_overlap_mean": 0.7141,
+    "novel_overlap_mean": 0.6901,
     "jaccard_table": [
       {
         "pair": [
           42,
           123
         ],
-        "top50_jaccard": 0.7021,
+        "top50_jaccard": 0.5577,
         "screened_jaccard": 0.7604,
         "fringe_jaccard": 0.6349,
-        "novel_jaccard": 0.6818
+        "novel_jaccard": 0.5417
       },
       {
         "pair": [
           42,
           7
         ],
-        "top50_jaccard": 0.6531,
-        "screened_jaccard": 0.7629,
-        "fringe_jaccard": 0.6406,
-        "novel_jaccard": 0.6087
+        "top50_jaccard": 0.8372,
+        "screened_jaccard": 0.9444,
+        "fringe_jaccard": 0.9123,
+        "novel_jaccard": 0.875
       },
       {
         "pair": [
           42,
           2024
         ],
-        "top50_jaccard": 0.6275,
-        "screened_jaccard": 0.8605,
-        "fringe_jaccard": 0.7736,
-        "novel_jaccard": 0.6512
+        "top50_jaccard": 0.64,
+        "screened_jaccard": 0.8667,
+        "fringe_jaccard": 0.7895,
+        "novel_jaccard": 0.7209
       },
       {
         "pair": [
           42,
           99
         ],
-        "top50_jaccard": 0.8,
-        "screened_jaccard": 0.9176,
-        "fringe_jaccard": 0.8654,
-        "novel_jaccard": 0.8049
+        "top50_jaccard": 0.7021,
+        "screened_jaccard": 0.8667,
+        "fringe_jaccard": 0.7895,
+        "novel_jaccard": 0.7442
       },
       {
         "pair": [
           123,
           7
         ],
-        "top50_jaccard": 0.7234,
-        "screened_jaccard": 0.828,
-        "fringe_jaccard": 0.7333,
-        "novel_jaccard": 0.6818
+        "top50_jaccard": 0.5769,
+        "screened_jaccard": 0.7634,
+        "fringe_jaccard": 0.6333,
+        "novel_jaccard": 0.5532
       },
       {
         "pair": [
           123,
           2024
         ],
-        "top50_jaccard": 0.4821,
-        "screened_jaccard": 0.6737,
-        "fringe_jaccard": 0.5,
-        "novel_jaccard": 0.4792
+        "top50_jaccard": 0.6038,
+        "screened_jaccard": 0.6702,
+        "fringe_jaccard": 0.4918,
+        "novel_jaccard": 0.5319
       },
       {
         "pair": [
           123,
           99
         ],
-        "top50_jaccard": 0.62,
-        "screened_jaccard": 0.7419,
-        "fringe_jaccard": 0.6,
-        "novel_jaccard": 0.6087
+        "top50_jaccard": 0.566,
+        "screened_jaccard": 0.6882,
+        "fringe_jaccard": 0.5167,
+        "novel_jaccard": 0.5532
       },
       {
         "pair": [
           7,
           2024
         ],
-        "top50_jaccard": 0.5849,
-        "screened_jaccard": 0.75,
-        "fringe_jaccard": 0.6102,
-        "novel_jaccard": 0.6136
+        "top50_jaccard": 0.66,
+        "screened_jaccard": 0.8111,
+        "fringe_jaccard": 0.7018,
+        "novel_jaccard": 0.6977
       },
       {
         "pair": [
           7,
           99
         ],
-        "top50_jaccard": 0.6078,
-        "screened_jaccard": 0.7447,
-        "fringe_jaccard": 0.6066,
-        "novel_jaccard": 0.5745
+        "top50_jaccard": 0.7609,
+        "screened_jaccard": 0.8736,
+        "fringe_jaccard": 0.7963,
+        "novel_jaccard": 0.7619
       },
       {
         "pair": [
           2024,
           99
         ],
-        "top50_jaccard": 0.7143,
-        "screened_jaccard": 0.8659,
-        "fringe_jaccard": 0.7755,
-        "novel_jaccard": 0.775
+        "top50_jaccard": 0.8667,
+        "screened_jaccard": 0.9259,
+        "fringe_jaccard": 0.875,
+        "novel_jaccard": 0.9211
       }
     ],
     "recovered_sets_identical": true,
@@ -307,7 +319,7 @@
         }
       }
     },
-    "lean_theorem_count": 14,
+    "lean_theorem_count": 15,
     "lean_theorems": [
       "born_mono_eps",
       "born_solvation_pos",
@@ -318,6 +330,7 @@
       "ea_calibration_affine",
       "gc_xterm_bounds",
       "novelty_gate_sound",
+      "ood_penalty_bounds",
       "reduction_stability_mono",
       "scoring_mono",
       "synergy_bounds",
