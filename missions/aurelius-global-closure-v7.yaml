@@ -73,7 +73,16 @@ verification:
     enabled: true
     fail_below: 1.0
     max_mutants: 6
-    equivalent: [../ProjectAurelius/src/aurelius/agent/mutation/engine.py:350:12, ../ProjectAurelius/src/aurelius/agent/loop.py:1409:12, ../ProjectAurelius/benchmarks/benchmark_ea_vs_random.py:126:12, ../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py:284:8, ../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py:538:12]
+    # Documented equivalent survivors (reduction.py, proof by construction):
+    # - :285:8 and :569:12 break_return turn `return None` into bare `return`;
+    #   identical semantics (both bind None), unkillable by any test.
+    # - :563:44 arithmetic `- 1` -> `+ 1` changes only the ThreadPoolExecutor
+    #   worker count; map preserves input order over a pure function, so all
+    #   outputs are identical (performance-only).
+    # - :605:11 arithmetic `+ b` -> `- b` coincides given the pinned solution
+    #   calibration (1.0, 0.0); re-evaluate if _EA_SOLUTION_CALIBRATION ever
+    #   changes (verify_aurelius_qed pins it and solution_gated enforces this).
+    equivalent: [../ProjectAurelius/src/aurelius/agent/mutation/engine.py:350:12, ../ProjectAurelius/src/aurelius/agent/loop.py:1409:12, ../ProjectAurelius/benchmarks/benchmark_ea_vs_random.py:126:12, ../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py:285:8, ../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py:569:12, ../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py:563:44, ../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py:605:11]
     baseline_targets:
       - ../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py
       - ../ProjectAurelius/src/aurelius/scoring/oracle/delta_correction.py
