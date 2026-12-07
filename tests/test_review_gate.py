@@ -1164,3 +1164,36 @@ def test_review_evidence_includes_output_tails():
     ev = Orchestrator._review_evidence(vr, None, [])
     assert "output tail:" in ev
     assert "FORMAL GATE PASSED" in ev
+
+
+def test_review_evidence_priority_markers_survive_pytest_noise():
+    """Priority gate-verdict lines must reach the reviewer even when a
+    verbose pytest stdout (per-test PASSED lines matching low-signal
+    markers like mae/rho) would otherwise exhaust the marker cap.
+    Regression pin for aurelius-global-closure-v9, where the reviewer
+    rejected a fully green run because ALL TOLERANCES MET / EA GATE /
+    SEXT EVIDENCE OK were crowded out by pytest noise."""
+    from tether.models import VerificationResult
+    from tether.orchestrator import Orchestrator
+    noise = "\n".join(
+        f"tests/test_oracle_holdout.py::TestFoo::test_mae_rho_{i} PASSED"
+        for i in range(200))
+    vr = [VerificationResult(
+        command="python3 -m pytest", exit_code=0, passed=True,
+        stdout=noise + "\n776 passed, 2 skipped", stderr="")]
+    vr.append(VerificationResult(
+        command="benchmark_unified", exit_code=0, passed=True,
+        stdout="novel_scaffold_ratio 0.91\nALL TOLERANCES MET", stderr=""))
+    vr.append(VerificationResult(
+        command="benchmark_ea", exit_code=0, passed=True,
+        stdout="EA GATE: PASS gate_pass=True", stderr=""))
+    vr.append(VerificationResult(
+        command="sext", exit_code=0, passed=True,
+        stdout="SEXT EVIDENCE OK: {tolerances_met: true}\n"
+               "FROZEN-BARS: ALL TOLERANCES MET", stderr=""))
+    ev = Orchestrator._review_evidence(vr, None, [])
+    assert "ALL TOLERANCES MET" in ev
+    assert "EA GATE: PASS" in ev
+    assert "SEXT EVIDENCE OK" in ev
+    assert "FROZEN-BARS" in ev
+    assert "test_mae_rho_0 PASSED" not in ev

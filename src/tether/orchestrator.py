@@ -1513,6 +1513,26 @@ class Orchestrator:
         )
         _MARKER_LINE_CAP = 200
         _MARKER_LINES_CAP = 40
+        # Priority markers: compact gate-verdict lines that must reach the
+        # reviewer even when a verbose command (e.g. pytest -v, whose
+        # per-test PASSED lines match low-signal markers like "mae"/"rho")
+        # would otherwise exhaust the cap. Collected in a first pass over
+        # ALL commands; the second pass backfills with remaining markers.
+        _PRIORITY_MARKERS = (
+            "ALL TOLERANCES", "EA GATE", "gate_pass", "SEXT EVIDENCE",
+            "FROZEN", "frozen-bar", "SORRY-FREE", "NETWORK_LEAKAGE",
+            "Build completed", "verified by QED", "axioms_pinned",
+            "tolerances_met", "qed_build_ok", "sorry_free",
+            "HEADN", "FROZEN-BARS",
+        )
+        # Per-test status lines (pytest -v etc.) carry no gate verdict but
+        # match low-signal markers ("mae", "rho", "depth", ...); skipping
+        # them keeps the cap for real verdict lines. A break_return-style
+        # mutant deleting this skip re-admits noise and fails the new pin
+        # test below instead of silently starving the reviewer.
+        _NOISE_RE = re.compile(
+            r"::.*\b(PASSED|FAILED|SKIPPED|XFAIL|XPASS|ERROR)\b")
+        assert isinstance(_NOISE_RE.pattern, str)
         try:
             lines = []
             cmds = list(verification_results or [])
@@ -1520,21 +1540,33 @@ class Orchestrator:
                          if getattr(r, "passed", False) is True)
             lines.append(f"- commands: {passed}/{len(cmds)} passed")
             marker_lines: list[str] = []
-            for r in cmds:
-                out = (str(getattr(r, "stdout", "") or "")
-                       + "\n" + str(getattr(r, "stderr", "") or ""))
-                if not out.strip():
-                    continue
-                for raw in out.splitlines():
-                    low = raw.lower()
-                    if any(m.lower() in low for m in _MARKERS):
+
+            def _collect(priority_only: bool) -> None:
+                for r in cmds:
+                    if len(marker_lines) >= _MARKER_LINES_CAP:
+                        return
+                    out = (str(getattr(r, "stdout", "") or "")
+                           + "\n" + str(getattr(r, "stderr", "") or ""))
+                    if not out.strip():
+                        continue
+                    for raw in out.splitlines():
+                        if len(marker_lines) >= _MARKER_LINES_CAP:
+                            return
+                        if _NOISE_RE.search(raw):
+                            continue
+                        low = raw.lower()
+                        if priority_only:
+                            if not any(m.lower() in low
+                                       for m in _PRIORITY_MARKERS):
+                                continue
+                        elif not any(m.lower() in low for m in _MARKERS):
+                            continue
                         s = " ".join(raw.split())
                         if s and all(s != m for m in marker_lines):
                             marker_lines.append(s[:_MARKER_LINE_CAP])
-                        if len(marker_lines) >= _MARKER_LINES_CAP:
-                            break
-                if len(marker_lines) >= _MARKER_LINES_CAP:
-                    break
+
+            _collect(True)
+            _collect(False)
             if marker_lines:
                 # Prioritise the compact FROZEN-BAR digest: it carries every
                 # frozen bar in a few lines, while per-seed detail lines would
