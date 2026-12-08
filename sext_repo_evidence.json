@@ -1,46 +1,23 @@
 {
   "changed": [
-    " M sext_repo_evidence.json",
-    " M tools/collect_sext_repo_evidence.py",
-    "?? OPERATOR_CHECKLIST.md",
-    "?? missions/aurelius-global-closure-v7.yaml",
-    "?? missions/aurelius-global-closure-v8.yaml",
-    "?? scripts/provision_xtb.sh",
-    "ProjectAurelius: M benchmarks/audit_benchmark_integrity.py",
-    "ProjectAurelius: M benchmarks/basin_hop_proof.py",
-    "ProjectAurelius: M benchmarks/benchmark_ea_vs_random.py",
     "ProjectAurelius: M benchmarks/results/unified_benchmark.json",
     "ProjectAurelius: M benchmarks/results/unified_benchmark.md",
-    "ProjectAurelius: M benchmarks/results/validated_candidates.json",
-    "ProjectAurelius: M scripts/build_validated_candidates.py",
-    "ProjectAurelius: M scripts/export_aurelius_to_qed.py",
-    "ProjectAurelius: M src/aurelius/agent/experiment_suggester.py",
-    "ProjectAurelius: M src/aurelius/agent/loop.py",
-    "ProjectAurelius: M src/aurelius/scoring/oracle/gc.py",
-    "ProjectAurelius: M src/aurelius/scoring/oracle/quantum.py",
-    "ProjectAurelius: M tests/test_delta_correction.py",
-    "ProjectAurelius: M tests/test_dielectric_physics.py",
-    "ProjectAurelius: M tests/test_experiment_suggester.py",
-    "ProjectAurelius: M tests/test_external_validation.py",
-    "ProjectAurelius: M tests/test_loop.py",
-    "ProjectAurelius: M tests/test_mutation_kills.py",
-    "ProjectAurelius:?? benchmarks/results/preview_rerank_manifest.json",
-    "ProjectAurelius:?? benchmarks/results/validated_candidates_preview.json",
-    "ProjectAurelius:?? benchmarks/results/validated_candidates_preview_manifest.json",
-    "ProjectAurelius:?? benchmarks/results/validated_candidates_preview_reranked.json",
-    "ProjectAurelius:?? scripts/rerank_validated.py",
-    "ProjectAurelius:?? src/aurelius/safety.py",
-    "ProjectAurelius:?? tests/test_rerank_manifest.py",
-    "ProjectAurelius:?? tests/test_safety_filter.py"
+    "ProjectAurelius:C:benchmarks/results/speed_baseline.json",
+    "ProjectAurelius:C:benchmarks/results/speed_baseline.md",
+    "ProjectAurelius:C:benchmarks/results/unified_benchmark.json",
+    "ProjectAurelius:C:benchmarks/results/unified_benchmark.md",
+    "ProjectAurelius:C:dft_cache.json",
+    "ProjectAurelius:C:engine/aurelius_kernel.json",
+    "ProjectAurelius:C:src/aurelius/pipeline.py"
   ],
   "qed_build_ok": true,
   "tolerances_met": true,
   "sorry_free": true,
   "axioms_pinned": true,
   "heads": {
-    "tether": "e76caa2ec927c8cf913cfd9669ee329a03de2e83",
+    "tether": "a5f4f8e81f1c8f607ec3b7a5647dc448da0c69d4",
     "QED": "d7748a918623909a9c77cbad32020a201fb17e2a",
-    "ProjectAurelius": "748b0cae3ccab84114f14b274b845768dae8db86",
+    "ProjectAurelius": "86c30cfcbfda9d2648c2951b4c29e002f11ad696",
     "DRIFT": "f91eee80930cfe7314f4244ce95dc8386f6fdeb3",
     "Emergentia": "6f7aee45e72a452c049a37c885539e74d8c32fbb",
     "VeriTrial": "cc5d4efe91fbc84894d19e9498775438637525d8"
@@ -52,9 +29,9 @@
       "VeriTrial": "clean",
       "QED": "clean",
       "ProjectAurelius": "dirty",
-      "tether": "dirty"
+      "tether": "clean"
     },
-    "benchmark_json_mtime": 1795903860.0846753,
+    "benchmark_json_mtime": 1796712722.5675864,
     "benchmark_code_mtime": 1795755070.4996605,
     "novelty_min_5seeds": 0.9637,
     "novelty_seeds": [
@@ -70,39 +47,39 @@
     "mixtures_valid": 15,
     "timing": {
       "seed": 42,
-      "wall_seconds": 8.667,
-      "throughput_mols_per_sec": 14.3064,
-      "n_screened": 124,
+      "wall_seconds": 5.2,
+      "throughput_mols_per_sec": 25.5749,
+      "n_screened": 133,
       "stage_profile": {
         "generate": {
-          "total_s": 0.4444,
+          "total_s": 0.2909,
           "calls": 3,
-          "mean_s_per_call": 0.1481,
-          "share": 0.0513
+          "mean_s_per_call": 0.097,
+          "share": 0.0559
         },
         "filter": {
-          "total_s": 0.0056,
+          "total_s": 0.0062,
           "calls": 3,
-          "mean_s_per_call": 0.0019,
-          "share": 0.0007
+          "mean_s_per_call": 0.0021,
+          "share": 0.0012
         },
         "evaluate": {
-          "total_s": 8.1544,
+          "total_s": 4.8467,
           "calls": 3,
-          "mean_s_per_call": 2.7181,
-          "share": 0.9408
+          "mean_s_per_call": 1.6156,
+          "share": 0.932
         },
         "select": {
-          "total_s": 0.0989,
+          "total_s": 0.1399,
           "calls": 3,
-          "mean_s_per_call": 0.033,
-          "share": 0.0114
+          "mean_s_per_call": 0.0466,
+          "share": 0.0269
         },
         "record": {
-          "total_s": 0.0343,
+          "total_s": 0.0358,
           "calls": 3,
-          "mean_s_per_call": 0.0114,
-          "share": 0.004
+          "mean_s_per_call": 0.0119,
+          "share": 0.0069
         }
       }
     },
