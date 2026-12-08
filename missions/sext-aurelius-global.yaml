@@ -55,6 +55,14 @@ verification:
     # in TestEngineMutationKillPins, so those mutants die honestly.)
     equivalent:
       - "../ProjectAurelius/src/aurelius/agent/mutation/engine.py:350:12"
+      # reduction.py:285:8 measured 2026-12-08 with the gate-identical
+      # sampler/seed/operators/max6: break_return on `return None` (the
+      # `if solvent is None` early-out of _epsilon_for_solvent) yields a
+      # byte-identical mutant, same documented class as engine.py:350:12.
+      # Battery tests/test_reduction_oracle.py + tests/test_mutation_kills.py
+      # kills the other 5/6 (incl. the acetonitrile break_return at the
+      # neighbouring site and the exist_ok flip_bool via the flush pin).
+      - "../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py:285:8"
     baseline_targets:
             - "../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py"
             - "../ProjectAurelius/src/aurelius/scoring/oracle/delta_correction.py"
