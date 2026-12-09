@@ -1,7 +1,18 @@
 {
   "changed": [
+    " M sext_repo_evidence.json",
     "ProjectAurelius: M benchmarks/results/unified_benchmark.json",
     "ProjectAurelius: M benchmarks/results/unified_benchmark.md",
+    "ProjectAurelius: M dft_cache.json",
+    "ProjectAurelius: M src/aurelius/reporting.py",
+    "ProjectAurelius: M src/aurelius/scoring/oracle/dft_validator.py",
+    "ProjectAurelius: M tests/test_mutation.py",
+    "ProjectAurelius: M tests/test_reduction_oracle.py",
+    "ProjectAurelius: M tests/test_reporting.py",
+    "ProjectAurelius: M tests/test_v12_improvements.py",
+    "ProjectAurelius:?? benchmarks/results/mutation_evidence.json",
+    "tether:C:missions/sext-aurelius-global.yaml",
+    "tether:C:sext_repo_evidence.json",
     "ProjectAurelius:C:benchmarks/results/speed_baseline.json",
     "ProjectAurelius:C:benchmarks/results/speed_baseline.md",
     "ProjectAurelius:C:benchmarks/results/unified_benchmark.json",
@@ -15,9 +26,9 @@
   "sorry_free": true,
   "axioms_pinned": true,
   "heads": {
-    "tether": "a5f4f8e81f1c8f607ec3b7a5647dc448da0c69d4",
+    "tether": "ba0754c024bf8d6c9833c02c458476ee686bb13d",
     "QED": "d7748a918623909a9c77cbad32020a201fb17e2a",
-    "ProjectAurelius": "86c30cfcbfda9d2648c2951b4c29e002f11ad696",
+    "ProjectAurelius": "70f59ab0797a881574e508e63ab7a5f3b83dbb8f",
     "DRIFT": "f91eee80930cfe7314f4244ce95dc8386f6fdeb3",
     "Emergentia": "6f7aee45e72a452c049a37c885539e74d8c32fbb",
     "VeriTrial": "cc5d4efe91fbc84894d19e9498775438637525d8"
@@ -29,9 +40,9 @@
       "VeriTrial": "clean",
       "QED": "clean",
       "ProjectAurelius": "dirty",
-      "tether": "clean"
+      "tether": "dirty"
     },
-    "benchmark_json_mtime": 1796712722.5675864,
+    "benchmark_json_mtime": 1796770420.4662611,
     "benchmark_code_mtime": 1795755070.4996605,
     "novelty_min_5seeds": 0.9637,
     "novelty_seeds": [
