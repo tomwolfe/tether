@@ -1,0 +1,99 @@
+mission:
+  name: aurelius-global-closure-v11
+  goal: |
+    Close ProjectAurelius to an operational global minimum using Tether and QED. Sequential phases, one gap at a time. Do not start the next phase until the current phase re-measures green. If any phase fails, STOP, report the failing command and root cause, do not proceed with broken measurement.
+    No prior numbers are proven. Measure everything fresh in-gate on committed trees in a clean room.
+    FROZEN BARS - never lower a bar, never tune a bar to a measured value, never weaken a test, loosen an assert, delete a test, or edit a verification command to go green:
+    - Full ProjectAurelius pytest green.
+    - benchmarks/benchmark_unified.py prints ALL TOLERANCES MET, with novel_scaffold_min 0.80, gated on MIN across seeds [42, 123, 7, 2024, 99]. Report worst seed. Seeded-exact rediscovery is gating, minimum 0.50. Score gap greater than 0. Duplicates in top-50 = 0. Trivial hits in top-50 = none. Min retrosynthetic depth top-10 greater than 1.
+    - benchmarks/benchmark_ea_vs_random.py gate_pass true. EA beats random AND random_top_k at budgets 20, 40, 60 with p < 0.05.
+    - QED lake build succeeds. QED export proof succeeds. No sorry, sorryAx, or admits in QED or exported Lean. Axioms pinned exactly to [propext, Classical.choice, Quot.sound] for all headline theorems. Preserve QED Fin6. Keep DEFAULT_ORGAN_NETWORK Fin6 where it applies. Keep DRIFT float path backward compatible if DRIFT is touched.
+    - Network leakage scan clean: no zai, glm-4, ZAI_API, socket, requests, or urllib in ProjectAurelius src, scripts, or benchmarks.
+    - Sext evidence: failures [], tolerances_met true, qed_build_ok true, sorry_free true, axioms_pinned true.
+    - Mutation: enabled true, fail_below 1.0, max_mutants 6 (see mutation config). Baseline targets listed below. Any equivalent survivor must be proven behavior-identical by construction, documented with file, line, and proof, and re-evaluated if a pinned calibration changes. Never add an equivalent to hide a survivor.
+    - Review: enabled true, required true, adapter opencode, retry_on_rejection true. Sandbox [].
+    - Commit hygiene: commit in the repo changed only, one repo per commit, leave trees clean.
+    PHASE ORDER - sequential, one gap at a time:
+    - Phase 0: Re-measure from committed trees. Record HEADs for all six repos. Run the full gate from committed trees. Report which old claims reproduce and which do not. No science edits.
+    - PRIOR FINDING (committed in ProjectAurelius af8852e, measured locally, must re-measure in-gate): the v10 run failed Phase 0 on tests/test_mutation_pins.py::TestBasinHopProofPins::test_main_proof_passes because the seven composite weights summed to 1.27 against a hard clip at 100, saturating the loop at the ceiling on generation 1 and making strictly-better recovery unobservable. Fixed by uniform normalisation to sum 1.0 (relative importances bit-identical), exporter pins updated plus new exact pins for the previously unpinned synth/grounding weights, scale-pinned test values recalibrated, tracer-count and evidence-regex pins made structural. Local post-fix gate was green (pytest 789 passed, unified ALL TOLERANCES MET, EA gate_pass true, export plus verify_qed pass, lake build ok, leakage clean). The clean-room run must reproduce every number fresh; if any bar fails, STOP per stop rules. Verify torch MPS functional with small matmul before heavy runs; fall back to CPU explicitly if MPS unavailable; never assume CUDA. Run phases sequentially; do NOT parallelize Lean, pytest, and benchmarks. Keep run offline for ProjectAurelius source.
+    - Phase 1: Close data-integrity gaps. engine/aurelius_kernel.json signature field is still the string "placeholder" - replace it with a real hash or remove the field. dft_cache.json entry COC(=O)OC holds NaN - remove it or replace it with real values. Never default grounding to 1.0. Re-gate after each fix.
+    - Phase 2: Close safety filter and rerank manifest gaps. Safety must reject unsafe SMILES with reasons. Rerank manifest must be reproducible and must match the validated candidates it claims to rank. Validated candidates must be DFT-reranked with real xTB values, nothing labeled reranked without values.
+    - Phase 3: Close speed gap with score identity. Loop is evaluate-bound. Target 3-5x throughput on seed 42 with identical scores. Precedent: batched GPR predict, score-identical to max diff 3e-6. Any speedup that changes scores is a science change and must re-run Phase 2, unified benchmark, and EA vs random.
+    - Phase 4: Re-run QED export and formal proof after any change to exported code. Keep the fail-closed gates for TOM LUMO, solution EA, and donor number. Do NOT un-gate TOM LUMO, solution EA, or donor by tuning. Solution EA un-gating requires a trusted rank-preserving fit on more than 10 CV onsets. Until that data exists, gating out is correct.
+    - Phase 5: Mutation, review, sext evidence, and commit hygiene. All bars above must hold in the SAME clean-room run, on committed trees, with evidence regenerated in-gate.
+    - Phase 6: Fin 14 fidelity lemmas are future work, one lemma plus one exporter pin at a time. Do not bulk-expand formal coverage.
+    - If xTB provisioning is needed, pin the version, verify it offline, and gate it. Otherwise delete any untracked provision script.
+    - Source edits allowed only in ProjectAurelius and QED export code as needed by verification, plus Tether mission or evidence code. Tether and QED themselves may be edited only if a verification failure proves a cross-repo root cause. Otherwise do not touch VeriTrial, DRIFT, or Emergentia. If a cross-repo edit is believed needed, STOP and report first.
+    - Deliverable is an honest ranking plus falsifiable candidates a lab can kill fast, not a claim that a candidate is a commercial electrolyte.
+workspace_repos:
+  - ../QED
+  - ../VeriTrial
+  - ../DRIFT
+  - ../Emergentia
+  - ../ProjectAurelius
+constraints:
+  - Do not edit the mission mid-run.
+  - Do not weaken verification commands, loosen asserts, delete tests, or lower bars to go green.
+  - Do not introduce sorry, sorryAx, or admits in any Lean file.
+  - Do not add network, socket, requests, urllib, ZAI, or GLM code to ProjectAurelius source.
+  - Do not touch VeriTrial, DRIFT, or Emergentia unless a verification failure proves a cross-repo root cause, and then stop and report first.
+  - Keep existing tests green. Keep cross-repo gates green.
+  - Minimal root-cause fixes only. No restructuring working code.
+  - Commit in the repo you changed only, one repo per commit, leave trees clean. Never leave uncommitted changes.
+  - Run phases sequentially. Do not parallelize Lean, pytest, and benchmarks.
+  - Keep the run offline for ProjectAurelius source. Do not add network calls.
+  - Use ASCII hyphens only in mission and evidence text. No em dashes, no smart quotes, no ellipsis characters.
+  - Never use mock adapter. Adapter for every send including review must be opencode with model opencode-go/muse-spark-1.3-contributor via the PTY wrapper.
+  - Timeout per send 5400 seconds.
+  - If any phase fails, stop, report the failing command and root cause, do not proceed with broken measurement.
+  - If the run stops per stop rules after a closed-loop gate failure, finish by collecting the in-flight job, verifying the worktree is clean with no mutations left, and delivering a full failure report preserving proofs with no commit and no review request.
+verification:
+  clean_room: true
+  clean_room_copy: [../QED, ../VeriTrial, ../DRIFT, ../Emergentia, ../ProjectAurelius]
+  commands:
+    - python3 tools/run_in_repo.py ../ProjectAurelius python3 -m pytest
+    - python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/benchmark_unified.py
+    - python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/benchmark_ea_vs_random.py
+    - python3 tools/run_in_repo.py ../QED lake build
+    - python3 ../ProjectAurelius/scripts/export_aurelius_to_qed.py --out /tmp/aurelius_lemmas.txt --lean-out ../QED/AureliusExport.lean
+    - python3 ../QED/verify_pbpk_lemmas.py /tmp/aurelius_lemmas.txt
+    - python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/verify_aurelius_qed.py
+    - python3 -c "import re,sys,pathlib; src=''.join(p.read_text() for p in list(pathlib.Path('../ProjectAurelius/src').rglob('*.py'))+list(pathlib.Path('../ProjectAurelius/scripts').rglob('*.py'))+list(pathlib.Path('../ProjectAurelius/benchmarks').rglob('*.py'))); bad=[m for m in re.findall(r'zai|glm-4|ZAI_API|socket|requests|urllib',src,re.I)]; assert not bad, bad; print('NETWORK_LEAKAGE_SCAN CLEAN')"
+    - python3 tools/collect_sext_repo_evidence.py
+  probes:
+    - command: python3 tools/collect_sext_repo_evidence.py
+      contains: SEXT EVIDENCE OK
+    - command: python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/benchmark_unified.py
+      contains: ALL TOLERANCES MET
+    - command: python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/benchmark_ea_vs_random.py
+      contains: gate_pass
+  timeout_seconds: 3600
+  mutation:
+    enabled: true
+    fail_below: 1.0
+    max_mutants: 6
+    baseline_targets:
+      - ../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py
+      - ../ProjectAurelius/src/aurelius/scoring/oracle/delta_correction.py
+      - ../ProjectAurelius/scripts/export_aurelius_to_qed.py
+      - ../ProjectAurelius/src/aurelius/pipeline.py
+      - ../ProjectAurelius/src/aurelius/agent/selection.py
+      - ../ProjectAurelius/src/aurelius/agent/mutation/engine.py
+      - ../ProjectAurelius/src/aurelius/scoring/oracle/gc.py
+  auto_probes: {enabled: false}
+review:
+  enabled: true
+  required: true
+  adapter: opencode
+  retry_on_rejection: true
+  context: full
+recovery: {max_attempts: 2}
+budget: {max_wall_seconds: 36000, max_sends: 30}
+adapter: opencode
+adapters:
+  opencode:
+    command: [python3, scripts/opencode_tty.py, opencode-go/muse-spark-1.3-contributor, '{prompt}']
+    timeout_seconds: 5400
+allowed_paths: ['**']
+forbidden_paths: [.git/**, .tether/**]
+sandbox: []
