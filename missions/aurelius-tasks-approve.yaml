@@ -7,7 +7,7 @@ mission:
     1. Re-run the full verification suite in-gate (same commands as aurelius-tasks-closeout) to confirm green on the frozen tree. Quote these EXACT gate strings in the plan and in every review request: pytest "671 passed", benchmark "ALL TOLERANCES MET", "Build completed successfully", "NETWORK_LEAKAGE_SCAN CLEAN", evidence '"failures": []', mutation kill_rate 1.0.
     2. Update evidence docs with session cc443a2a IDs, kill rates, benchmark JSON paths, commit hashes: tether SEXT evidence (sext_repo_evidence.json, sext_system_state.json, sext_closeout_evidence.md, GLOBAL_MINIMUM_REPORT.md, SYSTEM_STATE.json as applicable) and ProjectAurelius benchmark results regenerated in-gate. Record the novel_scaffold reconciliation: benchmark gate novel_scaffold_min 0.8 is a FRACTION compared fraction-to-fraction against min across seeds [42,123,7,2024,99]; prior 76.2% was the same metric in percent on a single seed and does NOT pass the multi-seed bar. Record speed baseline vs batched-GPR throughput and score-identity (<=3e-6).
     3. Commit per repo changed, one repo per commit, leave trees clean. Then obtain review APPROVE: the review request MUST include the exact gate strings above plus the in-gate command exit codes, so the reviewer cannot claim tails show only warnings.
-    4. Leave every repo tree clean. Do not touch VeriTrial, DRIFT, Emergentia. Preserve QED Fin6, no sorry, pinned axioms. ASCII hyphens only. Never use mock adapter. Every send including review uses opencode with model opencode-go/muse-spark-1.3-contributor via /Users/tom/Documents/apps/tether/scripts/opencode_tty.py PTY wrapper.
+    4. Leave every repo tree clean. Do not touch VeriTrial, DRIFT, Emergentia. Preserve QED Fin6, no sorry, pinned axioms. ASCII hyphens only. Never use mock adapter. Every send including review uses opencode with model opencode-go/muse-spark-1.3-contributor via scripts/opencode_tty.py PTY wrapper.
 constraints:
   - SCIENCE FREEZE - no edits to ProjectAurelius src, benchmarks logic, scripts logic, tests, or any Lean file. Evidence/regenerated artifacts only.
   - Commit in the repo you changed only, one repo per commit, leave trees clean. Never leave uncommitted changes.
@@ -49,7 +49,7 @@ budget: {max_wall_seconds: 36000, max_sends: 30}
 adapter: opencode
 adapters:
   opencode:
-    command: [python3, /Users/tom/Documents/apps/tether/scripts/opencode_tty.py, opencode-go/muse-spark-1.3-contributor, '{prompt}']
+    command: [python3, scripts/opencode_tty.py, opencode-go/muse-spark-1.3-contributor, '{prompt}']
     timeout_seconds: 5400
 allowed_paths: ['**']
 forbidden_paths: [.git/**, .tether/**]

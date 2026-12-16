@@ -1,0 +1,52 @@
+mission:
+  name: aurelius-export-gate
+  goal: |
+    Verify QED/AureliusExport.lean standalone: compile it, discover every
+    declared theorem/lemma, run #print axioms for every theorem, reject any
+    sorry-dependent theorem, reject any axiom outside
+    [propext, Classical.choice, Quot.sound], and fail closed if any report is
+    missing. Verification-only: do not modify source or weaken gates.
+tasks:
+  - Run the export gate and report the per-theorem axiom audit.
+  - Run the ProjectAurelius export verification script.
+  - Do not hand-edit generated proofs; regeneration must come from
+    ProjectAurelius/scripts/export_aurelius_to_qed.py.
+context:
+  - "Adapter: opencode. Model: opencode-go/deepseek-v4.1-flash (also OPENCODE_MODEL)."
+  - "Generic multi-theorem audit lives in QED/axiom_audit.py; standalone checker in QED/scripts/check_aurelius_export.py."
+  - "Allowed axioms: propext, Classical.choice, Quot.sound. Zero sorry/admit/sorryAx."
+constraints:
+  - Verification-only unless a gate genuinely fails; never weaken a gate.
+  - Do not modify DRIFT, Emergentia, or VeriTrial.
+workspace_repos:
+  - ../QED
+  - ../ProjectAurelius
+verification:
+  clean_room: false
+  commands:
+    - python3 tools/run_in_repo.py ../QED python3 scripts/check_aurelius_export.py --json-out /tmp/aurelius_export_axioms.json
+    - python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/verify_aurelius_qed.py
+    - python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/export_aurelius_to_qed.py --out /tmp/aurelius_lemmas.txt --lean-out ../QED/AureliusExport.lean
+    - python3 tools/run_in_repo.py ../QED python3 scripts/check_aurelius_export.py
+  probes:
+    - command: python3 tools/run_in_repo.py ../QED python3 scripts/check_aurelius_export.py
+      contains: "AURELIUS EXPORT GATE OK"
+  timeout_seconds: 1200
+auto_probes:
+  enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: opencode
+  retry_on_rejection: true
+  context: full
+recovery:
+  max_attempts: 3
+budget:
+  max_wall_seconds: 7200
+  max_sends: 24
+adapter: opencode
+git_state_guard: true
+sandbox_mode: enforce
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]

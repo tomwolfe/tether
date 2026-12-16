@@ -1,7 +1,7 @@
 mission:
   name: aurelius-tasks-closeout
   goal: |
-    Close remaining ProjectAurelius gaps from session 17f935dd. Work in small verifiable steps, commit IN THE REPO CHANGED ONLY, one repo per commit, leave trees clean. Never use mock adapter. Every send including review uses opencode with model opencode-go/muse-spark-1.3-contributor via /Users/tom/Documents/apps/tether/scripts/opencode_tty.py PTY wrapper. ASCII hyphens only.
+    Close remaining ProjectAurelius gaps from session 17f935dd. Work in small verifiable steps, commit IN THE REPO CHANGED ONLY, one repo per commit, leave trees clean. Never use mock adapter. Every send including review uses opencode with model opencode-go/muse-spark-1.3-contributor via scripts/opencode_tty.py PTY wrapper. ASCII hyphens only.
     STARTING STATE: ProjectAurelius HEAD has Tasks 1-2-4 commits plus dirty in-progress files (benchmarks/results/speed_baseline.json, speed_baseline.md, src/aurelius/agent/loop.py, src/aurelius/scoring/oracle/delta_correction.py, and a .coverage junk file that must be deleted, never committed). Adopt or rework the dirty files as appropriate, delete the .coverage file.
     GAP 1: tests/test_philosophy_verification.py::TestSoftwareSimplicity::test_cyclomatic_complexity fails - a function in core modules exceeds complexity 12. Refactor the offending function (extract helpers, no behavior change), keep scores identical. Do not weaken the test.
     GAP 2: collect_sext_repo_evidence.py demands mixtures valid >7 but benchmark_unified produced Tested 7 Valid 7. Add real mixture test coverage (more mixture cases through the same pipeline) so valid >7 genuinely. Do not lower the script threshold.
@@ -49,7 +49,7 @@ budget: {max_wall_seconds: 36000, max_sends: 30}
 adapter: opencode
 adapters:
   opencode:
-    command: [python3, /Users/tom/Documents/apps/tether/scripts/opencode_tty.py, opencode-go/muse-spark-1.3-contributor, '{prompt}']
+    command: [python3, scripts/opencode_tty.py, opencode-go/muse-spark-1.3-contributor, '{prompt}']
     timeout_seconds: 5400
 allowed_paths: ['**']
 forbidden_paths: [.git/**, .tether/**]

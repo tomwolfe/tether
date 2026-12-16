@@ -1,0 +1,57 @@
+mission:
+  name: aurelius-cleanroom
+  goal: |
+    Reproduce the Aurelius export gate, runtime bridge, mutation suite, and
+    QED axiom-audit tests from pinned commits in Tether's clean room using the
+    repository's own pinned Lean toolchain, and record artifact hashes.
+
+tasks:
+  - Run the standalone export gate, runtime bridge, mutation suite, and QED axiom-audit tests in the clean room.
+  - Record pinned commit SHAs, Lean toolchain version, and artifact SHA-256 hashes.
+  - Verification-only: do not modify source.
+context:
+  - "Adapter: opencode. Model: opencode-go/deepseek-v4.1-flash (also OPENCODE_MODEL)."
+  - "Clean room uses git archive of pinned commits plus QED .lake build env; toolchain is pinned by QED/lean-toolchain (v4.33.0)."
+  - "Artifact hashes are written to /tmp/aurelius_cleanroom_hashes.json."
+constraints:
+  - "No warm-cache claim: the export gate compiles AureliusExport.lean with lake env lean and verifies pinned toolchain version."
+  - Do not weaken verification commands.
+  - Do not modify DRIFT, Emergentia, or VeriTrial.
+workspace_repos:
+  - ../QED
+  - ../ProjectAurelius
+verification:
+  clean_room: true
+  clean_room_copy:
+    - ../QED
+    - ../ProjectAurelius
+  commands:
+    - python3 tools/run_in_repo.py ../QED python3 scripts/check_aurelius_export.py --json-out /tmp/aurelius_export_axioms.json
+    - python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/check_aurelius_runtime_equivalence.py --json-out /tmp/aurelius_runtime_bridge.json
+    - python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/check_aurelius_runtime_equivalence.py --mutation-suite
+    - python3 tools/run_in_repo.py ../QED python3 -m pytest test_axiom_audit.py -q --no-cov
+    - python3 tools/record_aurelius_cleanroom_hashes.py --out /tmp/aurelius_cleanroom_hashes.json
+  probes:
+    - command: python3 tools/run_in_repo.py ../QED python3 scripts/check_aurelius_export.py --json-out /tmp/aurelius_export_axioms.json
+      contains: "AURELIUS EXPORT GATE OK"
+    - command: python3 tools/record_aurelius_cleanroom_hashes.py --out /tmp/aurelius_cleanroom_hashes.json
+      contains: "CLEANROOM HASHES RECORDED"
+  timeout_seconds: 1800
+auto_probes:
+  enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: opencode
+  retry_on_rejection: true
+  context: full
+recovery:
+  max_attempts: 3
+budget:
+  max_wall_seconds: 7200
+  max_sends: 24
+adapter: opencode
+git_state_guard: true
+sandbox_mode: enforce
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]

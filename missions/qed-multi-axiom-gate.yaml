@@ -1,0 +1,49 @@
+mission:
+  name: qed-multi-axiom-gate
+  goal: |
+    Verify QED's generic multi-theorem axiom audit: tests for clean
+    multi-theorem file, sorry theorem, missing report, unapproved axiom, and
+    non-compiling file; preserve the existing qed_goal no-sorry gate.
+
+tasks:
+  - Run test_axiom_audit.py (5 fail-closed cases).
+  - Run the existing QED test suite to confirm the qed_goal no-sorry gate is unweakened.
+  - Run the standalone AureliusExport checker.
+  - Verification-only: do not modify source or weaken gates.
+context:
+  - "Adapter: opencode. Model: opencode-go/deepseek-v4.1-flash (also OPENCODE_MODEL)."
+  - "QED/axiom_audit.py discovers every theorem/lemma, appends #print axioms for each, parses each report, checks allowlist [propext, Classical.choice, Quot.sound], rejects sorryAx and missing reports."
+  - "Existing single-goal no-sorry gate in QED/agentic_pipeline.py is untouched and still tested by run_tests.py/test_pipeline.py."
+constraints:
+  - Do not weaken the existing qed_goal no-sorry gate.
+  - Fail closed on missing reports.
+  - Do not modify DRIFT, Emergentia, or VeriTrial.
+verification:
+  clean_room: false
+  commands:
+    - python3 -m pytest test_axiom_audit.py -q --no-cov
+    - python3 run_tests.py
+    - python3 scripts/check_aurelius_export.py
+    - python3 -m pytest test_pipeline.py -q --no-cov
+  probes:
+    - command: python3 scripts/check_aurelius_export.py
+      contains: "AURELIUS EXPORT GATE OK"
+  timeout_seconds: 1800
+auto_probes:
+  enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: opencode
+  retry_on_rejection: true
+  context: full
+recovery:
+  max_attempts: 3
+budget:
+  max_wall_seconds: 7200
+  max_sends: 24
+adapter: opencode
+git_state_guard: true
+sandbox_mode: enforce
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]

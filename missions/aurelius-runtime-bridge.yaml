@@ -1,0 +1,52 @@
+mission:
+  name: aurelius-runtime-bridge
+  goal: |
+    Run the differential runtime bridge between ProjectAurelius Python and
+    QED/AureliusExport.lean definitions, including exact rational boundaries,
+    randomized inputs with float error bounds, Lean exact-instantiation
+    compilation, and the per-P0-gate mutation suite. Fail closed.
+
+tasks:
+  - Run scripts/check_aurelius_runtime_equivalence.py (full bridge plus Lean exact probe).
+  - Run the mutation suite and require 12/12 mutants killed (kill rate 1.0).
+  - Run the contract-driven runtime bridge tests. Verification-only unless a gate fails.
+context:
+  - "Adapter: opencode. Model: opencode-go/deepseek-v4.1-flash (also OPENCODE_MODEL)."
+  - "Contracts: ProjectAurelius/contracts/aurelius_contracts.json."
+  - "For integer/rational paths use exact arithmetic; float paths use explicit tolerance bounds, never claimed exact."
+constraints:
+  - Do not weaken checks, tolerances, or mutation tests.
+  - Do not add sorry/admit/axiom.
+  - Do not modify DRIFT, Emergentia, or VeriTrial.
+workspace_repos:
+  - ../QED
+  - ../ProjectAurelius
+verification:
+  clean_room: false
+  commands:
+    - python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/check_aurelius_runtime_equivalence.py --json-out /tmp/aurelius_runtime_bridge.json
+    - python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/check_aurelius_runtime_equivalence.py --mutation-suite
+  probes:
+    - command: python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/check_aurelius_runtime_equivalence.py --skip-lean-probe
+      contains: "RUNTIME BRIDGE OK"
+    - command: python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/check_aurelius_runtime_equivalence.py --mutation-suite
+      contains: "12/12 killed"
+  timeout_seconds: 1200
+auto_probes:
+  enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: opencode
+  retry_on_rejection: true
+  context: full
+recovery:
+  max_attempts: 3
+budget:
+  max_wall_seconds: 7200
+  max_sends: 24
+adapter: opencode
+git_state_guard: true
+sandbox_mode: enforce
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]

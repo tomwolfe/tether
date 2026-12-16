@@ -79,6 +79,36 @@ from tether.verification import (
 
 log = logging.getLogger("tether")
 
+
+def _resolved_adapter_model(adapter: AgentAdapter) -> str | None:
+    """Resolve the model pinned by an adapter's command or env settings."""
+    settings = getattr(adapter, "settings", None) or {}
+    command = settings.get("command")
+    if isinstance(command, list):
+        for i, part in enumerate(command):
+            if part == "-m" and i + 1 < len(command):
+                return str(command[i + 1])
+        for part in command:
+            if not isinstance(part, str):
+                continue
+            if part.startswith("{") or part.startswith("/"):
+                continue
+            if part.endswith((".py", ".yaml", ".yml", ".json", ".sh")):
+                continue
+            if "/" in part and " " not in part:
+                return part
+    env = settings.get("env")
+    if isinstance(env, dict) and env.get("OPENCODE_MODEL"):
+        return str(env["OPENCODE_MODEL"])
+    return None
+
+
+def _adapter_log_fields(adapter: AgentAdapter) -> Dict[str, Any]:
+    return {
+        "adapter": adapter.name,
+        "model": _resolved_adapter_model(adapter),
+    }
+
 # Sub-budget for the change-artifact excerpt embedded in repair prompts; the
 # whole forensic context still goes through clip_output at the ~8KB budget.
 FORENSIC_EXCERPT_BUDGET = REPAIR_OUTPUT_BUDGET // 2
@@ -1930,7 +1960,7 @@ class Orchestrator:
             )
             audit.log_event("session_start", {
                 "session_id": self.session_id,
-                "adapter": self.adapter.name,
+                **_adapter_log_fields(self.adapter),
                 "project_dir": str(self.project_dir),
                 "mission_name": mission.name,
                 "dry_run": dry_run,
@@ -1939,7 +1969,7 @@ class Orchestrator:
             report = {
                 "session_id": self.session_id,
                 "mission_name": mission.name,
-                "adapter": self.adapter.name,
+                **_adapter_log_fields(self.adapter),
                 "status": "failed",
                 "started_at": started_at,
                 "finished_at": utcnow(),
@@ -1981,7 +2011,7 @@ class Orchestrator:
                 )
                 audit.log_event("session_start", {
                     "session_id": self.session_id,
-                    "adapter": self.adapter.name,
+                    **_adapter_log_fields(self.adapter),
                     "project_dir": str(self.project_dir),
                     "mission_name": mission.name,
                     "dry_run": dry_run,
@@ -1989,7 +2019,7 @@ class Orchestrator:
                 report = {
                     "session_id": self.session_id,
                     "mission_name": mission.name,
-                    "adapter": self.adapter.name,
+                    **_adapter_log_fields(self.adapter),
                     "status": "failed",
                     "started_at": started_at,
                     "finished_at": utcnow(),
@@ -2014,12 +2044,16 @@ class Orchestrator:
         )
         audit.log_event("session_start", {
             "session_id": self.session_id,
-            "adapter": self.adapter.name,
+            **_adapter_log_fields(self.adapter),
             "project_dir": str(self.project_dir),
             "mission_name": mission.name,
             "dry_run": dry_run,
         })
         audit.save_json("mission.json", mission.model_dump())
+        audit.save_json("resolved-adapter.json", {
+            **_adapter_log_fields(self.adapter),
+            "command": (getattr(self.adapter, "settings", None) or {}).get("command"),
+        })
         audit.save_json("resolved-config.json", redact_secrets(
             self.config.model_dump(),
             denylist=self.config.secret_denylist,
@@ -3045,7 +3079,7 @@ class Orchestrator:
         report = {
             "session_id": self.session_id,
             "mission_name": mission.name,
-            "adapter": self.adapter.name,
+            **_adapter_log_fields(self.adapter),
             "status": status,
             "started_at": started_at,
             "finished_at": finished_at,
