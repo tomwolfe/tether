@@ -6,7 +6,7 @@ mission:
     non-compiling file; preserve the existing qed_goal no-sorry gate.
 
 tasks:
-  - Run test_axiom_audit.py (5 fail-closed cases).
+  - Run test_axiom_audit.py (7 fail-closed cases).
   - Run the existing QED test suite to confirm the qed_goal no-sorry gate is unweakened.
   - Run the standalone AureliusExport checker.
   - Verification-only: do not modify source or weaken gates.
@@ -43,6 +43,7 @@ budget:
   max_wall_seconds: 7200
   max_sends: 24
 adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
 git_state_guard: true
 sandbox_mode: enforce
 allowed_paths: ["**"]

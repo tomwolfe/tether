@@ -46,6 +46,7 @@ budget:
   max_wall_seconds: 7200
   max_sends: 24
 adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
 git_state_guard: true
 sandbox_mode: enforce
 allowed_paths: ["**"]

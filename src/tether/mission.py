@@ -490,6 +490,11 @@ def load_mission(path: str | Path) -> MissionContract:
         if not isinstance(asettings, dict):
             raise MissionError(f"'adapters.{aname}' must be a mapping of settings")
 
+    required_model = data.get("required_model")
+    if required_model is not None:
+        if not isinstance(required_model, str) or not required_model.strip():
+            raise MissionError("'required_model' must be a non-empty string")
+
     raw_workspace = data.get("workspace_repos")
     workspace_repos: list[str] | None = None
     if raw_workspace is not None:
@@ -525,6 +530,7 @@ def load_mission(path: str | Path) -> MissionContract:
             review=review,
             budget=budget,
             adapter=adapter,
+            required_model=required_model,
             git_state_guard=git_state_guard,
             adapters=adapters_block,
             allowed_paths=sandbox_globs.get("allowed_paths"),

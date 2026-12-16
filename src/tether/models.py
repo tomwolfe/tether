@@ -189,6 +189,10 @@ class MissionContract(BaseModel):
     # existing missions unchanged.
     budget: Optional[BudgetSpec] = None
     adapter: Optional[str] = None
+    # Optional required model ID (e.g. opencode-go/deepseek-v4.1-flash).
+    # When set, the orchestrator fails closed before any send unless both the
+    # primary agent adapter and any reviewer adapter resolve to this exact ID.
+    required_model: Optional[str] = None
     adapters: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
     # Optional write sandbox (post-execution gate): fnmatch globs relative to
     # the project dir. None/empty means unrestricted.

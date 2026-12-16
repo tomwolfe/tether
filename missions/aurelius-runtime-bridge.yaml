@@ -8,7 +8,7 @@ mission:
 
 tasks:
   - Run scripts/check_aurelius_runtime_equivalence.py (full bridge plus Lean exact probe).
-  - Run the mutation suite and require 12/12 mutants killed (kill rate 1.0).
+  - Run the mutation suite and require 15/15 mutants killed (kill rate 1.0).
   - Run the contract-driven runtime bridge tests. Verification-only unless a gate fails.
 context:
   - "Adapter: opencode. Model: opencode-go/deepseek-v4.1-flash (also OPENCODE_MODEL)."
@@ -30,7 +30,7 @@ verification:
     - command: python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/check_aurelius_runtime_equivalence.py --skip-lean-probe
       contains: "RUNTIME BRIDGE OK"
     - command: python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/check_aurelius_runtime_equivalence.py --mutation-suite
-      contains: "12/12 killed"
+      contains: "15/15 killed"
   timeout_seconds: 1200
 auto_probes:
   enabled: false
@@ -46,6 +46,7 @@ budget:
   max_wall_seconds: 7200
   max_sends: 24
 adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
 git_state_guard: true
 sandbox_mode: enforce
 allowed_paths: ["**"]

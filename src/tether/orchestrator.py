@@ -2053,11 +2053,72 @@ class Orchestrator:
         audit.save_json("resolved-adapter.json", {
             **_adapter_log_fields(self.adapter),
             "command": (getattr(self.adapter, "settings", None) or {}).get("command"),
+            "required_model": getattr(mission, "required_model", None),
         })
         audit.save_json("resolved-config.json", redact_secrets(
             self.config.model_dump(),
             denylist=self.config.secret_denylist,
             allowlist=self.config.secret_allowlist))
+
+        # Required-model pin: fail closed before any agent send if the
+        # mission metadata declares a model and the resolved adapter(s) do
+        # not execute under exactly that model ID.
+        required_model = getattr(mission, "required_model", None)
+        if required_model:
+            actual_models: Dict[str, Optional[str]] = {
+                f"adapter:{self.adapter.name}": _resolved_adapter_model(self.adapter),
+            }
+            if getattr(mission, "review", None) is not None and getattr(mission.review, "enabled", False):
+                actual_models[f"reviewer:{self.reviewer.name}"] = _resolved_adapter_model(self.reviewer)
+                for reviewer_name in (getattr(mission.review, "reviewers", None) or []):
+                    try:
+                        rev = resolve_adapter(
+                            reviewer_name, self.config.adapters,
+                            default_timeout=self.config.command_timeout_seconds)
+                        actual_models[f"reviewer:{reviewer_name}"] = _resolved_adapter_model(rev)
+                    except Exception as exc:  # fail closed on unresolvable reviewer
+                        actual_models[f"reviewer:{reviewer_name}"] = f"<unresolved:{exc!r}>"
+            violations = {
+                role: {"expected": required_model, "actual": model}
+                for role, model in actual_models.items()
+                if model != required_model
+            }
+            audit.log_event("model_pin_check", {
+                "required_model": required_model,
+                "actual_models": actual_models,
+                "ok": not violations,
+            })
+            if violations:
+                audit.log_event("model_pin_violation", {
+                    "required_model": required_model,
+                    "violations": violations,
+                })
+                report = {
+                    "session_id": self.session_id,
+                    "mission_name": mission.name,
+                    **_adapter_log_fields(self.adapter),
+                    "required_model": required_model,
+                    "model_pin_violation": violations,
+                    "status": "failed",
+                    "started_at": started_at,
+                    "finished_at": utcnow(),
+                    "verification_results": [],
+                    "recovery_attempts": [],
+                    "changed_files": [],
+                    "checkpoint_info": None,
+                    "plan": "",
+                    "next_steps": [
+                        f"Required model {required_model!r} is pinned in mission metadata "
+                        f"but resolved adapter model(s) differ: {violations}. "
+                        "Refusing to run; fix adapter configuration or mission metadata."
+                    ],
+                    "audit_dir": str(audit.dir),
+                }
+                audit.write_report(report)
+                audit.log_event("session_end", {"status": "failed"})
+                log.error("Model pin violation: required=%s actual=%s",
+                          required_model, actual_models)
+                return report
 
         status = "failed"
         verification_results: list[VerificationResult] = []
@@ -3098,6 +3159,8 @@ class Orchestrator:
             "next_steps": next_steps,
             "audit_dir": str(audit.dir),
         }
+        if getattr(mission, "required_model", None):
+            report["required_model"] = mission.required_model
         if review_result is not None:
             report["review"] = review_result
         if git_state_violations:

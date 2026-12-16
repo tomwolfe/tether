@@ -31,6 +31,8 @@ verification:
     - python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/check_aurelius_runtime_equivalence.py --mutation-suite
     - python3 tools/run_in_repo.py ../QED python3 -m pytest test_axiom_audit.py -q --no-cov
     - python3 tools/record_aurelius_cleanroom_hashes.py --out /tmp/aurelius_cleanroom_hashes.json
+    - python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/frozen_protocol.py --check
+    - python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/audit_benchmark_integrity.py
   probes:
     - command: python3 tools/run_in_repo.py ../QED python3 scripts/check_aurelius_export.py --json-out /tmp/aurelius_export_axioms.json
       contains: "AURELIUS EXPORT GATE OK"
@@ -51,6 +53,7 @@ budget:
   max_wall_seconds: 7200
   max_sends: 24
 adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
 git_state_guard: true
 sandbox_mode: enforce
 allowed_paths: ["**"]
