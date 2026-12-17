@@ -1,0 +1,73 @@
+mission:
+  name: aurelius-gap1-signature
+  goal: |
+    Close ProjectAurelius gap 1 (kernel signature). engine/aurelius_kernel.json
+    already has a sha256 signature value; the missing piece is a real code path
+    that computes and verifies it fail-closed.
+
+    Add ProjectAurelius/src/aurelius/kernel_signature.py with exactly these
+    public functions:
+      - canonical_kernel_digest(kernel: dict) -> str
+          Body = all top-level keys except "signature"; serialize with
+          json.dumps(body, sort_keys=True, separators=(",", ":")); return
+          "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest().
+      - verify_kernel_signature(kernel: dict) -> dict
+          sig = kernel.get("signature"); raise ValueError unless sig is a str,
+          sig != "placeholder", and sig == canonical_kernel_digest(kernel).
+          Return kernel unchanged on success.
+      - load_kernel(path) -> dict
+          Read UTF-8 JSON with json.loads; raise ValueError if not a dict;
+          then return verify_kernel_signature(data). Let malformed JSON raise
+          (ValueError/JSONDecodeError) and missing file raise OSError/ValueError.
+
+    Do not change engine/aurelius_kernel.json unless its signature is stale;
+    its canonical sha256 currently matches the body.
+    Keep helpers minimal and typed; no network calls.
+
+context:
+  - "Kernel file: ProjectAurelius/engine/aurelius_kernel.json (signature = sha256 over canonical JSON of body minus signature)."
+  - "Verification command runs tools/verify_aurelius_signature_gap.py in the tether workspace."
+constraints:
+  - "DO NOT create git commits; leave changes uncommitted (git_state_guard true)."
+  - "Do not weaken guards or add network/requests/urllib/socket code."
+  - "Only add kernel_signature.py (and kernel JSON only if stale)."
+workspace_repos:
+  - "../ProjectAurelius"
+git_state_guard: true
+sandbox_mode: enforce
+verification:
+  clean_room: true
+  clean_room_copy: ["../ProjectAurelius"]
+  commands:
+    - "python3 tools/verify_aurelius_signature_gap.py"
+  timeout_seconds: 600
+  mutation:
+    enabled: true
+    fail_below: 1.0
+    max_mutants: 6
+  auto_probes: {enabled: false}
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: true
+  context: full
+recovery:
+  max_attempts: 2
+  strategy: reset_to_checkpoint
+budget:
+  max_wall_seconds: 3600
+  max_sends: 12
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "/Users/tom/Documents/apps/tether/scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env: {OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash}
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "/Users/tom/Documents/apps/tether/scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env: {OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash}
+    timeout_seconds: 1800
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]

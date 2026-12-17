@@ -1,0 +1,83 @@
+mission:
+  name: aurelius-gap4-fin14-fidelity
+  goal: |
+    Close VeriTrial/QED gap 4 (Fin 14 theorem fidelity). The Fin 14 export path
+    already emits 25 provable lemmas, but the formal gate does not enforce that
+    QED parses each lemma with EXACT variable fidelity (the G8 masking defect:
+    bare `ka` splits to k*a and digit-suffixed identifiers once collapsed).
+
+    Implement two real fail-closed guards (no sorry, no weakened checks):
+    1) VeriTrial/scripts/export_pbpk_to_qed.py: add public
+       assert_lemma_fidelity(lemmas: list[str]) -> None and call it at the end
+       of _dynamic_lemmas / build_lemmas on the emitted lemma list. It MUST:
+         - reject any lemma containing a bare `ka` identifier token (regex word
+           boundary; ka_rate is allowed);
+         - for statements that contain a digit-suffixed variable such as Q3,
+           reject any bare `Q` or `V` identifier token (stem collapse guard);
+         - raise ValueError with a clear message on violation.
+       Keep the existing 25 Fin 14 lemmas and their variable names unchanged.
+    2) VeriTrial/scripts/verify_formal_gate.py: add
+       _check_parse_fidelity(lemmas: list[str]) -> None, called from main()
+       after _check_single_source and before any Lean work. It imports QED's
+       parser.parse_equation, and for every lemma requires:
+         - node is not None;
+         - set(free_vars or []) == set of identifier tokens in the raw lemma
+           (regex [A-Za-z_][A-Za-z0-9_]*);
+         - the same bare-`ka` and bare-stem Q/V guards as above.
+       On violation print a clear FORMAL GATE FAILED message and raise
+       ValueError/SystemExit (fail closed).
+    3) Update VeriTrial/docs/gap_closure_plan.md G8 status to CLOSED with this
+       evidence (gate now enforces parse fidelity; QED parser fix + ka_rate
+       export already in tree; Fin 14 export proves 25 lemmas, axioms pinned).
+    Do not change QED parser semantics or any existing passing test.
+
+context:
+  - "tools/verify_veritrial_fin14_fidelity.py inspects the exported Fin 14 set and calls both guards directly with bad inputs."
+  - "Formal gate command: python3 ../VeriTrial/scripts/verify_formal_gate.py <lemmas> --fin-n 14 --strict --saturable must print FORMAL GATE PASSED and record axioms [propext, Classical.choice, Quot.sound]."
+  - "QED parser.py already keeps digit-suffixed identifiers distinct; keep it domain-agnostic."
+constraints:
+  - "DO NOT create git commits; leave changes uncommitted (git_state_guard true)."
+  - "Do not weaken fail-closed checks, no sorry/admit, no domain leakage in QED."
+  - "Do not modify QED/parser.py unless strictly required; it already passes the Fin 14 variable-fidelity check."
+workspace_repos:
+  - "../QED"
+  - "../VeriTrial"
+git_state_guard: true
+sandbox_mode: enforce
+verification:
+  clean_room: true
+  clean_room_copy: ["../QED", "../VeriTrial"]
+  commands:
+    - "python3 tools/verify_veritrial_fin14_fidelity.py"
+    - "python3 tools/run_in_repo.py ../VeriTrial env PYTHONPATH=src python3 -m pytest src/insilico_trial/tests/test_bridge_mutation_fast.py -q --no-cov"
+  timeout_seconds: 1800
+  mutation:
+    enabled: true
+    fail_below: 1.0
+    max_mutants: 2
+  auto_probes: {enabled: false}
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: true
+  context: full
+recovery:
+  max_attempts: 2
+  strategy: reset_to_checkpoint
+budget:
+  max_wall_seconds: 10800
+  max_sends: 12
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "/Users/tom/Documents/apps/tether/scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env: {OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash}
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "/Users/tom/Documents/apps/tether/scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env: {OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash}
+    timeout_seconds: 1800
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]

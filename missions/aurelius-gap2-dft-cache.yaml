@@ -1,0 +1,69 @@
+mission:
+  name: aurelius-gap2-dft-cache
+  goal: |
+    Close ProjectAurelius gap 2 (DFT cache NaN hygiene). dft_cache.json is {} (no
+    NaN entry; do not fabricate a fake COC(=O)OC result). The real gap is the
+    cache loader does not fail closed on NaN.
+
+    In ProjectAurelius/src/aurelius/scoring/oracle/dft_validator.py:
+      - Add a recursive finite-value validator (reject float NaN and +/-inf).
+      - Make DFTValidator._load_cache parse the JSON and raise ValueError when
+        the loaded object contains any non-finite value. Missing file, OSError,
+        JSONDecodeError, and non-dict top-level still return {} (existing
+        behavior), but a parsed cache with NaN/Inf MUST raise ValueError.
+      - Make _read_geom_cache likewise raise ValueError on any non-finite value
+        in the loaded dict; missing/corrupt/non-dict returns {} as before.
+      - Keep _write_geom_cache's NaN sanitization to null and allow_nan=False.
+      - Ensure dft_cache.json stays valid strict JSON with no NaN/Infinity.
+
+    Verification runs tools/verify_aurelius_dft_cache_gap.py plus the existing
+    dft_validator/reporting/mutation-kill tests.
+
+context:
+  - "Loader: DFTValidator._load_cache and module _read_geom_cache in dft_validator.py."
+  - "Python json.load accepts NaN by default; validate parsed values explicitly and raise ValueError."
+constraints:
+  - "DO NOT create git commits; leave changes uncommitted (git_state_guard true)."
+  - "Do not weaken guards or add network calls."
+  - "Do not fabricate a COC(=O)OC cache row with synthetic values."
+workspace_repos:
+  - "../ProjectAurelius"
+git_state_guard: true
+sandbox_mode: enforce
+verification:
+  clean_room: true
+  clean_room_copy: ["../ProjectAurelius"]
+  commands:
+    - "python3 tools/verify_aurelius_dft_cache_gap.py"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 -m pytest tests/test_dft_validator.py tests/test_reporting.py tests/test_mutation_kills.py -q --no-cov"
+  timeout_seconds: 900
+  mutation:
+    enabled: true
+    fail_below: 1.0
+    max_mutants: 3
+  auto_probes: {enabled: false}
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: true
+  context: full
+recovery:
+  max_attempts: 2
+  strategy: reset_to_checkpoint
+budget:
+  max_wall_seconds: 5400
+  max_sends: 12
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "/Users/tom/Documents/apps/tether/scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env: {OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash}
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "/Users/tom/Documents/apps/tether/scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env: {OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash}
+    timeout_seconds: 1800
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]

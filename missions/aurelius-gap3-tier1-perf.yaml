@@ -1,0 +1,98 @@
+mission:
+  name: aurelius-gap3-tier1-perf
+  goal: |
+    Close ProjectAurelius gap 3 (Tier 1 evaluation performance). Optimise the
+    evaluation loop with score-identical caching and batched xTB work so the
+    deterministic fixed-seed benchmark beats the declared baseline wall
+    (benchmarks/results/speed_baseline.json, 5.2s) by >= 3x while every score
+    stays bit-identical (tolerance 1e-6).
+
+    Implement these concrete optimisations (minimal, backward compatible):
+    1) src/aurelius/agent/mutation/retrosynthetic.py:
+       - memoize _precursor_match_score by canonical SMILES;
+       - memoize _precursor_coverage by tuple(sorted(frag_smiles));
+       - memoize BRICS.BRICSDecompose in a module helper keyed by canonical
+         SMILES (return a set copy) and use it in _cached_retrosynthetic_depth,
+         _decompose_fragments, continuous_synthesizability_score.
+    2) src/aurelius/scoring/oracle/quantum.py:
+       - add a thread-safe module cache in _generate_xyz keyed by canonical
+         SMILES (rename original body to _generate_xyz_uncached; cached wrapper
+         returns the exact same string).
+       - in predict_tom_orbitals_batch use the numpy backend for small batches
+         (n <= 200) instead of MLX; results must be bit-identical (they are).
+    3) src/aurelius/scoring/oracle/reduction.py:
+       - add a shared thread-safe raw xTB SP cache keyed
+         (xyz, charge, uhf, solvent): cache total energy and (only for neutral
+         gas charge==0/uhf==0/solvent None) parsed orbitals from
+         quantum._parse_xtb_output; expose get_cached_xtb_sp_orbitals(xyz).
+       - rewrite compute_dscf_ea_batch to flatten neutral+anion jobs into one
+         ThreadPoolExecutor (cap 10 workers) after generating xyz in parallel
+         (cap 8), preserving memo semantics and exact raw EA values.
+       - add a persisted batch EA disk cache: path from os.environ
+         AURELIUS_REDUCTION_CACHE or default DEFAULT_CACHE_PATH; JSON dict keyed
+         canonical SMILES (+ solvent suffix); load on entry, store raw finite
+         float results, write atomically (tmp+os.replace), ignore OSError.
+         Cache hits must be exact bit-identical floats; never cache NaN.
+    4) src/aurelius/scoring/oracle/xtb_single_point.py:
+       - in _run_sp check reduction.get_cached_xtb_sp_orbitals(xyz) first and
+         return the exact XTBResult from the cached parsed orbitals, falling
+         back to the original subprocess path when absent.
+    5) src/aurelius/pipeline.py:
+       - in AureliusPipeline.initialize, after oracle init, prewarm the
+         process-wide get_lumo_proxy() and get_conformal_predictor() singletons
+         so their one-time calibration fit is not charged to the first batch.
+
+    Verification runs tools/verify_aurelius_tier1_perf_gap.py (cold pass checks
+    scores/smiles against pinned baseline + real xTB call count; timed pass
+    clears legacy memo and must be >=3x baseline) and the focused regression
+    tests. Do not change any scores, tolerances, or tests.
+
+context:
+  - "Baseline scores/smiles: tether/tools/aurelius_tier1_expected.json (106 results, best 90.553402)."
+  - "Benchmark helper sets AURELIUS_REDUCTION_CACHE to a fresh temp file per run, counts _run_xtb_energy calls on cold pass, then clears _DSCF_EA_MEMO and times the second pass."
+  - "All new caches must be pure functions of input and preserve exact floats."
+constraints:
+  - "DO NOT create git commits; leave changes uncommitted (git_state_guard true)."
+  - "No network/socket/requests/urllib code; no score/tolerance changes."
+  - "Do not modify tests or benchmark baseline files."
+workspace_repos:
+  - "../ProjectAurelius"
+git_state_guard: true
+sandbox_mode: enforce
+verification:
+  clean_room: true
+  clean_room_copy: ["../ProjectAurelius"]
+  commands:
+    - "python3 tools/verify_aurelius_tier1_perf_gap.py"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 -m pytest tests/test_retrosynthetic_depth.py tests/test_grounding_non_degenerate.py tests/test_reduction_oracle.py tests/test_loop.py tests/test_mutation_kills.py -q --no-cov"
+  timeout_seconds: 1800
+  mutation:
+    enabled: true
+    fail_below: 1.0
+    max_mutants: 3
+  auto_probes: {enabled: false}
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: true
+  context: full
+recovery:
+  max_attempts: 2
+  strategy: reset_to_checkpoint
+budget:
+  max_wall_seconds: 10800
+  max_sends: 12
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "/Users/tom/Documents/apps/tether/scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env: {OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash}
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "/Users/tom/Documents/apps/tether/scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env: {OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash}
+    timeout_seconds: 1800
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]
