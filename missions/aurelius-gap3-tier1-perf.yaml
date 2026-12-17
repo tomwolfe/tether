@@ -41,6 +41,12 @@ mission:
        - in AureliusPipeline.initialize, after oracle init, prewarm the
          process-wide get_lumo_proxy() and get_conformal_predictor() singletons
          so their one-time calibration fit is not charged to the first batch.
+    6) src/aurelius/scoring/oracle/xtb_single_point.py:
+       - also remove the redundant second cpu_seconds assignment in
+         XTBSinglePointOracle._compute: construct the except-branch failure
+         result without assigning cpu_seconds there and keep the single
+         `result.cpu_seconds = round(time.perf_counter() - start, 4)` line
+         after the try/except so the elapsed time is assigned exactly once.
 
     Verification runs tools/verify_aurelius_tier1_perf_gap.py (cold pass checks
     scores/smiles against pinned baseline + real xTB call count; timed pass

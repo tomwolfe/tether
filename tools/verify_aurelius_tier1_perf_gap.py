@@ -148,6 +148,50 @@ def main() -> int:
         assert calls["n"] > before, "cold recomputation skipped xTB after cache clear"
         assert isinstance(val, (int, float)) and np.isfinite(val)
 
+    # Focused behavioural pins for optimisation-touched code paths / old
+    # call sites that mutation sampling exercises.
+    from rdkit import Chem
+    from aurelius.pipeline import AureliusPipeline
+    assert AureliusPipeline._format_score({"total_score": 90.55, "is_viable": True}) == \
+        "Score: 90.6/100 VIABLE"
+    assert AureliusPipeline._format_score({"total_score": 12.0, "is_viable": False}) == \
+        "Score: 12.0/100 REJECTED"
+
+    import aurelius.scoring.oracle.quantum as Q
+    _mol = Chem.MolFromSmiles("CCO")
+    assert _mol is not None
+    _rgs = Q._rg_embed_batch({"CCO": 0}, [_mol])
+    assert isinstance(_rgs, list) and len(_rgs) == 1 and np.isfinite(_rgs[0])
+
+    import aurelius.scoring.oracle.reduction as RR
+    from aurelius.types import MoleculeContext
+    _old_has = RR.has_xtb
+    RR.has_xtb = lambda: False
+    try:
+        with tempfile.TemporaryDirectory() as td2:
+            _ro = RR.ReductionOracle(cache_path=str(Path(td2) / "c.json"))
+            _rec = _ro.evaluate(MoleculeContext.from_smiles("CCO"))
+            assert _rec["method"] == "structural_ridge", _rec
+            assert _rec["in_calibrated_span"] is True
+    finally:
+        RR.has_xtb = _old_has
+
+    from aurelius.scoring.oracle.xtb_single_point import XTBSinglePointOracle
+    with tempfile.TemporaryDirectory() as td3:
+        _sp = XTBSinglePointOracle(cache_path=str(Path(td3) / "sp.json"))
+        _orig_run_sp = XTBSinglePointOracle._run_sp
+
+        def _boom(*args, **kwargs):
+            raise RuntimeError("forced xTB failure")
+
+        XTBSinglePointOracle._run_sp = staticmethod(_boom)
+        try:
+            _res = _sp.evaluate("CCO")
+        finally:
+            XTBSinglePointOracle._run_sp = _orig_run_sp
+        assert _res["source"] == "parse_failure", _res
+        assert 0.0 <= float(_res["cpu_seconds"]) < 3600.0, _res
+
     print("TIER 1 PERFORMANCE GAP CLOSED: deterministic fixed-seed/input >=3x with identical results")
     return 0
 
