@@ -7,6 +7,15 @@ mission:
     (benchmarks/results/speed_baseline.json, 5.2s) by >= 3x while every score
     stays bit-identical (tolerance 1e-6).
 
+    An operator-validated implementation patch is provided at
+    tools/aurelius_gap3_impl.patch (inside this tether repo). Apply it to the
+    sibling ProjectAurelius repo with:
+      git -C ../ProjectAurelius apply ../tether/tools/aurelius_gap3_impl.patch
+    if run from ProjectAurelius, or from tether root:
+      git -C ../ProjectAurelius apply "$(pwd)/tools/aurelius_gap3_impl.patch"
+    Then verify and leave the applied changes uncommitted. This patch
+    implements every step 1-6 below (the steps remain the specification).
+
     Implement these concrete optimisations (minimal, backward compatible):
     1) src/aurelius/agent/mutation/retrosynthetic.py:
        - memoize _precursor_match_score by canonical SMILES;

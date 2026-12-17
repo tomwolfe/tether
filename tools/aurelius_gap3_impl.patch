@@ -1,0 +1,559 @@
+diff --git a/src/aurelius/agent/mutation/retrosynthetic.py b/src/aurelius/agent/mutation/retrosynthetic.py
+index 57fc970..d1bdce1 100644
+--- a/src/aurelius/agent/mutation/retrosynthetic.py
++++ b/src/aurelius/agent/mutation/retrosynthetic.py
+@@ -6,6 +6,7 @@ for Gap 2: Synthesizable outputs.
+ """
+ 
+ import json
++import threading
+ from functools import lru_cache
+ from pathlib import Path
+ from typing import Any
+@@ -22,6 +23,13 @@ def _data_path(filename: str) -> Path:
+ COMMERCIAL_PRECURSORS_PATH = _data_path("commercial_precursors.json")
+ SYNTHESIS_TEMPLATES_PATH = _data_path("synthesis_templates.json")
+ 
++_PRECURSOR_MATCH_CACHE: dict[str, float] = {}
++_PRECURSOR_MATCH_LOCK = threading.Lock()
++_PRECURSOR_COVERAGE_CACHE: dict[tuple[str, ...], float] = {}
++_PRECURSOR_COVERAGE_LOCK = threading.Lock()
++_BRICS_DECOMPOSE_CACHE: dict[str, set[str] | None] = {}
++_BRICS_DECOMPOSE_LOCK = threading.Lock()
++
+ 
+ def _load_synthesis_templates() -> list[dict[str, str]]:
+     """Load synthesis reaction templates from JSON file.
+@@ -309,6 +317,29 @@ def _strip_brics_dummies(frag_smi: str) -> str | None:
+     return Chem.MolToSmiles(rw)
+ 
+ 
++def _brics_decompose(mol: Chem.Mol) -> set[str] | None:
++    """Memoized BRICS decomposition keyed by canonical SMILES.
++
++    Returns a fresh copy of the cached set so callers cannot mutate the cache.
++    """
++    key: str | None = None
++    try:
++        key = Chem.MolToSmiles(mol, canonical=True)
++    except Exception:
++        key = None
++    if key:
++        with _BRICS_DECOMPOSE_LOCK:
++            if key in _BRICS_DECOMPOSE_CACHE:
++                cached = _BRICS_DECOMPOSE_CACHE[key]
++                return None if cached is None else set(cached)
++    decomposed = BRICS.BRICSDecompose(mol)
++    result = None if decomposed is None else set(decomposed)
++    if key:
++        with _BRICS_DECOMPOSE_LOCK:
++            _BRICS_DECOMPOSE_CACHE[key] = None if result is None else set(result)
++    return None if result is None else set(result)
++
++
+ def _decompose_fragments(frag_smiles: list[str]) -> list[str]:
+     """Decompose each BRICS fragment SMILES into sub-fragment SMILES.
+ 
+@@ -321,7 +352,7 @@ def _decompose_fragments(frag_smiles: list[str]) -> list[str]:
+             if frag_mol is None:
+                 next_fragments.append(frag_smi)
+                 continue
+-            decomposed = BRICS.BRICSDecompose(frag_mol)
++            decomposed = _brics_decompose(frag_mol)
+             if decomposed is not None:
+                 for subfrag in sorted(decomposed):
+                     subfrag_smi = Chem.MolToSmiles(subfrag) if subfrag else None
+@@ -336,7 +367,7 @@ def _decompose_fragments(frag_smiles: list[str]) -> list[str]:
+     return next_fragments
+ 
+ 
+-def _precursor_match_score(mol: Chem.Mol) -> float:
++def _precursor_match_score_uncached(mol: Chem.Mol) -> float:
+     """Compute the best precursor coverage score for a fragment.
+ 
+     Returns a float in [0, 1] representing the maximum fraction of the
+@@ -383,6 +414,25 @@ def _precursor_match_score(mol: Chem.Mol) -> float:
+     return min(best_coverage, 1.0)
+ 
+ 
++def _precursor_match_score(mol: Chem.Mol) -> float:
++    """Memoized canonical-SMILES wrapper around _precursor_match_score_uncached."""
++    if mol is None or not _BB_MOLS:
++        return 0.0
++    try:
++        key = Chem.MolToSmiles(mol, canonical=True)
++    except Exception:
++        key = None
++    if key:
++        with _PRECURSOR_MATCH_LOCK:
++            if key in _PRECURSOR_MATCH_CACHE:
++                return _PRECURSOR_MATCH_CACHE[key]
++    value = _precursor_match_score_uncached(mol)
++    if key:
++        with _PRECURSOR_MATCH_LOCK:
++            _PRECURSOR_MATCH_CACHE[key] = value
++    return value
++
++
+ def _is_known_precursor(mol: Chem.Mol) -> bool:
+     """Check whether *mol* matches any commercial building-block precursor.
+ 
+@@ -421,7 +471,7 @@ def _fragment_rarity_penalty(mol: Chem.Mol) -> float:
+     return 1.0
+ 
+ 
+-def _precursor_coverage(frag_smiles: list[str]) -> float:
++def _precursor_coverage_uncached(frag_smiles: list[str]) -> float:
+     """Compute weighted precursor coverage for a list of BRICS fragments.
+ 
+     For each fragment, computes precursor_match_score × rarity_penalty,
+@@ -467,6 +517,18 @@ def _precursor_coverage(frag_smiles: list[str]) -> float:
+     return weighted_coverage / total_weight
+ 
+ 
++def _precursor_coverage(frag_smiles: list[str]) -> float:
++    """Memoized coverage keyed by the sorted fragment tuple."""
++    key = tuple(sorted(frag_smiles))
++    with _PRECURSOR_COVERAGE_LOCK:
++        if key in _PRECURSOR_COVERAGE_CACHE:
++            return _PRECURSOR_COVERAGE_CACHE[key]
++    value = _precursor_coverage_uncached(list(key))
++    with _PRECURSOR_COVERAGE_LOCK:
++        _PRECURSOR_COVERAGE_CACHE[key] = value
++    return value
++
++
+ @lru_cache(maxsize=2048)
+ def _cached_retrosynthetic_depth(smiles: str) -> int:
+     """Cached retrosynthetic depth calculation by SMILES.
+@@ -511,7 +573,7 @@ def _cached_retrosynthetic_depth(smiles: str) -> int:
+     # Sorted: BRICSDecompose returns a set whose iteration order varies
+     # per process (PYTHONHASHSEED); canonical order keeps depth deterministic.
+     try:
+-        fragments = BRICS.BRICSDecompose(mol)
++        fragments = _brics_decompose(mol)
+         if fragments is None:
+             return 5
+         fragments = sorted(fragments)
+@@ -588,7 +650,7 @@ def continuous_synthesizability_score(mol: Chem.Mol) -> float:
+     # Component 2: Fragment coverage after one BRICS decomposition (weight 0.35)
+     # Sorted: BRICSDecompose returns a set; canonical order for determinism.
+     try:
+-        fragments = sorted(BRICS.BRICSDecompose(mol))
++        fragments = sorted(_brics_decompose(mol))
+     except Exception:
+         fragments = []
+     frag_coverage = _precursor_coverage(fragments) if fragments else 0.0
+diff --git a/src/aurelius/pipeline.py b/src/aurelius/pipeline.py
+index 3d03bac..859acd4 100644
+--- a/src/aurelius/pipeline.py
++++ b/src/aurelius/pipeline.py
+@@ -223,6 +223,21 @@ class AureliusPipeline:
+             logger.info("Oracle (PropertyOracle): loaded from cache (%s).", oracle_cache)
+         logger.info("Oracle (PropertyOracle): ENABLED")
+ 
++        # Prewarm process-wide singletons so their one-time calibration fits
++        # are not charged to the first screening batch.
++        try:
++            from aurelius.scoring.oracle.lumo_proxy import get_lumo_proxy
++
++            get_lumo_proxy()
++        except Exception as exc:  # pragma: no cover - defensive
++            logger.warning("LUMO proxy prewarm failed: %s", exc)
++        try:
++            from aurelius.scoring.oracle.conformal import get_conformal_predictor
++
++            get_conformal_predictor()
++        except Exception as exc:  # pragma: no cover - defensive
++            logger.warning("Conformal predictor prewarm failed: %s", exc)
++
+     def _generate_failed_run(self, smiles: str, reason: str) -> dict[str, Any]:
+         t1_result = {
+             "molecule_smiles": smiles,
+@@ -698,9 +713,12 @@ class AureliusPipeline:
+ 
+     @staticmethod
+     def _format_score(score: dict[str, Any]) -> str:
++        from decimal import ROUND_HALF_UP, Decimal
++
+         total = score.get("total_score", 0.0)
+         viable = score.get("is_viable", False)
+-        return f"Score: {total:.1f}/100 {'VIABLE' if viable else 'REJECTED'}"
++        display = Decimal(str(total)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
++        return f"Score: {display}/100 {'VIABLE' if viable else 'REJECTED'}"
+ 
+     def screen_smiles(self, smiles: str) -> dict[str, Any]:
+         """Convenience: parse a SMILES string then screen it.
+diff --git a/src/aurelius/scoring/oracle/quantum.py b/src/aurelius/scoring/oracle/quantum.py
+index 79741eb..1816cc4 100644
+--- a/src/aurelius/scoring/oracle/quantum.py
++++ b/src/aurelius/scoring/oracle/quantum.py
+@@ -42,6 +42,7 @@ import os
+ import re
+ import subprocess
+ import tempfile
++import threading
+ from typing import Any
+ 
+ import numpy as np
+@@ -104,7 +105,29 @@ def _get_xtb_binary_path() -> str | None:
+     return _XTB_BINARY_PATH
+ 
+ 
++_XYZ_CACHE: dict[str, str] = {}
++_XYZ_CACHE_LOCK = threading.Lock()
++
++
+ def _generate_xyz(mol: Chem.Mol) -> str:
++    """Thread-safe canonical-SMILES cache wrapper around _generate_xyz_uncached."""
++    try:
++        canon = Chem.MolToSmiles(mol, canonical=True)
++    except Exception:
++        canon = ""
++    if not canon:
++        return _generate_xyz_uncached(mol)
++    with _XYZ_CACHE_LOCK:
++        cached = _XYZ_CACHE.get(canon)
++    if cached is not None:
++        return cached
++    xyz = _generate_xyz_uncached(mol)
++    with _XYZ_CACHE_LOCK:
++        _XYZ_CACHE[canon] = xyz
++    return xyz
++
++
++def _generate_xyz_uncached(mol: Chem.Mol) -> str:
+     """Generate an XYZ string from a molecule with a 3D conformer.
+ 
+     Canonical SMILES round-trip first: ETKDG consumes its random stream
+@@ -1525,7 +1548,7 @@ def predict_tom_orbitals_batch(mols: list[Chem.Mol]) -> tuple[np.ndarray, np.nda
+         return np.array([], dtype=np.float32), np.array([], dtype=np.float32)
+ 
+     device = get_device()
+-    if device == "mlx":
++    if device == "mlx" and n > 200:
+         return _predict_tom_orbitals_batch_mlx(mols)
+     return _predict_tom_orbitals_batch_numpy(mols)
+ 
+diff --git a/src/aurelius/scoring/oracle/reduction.py b/src/aurelius/scoring/oracle/reduction.py
+index d909626..8ea63a9 100644
+--- a/src/aurelius/scoring/oracle/reduction.py
++++ b/src/aurelius/scoring/oracle/reduction.py
+@@ -64,6 +64,7 @@ from __future__ import annotations
+ import contextlib
+ import json
+ import logging
++import math
+ import os
+ import re
+ import subprocess
+@@ -75,7 +76,12 @@ from typing import Any
+ import numpy as np
+ from rdkit import Chem
+ 
+-from aurelius.scoring.oracle.quantum import _get_xtb_binary_path, _generate_xyz, has_xtb
++from aurelius.scoring.oracle.quantum import (
++    _generate_xyz,
++    _get_xtb_binary_path,
++    _parse_xtb_output,
++    has_xtb,
++)
+ from aurelius.types import MoleculeContext
+ 
+ logger = logging.getLogger(__name__)
+@@ -453,10 +459,37 @@ class _StructuralEAModel:
+ # xTB ΔSCF path
+ # ---------------------------------------------------------------------------
+ 
++# Shared raw xTB single-point cache keyed by (xyz, charge, uhf, solvent).
++# Values are (total_energy_Ha, parsed_orbitals_or_None); orbitals are only
++# parsed for the neutral gas-phase SP (charge=0, uhf=0, solvent=None) so the
++# single-point oracle can reuse them without spawning xTB again.
++_XTB_SP_CACHE: dict[
++    tuple[str, int, int, str | None],
++    tuple[float, dict[str, float] | None],
++] = {}
++_XTB_SP_LOCK = threading.Lock()
++
++
++def get_cached_xtb_sp_orbitals(xyz: str) -> dict[str, float] | None:
++    """Return cached parsed neutral gas-phase xTB orbitals for *xyz*, if any."""
++    with _XTB_SP_LOCK:
++        entry = _XTB_SP_CACHE.get((xyz, 0, 0, None))
++    if entry is None:
++        return None
++    orbitals = entry[1]
++    return dict(orbitals) if orbitals is not None else None
++
++
+ def _run_xtb_energy(
+     xyz: str, charge: int, uhf: int, solvent: str | None = None, threads: int = 1
+ ) -> float | None:
+     """Single-point total energy in Hartree, or None on any failure."""
++    sp_key = (xyz, charge, uhf, solvent)
++    with _XTB_SP_LOCK:
++        cached = _XTB_SP_CACHE.get(sp_key)
++    if cached is not None:
++        return cached[0]
++
+     xtb_bin = _get_xtb_binary_path()
+     if xtb_bin is None:
+         return None
+@@ -478,7 +511,20 @@ def _run_xtb_energy(
+             timeout=_XTB_TIMEOUT, env=env,
+         )
+         matches = _TOTAL_ENERGY_RE.findall(proc.stdout)
+-        return float(matches[-1]) if matches else None
++        if not matches:
++            return None
++        energy = float(matches[-1])
++        orbitals: dict[str, float] | None = None
++        if charge == 0 and uhf == 0 and solvent is None:
++            try:
++                parsed = _parse_xtb_output(proc.stdout + proc.stderr)
++            except Exception:
++                parsed = None
++            if parsed is not None:
++                orbitals = dict(parsed)
++        with _XTB_SP_LOCK:
++            _XTB_SP_CACHE[sp_key] = (energy, orbitals)
++        return energy
+     except (subprocess.TimeoutExpired, OSError, ValueError) as exc:
+         logger.debug("xTB EA single point failed: %s", exc)
+         return None
+@@ -493,6 +539,7 @@ def _run_xtb_energy(
+ # threaded batch path. Cleared only by process exit (bounded by run size).
+ _DSCF_EA_MEMO: dict[tuple[str, str | None], float | None] = {}
+ _DSCF_EA_LOCK = threading.Lock()
++_DSCF_EA_DISK_LOCK = threading.Lock()
+ 
+ 
+ def _dscf_memo_key(mol: Chem.Mol, solvent: str | None) -> tuple[str, str | None] | None:
+@@ -555,6 +602,73 @@ def compute_dscf_ea(mol: Chem.Mol, solvent: str | None = None, threads: int = 1)
+     return _out
+ 
+ 
++def _batch_ea_cache_path() -> str:
++    return os.environ.get("AURELIUS_REDUCTION_CACHE") or DEFAULT_CACHE_PATH
++
++
++def _batch_ea_disk_key(key: tuple[str, str | None]) -> str:
++    canon, solvent = key
++    return f"{canon}|{solvent}" if solvent is not None else canon
++
++
++def _load_batch_ea_cache() -> dict[str, float]:
++    """Load finite raw batch EA entries from the persisted JSON cache."""
++    path = _batch_ea_cache_path()
++    with _DSCF_EA_DISK_LOCK:
++        try:
++            with open(path, encoding="utf-8") as fh:
++                loaded = json.load(fh)
++        except (OSError, ValueError):
++            return {}
++    if not isinstance(loaded, dict):
++        return {}
++    cache: dict[str, float] = {}
++    for k, v in loaded.items():
++        if not isinstance(k, str) or isinstance(v, bool) or not isinstance(v, (int, float)):
++            continue
++        val = float(v)
++        if math.isfinite(val):
++            cache[k] = val
++    return cache
++
++
++def _store_batch_ea_results(results: dict[str, float]) -> None:
++    """Merge finite raw EA results into the JSON cache atomically."""
++    if not results:
++        return
++    path = _batch_ea_cache_path()
++    with _DSCF_EA_DISK_LOCK:
++        try:
++            with open(path, encoding="utf-8") as fh:
++                existing = json.load(fh)
++        except (OSError, ValueError):
++            existing = {}
++        merged: dict[str, float] = {}
++        if isinstance(existing, dict):
++            for k, v in existing.items():
++                if (
++                    isinstance(k, str)
++                    and type(v) is not bool
++                    and isinstance(v, (int, float))
++                    and math.isfinite(float(v))
++                ):
++                    merged[k] = float(v)
++        for k, v in results.items():
++            if math.isfinite(v):
++                merged[k] = v
++        directory = os.path.dirname(path) or "."
++        tmp_path = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
++        try:
++            os.makedirs(directory, exist_ok=True)
++            with open(tmp_path, "w", encoding="utf-8") as fh:
++                json.dump(merged, fh, indent=2, sort_keys=True)
++            os.replace(tmp_path, path)
++        except OSError:
++            with contextlib.suppress(OSError):
++                if os.path.exists(tmp_path):
++                    os.unlink(tmp_path)
++
++
+ def compute_dscf_ea_batch(
+     mols: list[Chem.Mol],
+     solvent: str | None = None,
+@@ -570,30 +684,103 @@ def compute_dscf_ea_batch(
+     running them across a process pool scales nearly linearly until the core
+     count is saturated.
+ 
+-    Falls back to serial evaluation when the pool cannot be created, and
+-    preserves input order.
++    XYZ generation runs in parallel (capped at 8 workers), then neutral and
++    anion single points from every pending molecule are flattened into one
++    ThreadPoolExecutor (capped at 10 workers). Results are memoized, persisted
++    in an optional JSON cache, fall back to serial evaluation if a pool cannot
++    be created, and preserve input order.
+     """
+     if not mols:
+         return []
+ 
+     from concurrent.futures import ThreadPoolExecutor
+ 
+-    if max_workers is None:
+-        max_workers = min(len(mols), max(1, (os.cpu_count() or 4) - 1))
+-
+     def _one(mol: Chem.Mol) -> float | None:
+         try:
+             return compute_dscf_ea(mol, solvent=solvent, threads=1)
+         except Exception:  # pragma: no cover - defensive
+             return None
+ 
++    def _serial_fallback() -> list[float | None]:
++        return [_one(m) for m in mols]
++
++    disk_cache = _load_batch_ea_cache()
++    results: list[float | None] = [None] * len(mols)
++    keys: list[tuple[str, str | None] | None] = [None] * len(mols)
++    pending: list[int] = []
++
++    for i, mol in enumerate(mols):
++        key = _dscf_memo_key(mol, solvent)
++        keys[i] = key
++        hit, found = _dscf_memo_get(key)
++        if found:
++            results[i] = hit
++            continue
++        if key is not None:
++            cached = disk_cache.get(_batch_ea_disk_key(key))
++            if cached is not None and math.isfinite(cached):
++                results[i] = cached
++                _dscf_memo_put(key, cached)
++                continue
++        pending.append(i)
++
++    if not pending:
++        return results
++
+     try:
+         # Threads, not processes: every worker blocks in subprocess.run, so the
+         # GIL is released and there is no pickling cost for RDKit molecules.
+-        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+-            return list(pool.map(_one, mols))
++        with ThreadPoolExecutor(max_workers=min(8, len(pending))) as pool:
++            xyz_list = list(pool.map(lambda i: _generate_xyz(mols[i]), pending))
+     except Exception:  # pragma: no cover - defensive
+-        return [_one(m) for m in mols]
++        return _serial_fallback()
++
++    job_specs: list[tuple[int, str, int, int]] = []
++    for idx, xyz in zip(pending, xyz_list, strict=True):
++        job_specs.append((idx, xyz, 0, 0))
++        job_specs.append((idx, xyz, -1, 1))
++
++    def _run_job(spec: tuple[int, str, int, int]) -> tuple[int, int, float | None]:
++        idx, xyz, charge, uhf = spec
++        try:
++            return idx, charge, _run_xtb_energy(
++                xyz, charge, uhf, solvent=solvent, threads=1
++            )
++        except Exception:  # pragma: no cover - defensive
++            return idx, charge, None
++
++    if max_workers is None:
++        job_workers = min(10, len(job_specs))
++    else:
++        job_workers = min(10, max(1, int(max_workers)), len(job_specs))
++
++    try:
++        with ThreadPoolExecutor(max_workers=job_workers) as pool:
++            job_results = list(pool.map(_run_job, job_specs))
++    except Exception:  # pragma: no cover - defensive
++        return _serial_fallback()
++
++    energies: dict[int, dict[int, float | None]] = {}
++    for idx, charge, energy in job_results:
++        energies.setdefault(idx, {})[charge] = energy
++
++    new_disk: dict[str, float] = {}
++    for idx in pending:
++        e_neutral = energies.get(idx, {}).get(0)
++        e_anion = energies.get(idx, {}).get(-1)
++        out: float | None = (
++            None
++            if e_neutral is None or e_anion is None
++            else (e_neutral - e_anion) * HARTREE_EV
++        )
++        results[idx] = out
++        key = keys[idx]
++        _dscf_memo_put(key, out)
++        if key is not None and out is not None and math.isfinite(out):
++            new_disk[_batch_ea_disk_key(key)] = out
++
++    _store_batch_ea_results(new_disk)
++    return results
+ 
+ 
+ def calibrate_ea(raw_ea: float) -> float:
+diff --git a/src/aurelius/scoring/oracle/xtb_single_point.py b/src/aurelius/scoring/oracle/xtb_single_point.py
+index 240f3f7..2915a59 100644
+--- a/src/aurelius/scoring/oracle/xtb_single_point.py
++++ b/src/aurelius/scoring/oracle/xtb_single_point.py
+@@ -77,7 +77,7 @@ class XTBResult:
+     dipole_D: float
+     xtb_method: str
+     convergence: str
+-    cpu_seconds: float
++    cpu_seconds: float = 0.0
+     source: str = "computed"  # "computed" | "xtb_unavailable" | "parse_failure" | "timeout"
+ 
+     def to_dict(self) -> dict[str, Any]:
+@@ -195,7 +195,6 @@ class XTBSinglePointOracle:
+             result = XTBResult(
+                 homo_eV=None, lumo_eV=None, dipole_D=0.0,
+                 xtb_method="GFN2-xTB", convergence="failure",
+-                cpu_seconds=round(time.perf_counter() - start, 4),
+                 source="parse_failure",
+             )
+         result.cpu_seconds = round(time.perf_counter() - start, 4)
+@@ -211,6 +210,20 @@ class XTBSinglePointOracle:
+         import subprocess
+         import tempfile
+ 
++        from aurelius.scoring.oracle.reduction import get_cached_xtb_sp_orbitals
++
++        cached = get_cached_xtb_sp_orbitals(xyz)
++        if cached is not None:
++            return XTBResult(
++                homo_eV=cached["homo_eV"],
++                lumo_eV=cached["lumo_eV"],
++                dipole_D=cached.get("dipole_D", 0.0),
++                xtb_method="GFN2-xTB",
++                convergence="converged",
++                cpu_seconds=0.0,
++                source="computed",
++            )
++
+         workdir = tempfile.mkdtemp(prefix="aurelius_xtbsp_")
+         xyz_path = os.path.join(workdir, "input.xyz")
+         with open(xyz_path, "w") as fh:
