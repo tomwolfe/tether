@@ -181,6 +181,12 @@ def main() -> int:
         assert _rec_live["method"] in ("xtb_dscf", "structural_ridge"), _rec_live
         assert _rec_live["ea_eV"] is not None
     assert isinstance(RR.predict_reduction_stability(Chem.MolFromSmiles("CCO")), dict)
+    with tempfile.TemporaryDirectory() as td_sol:
+        _ro_sol = RR.ReductionOracle(
+            cache_path=str(Path(td_sol) / "sol.json"), solvent="acetonitrile")
+        _rec_sol = _ro_sol.evaluate(MoleculeContext.from_smiles("CCO"))
+        assert _rec_sol["method"] == "xtb_dscf_solution", _rec_sol
+        assert _rec_sol["ea_eV"] is not None
     _old_has = RR.has_xtb
     RR.has_xtb = lambda: False
     try:
