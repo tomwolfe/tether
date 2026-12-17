@@ -1,0 +1,23 @@
+{
+  "schema": "aurelius-global-minimum-ledger/v1",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "missions": [
+    {
+      "gap": "signature",
+      "mission": "aurelius-gap1-signature",
+      "session_id": "8586482d98ae",
+      "status": "success",
+      "verification": "passed (python3 tools/verify_aurelius_signature_gap.py)",
+      "mutation_kill_rate": 1.0,
+      "mutation_killed": "6/6",
+      "target_source": "changed",
+      "review_verdict": "approve",
+      "review_adapter": "command",
+      "commit": "0fd45a1",
+      "changed_files": [
+        "ProjectAurelius/src/aurelius/kernel_signature.py"
+      ],
+      "sandbox_violations": []
+    }
+  ]
+}
