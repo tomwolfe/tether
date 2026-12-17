@@ -36,6 +36,28 @@
         "ProjectAurelius/src/aurelius/scoring/oracle/dft_validator.py"
       ],
       "sandbox_violations": []
+    },
+    {
+      "gap": "tier1_performance",
+      "mission": "aurelius-gap3-tier1-perf",
+      "session_id": "d9266b142a41",
+      "status": "success",
+      "verification": "passed (deterministic fixed seed/input; baseline 5.200s timed 0.549s speedup 9.47x; cold xTB calls 164; 106/106 scores within 1e-6; focused pytest 86 passed)",
+      "mutation_kill_rate": 1.0,
+      "mutation_killed": "15/15",
+      "target_source": "changed",
+      "review_verdict": "approve",
+      "review_adapter": "command",
+      "recovery": "earlier attempts failed mutation (weak verification) and review (_format_score rounding drift); strengthened pins and restored original _format_score semantics; final run clean",
+      "commit": "61ded8d",
+      "changed_files": [
+        "ProjectAurelius/src/aurelius/agent/mutation/retrosynthetic.py",
+        "ProjectAurelius/src/aurelius/pipeline.py",
+        "ProjectAurelius/src/aurelius/scoring/oracle/quantum.py",
+        "ProjectAurelius/src/aurelius/scoring/oracle/reduction.py",
+        "ProjectAurelius/src/aurelius/scoring/oracle/xtb_single_point.py"
+      ],
+      "sandbox_violations": []
     }
   ]
 }
