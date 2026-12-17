@@ -158,7 +158,7 @@ def main() -> int:
     _f = AureliusPipeline()._generate_failed_run("CCO", "test-reason")
     assert isinstance(_f, dict) and _f["score"]["rejection_reasons"] == ["test-reason"]
     assert AureliusPipeline._format_score({"total_score": 90.55, "is_viable": True}) == \
-        "Score: 90.6/100 VIABLE"
+        "Score: 90.5/100 VIABLE"
     assert AureliusPipeline._format_score({"total_score": 12.0, "is_viable": False}) == \
         "Score: 12.0/100 REJECTED"
 

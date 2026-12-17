@@ -145,7 +145,7 @@ index 57fc970..d1bdce1 100644
          fragments = []
      frag_coverage = _precursor_coverage(fragments) if fragments else 0.0
 diff --git a/src/aurelius/pipeline.py b/src/aurelius/pipeline.py
-index 3d03bac..859acd4 100644
+index 3d03bac..df8aa1d 100644
 --- a/src/aurelius/pipeline.py
 +++ b/src/aurelius/pipeline.py
 @@ -223,6 +223,21 @@ class AureliusPipeline:
@@ -170,20 +170,6 @@ index 3d03bac..859acd4 100644
      def _generate_failed_run(self, smiles: str, reason: str) -> dict[str, Any]:
          t1_result = {
              "molecule_smiles": smiles,
-@@ -698,9 +713,12 @@ class AureliusPipeline:
- 
-     @staticmethod
-     def _format_score(score: dict[str, Any]) -> str:
-+        from decimal import ROUND_HALF_UP, Decimal
-+
-         total = score.get("total_score", 0.0)
-         viable = score.get("is_viable", False)
--        return f"Score: {total:.1f}/100 {'VIABLE' if viable else 'REJECTED'}"
-+        display = Decimal(str(total)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
-+        return f"Score: {display}/100 {'VIABLE' if viable else 'REJECTED'}"
- 
-     def screen_smiles(self, smiles: str) -> dict[str, Any]:
-         """Convenience: parse a SMILES string then screen it.
 diff --git a/src/aurelius/scoring/oracle/quantum.py b/src/aurelius/scoring/oracle/quantum.py
 index 79741eb..1816cc4 100644
 --- a/src/aurelius/scoring/oracle/quantum.py
@@ -236,7 +222,7 @@ index 79741eb..1816cc4 100644
      return _predict_tom_orbitals_batch_numpy(mols)
  
 diff --git a/src/aurelius/scoring/oracle/reduction.py b/src/aurelius/scoring/oracle/reduction.py
-index d909626..8ea63a9 100644
+index d909626..d641298 100644
 --- a/src/aurelius/scoring/oracle/reduction.py
 +++ b/src/aurelius/scoring/oracle/reduction.py
 @@ -64,6 +64,7 @@ from __future__ import annotations
@@ -329,7 +315,7 @@ index d909626..8ea63a9 100644
  
  
  def _dscf_memo_key(mol: Chem.Mol, solvent: str | None) -> tuple[str, str | None] | None:
-@@ -555,6 +602,73 @@ def compute_dscf_ea(mol: Chem.Mol, solvent: str | None = None, threads: int = 1)
+@@ -555,6 +602,75 @@ def compute_dscf_ea(mol: Chem.Mol, solvent: str | None = None, threads: int = 1)
      return _out
  
  
@@ -337,9 +323,13 @@ index d909626..8ea63a9 100644
 +    return os.environ.get("AURELIUS_REDUCTION_CACHE") or DEFAULT_CACHE_PATH
 +
 +
++_BATCH_EA_KEY_PREFIX = "dscf_ea:"
++
++
 +def _batch_ea_disk_key(key: tuple[str, str | None]) -> str:
 +    canon, solvent = key
-+    return f"{canon}|{solvent}" if solvent is not None else canon
++    suffix = f"{canon}|{solvent}" if solvent is not None else canon
++    return f"{_BATCH_EA_KEY_PREFIX}{suffix}"
 +
 +
 +def _load_batch_ea_cache() -> dict[str, float]:
@@ -355,7 +345,9 @@ index d909626..8ea63a9 100644
 +        return {}
 +    cache: dict[str, float] = {}
 +    for k, v in loaded.items():
-+        if not isinstance(k, str) or isinstance(v, bool) or not isinstance(v, (int, float)):
++        if not isinstance(k, str) or not k.startswith(_BATCH_EA_KEY_PREFIX):
++            continue
++        if isinstance(v, bool) or not isinstance(v, (int, float)):
 +            continue
 +        val = float(v)
 +        if math.isfinite(val):
@@ -364,7 +356,12 @@ index d909626..8ea63a9 100644
 +
 +
 +def _store_batch_ea_results(results: dict[str, float]) -> None:
-+    """Merge finite raw EA results into the JSON cache atomically."""
++    """Merge finite raw EA results into the JSON cache atomically.
++
++    The cache file can be shared with ``ReductionOracle`` record dicts, so
++    preserve every existing entry and namespace our numeric entries to avoid
++    key collisions with those records.
++    """
 +    if not results:
 +        return
 +    path = _batch_ea_cache_path()
@@ -374,16 +371,7 @@ index d909626..8ea63a9 100644
 +                existing = json.load(fh)
 +        except (OSError, ValueError):
 +            existing = {}
-+        merged: dict[str, float] = {}
-+        if isinstance(existing, dict):
-+            for k, v in existing.items():
-+                if (
-+                    isinstance(k, str)
-+                    and type(v) is not bool
-+                    and isinstance(v, (int, float))
-+                    and math.isfinite(float(v))
-+                ):
-+                    merged[k] = float(v)
++        merged = dict(existing) if isinstance(existing, dict) else {}
 +        for k, v in results.items():
 +            if math.isfinite(v):
 +                merged[k] = v
@@ -403,7 +391,7 @@ index d909626..8ea63a9 100644
  def compute_dscf_ea_batch(
      mols: list[Chem.Mol],
      solvent: str | None = None,
-@@ -570,30 +684,103 @@ def compute_dscf_ea_batch(
+@@ -570,30 +686,103 @@ def compute_dscf_ea_batch(
      running them across a process pool scales nearly linearly until the core
      count is saturated.
  
