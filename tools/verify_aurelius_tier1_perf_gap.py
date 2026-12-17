@@ -151,7 +151,12 @@ def main() -> int:
     # Focused behavioural pins for optimisation-touched code paths / old
     # call sites that mutation sampling exercises.
     from rdkit import Chem
-    from aurelius.pipeline import AureliusPipeline
+    import aurelius.pipeline as _ap
+    assert _ap._sigmoid(1.0, 0.0, 1.0, True) == _ap._sigmoid(1.0, 0.0, 1.0, True)
+    assert 0.5 < _ap._sigmoid(1.0, 0.0, 1.0, True) < 1.0
+    assert 0.0 < _ap._sigmoid(-1.0, 0.0, 1.0, True) < 0.5
+    _f = AureliusPipeline()._generate_failed_run("CCO", "test-reason")
+    assert isinstance(_f, dict) and _f["score"]["rejection_reasons"] == ["test-reason"]
     assert AureliusPipeline._format_score({"total_score": 90.55, "is_viable": True}) == \
         "Score: 90.6/100 VIABLE"
     assert AureliusPipeline._format_score({"total_score": 12.0, "is_viable": False}) == \
@@ -162,9 +167,20 @@ def main() -> int:
     assert _mol is not None
     _rgs = Q._rg_embed_batch({"CCO": 0}, [_mol])
     assert isinstance(_rgs, list) and len(_rgs) == 1 and np.isfinite(_rgs[0])
+    _rg_batch = Q._compute_radius_of_gyration_batch(
+        [Chem.MolFromSmiles("CCO"), Chem.MolFromSmiles("CCC")])
+    assert np.asarray(_rg_batch).shape == (2,) and np.all(np.isfinite(_rg_batch))
+    from aurelius.scoring.oracle.quantum import _homo_outlier_family_lift
+    assert _homo_outlier_family_lift(Chem.MolFromSmiles("COC(=O)OC"), 0) == 0.0
 
     import aurelius.scoring.oracle.reduction as RR
     from aurelius.types import MoleculeContext
+    with tempfile.TemporaryDirectory() as td_ro:
+        _ro_live = RR.ReductionOracle(cache_path=str(Path(td_ro) / "live.json"))
+        _rec_live = _ro_live.evaluate(MoleculeContext.from_smiles("CCO"))
+        assert _rec_live["method"] in ("xtb_dscf", "structural_ridge"), _rec_live
+        assert _rec_live["ea_eV"] is not None
+    assert isinstance(RR.predict_reduction_stability(Chem.MolFromSmiles("CCO")), dict)
     _old_has = RR.has_xtb
     RR.has_xtb = lambda: False
     try:
@@ -179,6 +195,8 @@ def main() -> int:
     from aurelius.scoring.oracle.xtb_single_point import XTBSinglePointOracle
     with tempfile.TemporaryDirectory() as td3:
         _sp = XTBSinglePointOracle(cache_path=str(Path(td3) / "sp.json"))
+        assert _sp.evaluate("not_a_smiles") == {}
+        assert isinstance(_sp.n_cached, int)
         _orig_run_sp = XTBSinglePointOracle._run_sp
 
         def _boom(*args, **kwargs):
@@ -191,6 +209,13 @@ def main() -> int:
             XTBSinglePointOracle._run_sp = _orig_run_sp
         assert _res["source"] == "parse_failure", _res
         assert 0.0 <= float(_res["cpu_seconds"]) < 3600.0, _res
+
+    import aurelius.agent.mutation.retrosynthetic as RT
+    _qp = RT._ring_aware_query_params()
+    assert _qp is not None
+    assert isinstance(RT._BB_MOLS, tuple) and len(RT._BB_MOLS) > 0
+    assert RT.continuous_synthesizability_score(Chem.MolFromSmiles("CCO")) > 0.0
+    assert RT.continuous_synthesizability_score(Chem.MolFromSmiles("CCOCC")) > 0.0
 
     print("TIER 1 PERFORMANCE GAP CLOSED: deterministic fixed-seed/input >=3x with identical results")
     return 0
