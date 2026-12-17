@@ -58,7 +58,7 @@ def run_once(pipeline, dc, feedback_cls, loop_cls, engine_cls, state_cls, work_p
 
 
 def main() -> int:
-    expected = json.loads((ROOT / "tether" / "tools" / "aurelius_tier1_expected.json")
+    expected = json.loads((Path(__file__).resolve().parent / "aurelius_tier1_expected.json")
                           .read_text(encoding="utf-8"))
     baseline = json.loads((AUR / "benchmarks" / "results" / "speed_baseline.json")
                           .read_text(encoding="utf-8"))
