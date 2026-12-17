@@ -18,15 +18,18 @@ constraints:
   - Do not weaken the existing qed_goal no-sorry gate.
   - Fail closed on missing reports.
   - Do not modify DRIFT, Emergentia, or VeriTrial.
+workspace_repos:
+  - ../QED
+  - ../ProjectAurelius
 verification:
   clean_room: false
   commands:
-    - python3 -m pytest test_axiom_audit.py -q --no-cov
-    - python3 run_tests.py
-    - python3 scripts/check_aurelius_export.py
-    - python3 -m pytest test_pipeline.py -q --no-cov
+    - python3 tools/run_in_repo.py ../QED python3 -m pytest test_axiom_audit.py -q --no-cov
+    - python3 tools/run_in_repo.py ../QED python3 run_tests.py
+    - python3 tools/run_in_repo.py ../QED python3 scripts/check_aurelius_export.py
+    - python3 tools/run_in_repo.py ../QED python3 -m pytest test_pipeline.py -q --no-cov
   probes:
-    - command: python3 scripts/check_aurelius_export.py
+    - command: python3 tools/run_in_repo.py ../QED python3 scripts/check_aurelius_export.py
       contains: "AURELIUS EXPORT GATE OK"
   timeout_seconds: 1800
 auto_probes:
