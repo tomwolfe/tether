@@ -18,6 +18,24 @@
         "ProjectAurelius/src/aurelius/kernel_signature.py"
       ],
       "sandbox_violations": []
+    },
+    {
+      "gap": "dft_cache_nan",
+      "mission": "aurelius-gap2-dft-cache",
+      "session_id": "612cea82a25b",
+      "status": "success",
+      "verification": "passed (helper + dft_validator/reporting/mutation-kills pytest)",
+      "mutation_kill_rate": 1.0,
+      "mutation_killed": "3/3",
+      "target_source": "changed",
+      "review_verdict": "approve",
+      "review_adapter": "command",
+      "recovery": "attempt-1 mutation survivor repaired via reset_to_checkpoint; attempt-2 kill 3/3",
+      "commit": "8484276",
+      "changed_files": [
+        "ProjectAurelius/src/aurelius/scoring/oracle/dft_validator.py"
+      ],
+      "sandbox_violations": []
     }
   ]
 }
