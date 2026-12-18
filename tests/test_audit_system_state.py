@@ -67,7 +67,10 @@ def test_sorry_audit_ignores_comments(tmp_path):
 
 def test_module_root_resolves_real_workspace():
     mod = _load()
-    assert all((mod.ROOT / r).is_dir() for r in mod.REPOS)
+    # Use _repo_path so the clean-room layout (host checkout named
+    # attempt-NN beside sibling repos) is validated the same way as the
+    # workspace-root layout.
+    assert all(mod._repo_path(r).is_dir() for r in mod.REPOS)
 
 
 def test_find_workspace_root_fail_closed(tmp_path):
