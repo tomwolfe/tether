@@ -278,3 +278,24 @@ def test_guardrails_accept_unchanged_bars_and_fresh_evidence(tmp_path):
     ))
     report = _run(tmp_path, _Adapter(), mp)
     assert report["status"] == "success", report["next_steps"]
+
+
+def test_guardrails_reject_shape_changes(tmp_path):
+    _init_repo(tmp_path, {
+        "pinned_obj.json": json.dumps({"bar_min": 1.0}),
+        "current_list.json": json.dumps([1.0]),
+        "recorded_obj.json": json.dumps({"metric": 1.0}),
+        "fresh_list.json": json.dumps([1.0]),
+    })
+    bars = (f"{sys.executable} -B {GUARDRAIL} bars "
+            "--pinned pinned_obj.json --current current_list.json")
+    cmp = (f"{sys.executable} -B {GUARDRAIL} compare-json "
+           "--recorded recorded_obj.json --fresh fresh_list.json")
+    mp = _commit_mission(tmp_path, (
+        "mission:\n  name: guardrail-shape\n  goal: reject shape changes\n"
+        f"verification:\n  commands:\n    - {bars}\n    - {cmp}\n"
+        "adapter: mock\nrecovery:\n  max_attempts: 1\n"
+    ))
+    report = _run(tmp_path, _Adapter(), mp)
+    assert report["status"] == "failed"
+    assert all(not r["passed"] for r in report["verification_results"])
