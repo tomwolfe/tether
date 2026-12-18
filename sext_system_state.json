@@ -1,5 +1,5 @@
 {
-  "merkle_root": "a665d5ee652e8f39a27eeb9699b2093863f5e10ff366ae132afd3e8deddbbcde",
+  "merkle_root": "ecf6c4efdf28a680fbc7267e67fe1803019e6f08a4611d84341aaefa9c6aaaa7",
   "repos": [
     {
       "head": "5e93bb56bb7f2ac16e944fb3650122ba03bba6e9",
@@ -14,7 +14,7 @@
       "repo": "QED"
     },
     {
-      "head": "364a0ba93a6bd6928855ef7f1bfa6187f1c41ffa",
+      "head": "22875f6967edf855ae3f67a0c47bc28f3772625f",
       "repo": "tether"
     },
     {
@@ -22,7 +22,7 @@
       "repo": "VeriTrial"
     },
     {
-      "head": "797163ddba6a59974ca9972ff4d31c631ba5bb7f",
+      "head": "23c290c67ab826bd8d9b717319dd6e6ad550ed80",
       "repo": "ProjectAurelius"
     }
   ]

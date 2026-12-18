@@ -1,7 +1,7 @@
 # Global Minimum Report — tri-repo (Tether / QED / VeriTrial)
 
 <!-- CURRENT-AUTHORITATIVE-PASS-BEGIN -->
-# Current authoritative pass (2026-12-18; generated 2026-12-18T20:23:16.167030+00:00)
+# Current authoritative pass (2026-12-18; generated 2026-12-18T20:23:57.467568+00:00)
 
 This section is script-generated from git heads, Tether sessions and evidence artifacts and reconciles conflicting historical heads/reports below. Older pass sections are retained as historical records only.
 
@@ -10,11 +10,11 @@ This section is script-generated from git heads, Tether sessions and evidence ar
 | DRIFT | `5e93bb56bb7f2ac16e944fb3650122ba03bba6e9` |
 | Emergentia | `d89e8022798511ebaf64b082dd38e94d340417fd` |
 | QED | `96c7cccae7fa884f25ebd5cb5d7fac3093820c71` |
-| tether | `364a0ba93a6bd6928855ef7f1bfa6187f1c41ffa` |
+| tether | `22875f6967edf855ae3f67a0c47bc28f3772625f` |
 | VeriTrial | `3cf68e62715ebe849eac462a3d2b87fef9ce17a7` |
-| ProjectAurelius | `797163ddba6a59974ca9972ff4d31c631ba5bb7f` |
+| ProjectAurelius | `23c290c67ab826bd8d9b717319dd6e6ad550ed80` |
 
-SYSTEM_STATE merkle_root: `a665d5ee652e8f39a27eeb9699b2093863f5e10ff366ae132afd3e8deddbbcde`
+SYSTEM_STATE merkle_root: `ecf6c4efdf28a680fbc7267e67fe1803019e6f08a4611d84341aaefa9c6aaaa7`
 
 | Phase mission | Session | Status | Model | Required model | Review | Kill-rate |
 |---|---|---|---|---|---|---|

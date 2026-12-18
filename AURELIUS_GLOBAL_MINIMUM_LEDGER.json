@@ -118,7 +118,7 @@
       "verification_passed": true
     }
   ],
-  "generated_at": "2026-12-18T20:23:16.167030+00:00",
+  "generated_at": "2026-12-18T20:23:57.467568+00:00",
   "model_id_required": "opencode-go/deepseek-v4.1-flash",
   "objective": {
     "after": 40,
@@ -155,10 +155,10 @@
   "repo_heads": {
     "DRIFT": "5e93bb56bb7f2ac16e944fb3650122ba03bba6e9",
     "Emergentia": "d89e8022798511ebaf64b082dd38e94d340417fd",
-    "ProjectAurelius": "797163ddba6a59974ca9972ff4d31c631ba5bb7f",
+    "ProjectAurelius": "23c290c67ab826bd8d9b717319dd6e6ad550ed80",
     "QED": "96c7cccae7fa884f25ebd5cb5d7fac3093820c71",
     "VeriTrial": "3cf68e62715ebe849eac462a3d2b87fef9ce17a7",
-    "tether": "364a0ba93a6bd6928855ef7f1bfa6187f1c41ffa"
+    "tether": "22875f6967edf855ae3f67a0c47bc28f3772625f"
   },
   "residual_gaps": [
     {
@@ -314,5 +314,5 @@
       "verification_passed": true
     }
   },
-  "system_state_merkle_root": "a665d5ee652e8f39a27eeb9699b2093863f5e10ff366ae132afd3e8deddbbcde"
+  "system_state_merkle_root": "ecf6c4efdf28a680fbc7267e67fe1803019e6f08a4611d84341aaefa9c6aaaa7"
 }
