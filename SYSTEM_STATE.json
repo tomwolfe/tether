@@ -2,30 +2,30 @@
   "repos": [
     {
       "repo": "tether",
-      "head": "2c421f31322cf4035bb33034ca760dad753f81b9",
-      "dirty": true,
+      "head": "fbe327bbb9b652fab4b80acab050d054e97bf460",
+      "dirty": false,
       "sorry_free": "n/a",
       "lean_files": {},
       "ledger_host": true
     },
     {
       "repo": "QED",
-      "head": "4005eb90c4417b6dbca438ce245054b156e03eeb",
+      "head": "8d21a48702243d40f94fdd88303f734716a1986a",
       "dirty": false,
       "sorry_free": true,
       "lean_files": {
-        "AureliusExport.lean": "fdec824192d05f127168050933703688e53596f8deaa190b215d0960990b9128",
+        "AureliusExport.lean": "4249cbb25c38f99cef7a4a01ff001d32fcd8f472433e532fc547c3f9672299a3",
         "Compartmental.lean": "5d1e846f851c192df0500b322a7bc9ec651f27befe4a81d6482195fc03942ad7",
         "EmergentiaExport.lean": "ad1415682b91935ce692b29c59990c225abf89a98792e54d972a8cfb72983b25",
         "QED.lean": "3f6d5ef1d675d8984cc366a4d4e6dd21677641a7e4d25f6f146c6375de279579",
         "VeriTrialExport.lean": "52280a3b4c7f0bbe26f71584944f0e5eda02f202374366b50b769b59998e14c5",
         "lakefile.lean": "7b583ce2d56e307aaefabdbf8bbc4c978d37da6e0093d709c9c5d37840195ef4",
-        "output.lean": "023382e21434a3f895767f2dc2fb41b57eecea393c48959a39620dfa500c0033"
+        "output.lean": "ceef4d83f3b346d8dee8f3843493d11e0ce3fdc4e5a00de07b5ff02c3dc98630"
       }
     },
     {
       "repo": "VeriTrial",
-      "head": "cc5d4efe91fbc84894d19e9498775438637525d8",
+      "head": "53890dbf8e9bda4a51f62f609b5fcaa656e02bb1",
       "dirty": false,
       "sorry_free": true,
       "lean_files": {
@@ -49,5 +49,5 @@
       }
     }
   ],
-  "merkle_root": "fe31bf78b701b80ebe98183f3bed999b85b8eeb9602c8858ebabcea6b0f489f7"
+  "merkle_root": "578ba36d981415eebb0e33a9764fcea06f16d6592ee54c8c0e5f854c5c5fe5ae"
 }
