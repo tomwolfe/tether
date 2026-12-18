@@ -2,7 +2,7 @@
   "repos": [
     {
       "repo": "tether",
-      "head": "e9d833cf026e8a25028c96c55331e756d65dee45",
+      "head": "333a846053502e8c4e742cc6bebde1615020776d",
       "dirty": false,
       "sorry_free": "n/a",
       "lean_files": {},
@@ -51,7 +51,7 @@
     },
     {
       "repo": "ProjectAurelius",
-      "head": "b0d56d71e24ce66eb191f1fca991b51c9652fe58",
+      "head": "797163ddba6a59974ca9972ff4d31c631ba5bb7f",
       "dirty": false,
       "sorry_free": true,
       "lean_files": {
@@ -59,5 +59,5 @@
       }
     }
   ],
-  "merkle_root": "172d5e965f7e32824a888d18de2fe36f194ef6fd7116c0f45aab64095988d179"
+  "merkle_root": "7da0af957bfed09cea3e19bc2a527fc89048f498ec6db72cb3199481e2dc7788"
 }
