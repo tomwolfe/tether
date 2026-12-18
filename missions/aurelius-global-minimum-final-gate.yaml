@@ -28,6 +28,7 @@ verification:
   clean_room: true
   clean_room_copy: ["../QED", "../VeriTrial", "../DRIFT", "../Emergentia", "../ProjectAurelius"]
   commands:
+    - "python3 scripts/audit_system_state.py --check"
     - "python3 tools/verify_aurelius_signature_gap.py"
     - "python3 tools/verify_aurelius_dft_cache_gap.py"
     - "python3 tools/verify_aurelius_tier1_perf_gap.py"
@@ -51,7 +52,6 @@ verification:
     - "python3 tools/run_in_repo.py ../DRIFT python3 scripts/verify_drift_axioms.py --qed-dir ../QED --json-out /tmp/drift_axioms.json"
     - "python3 tools/run_in_repo.py ../Emergentia python3 -m pytest tests/test_no_zai_leakage.py tests/test_physics_priors.py tests/test_registry_consistency.py tests/test_unit_checker.py tests/test_conservative_grad.py tests/test_export_matches_simulator.py tests/test_mixed_r2_085.py tests/test_differentiable_pipeline.py tests/test_mutation_teeth.py -q -p no:cacheprovider"
     - "env PYTHONPATH=../Emergentia python3 ../Emergentia/scripts/verify_emergentia_axioms.py --qed-dir ../QED --json-out /tmp/emergentia_axioms.json"
-    - "python3 scripts/audit_system_state.py --check"
     - "python3 -m pytest tests/test_antigaming_fault_injection.py -q -p no:cacheprovider"
   probes:
     - command: "python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/benchmark_unified.py"
@@ -68,8 +68,6 @@ verification:
       contains: "15/15 killed"
     - command: "python3 tools/verify_veritrial_fin14_fidelity.py"
       contains: "FORMAL GATE PASSED"
-    - command: "python3 scripts/audit_system_state.py --check"
-      contains: "ledger OK"
   timeout_seconds: 3600
   mutation:
     enabled: true
