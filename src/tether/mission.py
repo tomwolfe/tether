@@ -417,6 +417,11 @@ def load_mission(path: str | Path) -> MissionContract:
     if git_state_guard is not None and not isinstance(git_state_guard, bool):
         raise MissionError("'git_state_guard' must be a boolean")
 
+    # Anti-gaming: opt-in empty-patch rejection (mirrors git_state_guard).
+    require_change = data.get("require_change")
+    if require_change is not None and not isinstance(require_change, bool):
+        raise MissionError("'require_change' must be a boolean")
+
     # Structural validation only (dogfood-21): budgets are enforced at run
     # time by the orchestrator against cumulative usage telemetry.
     raw_budget = data.get("budget")
@@ -532,6 +537,7 @@ def load_mission(path: str | Path) -> MissionContract:
             adapter=adapter,
             required_model=required_model,
             git_state_guard=git_state_guard,
+            require_change=require_change,
             adapters=adapters_block,
             allowed_paths=sandbox_globs.get("allowed_paths"),
             forbidden_paths=sandbox_globs.get("forbidden_paths"),

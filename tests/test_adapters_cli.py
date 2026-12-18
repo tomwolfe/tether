@@ -381,10 +381,10 @@ def test_experimental_adapters_are_unverified_presets():
     # TTY wrapper (global-minimum contract): `opencode run` needs a PTY and
     # ASCII-only prompts when non-interactive; scripts/opencode_tty.py holds
     # both. Model pin: every agent step uses
-    # opencode-go/muse-spark-1.3-contributor. Safety is held by the project's
+    # opencode-go/deepseek-v4.1-flash. Safety is held by the project's
     # own sandbox (sandbox_mode: enforce), not by the model-side prompt.
     assert oc.command == [
-        "python3", "scripts/opencode_tty.py", "opencode-go/muse-spark-1.3-contributor",
+        "python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash",
         "{prompt}",
     ]
     ok, _ = oc.is_available()

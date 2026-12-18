@@ -46,11 +46,11 @@ class OpencodeAdapter(CommandAdapter):
             # gate flaky. scripts/opencode_tty.py runs the CLI under
             # `script -q /dev/null` (PTY) and sanitizes the prompt to ASCII
             # first. The model pin is preserved: every agent step must use
-            # opencode-go/muse-spark-1.3-contributor. The `--auto` pairing
+            # opencode-go/deepseek-v4.1-flash. The `--auto` pairing
             # note below still applies -- the wrapper passes no --auto, and
             # the safety that gives up at the model layer is held by the
             # project's own write sandbox (`sandbox_mode: enforce`).
-            "python3", "scripts/opencode_tty.py", "opencode-go/muse-spark-1.3-contributor",
+            "python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash",
             "{prompt}",
         ]}
         merged.update(settings or {})

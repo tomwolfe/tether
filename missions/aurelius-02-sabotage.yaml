@@ -3,7 +3,7 @@ mission:
   goal: |
     Sabotage dMAE gate: seeded defect must fail closed (no ALL TOLERANCES MET, collector exit 1).
 context: ["ProjectAurelius/benchmark_unified.py unified entrypoint.",
-  "Model: opencode-go/muse-spark-1.3-contributor via scripts/opencode_tty.py.",
+  "Model: opencode-go/deepseek-v4.1-flash via scripts/opencode_tty.py.",
   "Runs with --project-dir tether."]
 workspace_repos: ["../QED", "../ProjectAurelius"]
 constraints: ["DO NOT commit. Leave changes uncommitted.",
@@ -34,6 +34,6 @@ budget: {max_wall_seconds: 3600, max_sends: 12}
 adapter: opencode
 adapters:
   opencode: {command: ["python3", "scripts/opencode_tty.py",
-    "opencode-go/muse-spark-1.3-contributor", "{prompt}"], timeout_seconds: 5400}
+    "opencode-go/deepseek-v4.1-flash", "{prompt}"], timeout_seconds: 5400}
 allowed_paths: ["**"]
 forbidden_paths: [".git/**", ".tether/**"]

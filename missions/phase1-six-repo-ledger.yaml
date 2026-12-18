@@ -1,0 +1,67 @@
+mission:
+  name: phase1-six-repo-ledger
+  goal: |
+    Verify the six-repo SYSTEM_STATE ledger: ProjectAurelius is a first-class
+    row, --write/--check agree, --check is read-only, stale/tampered/duplicate
+    ledgers fail, and Lean digests move the merkle root. Verification-only.
+context:
+  - "Ledger script: scripts/audit_system_state.py; tests: tests/test_audit_system_state.py."
+  - "Required model: opencode-go/deepseek-v4.1-flash via scripts/opencode_tty.py."
+constraints:
+  - "Verification-only; do not modify repository files or weaken tests."
+git_state_guard: true
+sandbox_mode: enforce
+workspace_repos:
+  - "../QED"
+  - "../VeriTrial"
+  - "../DRIFT"
+  - "../Emergentia"
+  - "../ProjectAurelius"
+verification:
+  clean_room: true
+  clean_room_copy:
+    - "../QED"
+    - "../VeriTrial"
+    - "../DRIFT"
+    - "../Emergentia"
+    - "../ProjectAurelius"
+  commands:
+    - "python3 -m pytest tests/test_audit_system_state.py -q -p no:cacheprovider"
+    - "python3 scripts/audit_system_state.py --check"
+  probes:
+    - command: "python3 scripts/audit_system_state.py --check"
+      contains: "ledger OK"
+  timeout_seconds: 1800
+  mutation:
+    enabled: true
+    fail_below: 1.0
+    max_mutants: 1
+    baseline_targets:
+      - "scripts/audit_system_state.py"
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 3600
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+    timeout_seconds: 1800
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]

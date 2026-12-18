@@ -14,7 +14,7 @@ context:
     - "2026-11-07 status: pytest 117 passing (incl. 2 new BRICS-guard pins), benchmark ALL TOLERANCES MET (novel min 76.2% across 5 seeds), lake build clean, export verifies 4/4 no-sorry, verify_aurelius_qed 12/12, NETWORK_LEAKAGE_SCAN CLEAN, sext evidence OK with machine-checked axioms [propext, Classical.choice, Quot.sound]. Prior gate run: clean-room 6/6 green, mutation kill_rate 1.0 (29/29 effective +1 documented equivalent engine.py:350:12). Operator-measured with the gate-identical sampler/seed/operators/max6 (pytest-battery kill-checks, a conservative lower bound of the gate battery): reduction.py 6/6, delta_correction.py 6/6, test_philosophy 6/6, collector 6/6 killed, 0 survived; the 496 break_return mutant verified killed by the new guard tests. Preserve these; do not restructure working code or weaken tests to chase mutants."
     - "Prior review (request_changes) dispositions, all implemented: engine.py:496 suppression removed as unsound (guard reachable via BRICSDecompose-exception path) and replaced by direct guard tests; sorry scan recursive excluding vendored .lake (all tracked QED Lean sources are top-level); network scan is gate command 7; axiom values machine-checked in-gate by the evidence collector; reduction/delta carry doc-only contract comments so the changed-source sampler measures them."
     - "Change discipline: make NO source or test edits unless a verification command actually fails in the clean room. If one fails, fix the root cause minimally (no restructuring, no new test files, no loosened asserts, no touching delta_correction.py / engine.py / export_aurelius_to_qed.py / KillPins tests) and re-verify. Never edit to silence a gate."
-    - "Model: opencode-go/muse-spark-1.3-contributor via scripts/opencode_tty.py PTY wrapper, never mock"
+    - "Model: opencode-go/deepseek-v4.1-flash via scripts/opencode_tty.py PTY wrapper, never mock"
     - "Runs with --project-dir tether (control plane), clean-room copies all 5 sibling repos"
 workspace_repos:
     - "../QED"
@@ -78,7 +78,7 @@ budget: {max_wall_seconds: 36000, max_sends: 30}
 adapter: opencode
 adapters:
   opencode:
-    command: ["python3", "scripts/opencode_tty.py", "opencode-go/muse-spark-1.3-contributor", "{prompt}"]
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
     timeout_seconds: 5400
 allowed_paths: ["**"]
 forbidden_paths: [".git/**", ".tether/**"]

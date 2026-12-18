@@ -13,7 +13,7 @@ context:
     - "HEADs style SYSTEM_STATE record for all six repos before any edit; run old sext gate clean-room + benchmark_unified with frozen tolerances; report where claim (117 passing, novel min 76.2 pct 5 seeds, 12/12 verify, mutation 1.0) reproduces or not"
     - "Fix order: Phase 0 measure only no science edits; Phase 1 measurement+oracle; Phase 2 search+closed-loop; Phase 3 formal export one lemma at a time; Phase 4 full gate clean-room; Phase 5 stop on green, report evidence HEADs remaining gaps"
     - "Search requirements: novel bar 0.80 across 5 seeds; keep BRICS guard, scaffold crowding, grounding penalty; add multi-seed restarts and basin-hopping; ablate tournament vs NSGA-II vs random_top_k; mixtures on greater than 7 cases with real synergy definition"
-    - "Model: opencode-go/muse-spark-1.3-contributor via scripts/opencode_tty.py PTY wrapper, never mock, ASCII hyphens only in prompts"
+    - "Model: opencode-go/deepseek-v4.1-flash via scripts/opencode_tty.py PTY wrapper, never mock, ASCII hyphens only in prompts"
     - "Runs with --project-dir tether (control plane), clean-room copies all 5 sibling repos"
 workspace_repos:
     - "../QED"
@@ -84,7 +84,7 @@ budget: {max_wall_seconds: 36000, max_sends: 30}
 adapter: opencode
 adapters:
     opencode:
-      command: ["python3", "scripts/opencode_tty.py", "opencode-go/muse-spark-1.3-contributor", "{prompt}"]
+      command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
       timeout_seconds: 5400
 allowed_paths: ["**"]
 forbidden_paths: [".git/**", ".tether/**"]

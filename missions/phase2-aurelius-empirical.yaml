@@ -1,0 +1,69 @@
+mission:
+  name: phase2-aurelius-empirical
+  goal: |
+    Verify the ProjectAurelius empirical-gap work on frozen protocol hashes:
+    OOD detection gate with CIs/controls, damping shrink and error
+    non-degradation, and HOMO/LUMO gap-option evidence with all seeds and
+    narrowed-claim decision. Verification-only.
+context:
+  - "Frozen protocol: ProjectAurelius/audit/frozen_protocol.json."
+  - "Evidence: audit/empirical_evidence.json, audit/oracle_gap_options.json, audit/GLOBAL_MINIMUM_EVIDENCE.json."
+constraints:
+  - "No tuning on locked holdout; do not modify labels, quarantine status, or frozen hashes."
+  - "Verification-only; do not modify repository files."
+git_state_guard: true
+sandbox_mode: enforce
+workspace_repos:
+  - "../QED"
+  - "../ProjectAurelius"
+verification:
+  clean_room: true
+  clean_room_copy:
+    - "../QED"
+    - "../ProjectAurelius"
+  commands:
+    - "python3 tools/verify_aurelius_signature_gap.py"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/frozen_protocol.py --check"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/audit_label_confound.py"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/audit_benchmark_integrity.py"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/verify_global_minimum_evidence.py"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 -m pytest tests/test_global_minimum_protocol.py -q --no-cov"
+  probes:
+    - command: "python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/frozen_protocol.py --check"
+      contains: "FROZEN PROTOCOL OK"
+    - command: "python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/verify_global_minimum_evidence.py"
+      contains: "GLOBAL MINIMUM EVIDENCE OK"
+  timeout_seconds: 1800
+  mutation:
+    enabled: true
+    fail_below: 1.0
+    max_mutants: 1
+    baseline_targets:
+      - "../ProjectAurelius/src/aurelius/kernel_signature.py"
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 3600
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+    timeout_seconds: 1800
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]

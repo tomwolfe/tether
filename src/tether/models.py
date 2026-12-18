@@ -210,6 +210,10 @@ class MissionContract(BaseModel):
     git_state_guard: Optional[bool] = None
     # Multi-repo workspace: sibling repos verified atomically with primary.
     workspace_repos: Optional[List[str]] = None
+    # Anti-gaming: when True, a mission whose verification commands are green
+    # but whose captured patch is empty fails closed (empty-patch gaming).
+    # None/False keeps legacy verify-only mission behavior byte-identical.
+    require_change: Optional[bool] = None
 
     @field_validator("name")
     @classmethod

@@ -2790,6 +2790,22 @@ class Orchestrator:
                 passed = commands_passed and artifacts_passed \
                     and assertions_passed and probes_passed \
                     and auto_passed and teeth_passed and mutation_passed
+                # Anti-gaming empty-patch gate: green commands on an empty
+                # patch are rejected when the mission explicitly requires a
+                # change. Default OFF keeps verify-only missions unchanged.
+                if (passed and not dry_run
+                        and getattr(mission, "require_change", None)
+                        and not changed):
+                    status = "failed"
+                    audit.log_event("require_change_violation", {
+                        "changed_files": list(changed),
+                        "reason": "empty patch with green verification commands",
+                    })
+                    next_steps.append(
+                        "require_change violated: verification commands were "
+                        "green but the captured patch is empty; refusing an "
+                        "empty-patch success.")
+                    break
                 # Set when a required review rejects but retry_on_rejection
                 # is enabled and attempt budget remains (dogfood-17): control
                 # falls through into the normal recovery machinery below

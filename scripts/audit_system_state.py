@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified ledger: audit tether/QED/VeriTrial/DRIFT/Emergentia into SYSTEM_STATE.json.
+"""Unified six-repo ledger: audit tether/QED/VeriTrial/DRIFT/Emergentia/ProjectAurelius into SYSTEM_STATE.json.
 
 Two modes:
 
@@ -30,7 +30,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPOS = ["tether", "QED", "VeriTrial", "DRIFT", "Emergentia"]
+REPOS = ["tether", "QED", "VeriTrial", "DRIFT", "Emergentia", "ProjectAurelius"]
 
 #: The repo whose checkout contains this script and therefore SYSTEM_STATE.json.
 LEDGER_HOST = "tether"
@@ -63,7 +63,7 @@ def _comparable(rows: list[dict]) -> list[dict]:
 
     ``merkle_root`` consequently means "the state of everything that *can* be
     named" -- every head, dirty flag, sorry_free verdict and Lean digest of all
-    five repos, minus the one field that is structurally unnameable. It still
+    six repos, minus the one field that is structurally unnameable. It still
     moves on any real change to any repo; it just stops being self-invalidating.
     """
     out = []
@@ -275,11 +275,11 @@ def verify() -> int:
     return 1
 
 class WorkspaceNotFoundError(RuntimeError):
-    """No ancestor directory contains all three workspace repos."""
+    """No ancestor directory contains all six workspace repos."""
 
 
 def _find_workspace_root(start: Path | None = None) -> Path:
-    """Walk up from ``start`` until a dir containing all five repos.
+    """Walk up from ``start`` until a dir containing all six repos.
 
     Fail-closed: raises :class:`WorkspaceNotFoundError` instead of guessing.
     """

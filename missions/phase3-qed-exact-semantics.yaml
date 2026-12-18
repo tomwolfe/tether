@@ -1,0 +1,78 @@
+mission:
+  name: phase3-qed-exact-semantics
+  goal: |
+    Verify QED/AureliusExport.lean exact semantics (Gaussian/sigmoid scoreW,
+    exp/Margules mixScore, full novelty path novelScore, seven-weight wTotal,
+    eaSol identity), the exact-rational + randomized runtime bridge and its
+    mutation suite, and axiom audit exactly [propext, Classical.choice,
+    Quot.sound]. Verification-only.
+context:
+  - "Generated export: QED/AureliusExport.lean (38 theorems)."
+  - "Bridge: ProjectAurelius/scripts/check_aurelius_runtime_equivalence.py."
+constraints:
+  - "No sorry/sorryAx/admit. Do not weaken any contract or tolerance."
+  - "Verification-only; do not modify repository files."
+git_state_guard: true
+sandbox_mode: enforce
+workspace_repos:
+  - "../QED"
+  - "../ProjectAurelius"
+  - "../VeriTrial"
+verification:
+  clean_room: true
+  clean_room_copy:
+    - "../QED"
+    - "../ProjectAurelius"
+    - "../VeriTrial"
+  commands:
+    - "python3 tools/verify_aurelius_signature_gap.py"
+    - "python3 tools/verify_aurelius_tier1_perf_gap.py"
+    - "python3 tools/verify_veritrial_fin14_fidelity.py"
+    - "python3 tools/run_in_repo.py ../QED python3 scripts/check_aurelius_export.py"
+    - "python3 tools/run_in_repo.py ../QED python3 -m pytest test_axiom_audit.py -q --no-cov"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/check_aurelius_runtime_equivalence.py"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/check_aurelius_runtime_equivalence.py --mutation-suite"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/verify_aurelius_qed.py"
+  probes:
+    - command: "python3 tools/run_in_repo.py ../QED python3 scripts/check_aurelius_export.py"
+      contains: "AURELIUS EXPORT GATE OK"
+    - command: "python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/check_aurelius_runtime_equivalence.py"
+      contains: "RUNTIME BRIDGE OK"
+    - command: "python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/check_aurelius_runtime_equivalence.py --mutation-suite"
+      contains: "15/15 killed"
+  timeout_seconds: 1800
+  mutation:
+    enabled: true
+    fail_below: 1.0
+    max_mutants: 1
+    baseline_targets:
+      - "../ProjectAurelius/src/aurelius/kernel_signature.py"
+      - "../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py"
+      - "../VeriTrial/scripts/verify_formal_gate.py"
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 3600
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+    timeout_seconds: 1800
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]

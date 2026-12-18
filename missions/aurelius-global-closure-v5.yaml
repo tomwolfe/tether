@@ -46,7 +46,7 @@ constraints:
   - No new test files unless a failing command requires a new pin.
   - "Budget: max_wall_seconds 36000, max_sends 30. Recovery max_attempts 2."
   - "Use ASCII hyphens only in prompts. No em dashes, no smart quotes, no ellipsis characters."
-  - "Never use mock adapter. Adapter for every send including review must be opencode with model opencode-go/muse-spark-1.3-contributor."
+  - "Never use mock adapter. Adapter for every send including review must be opencode with model opencode-go/deepseek-v4.1-flash."
 git_state_guard: true
 verification:
   clean_room: true
@@ -91,7 +91,7 @@ budget: {max_wall_seconds: 36000, max_sends: 30}
 adapter: opencode
 adapters:
   opencode:
-    command: [python3, scripts/opencode_tty.py, opencode-go/muse-spark-1.3-contributor, '{prompt}']
+    command: [python3, scripts/opencode_tty.py, opencode-go/deepseek-v4.1-flash, '{prompt}']
     timeout_seconds: 5400
 allowed_paths: ['**']
 forbidden_paths: [.git/**, .tether/**]

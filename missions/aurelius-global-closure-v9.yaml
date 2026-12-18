@@ -40,7 +40,7 @@ constraints:
   - Run phases sequentially. Do not parallelize Lean, pytest, and benchmarks.
   - Keep the run offline for ProjectAurelius source. Do not add network calls.
   - Use ASCII hyphens only in mission and evidence text. No em dashes, no smart quotes, no ellipsis characters.
-  - Never use mock adapter. Adapter for every send including review must be opencode with model opencode-go/muse-spark-1.3-contributor via the PTY wrapper.
+  - Never use mock adapter. Adapter for every send including review must be opencode with model opencode-go/deepseek-v4.1-flash via the PTY wrapper.
   - Timeout per send 5400 seconds.
   - If any phase fails, stop, report the failing command and root cause, do not proceed with broken measurement.
   - If the run stops per stop rules after a closed-loop gate failure, finish by collecting the in-flight job, verifying the worktree is clean with no mutations left, and delivering a full failure report preserving proofs with no commit and no review request.
@@ -89,7 +89,7 @@ budget: {max_wall_seconds: 36000, max_sends: 30}
 adapter: opencode
 adapters:
   opencode:
-    command: [python3, scripts/opencode_tty.py, opencode-go/muse-spark-1.3-contributor, '{prompt}']
+    command: [python3, scripts/opencode_tty.py, opencode-go/deepseek-v4.1-flash, '{prompt}']
     timeout_seconds: 5400
 allowed_paths: ['**']
 forbidden_paths: [.git/**, .tether/**]

@@ -21,7 +21,7 @@ context:
   - "Emergentia/emergentia/engine.py: DiscoveryPipeline auto-enables ConservativeForceField for mode==mixed; two-stage mixed training (500+500 epochs, Huber delta 0.5, early stopping patience 300, warmup 200); LOO-CV bandwidth selection via auto_smoother.optimize_bandwidth before training; _select_generalizing picks the template over singular GP overfits (extended-range penalty + in-sample parsimony fast-path)."
   - "Emergentia/emergentia/preprocessing.py: _differentiable_smooth uses a fixed kernel_size from max_bandwidth with depthwise conv1d so bandwidth gradients flow."
   - "Emergentia/scripts/export_emergentia_to_qed.py: build_from_simulator() reconstructs each F/V pair with the simulator's default coefficients, derives dV/dr via sympy, and asserts F + dV/dr == 0 before emitting; tests/test_export_matches_simulator.py pins every half against the simulator."
-  - "Model for every Tether run: opencode-go/muse-spark-1.3-contributor via scripts/opencode_tty.py PTY wrapper. Never use mock adapter."
+  - "Model for every Tether run: opencode-go/deepseek-v4.1-flash via scripts/opencode_tty.py PTY wrapper. Never use mock adapter."
   - "Runs with --project-dir tether (the git-backed control plane), mirroring quint-repo-full-stack-gate path conventions."
 workspace_repos:
   - "../QED"
@@ -71,7 +71,7 @@ budget:
 adapter: opencode
 adapters:
   opencode:
-    command: ["python3", "scripts/opencode_tty.py", "opencode-go/muse-spark-1.3-contributor", "{prompt}"]
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
     timeout_seconds: 5400
 allowed_paths:
   - "**"

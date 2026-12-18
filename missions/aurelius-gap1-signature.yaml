@@ -62,11 +62,11 @@ adapter: opencode
 required_model: opencode-go/deepseek-v4.1-flash
 adapters:
   opencode:
-    command: ["python3", "/Users/tom/Documents/apps/tether/scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
     env: {OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash}
     timeout_seconds: 1800
   command:
-    command: ["python3", "/Users/tom/Documents/apps/tether/scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
     env: {OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash}
     timeout_seconds: 1800
 allowed_paths: ["**"]

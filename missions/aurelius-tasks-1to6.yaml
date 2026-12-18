@@ -1,7 +1,7 @@
 mission:
   name: aurelius-tasks-1to6-speed-evo-oracle-diversity
   goal: |
-    ProjectAurelius tasks 1-6 in order. Small verifiable steps. Each step plan, implement, verify, commit IN THE REPO CHANGED ONLY, leave that repo tree clean. Never commit across repos. Never leave uncommitted changes. Root is not a git repo, never commit there. Do not modify VeriTrial, DRIFT, Emergentia unless a shared Tether/QED change strictly requires it; preserve QED Fin6 exports, no sorry/admit, pinned axioms, no weakened verification, DRIFT float-path compat. Use ASCII hyphens only. Never use mock adapter. Every send including review uses opencode with model opencode-go/muse-spark-1.3-contributor via scripts/opencode_tty.py PTY wrapper.
+    ProjectAurelius tasks 1-6 in order. Small verifiable steps. Each step plan, implement, verify, commit IN THE REPO CHANGED ONLY, leave that repo tree clean. Never commit across repos. Never leave uncommitted changes. Root is not a git repo, never commit there. Do not modify VeriTrial, DRIFT, Emergentia unless a shared Tether/QED change strictly requires it; preserve QED Fin6 exports, no sorry/admit, pinned axioms, no weakened verification, DRIFT float-path compat. Use ASCII hyphens only. Never use mock adapter. Every send including review uses opencode with model opencode-go/deepseek-v4.1-flash via scripts/opencode_tty.py PTY wrapper.
     TASK 1 SPEED BASELINE: profile a fixed-seed run before changing anything. Report wall time, per-stage time, xTB calls, GPR fits, cache hit rates. Set a measurable throughput target. Do not optimize without a baseline. Commit baseline evidence in ProjectAurelius.
     TASK 2 EVOLUTION STAGNATION: DISCOVERY_THRESHOLD 65.0 never fires (best ~21.39, EA top mean ~22.50) so _evolve_seed_pool, _rotate_seed_pool, _find_novel_scaffold_candidates never fire. Separate absolute discovery claim bar (keep 65) from relative evolution bar (e.g. top decile of current generation) so seed pool evolves. Keep Pareto + novel-scaffold archive, never truncate to last 200 only. Add multi-seed divergence test: different seeds explore different basins early. Verify with tests + benchmark.
     TASK 3 ORACLE: from benchmarks/results/oracle_absolute_audit.json HOMO MAE 0.95 rho 0.258 vs RF 0.394; dielectric MAE 6.96 max 69.01; viscosity MAE 1.74 max 28.15; outliers high hetero density, fluorine dipolar cancellation, structural complexity. Add calibration coverage + physics terms for those families. Require HOMO rho beat RF by >=0.05 on leakage-free SEEN/UNSEEN split. Solution EA: either >10 trusted CV onsets with rank-preserving calibration, or keep _EA_SOLUTION_CALIBRATION at identity (1.0,0.0) labeled uncalibrated. Never reintroduce rank-reversing fit.
@@ -25,7 +25,7 @@ constraints:
   - Minimal root-cause fixes only.
   - Budget max_wall_seconds 36000, max_sends 30. Recovery max_attempts 2.
   - ASCII hyphens only in prompts.
-  - Never use mock adapter. Adapter for every send including review must be opencode with model opencode-go/muse-spark-1.3-contributor.
+  - Never use mock adapter. Adapter for every send including review must be opencode with model opencode-go/deepseek-v4.1-flash.
 git_state_guard: false
 verification:
   clean_room: true
@@ -61,7 +61,7 @@ budget: {max_wall_seconds: 36000, max_sends: 30}
 adapter: opencode
 adapters:
   opencode:
-    command: [python3, scripts/opencode_tty.py, opencode-go/muse-spark-1.3-contributor, '{prompt}']
+    command: [python3, scripts/opencode_tty.py, opencode-go/deepseek-v4.1-flash, '{prompt}']
     timeout_seconds: 5400
 allowed_paths: ['**']
 forbidden_paths: [.git/**, .tether/**]

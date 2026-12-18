@@ -1701,7 +1701,7 @@ def test_opencode_preset_auto_approves_in_scope_reads():
     # This pin exists to catch an ACCIDENTAL model change, so it has to move
     # with a deliberate one -- and it must still name a model, so that a
     # preset that quietly drops the pin entirely is caught here.
-    assert "opencode-go/muse-spark-1.3-contributor" in cmd
+    assert "opencode-go/deepseek-v4.1-flash" in cmd
     assert cmd[-1] == "{prompt}"
 
 

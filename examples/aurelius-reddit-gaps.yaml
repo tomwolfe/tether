@@ -4,7 +4,7 @@ mission:
 
 context:
   - Tether is the orchestration control plane via tether/scripts/opencode_tty.py PTY wrapper.
-  - Model must be opencode-go/muse-spark-1.3-contributor always, never mock or another model.
+  - Model must be opencode-go/deepseek-v4.1-flash always, never mock or another model.
   - QED is the prover for new or changed invariants via export_aurelius_to_qed.py.
   - Primary work repo is ProjectAurelius. Do not touch VeriTrial DRIFT Emergentia unless verification proves root cause there.
   - Prompts through the wrapper are ASCII only. No em-dashes, smart quotes, or ellipsis.
@@ -32,7 +32,7 @@ adapter: opencode
 
 adapters:
   opencode:
-    command: ["python3", "scripts/opencode_tty.py", "opencode-go/muse-spark-1.3-contributor", "{prompt}"]
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
 
 clean_room: true
 clean_room_copy:

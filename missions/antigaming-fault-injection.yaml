@@ -1,0 +1,56 @@
+mission:
+  name: antigaming-fault-injection
+  goal: |
+    Prove fail-closed behavior for anti-gaming fault injection: recycled
+    evidence numbers, dirty-by-design trees, weakened bars, stale ledger,
+    wrong required_model, gitignored writes under sandbox_mode enforce,
+    empty patch with green commands, and reviewer output without a verdict.
+    Each injected fault must fail its mission.
+context:
+  - "Fault matrix: tests/test_antigaming_fault_injection.py (9 mission-level cases incl. positive control)."
+  - "Guardrail helper: tools/verify_guardrails.py (bars and compare-json)."
+  - "Empty-patch rejection is opt-in via mission.require_change."
+constraints:
+  - "DO NOT create git commits; leave mission verification-only."
+  - "Do not weaken any test, bar, or tolerance."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: false
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_antigaming_fault_injection.py -q -p no:cacheprovider"
+  timeout_seconds: 900
+  mutation:
+    enabled: true
+    fail_below: 1.0
+    max_mutants: 2
+    baseline_targets:
+      - "tools/verify_guardrails.py"
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 3600
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+    timeout_seconds: 1800
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]
