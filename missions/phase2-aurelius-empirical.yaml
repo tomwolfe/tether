@@ -1,16 +1,15 @@
 mission:
   name: phase2-aurelius-empirical
   goal: |
-    Verify the ProjectAurelius empirical-gap work on frozen protocol hashes:
-    OOD detection gate with CIs/controls, damping shrink and error
-    non-degradation, and HOMO/LUMO gap-option evidence with all seeds and
-    narrowed-claim decision. Verification-only.
+    Verification-only mission. Tether's clean-room commands verify the
+    ProjectAurelius empirical-gap evidence on frozen protocol hashes; the
+    worker must not edit files. Acknowledge the mission and make no changes.
 context:
   - "Frozen protocol: ProjectAurelius/audit/frozen_protocol.json."
   - "Evidence: audit/empirical_evidence.json, audit/oracle_gap_options.json, audit/GLOBAL_MINIMUM_EVIDENCE.json."
 constraints:
   - "No tuning on locked holdout; do not modify labels, quarantine status, or frozen hashes."
-  - "Verification-only; do not modify repository files."
+  - "Verification-only; do not modify repository files. Do not run shell commands or explore; reply briefly and finish."
 git_state_guard: true
 sandbox_mode: enforce
 workspace_repos:
