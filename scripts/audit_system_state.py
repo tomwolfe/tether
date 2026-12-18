@@ -35,6 +35,17 @@ REPOS = ["tether", "QED", "VeriTrial", "DRIFT", "Emergentia", "ProjectAurelius"]
 #: The repo whose checkout contains this script and therefore SYSTEM_STATE.json.
 LEDGER_HOST = "tether"
 
+#: In a Tether clean room the host repo is materialized under a temporary
+#: directory name (``attempt-01``) rather than ``tether``; this records that
+#: path so the same ledger verifies inside and outside clean rooms.
+_HOST_REPO_OVERRIDE: Path | None = None
+
+
+def _repo_path(name: str) -> Path:
+    if name == LEDGER_HOST and _HOST_REPO_OVERRIDE is not None:
+        return _HOST_REPO_OVERRIDE
+    return ROOT / name
+
 
 def _is_ledger_host(name: str) -> bool:
     """True for the repo that physically stores the ledger.
@@ -49,7 +60,7 @@ def _is_ledger_host(name: str) -> bool:
 
 def ledger_path() -> Path:
     """Absolute path of the committed ledger file."""
-    return ROOT / LEDGER_HOST / "SYSTEM_STATE.json"
+    return _repo_path(LEDGER_HOST) / "SYSTEM_STATE.json"
 
 
 def _comparable(rows: list[dict]) -> list[dict]:
@@ -150,7 +161,7 @@ def _tree_fingerprint() -> dict[str, str]:
     """
     fp: dict[str, str] = {}
     for name in REPOS:
-        repo = ROOT / name
+        repo = _repo_path(name)
         if not repo.is_dir():
             fp[f"{name}:absent"] = "-"
             continue
@@ -281,11 +292,28 @@ class WorkspaceNotFoundError(RuntimeError):
 def _find_workspace_root(start: Path | None = None) -> Path:
     """Walk up from ``start`` until a dir containing all six repos.
 
-    Fail-closed: raises :class:`WorkspaceNotFoundError` instead of guessing.
+    Clean-room verification materializes the host checkout under a temporary
+    directory name (e.g. ``attempt-01``) beside the sibling repos (``../QED``
+    etc.), so that layout is recognized explicitly; the host path is recorded
+    in ``_HOST_REPO_OVERRIDE``. Fail-closed otherwise.
     """
+    global _HOST_REPO_OVERRIDE
     anchor = (start or Path(__file__)).resolve()
     for parent in anchor.parents:
         if all((parent / r).is_dir() for r in REPOS):
+            return parent
+    for parent in anchor.parents:
+        if not all((parent / r).is_dir() for r in REPOS if r != LEDGER_HOST):
+            continue
+        try:
+            rel = anchor.relative_to(parent)
+        except ValueError:
+            continue
+        if not rel.parts:
+            continue
+        child = parent / rel.parts[0]
+        if child.is_dir() and rel.parts[0] != LEDGER_HOST:
+            _HOST_REPO_OVERRIDE = child
             return parent
     raise WorkspaceNotFoundError(
         f"no workspace root with {REPOS} found above {anchor}")
@@ -310,7 +338,7 @@ def _is_dirty(name: str) -> bool:
     ledger itself*". Any other uncommitted work is still reported, which is the
     property that matters.
     """
-    repo = ROOT / name
+    repo = _repo_path(name)
     if not _is_ledger_host(name):
         return bool(_run(repo, "status", "--porcelain"))
     ledger_name = ledger_path().name
@@ -358,7 +386,7 @@ def _status_path(entry: str) -> str:
 
 
 def audit_repo(name: str) -> dict:
-    repo = ROOT / name
+    repo = _repo_path(name)
     head = _run(repo, "rev-parse", "HEAD")
     dirty = _is_dirty(name)
     rec = {"repo": name, "head": head, "dirty": dirty,
@@ -440,7 +468,7 @@ def _lean_files(repo: Path) -> list[Path]:
             continue
         found.append(p)
     if repo.name == "VeriTrial":
-        sibling = ROOT / "QED" / "VeriTrialExport.lean"
+        sibling = _repo_path("QED") / "VeriTrialExport.lean"
         if sibling.is_file():
             found.append(sibling)
     return sorted(found)
