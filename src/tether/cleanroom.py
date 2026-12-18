@@ -119,6 +119,10 @@ def materialize_clean_room(project_dir: Path, checkpoint_ref: str, session_dir: 
     try:
         dest.mkdir(parents=True, exist_ok=True)
         _extract_archive(proc.stdout, dest)
+        # Carry git metadata for the primary checkout too, so clean-room
+        # verification commands that inspect HEAD/dirty state (the six-repo
+        # SYSTEM_STATE ledger check) see the same committed tree as the host.
+        _carry_git_metadata(project_dir, dest)
     except (tarfile.TarError, OSError) as e:
         raise CleanRoomError(f'failed to extract checkpoint into clean room: {e}') from e
     patch = session_dir / 'patch.diff'
