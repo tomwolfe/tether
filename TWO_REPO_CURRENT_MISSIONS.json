@@ -1,0 +1,15 @@
+{
+  "bounded_universe": "tether/ and QED/ only; sibling repos absent",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "tty_wrapper": "scripts/opencode_tty.py",
+  "current_missions": [
+    "two-repo-02-hygiene",
+    "two-repo-03-evidence-report",
+    "two-repo-04-independence",
+    "two-repo-05-subtraction",
+    "qed-06-semantic-closure",
+    "two-repo-07-mutation-saturation",
+    "two-repo-08-final-report"
+  ],
+  "historical_policy": "All mission files not listed in current_missions are historical/regression/downstream records and are not current gate evidence. Historical session reports using other models are historical records only."
+}

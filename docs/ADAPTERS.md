@@ -247,8 +247,8 @@ stragglers. All of these claims are pinned by the acceptance tests in
 Thin presets over CommandAdapter. The command shapes were checked against the
 `--help` output of locally installed CLIs (2026-08):
 
-- opencode: `["python3", "scripts/opencode_tty.py", "opencode-go/muse-spark-1.3-contributor", "{prompt}"]`
-  (scripts/opencode_tty.py runs `opencode run -m opencode-go/muse-spark-1.3-contributor` under a PTY via `script -q /dev/null` and sanitizes the prompt to ASCII; the `-m` model pin avoids a server error some
+- opencode: `["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]`
+  (scripts/opencode_tty.py runs `opencode run -m opencode-go/deepseek-v4.1-flash` under a PTY via `script -q /dev/null` and sanitizes the prompt to ASCII; the `-m` model pin avoids a server error some
   installations hit on bare `opencode run`)
 - pi: `["pi", "--print", "{prompt}"]` (`--print` = non-interactive mode)
 
@@ -289,13 +289,15 @@ promotion record above).
 
 - **TTY requirement**: Some opencode installations require a PTY for proper
   Unicode rendering and output parsing. The `scripts/opencode_tty.py` wrapper
-  (in QED) creates a pseudo-terminal via `script` and sanitizes output. Missions
+  (in this repository) creates a pseudo-terminal via `script` and sanitizes
+  output. Missions
   that use opencode for code generation may need this wrapper when running in
   non-interactive environments (CI, Tether clean-room). The `command` adapter
   can substitute a local stub when opencode is unavailable.
-- **Model pin**: The `-m opencode/mimo-v2.5-free` (or equivalent) flag is
-  required to avoid server errors with some opencode versions. Override in
-  `tether.yaml` if your installation uses a different default model.
+- **Model pin**: The `-m opencode-go/deepseek-v4.1-flash` model pin (via
+  `scripts/opencode_tty.py`) is required to avoid server errors with some
+  opencode versions. Override in `tether.yaml` if your installation uses a
+  different default model.
 - **Network dependency**: opencode requires network/API access. Missions using
   `adapter: mock` or `adapter: command` as substitutes work offline but do not
   exercise the real agent.

@@ -5,7 +5,6 @@ evidence files present the collector must fail closed with int 1 (a None
 return would exit 0 via SystemExit and pass the gate on missing evidence).
 """
 
-import os
 import subprocess
 import sys
 from pathlib import Path

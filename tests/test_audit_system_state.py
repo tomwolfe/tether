@@ -13,6 +13,28 @@ import pytest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "audit_system_state.py"
 
+# Phase 2 quarantine of downstream portfolio coupling: this module exercises
+# the six-repo portfolio ledger, which is not a core two-repo gate. Skip only
+# when the six-repo sibling workspace is absent; run unchanged when present.
+_SIX_REPOS = ("tether", "QED", "VeriTrial", "DRIFT", "Emergentia",
+              "ProjectAurelius")
+
+
+def _six_repo_workspace_present() -> bool:
+    return any(
+        all((parent / repo).is_dir() for repo in _SIX_REPOS)
+        for parent in SCRIPT.resolve().parents
+    )
+
+
+pytestmark = pytest.mark.skipif(
+    not _six_repo_workspace_present(),
+    reason=(
+        "six-repo portfolio workspace not present; "
+        "quarantined from two-repo clean-room gates"
+    ),
+)
+
 
 def _load():
     spec = importlib.util.spec_from_file_location("audit_system_state", SCRIPT)
