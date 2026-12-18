@@ -1,15 +1,12 @@
 mission:
   name: aurelius-global-minimum-final-gate
   goal: |
-    Final integrated global-minimum gate for ProjectAurelius with Tether/QED/
-    VeriTrial/DRIFT in a clean room. Verification-only: do not modify source,
-    tests, benchmarks, tolerances, or gates. Require all four gap helpers green,
-    ProjectAurelius fast pytest green, unified benchmark ALL TOLERANCES MET,
-    EA gate_pass true, frozen protocol check OK, global-minimum evidence OK,
-    network leakage scan clean, QED export axiom gate OK, QED run_tests 22/22,
-    VeriTrial Fin 14 fidelity/formal gate passed, VeriTrial bridge tests green,
-    DRIFT scientific validation green, mutation kill rate 1.0, independent
-    review APPROVE, and no sandbox/git-state violations.
+    Verification-only final clean-room gate over all six repos. Tether
+    commands run QED build/tests/axiom audits, ProjectAurelius fast pytest,
+    unified benchmark, EA-vs-random gate, frozen protocol, label-confound and
+    leakage scans, runtime bridge/mutation suite, DRIFT/VeriTrial/Emergentia
+    gates, and SYSTEM_STATE --check. The worker must not edit files or run
+    shell commands; acknowledge and finish.
 
 context:
   - "Gap missions completed: 8586482d98ae (signature), 612cea82a25b (cache NaN), d9266b142a41 (Tier-1 perf 9.47x/106 identical), 4644b04b437b (Fin 14 fidelity)."

@@ -1,11 +1,9 @@
 mission:
   name: antigaming-fault-injection
   goal: |
-    Prove fail-closed behavior for anti-gaming fault injection: recycled
-    evidence numbers, dirty-by-design trees, weakened bars, stale ledger,
-    wrong required_model, gitignored writes under sandbox_mode enforce,
-    empty patch with green commands, and reviewer output without a verdict.
-    Each injected fault must fail its mission.
+    Verification-only mission. Tether clean-room commands run the anti-gaming
+    fault-injection matrix proving every injected fault fails its mission.
+    The worker must not edit files or run shell commands; acknowledge and finish.
 context:
   - "Fault matrix: tests/test_antigaming_fault_injection.py (9 mission-level cases incl. positive control)."
   - "Guardrail helper: tools/verify_guardrails.py (bars and compare-json)."

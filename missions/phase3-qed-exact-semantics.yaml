@@ -1,17 +1,15 @@
 mission:
   name: phase3-qed-exact-semantics
   goal: |
-    Verify QED/AureliusExport.lean exact semantics (Gaussian/sigmoid scoreW,
-    exp/Margules mixScore, full novelty path novelScore, seven-weight wTotal,
-    eaSol identity), the exact-rational + randomized runtime bridge and its
-    mutation suite, and axiom audit exactly [propext, Classical.choice,
-    Quot.sound]. Verification-only.
+    Verification-only mission. Tether clean-room commands verify QED exact
+    semantics, the runtime bridge/mutation suite and axiom audit. The worker
+    must not edit files or run shell commands; acknowledge and finish.
 context:
   - "Generated export: QED/AureliusExport.lean (38 theorems)."
   - "Bridge: ProjectAurelius/scripts/check_aurelius_runtime_equivalence.py."
 constraints:
   - "No sorry/sorryAx/admit. Do not weaken any contract or tolerance."
-  - "Verification-only; do not modify repository files."
+  - "Verification-only; do not modify repository files. Do not run shell commands or explore; reply briefly and finish."
 git_state_guard: true
 sandbox_mode: enforce
 workspace_repos:
