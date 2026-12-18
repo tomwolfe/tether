@@ -1,0 +1,95 @@
+mission:
+  name: aurelius-global-minimum-final-gate
+  goal: |
+    Final integrated global-minimum gate for ProjectAurelius with Tether/QED/
+    VeriTrial/DRIFT in a clean room. Verification-only: do not modify source,
+    tests, benchmarks, tolerances, or gates. Require all four gap helpers green,
+    ProjectAurelius fast pytest green, unified benchmark ALL TOLERANCES MET,
+    EA gate_pass true, frozen protocol check OK, global-minimum evidence OK,
+    network leakage scan clean, QED export axiom gate OK, QED run_tests 22/22,
+    VeriTrial Fin 14 fidelity/formal gate passed, VeriTrial bridge tests green,
+    DRIFT scientific validation green, mutation kill rate 1.0, independent
+    review APPROVE, and no sandbox/git-state violations.
+
+context:
+  - "Gap missions completed: 8586482d98ae (signature), 612cea82a25b (cache NaN), d9266b142a41 (Tier-1 perf 9.47x/106 identical), 4644b04b437b (Fin 14 fidelity)."
+  - "Mutation baseline targets cover the new signature verifier, the batch EA cache/gate code in reduction.py, and the Fin 14 parse-fidelity gate in verify_formal_gate.py; max_mutants 1 per file, fail_below 1.0."
+  - "Canonical model: opencode-go/deepseek-v4.1-flash via PTY wrapper."
+constraints:
+  - "DO NOT create git commits; leave changes uncommitted (git_state_guard true)."
+  - "Verification-only: do not modify any repository file."
+  - "Do not weaken any bar, test, tolerance, or gate."
+workspace_repos:
+  - "../QED"
+  - "../VeriTrial"
+  - "../DRIFT"
+  - "../Emergentia"
+  - "../ProjectAurelius"
+git_state_guard: true
+sandbox_mode: enforce
+verification:
+  clean_room: true
+  clean_room_copy: ["../QED", "../VeriTrial", "../DRIFT", "../Emergentia", "../ProjectAurelius"]
+  commands:
+    - "python3 tools/verify_aurelius_signature_gap.py"
+    - "python3 tools/verify_aurelius_dft_cache_gap.py"
+    - "python3 tools/verify_aurelius_tier1_perf_gap.py"
+    - "python3 tools/verify_veritrial_fin14_fidelity.py"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 -m pytest -m \"not slow\" -q --no-cov"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/benchmark_unified.py"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/benchmark_ea_vs_random.py"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/frozen_protocol.py --check"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/verify_global_minimum_evidence.py"
+    - "python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/audit_label_confound.py"
+    - "python3 -c \"import re,pathlib; src=''.join(p.read_text() for p in list(pathlib.Path('../ProjectAurelius/src').rglob('*.py'))+list(pathlib.Path('../ProjectAurelius/scripts').rglob('*.py'))+list(pathlib.Path('../ProjectAurelius/benchmarks').rglob('*.py'))); bad=[m for m in re.findall(r'zai|glm-4|ZAI_API|socket|requests|urllib',src,re.I)]; assert not bad,bad; print('NETWORK_LEAKAGE_SCAN CLEAN')\""
+    - "python3 tools/run_in_repo.py ../QED python3 scripts/check_aurelius_export.py"
+    - "python3 tools/run_in_repo.py ../QED python3 run_tests.py"
+    - "python3 tools/run_in_repo.py ../QED python3 -m pytest test_axiom_audit.py -q --no-cov"
+    - "python3 tools/run_in_repo.py ../VeriTrial env PYTHONPATH=src python3 -m pytest src/insilico_trial/tests/test_bridge_mutation_fast.py -q --no-cov"
+    - "python3 tools/run_in_repo.py ../DRIFT python3 scripts/scientific_validation.py"
+  probes:
+    - command: "python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/benchmark_unified.py"
+      contains: "ALL TOLERANCES MET"
+    - command: "python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/benchmark_ea_vs_random.py"
+      contains: "gate_pass=True"
+    - command: "python3 tools/run_in_repo.py ../ProjectAurelius python3 benchmarks/frozen_protocol.py --check"
+      contains: "FROZEN PROTOCOL OK"
+    - command: "python3 tools/run_in_repo.py ../ProjectAurelius python3 scripts/verify_global_minimum_evidence.py"
+      contains: "GLOBAL MINIMUM EVIDENCE OK"
+    - command: "python3 tools/verify_veritrial_fin14_fidelity.py"
+      contains: "FORMAL GATE PASSED"
+  timeout_seconds: 3600
+  mutation:
+    enabled: true
+    fail_below: 1.0
+    max_mutants: 1
+    baseline_targets:
+      - "../ProjectAurelius/src/aurelius/kernel_signature.py"
+      - "../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py"
+      - "../VeriTrial/scripts/verify_formal_gate.py"
+  auto_probes: {enabled: false}
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: true
+  context: full
+recovery:
+  max_attempts: 2
+  strategy: reset_to_checkpoint
+budget:
+  max_wall_seconds: 21600
+  max_sends: 12
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "/Users/tom/Documents/apps/tether/scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env: {OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash}
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "/Users/tom/Documents/apps/tether/scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env: {OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash}
+    timeout_seconds: 1800
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]
