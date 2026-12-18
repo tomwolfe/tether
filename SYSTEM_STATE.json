@@ -2,7 +2,7 @@
   "repos": [
     {
       "repo": "tether",
-      "head": "fbe327bbb9b652fab4b80acab050d054e97bf460",
+      "head": "e9d833cf026e8a25028c96c55331e756d65dee45",
       "dirty": false,
       "sorry_free": "n/a",
       "lean_files": {},
@@ -10,12 +10,13 @@
     },
     {
       "repo": "QED",
-      "head": "8d21a48702243d40f94fdd88303f734716a1986a",
+      "head": "96c7cccae7fa884f25ebd5cb5d7fac3093820c71",
       "dirty": false,
       "sorry_free": true,
       "lean_files": {
-        "AureliusExport.lean": "4249cbb25c38f99cef7a4a01ff001d32fcd8f472433e532fc547c3f9672299a3",
+        "AureliusExport.lean": "6b970b72640c4cb9ae07dd26d6f9fa008f99a4bad25d312a1cfb3ac58cace1e5",
         "Compartmental.lean": "5d1e846f851c192df0500b322a7bc9ec651f27befe4a81d6482195fc03942ad7",
+        "DriftExport.lean": "7dff55c6e56f8aa82e9ddff3fb9c1ad1803b17c0ec9d6fe1358dafaa8dd90573",
         "EmergentiaExport.lean": "ad1415682b91935ce692b29c59990c225abf89a98792e54d972a8cfb72983b25",
         "QED.lean": "3f6d5ef1d675d8984cc366a4d4e6dd21677641a7e4d25f6f146c6375de279579",
         "VeriTrialExport.lean": "52280a3b4c7f0bbe26f71584944f0e5eda02f202374366b50b769b59998e14c5",
@@ -25,7 +26,7 @@
     },
     {
       "repo": "VeriTrial",
-      "head": "53890dbf8e9bda4a51f62f609b5fcaa656e02bb1",
+      "head": "3cf68e62715ebe849eac462a3d2b87fef9ce17a7",
       "dirty": false,
       "sorry_free": true,
       "lean_files": {
@@ -34,20 +35,29 @@
     },
     {
       "repo": "DRIFT",
-      "head": "f91eee80930cfe7314f4244ce95dc8386f6fdeb3",
+      "head": "5e93bb56bb7f2ac16e944fb3650122ba03bba6e9",
       "dirty": false,
       "sorry_free": "n/a",
       "lean_files": {}
     },
     {
       "repo": "Emergentia",
-      "head": "6f7aee45e72a452c049a37c885539e74d8c32fbb",
+      "head": "e1648cf5e231d1af9008ab0fbe235e377ffc9637",
       "dirty": false,
       "sorry_free": true,
       "lean_files": {
         "QED/EmergentiaExport.lean": "ad1415682b91935ce692b29c59990c225abf89a98792e54d972a8cfb72983b25"
       }
+    },
+    {
+      "repo": "ProjectAurelius",
+      "head": "b0d56d71e24ce66eb191f1fca991b51c9652fe58",
+      "dirty": false,
+      "sorry_free": true,
+      "lean_files": {
+        "QED/AureliusExport.lean": "6b970b72640c4cb9ae07dd26d6f9fa008f99a4bad25d312a1cfb3ac58cace1e5"
+      }
     }
   ],
-  "merkle_root": "578ba36d981415eebb0e33a9764fcea06f16d6592ee54c8c0e5f854c5c5fe5ae"
+  "merkle_root": "172d5e965f7e32824a888d18de2fe36f194ef6fd7116c0f45aab64095988d179"
 }
