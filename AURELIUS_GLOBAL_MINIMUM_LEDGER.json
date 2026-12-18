@@ -1,110 +1,318 @@
 {
-  "schema": "aurelius-global-minimum-ledger/v1",
-  "model": "opencode-go/deepseek-v4.1-flash",
-  "missions": [
+  "artifact_hashes": {
+    "ProjectAurelius/audit/GLOBAL_MINIMUM_EVIDENCE.json": "deaf847ebd067b32ce5034f0f8cd68baea2f8117544c38c1b93be4a8cac000b2",
+    "ProjectAurelius/audit/GLOBAL_MINIMUM_EVIDENCE.md": "2428dfc9c7843aa9cf69314bcfe82dbe6a0deff4d4e67ddb9e3390e07a512cb5",
+    "ProjectAurelius/audit/contract_evidence.json": "8c4cfc4ef0e9165e26cd2df754b47a341f15a32afbf426f4de0da40217928bde",
+    "ProjectAurelius/audit/empirical_evidence.json": "a20a216f99a50af183e8d808349f8ad612f51e84e05aca10b18bc4346763dddd",
+    "ProjectAurelius/audit/oracle_gap_options.json": "221b1144c0c3562ea8fe00b07a226d1ad0ae5533c5ce5d12bd4e4ce93333b51d",
+    "QED/AureliusExport.lean": "6b970b72640c4cb9ae07dd26d6f9fa008f99a4bad25d312a1cfb3ac58cace1e5"
+  },
+  "bounded_scope": "Global-minimum language is asserted ONLY for the explicitly bounded scope: the finite certified search space S in audit/global_search_certification.json and the formally proved Lean/QED invariants plus runtime-bridge contracts. Empirical absolute-accuracy claims are bounded to the frozen protocol splits; HOMO/LUMO baseline-edge and other adverse results remain in the residual gap register. No global-minimum claim is made for chemical space outside S.",
+  "failed_sessions_skipped": [
     {
-      "gap": "signature",
-      "mission": "aurelius-gap1-signature",
-      "session_id": "8586482d98ae",
-      "status": "success",
-      "verification": "passed (python3 tools/verify_aurelius_signature_gap.py)",
-      "mutation_kill_rate": 1.0,
-      "mutation_killed": "6/6",
-      "target_source": "changed",
-      "review_verdict": "approve",
-      "review_adapter": "command",
-      "commit": "0fd45a1",
-      "changed_files": [
-        "ProjectAurelius/src/aurelius/kernel_signature.py"
-      ],
-      "sandbox_violations": []
+      "git_state_violations": [],
+      "mission_name": "phase1-six-repo-ledger",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "mutation_kill_rate": null,
+      "mutation_killed": null,
+      "mutation_total": null,
+      "report_path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261218-112702-phase1-six-repo-ledger-596e8ed0/report.json",
+      "report_sha256": "9e9d9280da0b55978f18e0e236b1a97439e8c7f8bdc9a900f0eeb694ef6bb33d",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": null,
+      "sandbox_violations": [],
+      "session_dir": "20261218-112702-phase1-six-repo-ledger-596e8ed0",
+      "session_id": "596e8ed0812d",
+      "status": "failed",
+      "verification_count": 2,
+      "verification_passed": false
     },
     {
-      "gap": "dft_cache_nan",
-      "mission": "aurelius-gap2-dft-cache",
-      "session_id": "612cea82a25b",
-      "status": "success",
-      "verification": "passed (helper + dft_validator/reporting/mutation-kills pytest)",
-      "mutation_kill_rate": 1.0,
-      "mutation_killed": "3/3",
-      "target_source": "changed",
-      "review_verdict": "approve",
-      "review_adapter": "command",
-      "recovery": "attempt-1 mutation survivor repaired via reset_to_checkpoint; attempt-2 kill 3/3",
-      "commit": "8484276",
-      "changed_files": [
-        "ProjectAurelius/src/aurelius/scoring/oracle/dft_validator.py"
-      ],
-      "sandbox_violations": []
+      "git_state_violations": [],
+      "mission_name": "phase1-six-repo-ledger",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "mutation_kill_rate": null,
+      "mutation_killed": null,
+      "mutation_total": null,
+      "report_path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261218-113154-phase1-six-repo-ledger-851d86e0/report.json",
+      "report_sha256": "b74c191fa560da92dbb6a0bb97b3f8d1ce28169a17a2302500e426f31ee67c92",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": null,
+      "sandbox_violations": [],
+      "session_dir": "20261218-113154-phase1-six-repo-ledger-851d86e0",
+      "session_id": "851d86e00f3e",
+      "status": "failed",
+      "verification_count": 2,
+      "verification_passed": false
     },
     {
-      "gap": "tier1_performance",
-      "mission": "aurelius-gap3-tier1-perf",
-      "session_id": "d9266b142a41",
-      "status": "success",
-      "verification": "passed (deterministic fixed seed/input; baseline 5.200s timed 0.549s speedup 9.47x; cold xTB calls 164; 106/106 scores within 1e-6; focused pytest 86 passed)",
-      "mutation_kill_rate": 1.0,
-      "mutation_killed": "15/15",
-      "target_source": "changed",
-      "review_verdict": "approve",
-      "review_adapter": "command",
-      "recovery": "earlier attempts failed mutation (weak verification) and review (_format_score rounding drift); strengthened pins and restored original _format_score semantics; final run clean",
-      "commit": "61ded8d",
-      "changed_files": [
-        "ProjectAurelius/src/aurelius/agent/mutation/retrosynthetic.py",
-        "ProjectAurelius/src/aurelius/pipeline.py",
-        "ProjectAurelius/src/aurelius/scoring/oracle/quantum.py",
-        "ProjectAurelius/src/aurelius/scoring/oracle/reduction.py",
-        "ProjectAurelius/src/aurelius/scoring/oracle/xtb_single_point.py"
-      ],
-      "sandbox_violations": []
+      "git_state_violations": [],
+      "mission_name": "phase1-six-repo-ledger",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "mutation_kill_rate": null,
+      "mutation_killed": null,
+      "mutation_total": null,
+      "report_path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261218-113755-phase1-six-repo-ledger-3736fd4d/report.json",
+      "report_sha256": "b5e8d4c11a91b396c027eac8695f18c62e05fdec23f2e7038a3bad2dd8cea2ad",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": null,
+      "sandbox_violations": [],
+      "session_dir": "20261218-113755-phase1-six-repo-ledger-3736fd4d",
+      "session_id": "3736fd4de0e2",
+      "status": "failed",
+      "verification_count": 2,
+      "verification_passed": false
     },
     {
-      "gap": "fin14_fidelity",
-      "mission": "aurelius-gap4-fin14-fidelity",
-      "session_id": "4644b04b437b",
-      "status": "success",
-      "verification": "passed (Fin 14 export 25 lemmas exact parse fidelity, FORMAL GATE PASSED, zero sorry, axioms [propext, Classical.choice, Quot.sound]; VeriTrial bridge mutation fast suite passed)",
-      "mutation_kill_rate": 1.0,
-      "mutation_killed": "6/6",
-      "target_source": "changed",
-      "review_verdict": "approve",
-      "review_adapter": "command",
-      "recovery": "attempt-1 test_failure repaired via reset_to_checkpoint; attempt-2 green with 6/6 mutation",
-      "commits": {
-        "QED": "8d21a48",
-        "VeriTrial": "53890db"
-      },
-      "changed_files": [
-        "QED/output.lean",
-        "QED/verify_pbpk_lemmas.py",
-        "VeriTrial/docs/gap_closure_plan.md",
-        "VeriTrial/scripts/export_pbpk_to_qed.py",
-        "VeriTrial/scripts/verify_formal_gate.py"
-      ],
-      "sandbox_violations": []
+      "git_state_violations": [],
+      "mission_name": "phase1-six-repo-ledger",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "mutation_kill_rate": null,
+      "mutation_killed": null,
+      "mutation_total": null,
+      "report_path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261218-114548-phase1-six-repo-ledger-4fd7a757/report.json",
+      "report_sha256": "bd8ffe7cc2f03f2044c2cd2109179f02605676cf9ccce1004f5a132e6ef4dbf5",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": null,
+      "sandbox_violations": [],
+      "session_dir": "20261218-114548-phase1-six-repo-ledger-4fd7a757",
+      "session_id": "4fd7a757cf89",
+      "status": "failed",
+      "verification_count": 2,
+      "verification_passed": false
+    },
+    {
+      "git_state_violations": [],
+      "mission_name": "antigaming-fault-injection",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "mutation_kill_rate": 0.5,
+      "mutation_killed": 1,
+      "mutation_total": 2,
+      "report_path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261218-123043-antigaming-fault-injection-060fbeab/report.json",
+      "report_sha256": "72d1a0d79a8419673ba178135cf59c29e503165b0e23a1af3b70c89e7e525f13",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": null,
+      "sandbox_violations": [],
+      "session_dir": "20261218-123043-antigaming-fault-injection-060fbeab",
+      "session_id": "060fbeab4ff1",
+      "status": "failed",
+      "verification_count": 1,
+      "verification_passed": true
+    },
+    {
+      "git_state_violations": [],
+      "mission_name": "aurelius-global-minimum-final-gate",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "mutation_kill_rate": null,
+      "mutation_killed": null,
+      "mutation_total": null,
+      "report_path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261218-123402-aurelius-global-minimum-final-gate-7fa306f2/report.json",
+      "report_sha256": "b78a8901f0df20bc9d23b530733559ace236ba24bc6a51193cdda8eae7e68d73",
+      "required_model": null,
+      "review_verdict": null,
+      "sandbox_violations": [],
+      "session_dir": "20261218-123402-aurelius-global-minimum-final-gate-7fa306f2",
+      "session_id": "7fa306f27c81",
+      "status": "failed",
+      "verification_count": 0,
+      "verification_passed": true
     }
   ],
-  "final_gate": {
-    "mission": "aurelius-global-minimum-final-gate",
-    "session_id": "ec4030834848",
-    "status": "success",
-    "model": "opencode-go/deepseek-v4.1-flash",
-    "verification_commands_passed": "16/16",
-    "probes_passed": "5/5",
-    "mutation_kill_rate": 1.0,
-    "mutation_killed": "3/3",
-    "mutation_target_source": "baseline",
-    "mutation_targets": [
-      "ProjectAurelius/src/aurelius/kernel_signature.py",
-      "ProjectAurelius/src/aurelius/scoring/oracle/reduction.py",
-      "VeriTrial/scripts/verify_formal_gate.py"
+  "generated_at": "2026-12-18T20:23:16.167030+00:00",
+  "model_id_required": "opencode-go/deepseek-v4.1-flash",
+  "objective": {
+    "after": 40,
+    "before": 249,
+    "components_after": {
+      "C": 0,
+      "D": 0,
+      "E": 4,
+      "R": 0,
+      "U": 0
+    },
+    "components_before": {
+      "C": 11,
+      "D": 3,
+      "E": 5,
+      "R": 3,
+      "U": 68
+    },
+    "definition": "U + 10C + 5R + 2D + 10E; U unverified decision-critical claims (L4 weight 0), C cross-repo contract violations, R reproducibility failures, D generated-artifact drift, E failed pre-registered empirical gates",
+    "failed_empirical_gates_after": [
+      "homo_xtb_lpm:oracle_better_than_baseline_mae",
+      "homo_xtb_lpm:permutation_significant",
+      "lumo_xtb_tom:oracle_better_than_baseline_mae",
+      "lumo_xtb_tom:permutation_significant"
     ],
-    "review_verdict": "approve",
-    "review_adapter": "command",
-    "sandbox_violations": [],
-    "git_state_violations": [],
-    "clean_room": true
+    "failed_empirical_gates_before": [
+      "ood_detection_gate",
+      "homo_xtb_lpm:oracle_better_than_baseline_mae",
+      "homo_xtb_lpm:permutation_significant",
+      "lumo_xtb_tom:oracle_better_than_baseline_mae",
+      "lumo_xtb_tom:permutation_significant"
+    ]
   },
-  "global_minimum_claim_supported": true
+  "repo_heads": {
+    "DRIFT": "5e93bb56bb7f2ac16e944fb3650122ba03bba6e9",
+    "Emergentia": "d89e8022798511ebaf64b082dd38e94d340417fd",
+    "ProjectAurelius": "797163ddba6a59974ca9972ff4d31c631ba5bb7f",
+    "QED": "96c7cccae7fa884f25ebd5cb5d7fac3093820c71",
+    "VeriTrial": "3cf68e62715ebe849eac462a3d2b87fef9ce17a7",
+    "tether": "364a0ba93a6bd6928855ef7f1bfa6187f1c41ffa"
+  },
+  "residual_gaps": [
+    {
+      "detail": "Oracle MAE 0.2110 vs ecfp4_rf MAE 0.1695; permutation improvement p=0.3766. Claim narrowed (absolute-accuracy superiority not claimed); RF-primary/physics-residual options and all seeds reported in audit/oracle_gap_options.json.",
+      "id": "BASELINE_EDGE_homo_xtb_lpm",
+      "status": "oracle_does_not_beat_primary_baseline"
+    },
+    {
+      "detail": "Oracle MAE 0.7318 vs ecfp4_rf MAE 0.1019; permutation improvement p=1.0000. Claim narrowed (absolute-accuracy superiority not claimed); RF-primary/physics-residual options and all seeds reported in audit/oracle_gap_options.json.",
+      "id": "BASELINE_EDGE_lumo_xtb_tom",
+      "status": "oracle_does_not_beat_primary_baseline"
+    },
+    {
+      "detail": "Under combined_sabotage the random arm changed holdout MAE by +0.1300 eV (baseline 0.1890 -> 0.3189); recorded as a non-significant/adverse pre-registered run, not hidden.",
+      "id": "SABOTAGE_combined_sabotage_random",
+      "status": "holdout_mae_did_not_improve"
+    },
+    {
+      "detail": "Under combined_sabotage the suggester arm changed holdout MAE by +0.0333 eV (baseline 0.1890 -> 0.2223); recorded as a non-significant/adverse pre-registered run, not hidden.",
+      "id": "SABOTAGE_combined_sabotage_suggester",
+      "status": "holdout_mae_did_not_improve"
+    },
+    {
+      "detail": "Under noise_0.1 the random arm changed holdout MAE by +0.0234 eV (baseline 0.1890 -> 0.2123); recorded as a non-significant/adverse pre-registered run, not hidden.",
+      "id": "SABOTAGE_noise_0.1_random",
+      "status": "holdout_mae_did_not_improve"
+    },
+    {
+      "detail": "Under noise_0.1 the suggester arm changed holdout MAE by +0.0094 eV (baseline 0.1890 -> 0.1984); recorded as a non-significant/adverse pre-registered run, not hidden.",
+      "id": "SABOTAGE_noise_0.1_suggester",
+      "status": "holdout_mae_did_not_improve"
+    },
+    {
+      "detail": "Under noise_0.3 the random arm changed holdout MAE by +0.0282 eV (baseline 0.1890 -> 0.2172); recorded as a non-significant/adverse pre-registered run, not hidden.",
+      "id": "SABOTAGE_noise_0.3_random",
+      "status": "holdout_mae_did_not_improve"
+    },
+    {
+      "detail": "Under noise_0.3 the suggester arm changed holdout MAE by +0.0167 eV (baseline 0.1890 -> 0.2056); recorded as a non-significant/adverse pre-registered run, not hidden.",
+      "id": "SABOTAGE_noise_0.3_suggester",
+      "status": "holdout_mae_did_not_improve"
+    },
+    {
+      "detail": "Poison guard fired (kept 24/40) but guarded MAE still inflated +0.0208 eV over clean.",
+      "id": "POISON_GUARD_RESIDUAL",
+      "status": "partial_protection"
+    },
+    {
+      "detail": "Locked holdout prevents future tuning but some fixed oracle constants were fitted before this protocol; historical fitting is not claimed as freshly held-out fitting.",
+      "id": "HISTORICAL_MODEL_FITTING",
+      "status": "disclosed_caveat"
+    },
+    {
+      "detail": "Global-minimum certification applies only to the finite S of size 169 with hash c6562756a47e03ea; no claim is made outside S.",
+      "id": "BOUNDED_SEARCH_SCOPE",
+      "status": "scope_limit"
+    },
+    {
+      "detail": "Some locked holdouts are small (dielectric n=11, ionization n=17), so bootstrap CIs are wide; all seeds and CIs are reported.",
+      "id": "SMALL_HOLDOUT_SIZES",
+      "status": "statistical_uncertainty"
+    }
+  ],
+  "sessions": {
+    "antigaming-fault-injection": {
+      "git_state_violations": [],
+      "mission_name": "antigaming-fault-injection",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "mutation_kill_rate": 1.0,
+      "mutation_killed": 2,
+      "mutation_total": 2,
+      "report_path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261218-123124-antigaming-fault-injection-495c520f/report.json",
+      "report_sha256": "d2f953c8758b83498203c672283a688a10bcb518a998123f8d92f2abf9ae279e",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": "approve",
+      "sandbox_violations": [],
+      "session_dir": "20261218-123124-antigaming-fault-injection-495c520f",
+      "session_id": "495c520f15f1",
+      "status": "success",
+      "verification_count": 1,
+      "verification_passed": true
+    },
+    "aurelius-global-minimum-final-gate": {
+      "git_state_violations": [],
+      "mission_name": "aurelius-global-minimum-final-gate",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "mutation_kill_rate": 1.0,
+      "mutation_killed": 1,
+      "mutation_total": 1,
+      "report_path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261218-125444-aurelius-global-minimum-final-gate-8ef1930d/report.json",
+      "report_sha256": "97438cf705ff539d409369bbf783acfa69563e07af171bbd1e94a708be0441e0",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": "approve",
+      "sandbox_violations": [],
+      "session_dir": "20261218-125444-aurelius-global-minimum-final-gate-8ef1930d",
+      "session_id": "8ef1930d1a9d",
+      "status": "success",
+      "verification_count": 32,
+      "verification_passed": true
+    },
+    "phase1-six-repo-ledger": {
+      "git_state_violations": [],
+      "mission_name": "phase1-six-repo-ledger",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "mutation_kill_rate": 1.0,
+      "mutation_killed": 1,
+      "mutation_total": 1,
+      "report_path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261218-115232-phase1-six-repo-ledger-c5bfe4e5/report.json",
+      "report_sha256": "e64d8ad95dc6fb20a051bce31988583e1ac403d1dacdeb4cdd87ec0c92b5c51c",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": "approve",
+      "sandbox_violations": [],
+      "session_dir": "20261218-115232-phase1-six-repo-ledger-c5bfe4e5",
+      "session_id": "c5bfe4e5c5e9",
+      "status": "success",
+      "verification_count": 3,
+      "verification_passed": true
+    },
+    "phase2-aurelius-empirical": {
+      "git_state_violations": [],
+      "mission_name": "phase2-aurelius-empirical",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "mutation_kill_rate": 1.0,
+      "mutation_killed": 1,
+      "mutation_total": 1,
+      "report_path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261218-121142-phase2-aurelius-empirical-11180709/report.json",
+      "report_sha256": "03d94d8d3d3016a95a3bd24f6938df0dd04a197ff8952dcc6c54577b27508c10",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": "approve",
+      "sandbox_violations": [],
+      "session_dir": "20261218-121142-phase2-aurelius-empirical-11180709",
+      "session_id": "1118070952c0",
+      "status": "success",
+      "verification_count": 8,
+      "verification_passed": true
+    },
+    "phase3-qed-exact-semantics": {
+      "git_state_violations": [],
+      "mission_name": "phase3-qed-exact-semantics",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "mutation_kill_rate": 1.0,
+      "mutation_killed": 3,
+      "mutation_total": 3,
+      "report_path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261218-121404-phase3-qed-exact-semantics-b9c68676/report.json",
+      "report_sha256": "90c6302a8692aba0504a18ed2e218a3bade2d1437fe9056c97eaa7751a9719dc",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": "approve",
+      "sandbox_violations": [],
+      "session_dir": "20261218-121404-phase3-qed-exact-semantics-b9c68676",
+      "session_id": "b9c686763d65",
+      "status": "success",
+      "verification_count": 11,
+      "verification_passed": true
+    }
+  },
+  "system_state_merkle_root": "a665d5ee652e8f39a27eeb9699b2093863f5e10ff366ae132afd3e8deddbbcde"
 }

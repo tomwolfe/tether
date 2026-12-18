@@ -1,5 +1,35 @@
 # Global Minimum Report — tri-repo (Tether / QED / VeriTrial)
 
+<!-- CURRENT-AUTHORITATIVE-PASS-BEGIN -->
+# Current authoritative pass (2026-12-18; generated 2026-12-18T20:23:16.167030+00:00)
+
+This section is script-generated from git heads, Tether sessions and evidence artifacts and reconciles conflicting historical heads/reports below. Older pass sections are retained as historical records only.
+
+| Repo | HEAD |
+|---|---|
+| DRIFT | `5e93bb56bb7f2ac16e944fb3650122ba03bba6e9` |
+| Emergentia | `d89e8022798511ebaf64b082dd38e94d340417fd` |
+| QED | `96c7cccae7fa884f25ebd5cb5d7fac3093820c71` |
+| tether | `364a0ba93a6bd6928855ef7f1bfa6187f1c41ffa` |
+| VeriTrial | `3cf68e62715ebe849eac462a3d2b87fef9ce17a7` |
+| ProjectAurelius | `797163ddba6a59974ca9972ff4d31c631ba5bb7f` |
+
+SYSTEM_STATE merkle_root: `a665d5ee652e8f39a27eeb9699b2093863f5e10ff366ae132afd3e8deddbbcde`
+
+| Phase mission | Session | Status | Model | Required model | Review | Kill-rate |
+|---|---|---|---|---|---|---|
+| phase1-six-repo-ledger | `c5bfe4e5c5e9` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | 1.0 |
+| phase2-aurelius-empirical | `1118070952c0` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | 1.0 |
+| phase3-qed-exact-semantics | `b9c686763d65` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | 1.0 |
+| antigaming-fault-injection | `495c520f15f1` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | 1.0 |
+| aurelius-global-minimum-final-gate | `8ef1930d1a9d` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | 1.0 |
+
+Objective before=249 after=40 (components before={'U': 68, 'C': 11, 'R': 3, 'D': 3, 'E': 5}, after={'U': 0, 'C': 0, 'R': 0, 'D': 0, 'E': 4})
+
+Exact bounded scope: Global-minimum language is asserted ONLY for the explicitly bounded scope: the finite certified search space S in audit/global_search_certification.json and the formally proved Lean/QED invariants plus runtime-bridge contracts. Empirical absolute-accuracy claims are bounded to the frozen protocol splits; HOMO/LUMO baseline-edge and other adverse results remain in the residual gap register. No global-minimum claim is made for chemical space outside S.
+<!-- CURRENT-AUTHORITATIVE-PASS-END -->
+
+
 # Pass 7 (2026-11-05 — quint global minimum, mixed-potential gap closed)
 
 Model for every Tether run in this pass: **`opencode-go/muse-spark-1.3-contributor`**

@@ -135,7 +135,8 @@ def _baseline_empirical() -> dict[str, Any]:
 
 
 def _objective(scorecard: dict[str, Any], emp: dict[str, Any],
-               baseline: dict[str, Any], r_failures: int, d_drift: int) -> dict[str, Any]:
+               baseline: dict[str, Any], baseline_emp: dict[str, Any],
+               r_failures: int, d_drift: int) -> dict[str, Any]:
     # U: unverified decision-critical claims (generic level; L4 weight set 0).
     claims_total = int(scorecard.get("claims_total", 0) or 0)
     claims_verified = int(scorecard.get("claims_verified", 0) or 0)
@@ -172,7 +173,7 @@ def _objective(scorecard: dict[str, Any], emp: dict[str, Any],
     d_before = 3  # the three pre-existing reports conflicted with baseline heads/evidence
     d_after = d_drift
     # E: failed pre-registered empirical gates.
-    e_before = len(_failed_empirical_gates(baseline)) if baseline else 0
+    e_before = len(_failed_empirical_gates(baseline_emp)) if baseline_emp else 0
     e_after = len(_failed_empirical_gates(emp)) if emp else 0
     def total(u, c, r, d, e):
         return u + 10 * c + 5 * r + 2 * d + 10 * e
@@ -184,7 +185,7 @@ def _objective(scorecard: dict[str, Any], emp: dict[str, Any],
         "components_after": after,
         "before": total(**{k.lower(): v for k, v in before.items()}),
         "after": total(**{k.lower(): v for k, v in after.items()}),
-        "failed_empirical_gates_before": _failed_empirical_gates(baseline) if baseline else [],
+        "failed_empirical_gates_before": _failed_empirical_gates(baseline_emp) if baseline_emp else [],
         "failed_empirical_gates_after": _failed_empirical_gates(emp) if emp else [],
     }
 
@@ -207,7 +208,9 @@ def main() -> int:
     # Regenerated reports are checked against live heads/evidence after writing;
     # drift is 0 when all named reports exist and contain the live head table.
     d_drift = 0
-    objective = _objective(scorecard, emp, _baseline_empirical(),
+    baseline_json = _load(ROOT / "portfolio" / "BASELINE.json", {})
+    baseline_emp = _baseline_empirical()
+    objective = _objective(scorecard, emp, baseline_json, baseline_emp,
                            r_failures, d_drift)
     ood = emp.get("ood_evidence", {})
     gaps = ge.get("remaining_gaps_and_risks", [])
