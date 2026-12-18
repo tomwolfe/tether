@@ -58,6 +58,31 @@
         "ProjectAurelius/src/aurelius/scoring/oracle/xtb_single_point.py"
       ],
       "sandbox_violations": []
+    },
+    {
+      "gap": "fin14_fidelity",
+      "mission": "aurelius-gap4-fin14-fidelity",
+      "session_id": "4644b04b437b",
+      "status": "success",
+      "verification": "passed (Fin 14 export 25 lemmas exact parse fidelity, FORMAL GATE PASSED, zero sorry, axioms [propext, Classical.choice, Quot.sound]; VeriTrial bridge mutation fast suite passed)",
+      "mutation_kill_rate": 1.0,
+      "mutation_killed": "6/6",
+      "target_source": "changed",
+      "review_verdict": "approve",
+      "review_adapter": "command",
+      "recovery": "attempt-1 test_failure repaired via reset_to_checkpoint; attempt-2 green with 6/6 mutation",
+      "commits": {
+        "QED": "8d21a48",
+        "VeriTrial": "53890db"
+      },
+      "changed_files": [
+        "QED/output.lean",
+        "QED/verify_pbpk_lemmas.py",
+        "VeriTrial/docs/gap_closure_plan.md",
+        "VeriTrial/scripts/export_pbpk_to_qed.py",
+        "VeriTrial/scripts/verify_formal_gate.py"
+      ],
+      "sandbox_violations": []
     }
   ]
 }
