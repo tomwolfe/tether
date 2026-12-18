@@ -39,10 +39,12 @@ LEDGER_HOST = "tether"
 #: directory name (``attempt-01``) rather than ``tether``; this records that
 #: path so the same ledger verifies inside and outside clean rooms.
 _HOST_REPO_OVERRIDE: Path | None = None
+_HOST_REPO_OVERRIDE_ROOT: Path | None = None
 
 
 def _repo_path(name: str) -> Path:
-    if name == LEDGER_HOST and _HOST_REPO_OVERRIDE is not None:
+    if (name == LEDGER_HOST and _HOST_REPO_OVERRIDE is not None
+            and _HOST_REPO_OVERRIDE_ROOT == ROOT):
         return _HOST_REPO_OVERRIDE
     return ROOT / name
 
@@ -297,7 +299,7 @@ def _find_workspace_root(start: Path | None = None) -> Path:
     etc.), so that layout is recognized explicitly; the host path is recorded
     in ``_HOST_REPO_OVERRIDE``. Fail-closed otherwise.
     """
-    global _HOST_REPO_OVERRIDE
+    global _HOST_REPO_OVERRIDE, _HOST_REPO_OVERRIDE_ROOT
     anchor = (start or Path(__file__)).resolve()
     for parent in anchor.parents:
         if all((parent / r).is_dir() for r in REPOS):
@@ -314,6 +316,7 @@ def _find_workspace_root(start: Path | None = None) -> Path:
         child = parent / rel.parts[0]
         if child.is_dir() and rel.parts[0] != LEDGER_HOST:
             _HOST_REPO_OVERRIDE = child
+            _HOST_REPO_OVERRIDE_ROOT = parent
             return parent
     raise WorkspaceNotFoundError(
         f"no workspace root with {REPOS} found above {anchor}")
