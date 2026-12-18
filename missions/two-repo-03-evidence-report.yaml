@@ -2,6 +2,11 @@
 mission:
   name: two-repo-03-evidence-report
   goal: |
+    IMPORTANT PROCESS RULE: During planning, respond with EXACTLY one line
+    ("Plan: implement report generator") and call NO tools. During execution,
+    work directly with minimal reads, keep replies short, do not paste file
+    contents. Only modify files in tether/ and do not create git commits.
+
     Implement a fail-closed two-repository evidence/report generator in
     tether/ ONLY (no files outside tether/, no git commits).
 
@@ -99,12 +104,6 @@ mission:
     class above. Run the full tether suite, ruff, and mypy. Do not weaken any
     existing test/gate.
 
-context_files:
-  - src/tether/orchestrator.py
-  - src/tether/verification.py
-  - src/tether/models.py
-  - scripts/audit_system_state.py
-  - docs/ARCHITECTURE.md
 
 constraints:
   - "Only modify files inside tether/; never touch sibling repositories."
@@ -153,11 +152,13 @@ adapters:
     command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
     env:
       OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
     timeout_seconds: 1800
   command:
     command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
     env:
       OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
     timeout_seconds: 1800
 allowed_paths: ["**"]
 forbidden_paths: [".git/**", ".tether/**"]
