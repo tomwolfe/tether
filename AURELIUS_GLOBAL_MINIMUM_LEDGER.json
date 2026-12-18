@@ -84,5 +84,27 @@
       ],
       "sandbox_violations": []
     }
-  ]
+  ],
+  "final_gate": {
+    "mission": "aurelius-global-minimum-final-gate",
+    "session_id": "ec4030834848",
+    "status": "success",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "verification_commands_passed": "16/16",
+    "probes_passed": "5/5",
+    "mutation_kill_rate": 1.0,
+    "mutation_killed": "3/3",
+    "mutation_target_source": "baseline",
+    "mutation_targets": [
+      "ProjectAurelius/src/aurelius/kernel_signature.py",
+      "ProjectAurelius/src/aurelius/scoring/oracle/reduction.py",
+      "VeriTrial/scripts/verify_formal_gate.py"
+    ],
+    "review_verdict": "approve",
+    "review_adapter": "command",
+    "sandbox_violations": [],
+    "git_state_violations": [],
+    "clean_room": true
+  },
+  "global_minimum_claim_supported": true
 }
