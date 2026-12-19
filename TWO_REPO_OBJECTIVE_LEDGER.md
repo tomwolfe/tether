@@ -16,13 +16,16 @@ six-repository portfolio artifacts are not current evidence for this ledger.
 
 ### 1.1 Tether core modules
 
-Every Python module under `tether/src/tether/` is core:
+Every Python module under `tether/src/tether/` is core. The finite Tether
+core inventory is exactly the actual Python modules present under
+`tether/src/tether/`; an entry that does not exist in that tree is a
+phantom/stale claim and must not be listed as core.
 
 - `__init__.py`, `__main__.py`, `_oscillation_fixture.py`
 - `audit.py`, `autoprobes.py`, `certify.py`, `cleanroom.py`, `cli.py`,
   `config.py`, `conformance.py`, `context_files.py`, `describe.py`,
   `git_safety.py`, `manifest.py`, `mission.py`, `models.py`,
-  `orchestrator.py`, `reliability.py`, `report_html.py`, `smoke.py`,
+  `orchestrator.py`, `reliability.py`, `smoke.py`,
   `untracked_helper.py`, `verification.py`
 - `adapters/__init__.py`, `adapters/base.py`, `adapters/command.py`,
   `adapters/experimental.py`, `adapters/mock.py`
@@ -186,13 +189,68 @@ Minimize, in this exact priority order:
    to sibling repositories (excluding explicitly quarantined non-core
    portfolio artifacts).
 7. `human_rescue_events` — operator interventions to repair a gate outside a
-   mission, other than the documented bootstrap exception.
-8. `median_sends_to_success` — median agent+review sends among successful
-   current closure missions.
-9. `core_lines_of_code` — total lines of declared Tether + QED core modules
-   listed in sections 1.1 and 1.2.
+   mission, including bootstrap repairs and salvage missions (see 4.4).
+8. `utility_deficit` — genuine mission failure rate plus QED holdout proof
+   failure rate broken down by declared statement shape (see 4.1).
+9. `median_sends_to_success` — median agent+review sends among successful
+   current closure missions, excluding salvage sessions.
+10. `core_lines_of_code` — total lines of declared Tether + QED core modules
+    listed in sections 1.1 and 1.2.
 
 ## 4. Measurement rules
+
+### 4.1 Utility deficit and utility floor
+
+`utility_deficit` is the genuine mission failure rate plus the QED holdout
+proof failure rate, broken down by declared statement shape. The utility
+floor can never be satisfied by rejecting everything or by shrinking scope:
+every declared core statement shape must have at least one verified holdout
+proof, and genuine mission success must be measured rather than hidden by
+scope reduction.
+
+### 4.2 Mutation operator set v2
+
+Mutation operator set v2 keeps `negate_compare`, `flip_bool`, `arithmetic`,
+and `break_return`, and adds `constant_perturbation`, `boundary_shift`,
+`swap_operands`, `statement_deletion`, `string_literal`, `slice_index`, and
+`exception_handler`. Mutation is full enumeration over every declared core
+module with `timeout` as its own result class (not counted as killed unless
+the mutant is proven non-terminating), caching keyed by file hash + operator
++ site + suite hash, isolated parallel workers, and a per-entry
+equivalent-mutant registry with file, site, operator, and technical
+equivalence argument for each entry (no blanket suppression). Sampled
+mutation is not exhaustive.
+
+### 4.3 Lean-oracle semantic rule
+
+Semantic verification requires binding the input AST hash to a
+Lean-elaborated statement oracle (Lean `#check` / environment pretty-print
+hash), the inferred type, binders, positivity assumptions, proof source
+hash, and axiom report. Reparsing generated text with QED's own parser is NOT
+a sufficient Lean-elaborated oracle. Unmeasured is `null`, never zero.
+
+### 4.4 Salvage/rescue counting
+
+A mission whose goal copies pre-built files from outside the target repo
+(e.g. `/private/var` or isolated temp paths) is salvage. Increment
+`human_rescue_events`, mark the session salvage, exclude it from
+`median_sends_to_success` and closure evidence, and redo the work as a
+genuine mission before claiming closure. A bootstrap repair outside a
+mission also increments `human_rescue_events`. Documented isolated pre-built
+work counts as salvage.
+
+### 4.5 Wrapper fail-closed rules
+
+Retries count as sends. Review retry is permitted only when no verdict line
+was emitted and never to change a verdict. Empty agent output, wrapper
+timeout, and wrapper exception fail closed; retry-until-verdict is
+disallowed. Every mission uses narrow explicit `allowed_paths` (never
+`["**"]`), `forbidden_paths` `[".git/**", ".tether/**"]`, `sandbox_mode:
+enforce`, `git_state_guard: true`, `clean_room: true`, `require_change: true`
+unless an explicit no-change audit, review enabled and required, and
+`retry_on_rejection: false`.
+
+### 4.6 Measurement artifacts and fail-closed reporting
 
 - Baseline is measured from fresh clones of only `tether/` and `QED/` in an
   isolated temporary directory without sibling repos or prior `.tether`
@@ -212,12 +270,14 @@ Minimize, in this exact priority order:
 Stop with a successful bounded closure claim only when all of:
 
 1. objective components 1 through 7 equal zero;
-2. exhaustive core mutation is closed except individually documented
-   equivalent mutants with technical reasons; and
-3. two consecutive adversarial saturation passes with different seeds and
+2. the utility floor in 4.1 is met;
+3. exhaustive operator-v2 core mutation is closed except individually
+   documented equivalent mutants with technical equivalence arguments; and
+4. two consecutive adversarial saturation passes with different seeds and
    different fault/statement generators find no new defect class and no
    objective improvement.
 
 If any condition is unmet, the pass is not closed: preserve evidence, keep
-trees clean or isolate uncommitted work, and report the objective vector,
-failing gates, session IDs, kill rates, Git HEADs, and exact residual gaps.
+trees clean or isolate uncommitted work, and report the residual failure
+honestly with the objective vector, failing gates, session IDs, kill rates,
+Git HEADs, and exact residual gaps.
