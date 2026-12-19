@@ -1,7 +1,7 @@
 {
   "bounded_universe": "tether/ and QED/ only: the finite audit universe declared in tether/TWO_REPO_OBJECTIVE_LEDGER.md (no sibling repositories, no arbitrary LaTeX/Lean, no OS containment). Any minimum/global claim is bounded to this universe.",
   "required_model": "opencode-go/deepseek-v4.1-flash",
-  "tether_head": "08b30e92b6b0a8bcdc8505dc7061b1ad42e24c7a",
+  "tether_head": "32a24b41612465547d12128238f30388278bf57e",
   "qed_head": "e71fbe445dbf42e17743bbf31d9abdce5a9e7246",
   "sessions": [
     {
@@ -118,10 +118,10 @@
     "Downstream domain correctness outside tether/ and QED/ (ProjectAurelius, VeriTrial, DRIFT, Emergentia, other siblings) is out of scope"
   ],
   "residual_risks": [
-    "STOPPING RULE NOT MET: exhaustive mutation over all declared Tether and QED core modules is incomplete. New partial audit results: axiom_audit.py 62/62 (100%); artifact_guard.py 7/7 (100% after adding the repository_root test in qed-08-artifact-root-test); claim_binding.py 11/35 killed (31.43%) with 24 surviving mutants remaining; parser.py mutation run still in progress/unmeasured at report generation; agentic_pipeline.py and all declared Tether core modules remain unmeasured and are NOT counted as zero.",
+    "STOPPING RULE NOT MET: exhaustive core mutation closure is not achieved. Measured partial results: axiom_audit.py 62/62 (100%); artifact_guard.py 7/7 (100% after adding repository_root test in qed-08-artifact-root-test); claim_binding.py 11/35 killed (31.43%), 24 survivors; parser.py 202/549 killed (36.79%) against targeted test_semantic_closure.py suite, 347 survivors (not run against full QED suite); agentic_pipeline.py and all declared Tether core modules remain unmeasured and are NOT counted as zero.",
     "STOPPING RULE NOT MET: exhaustive mutation closure is not achieved while claim_binding survivors exist and unmeasured core modules remain, even though the two seeded adversarial saturation passes with different statement generators (seed 20261218 explicit-expression generator: 120 accepted + 80 rejected checks, 0 failures; seed 20261219 macro/implicit-expression generator: 100 accepted + 5 rejected checks, 0 failures) and the Tether holdout fault matrix under both seeds (12 passed each) found no new defect class.",
     "One documented bootstrap repair outside a mission was required: tether/scripts/opencode_tty.py now honors OPENCODE_TTY_TIMEOUT and kills the process group on timeout (commit 42935b4), independently verified py_compile/ruff/model-pin tests.",
-    "The report was generated from clean parent commits tether 08b30e92b6b0a8bcdc8505dc7061b1ad42e24c7a and QED e71fbe445dbf42e17743bbf31d9abdce5a9e7246; committing this report artifact advances the tether host HEAD by the report commit only, as in the ledger-host self-reference rule.",
+    "The report was generated from clean parent commits tether 32a24b41612465547d12128238f30388278bf57e and QED e71fbe445dbf42e17743bbf31d9abdce5a9e7246; committing this report artifact advances the tether host HEAD by the report commit only, as in the ledger-host self-reference rule.",
     "Gitignored runtime traces.json can be rewritten by QED test commands and is not current evidence; only cited session artifacts and generated report hashes may support current claims."
   ],
   "saturation_passes": [
