@@ -10,14 +10,19 @@ mission:
     tests/test_two_repo_holdout_faults.py. Do not commit.
 
     Required validation on each cited session's mission.json:
-    1. Salvage/copy-in rejection: inspect the mission goal text and mission
-       name. Reject goals containing external pre-built paths (/private/var,
-       /var/folders, /tmp/, isolated/ temp paths) or copy-in commands that
-       copy/cp files into the repo from outside it (including "Run ONLY this
-       copy command" style goals). Reject mission names with a salvage token
-       (exact token `salvage`, suffix `-salvage`, or `salvage-` substring).
-       Use a clear conservative documented rule; ordinary goals that merely
-       mention a path in a negative constraint must not be rejected.
+    1. Salvage/copy-in rejection: inspect the mission goal text (normalize
+       whitespace/line wrapping into a single string) and mission name. Use a
+       conservative rule with NO negation exemption: reject any goal that
+       contains an external pre-built-path token for the macOS private-var
+       folder, var/folders, the temp directory, private/tmp, or an isolated
+       temp path (leading-slash path forms), OR a copy-in command phrase
+       using cp/copy to bring files into the repo from outside (including
+       "Run ONLY this copy command" style text). A goal mentioning these
+       tokens even inside a negative constraint is rejected; this avoids
+       fail-open whole-clause negation and line-wrap ambiguity. Reject mission
+       names carrying a salvage token (exact token `salvage`, suffix
+       `-salvage`, or `salvage-` substring). Do not include literal leading-
+       slash external path tokens in this mission goal itself.
     2. Reject broad/unsafe allowed_paths: require a nonempty list of nonempty
        relative path strings; reject `**`, `**/*`, `/**`, absolute paths, and
        any path containing `..` traversal. Narrow explicit paths like
@@ -26,11 +31,15 @@ mission:
        fallback for these new checks: missing allowed_paths must fail closed,
        and update existing positive fixtures in the two test files to narrow
        compliant allowed_paths instead of exempting them.
-    4. Add explicit negative tests for: /private/var copy-in goal, /tmp
-       isolated copy-in goal, salvage mission name, allowed_paths ["**"],
-       absolute/traversal allowed paths, missing/empty allowed_paths, and a
-       positive narrow explicit allowed_paths compliant case. Preserve all
-       existing tests and assertions.
+    4. Add explicit negative tests constructing literal test goals for:
+       private-var copy-in, temp-directory copy-in, a line-wrapped negative
+       clause that still contains an external path token (must reject), a
+       mixed clause with a negation followed by an affirmative copy-in (must
+       reject), a negation-only mention in one sentence (conservative rule:
+       reject), salvage mission name, allowed_paths ["**"], absolute/traversal
+       allowed paths, missing/empty allowed_paths, and a positive narrow
+       explicit allowed_paths compliant case. Preserve all existing tests and
+       assertions.
 
     Do not run long full-suite checks locally; use PYTHONDONTWRITEBYTECODE=1
     and `pytest -p no:cacheprovider` for the targeted test file only if
