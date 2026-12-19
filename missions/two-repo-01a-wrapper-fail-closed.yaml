@@ -21,9 +21,13 @@ mission:
        opencode run -m <model> <sanitized-prompt>` and ASCII sanitization for
        normal success.
     5. Timeout: use OPENCODE_TTY_TIMEOUT seconds (default 240), reject
-       invalid/nonpositive values fail-closed with nonzero exit, kill the
-       whole child process group on timeout, and exit nonzero (e.g. 124) with
-       a diagnostic on stderr. Never return empty success.
+       invalid/nonpositive values fail-closed with nonzero exit, terminate the
+       entire descendant process tree on timeout (not merely one process
+       group: on macOS `/usr/bin/script` may put the child in its own process
+       group/session, so discover and SIGKILL descendants through their parent
+       chain as well as the child group), and exit nonzero (e.g. 124) with a
+       diagnostic on stderr. Never return empty success and never leave a
+       surviving descendant process.
     6. Exception/spawn failure: catch only to emit a diagnostic and exit
        nonzero; never swallow an exception into exit 0.
     7. Empty/whitespace output: for agent prompts exit nonzero with a
@@ -45,8 +49,11 @@ mission:
     Tests in tests/test_opencode_tty_fail_closed.py must be deterministic and
     offline using temporary fake executables / PATH stubs, never a real model
     call. Cover at least: successful agent output exit 0; empty output fails
-    nonzero; wrapper timeout kills child and fails nonzero without hanging;
-    spawn/exception fails nonzero; model env mismatch fails before spawning;
+    nonzero; wrapper timeout kills the full descendant tree including a child
+    that creates its own session/process group (do not use a test stub that
+    execvp's and masks this) and fails nonzero without hanging or leaving a
+    live descendant; spawn/exception fails nonzero; model env mismatch fails
+    before spawning;
     review approve and request_changes pass through exit 0; review missing
     verdict fails nonzero; and a review run invokes the fake opencode exactly
     once (no retry-to-verdict / no verdict-changing retry). Use short
