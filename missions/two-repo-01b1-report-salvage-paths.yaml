@@ -1,0 +1,86 @@
+# Phase 1b1: report generator rejects salvage/copy-in goals and broad
+# allowed_paths. One concern only.
+mission:
+  name: two-repo-01b1-report-salvage-paths
+  goal: |
+    Harden tether/scripts/two_repo_report.py so cited sessions with salvage
+    copy-in goals or broad/unsafe allowed_paths fail closed, and update tests.
+    Edit ONLY scripts/two_repo_report.py, tests/test_two_repo_report.py, and
+    fixture-only compliant mission.json setup in
+    tests/test_two_repo_holdout_faults.py. Do not commit.
+
+    Required validation on each cited session's mission.json:
+    1. Salvage/copy-in rejection: inspect the mission goal text and mission
+       name. Reject goals containing external pre-built paths (/private/var,
+       /var/folders, /tmp/, isolated/ temp paths) or copy-in commands that
+       copy/cp files into the repo from outside it (including "Run ONLY this
+       copy command" style goals). Reject mission names with a salvage token
+       (exact token `salvage`, suffix `-salvage`, or `salvage-` substring).
+       Use a clear conservative documented rule; ordinary goals that merely
+       mention a path in a negative constraint must not be rejected.
+    2. Reject broad/unsafe allowed_paths: require a nonempty list of nonempty
+       relative path strings; reject `**`, `**/*`, `/**`, absolute paths, and
+       any path containing `..` traversal. Narrow explicit paths like
+       `src/core.py` must be accepted.
+    3. Add no legacy/pre-hardening schema escape hatch or missing-field
+       fallback for these new checks: missing allowed_paths must fail closed,
+       and update existing positive fixtures in the two test files to narrow
+       compliant allowed_paths instead of exempting them.
+    4. Add explicit negative tests for: /private/var copy-in goal, /tmp
+       isolated copy-in goal, salvage mission name, allowed_paths ["**"],
+       absolute/traversal allowed paths, missing/empty allowed_paths, and a
+       positive narrow explicit allowed_paths compliant case. Preserve all
+       existing tests and assertions.
+
+    Do not run long full-suite checks locally; use PYTHONDONTWRITEBYTECODE=1
+    and `pytest -p no:cacheprovider` for the targeted test file only if
+    needed. Tether runs full verification in a clean room afterwards.
+
+constraints:
+  - "Only modify scripts/two_repo_report.py, tests/test_two_repo_report.py, and fixture-only mission.json setup in tests/test_two_repo_holdout_faults.py."
+  - "Do not weaken existing validation, tests, or fail-closed behavior."
+  - "No legacy escape hatch or missing-field fallback for new checks; no commits."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths: ["scripts/two_repo_report.py", "tests/test_two_repo_report.py", "tests/test_two_repo_holdout_faults.py", ".ruff_cache/**", ".pytest_cache/**", ".mypy_cache/**", "**/__pycache__/**"]
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_two_repo_report.py -q -p no:cacheprovider"
+    - "python3 -m pytest tests/test_two_repo_holdout_faults.py tests/test_model_pin.py -q -p no:cacheprovider"
+    - "ruff check scripts/two_repo_report.py tests/test_two_repo_report.py"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_two_repo_report.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
