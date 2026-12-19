@@ -1,0 +1,126 @@
+# Phase 0: amend the bounded two-repository objective ledger and current
+# mission manifest using a genuine model-pinned Tether mission. No product
+# source code changes.
+mission:
+  name: two-repo-00-phase0-ledger
+  goal: |
+    Amend the bounded two-repository objective documentation in tether/ ONLY.
+    Do not edit source code, tests, or any file outside tether/. Do not commit.
+
+    1. TWO_REPO_OBJECTIVE_LEDGER.md:
+       - Remove the phantom core entry `report_html.py` (that module does not
+         exist); note that the finite Tether core inventory is the actual
+         Python modules under src/tether and the absent entry was a
+         phantom/stale claim.
+       - Replace the lexicographic objective vector with this exact 10-item
+         order: 1 false_green_count, 2 semantic_mismatch_count, 3
+         unreproducible_gate_count, 4 surviving_non_equivalent_mutants, 5
+         stale_or_contradictory_claims, 6 sibling_repo_dependencies, 7
+         human_rescue_events, 8 utility_deficit, 9 median_sends_to_success,
+         10 core_lines_of_code.
+       - Define utility_deficit as genuine mission failure rate plus QED
+         holdout proof failure rate broken down by declared statement shape,
+         with a utility floor that rejects everything or shrinking scope
+         cannot satisfy: every declared core statement shape must have at
+         least one verified holdout proof and genuine mission success must be
+         measured, never hidden by scope reduction.
+       - Define mutation operator set v2: keep negate_compare, flip_bool,
+         arithmetic, break_return and add constant_perturbation, boundary_shift,
+         swap_operands, statement_deletion, string_literal, slice_index, and
+         exception_handler. State full enumeration over every declared core
+         module with timeout as its own class (not killed unless proven
+         non-terminating), caching keyed by file hash+operator+site+suite hash,
+         isolated parallel workers, and per-entry equivalent-mutant registry
+         records with file, site, operator, and technical equivalence argument
+         (no blanket suppression). Sampled mutation is not exhaustive.
+       - Define the Lean-oracle semantic rule: semantic verification requires
+         binding the input AST hash to a Lean-elaborated statement oracle
+         (Lean #check / environment pretty-print hash), inferred type, binders,
+         positivity assumptions, proof source hash, and axiom report.
+         Reparsing generated text with QED's own parser is NOT a sufficient
+         Lean-elaborated oracle. Unmeasured is null, never zero.
+       - Define salvage/rescue counting: a mission whose goal copies pre-built
+         files from outside the target repo (e.g. /private/var or isolated
+         temp paths) is salvage; increment human_rescue_events, mark the
+         session salvage, exclude it from median_sends and closure evidence,
+         and redo the work as a genuine mission before claiming closure. A
+         bootstrap repair outside a mission also increments
+         human_rescue_events. Documented isolated pre-built work counts.
+       - State wrapper fail-closed rules: retries count as sends; review retry
+         is permitted only when no verdict line was emitted and never to
+         change a verdict; empty agent output, wrapper timeout, and wrapper
+         exception fail closed; retry-until-verdict is disallowed. Every
+         mission uses narrow explicit allowed_paths (never ["**"]),
+         forbidden_paths [".git/**", ".tether/**"], sandbox_mode enforce,
+         git_state_guard true, clean_room true, require_change true unless an
+         explicit no-change audit, review enabled+required, and
+         retry_on_rejection false.
+       - Stop with a bounded closure claim only when objective components 1-7
+         are zero, the utility floor is met, exhaustive operator-v2 core
+         mutation is closed except documented equivalents, and two consecutive
+         saturation passes with different seeds/generators find no new defect
+         class and no objective improvement; otherwise report the residual
+         failure honestly.
+
+    2. TWO_REPO_CURRENT_MISSIONS.json:
+       - Keep required_model and tty_wrapper correct.
+       - Set current_missions to only genuine model-pinned current missions
+         that actually exist, including two-repo-00-phase0-ledger; never include
+         nonexistent mission names.
+       - Remove the nonexistent names two-repo-07-mutation-saturation and
+         two-repo-08-final-report from all active lists.
+       - Record every prior mission name (including qed-08-artifact-root-test
+         through qed-15-axiom-audit-tests-edge) in explicit classified fields:
+         salvage_excluded_missions for copy-in/salvage missions, historical_
+         missions for failed or superseded ones. Salvage missions are listed
+         for audit completeness but explicitly excluded from current closure
+         evidence and median_sends.
+
+constraints:
+  - "Only edit TWO_REPO_OBJECTIVE_LEDGER.md and TWO_REPO_CURRENT_MISSIONS.json."
+  - "Do not edit source, tests, or other files; do not commit."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths: ["TWO_REPO_OBJECTIVE_LEDGER.md", "TWO_REPO_CURRENT_MISSIONS.json"]
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json; d=json.load(open('TWO_REPO_CURRENT_MISSIONS.json')); s=json.dumps(d); assert d['required_model']=='opencode-go/deepseek-v4.1-flash'; assert 'two-repo-07-mutation-saturation' not in s and 'two-repo-08-final-report' not in s; assert 'two-repo-00-phase0-ledger' in d['current_missions']; assert 'qed-15-axiom-audit-tests-edge' in s and 'qed-08-artifact-root-test' in s; print('MANIFEST OK')\""
+    - "python3 -c \"t=open('TWO_REPO_OBJECTIVE_LEDGER.md').read(); req=['utility_deficit','constant_perturbation','boundary_shift','swap_operands','statement_deletion','string_literal','slice_index','exception_handler','Lean-elaborated','human_rescue_events','salvage','median_sends_to_success','core_lines_of_code']; assert all(x in t for x in req), [x for x in req if x not in t]; assert 'report_html.py' not in t.split('### 1.1')[1].split('### 1.2')[0], 'phantom core entry remains'; print('LEDGER OK')\""
+    - "python3 -m pytest tests/test_docs.py tests/test_two_repo_report.py tests/test_model_pin.py -q -p no:cacheprovider"
+    - "python3 -m pytest -q -p no:cacheprovider"
+    - "ruff check src tests scripts/two_repo_report.py"
+  probes:
+    - command: "python3 -m pytest tests/test_docs.py tests/test_two_repo_report.py tests/test_model_pin.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
