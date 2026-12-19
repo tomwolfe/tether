@@ -1,0 +1,98 @@
+# Phase 1a: fail-closed opencode_tty wrapper and deterministic fault tests.
+mission:
+  name: two-repo-01a-wrapper-fail-closed
+  goal: |
+    Make tether/scripts/opencode_tty.py fail closed and stop hiding retries.
+    Edit ONLY scripts/opencode_tty.py and a new deterministic test file
+    tests/test_opencode_tty_fail_closed.py. Do not edit other files; do not
+    commit.
+
+    Required wrapper behavior:
+    1. Remove all internal retry loops for both review and agent prompts.
+       One wrapper invocation performs exactly one opencode attempt, so any
+       Tether-level retry is a separate send and no retry is hidden from
+       send counts.
+    2. Validate arguments: require at least model and prompt argv; usage or
+       missing args must exit nonzero (never exit 0 silently).
+    3. Verify model pin: the model argument must be a non-empty model string;
+       if environment variable OPENCODE_MODEL is set, it must equal the model
+       argument or the wrapper exits nonzero without invoking opencode.
+    4. Preserve the existing PTY invocation through `script -q /dev/null
+       opencode run -m <model> <sanitized-prompt>` and ASCII sanitization for
+       normal success.
+    5. Timeout: use OPENCODE_TTY_TIMEOUT seconds (default 240), reject
+       invalid/nonpositive values fail-closed with nonzero exit, kill the
+       whole child process group on timeout, and exit nonzero (e.g. 124) with
+       a diagnostic on stderr. Never return empty success.
+    6. Exception/spawn failure: catch only to emit a diagnostic and exit
+       nonzero; never swallow an exception into exit 0.
+    7. Empty/whitespace output: for agent prompts exit nonzero with a
+       diagnostic; for review prompts require a parseable verdict line
+       (REVIEW: APPROVE or REVIEW: REQUEST_CHANGES, case-insensitive, tolerant
+       of ANSI/escape prefixes as needed) and exit nonzero if no verdict line
+       was emitted. If a verdict line is present, preserve the genuine verdict
+       output and exit 0; never retry or alter a verdict.
+    8. For non-review agent prompts, treat the existing FAIL_MARKERS
+       ("please provide code", etc.) as fail-closed nonzero output too.
+    Keep stdout as the adapter response on success; diagnostics belong on
+    stderr.
+
+    Tests in tests/test_opencode_tty_fail_closed.py must be deterministic and
+    offline using temporary fake executables / PATH stubs, never a real model
+    call. Cover at least: successful agent output exit 0; empty output fails
+    nonzero; wrapper timeout kills child and fails nonzero without hanging;
+    spawn/exception fails nonzero; model env mismatch fails before spawning;
+    review approve and request_changes pass through exit 0; review missing
+    verdict fails nonzero; and a review run invokes the fake opencode exactly
+    once (no retry-to-verdict / no verdict-changing retry). Use short
+    timeouts so the suite is fast.
+
+constraints:
+  - "Only modify scripts/opencode_tty.py and tests/test_opencode_tty_fail_closed.py."
+  - "Do not weaken any existing test, gate, model pin, sandbox, or review rule."
+  - "No internal retry loops; empty output, timeout, and exceptions fail closed."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths: ["scripts/opencode_tty.py", "tests/test_opencode_tty_fail_closed.py"]
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_opencode_tty_fail_closed.py -q -p no:cacheprovider"
+    - "python3 -m pytest tests/test_model_pin.py tests/test_two_repo_holdout_faults.py tests/test_safety.py -q -p no:cacheprovider"
+    - "python3 -m py_compile scripts/opencode_tty.py"
+    - "ruff check src tests scripts/opencode_tty.py"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_opencode_tty_fail_closed.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
