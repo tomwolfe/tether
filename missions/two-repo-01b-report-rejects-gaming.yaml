@@ -35,6 +35,11 @@ mission:
          verification.timeout_seconds (or adapter/mission timeout if no
          verification timeout); missing or lower timeout fails closed.
        Reject missing required blocks/values rather than defaulting them open.
+       Do NOT add any legacy/pre-hardening escape hatch, schema-version
+       bypass, or fallback that skips any of these checks when fields are
+       missing/null/old; every cited mission must satisfy all safeguards
+       unconditionally. Update the existing test fixture(s) to be compliant
+       instead of exempting old shapes.
     4. Reject stale/duplicate manifest entries: fail closed on duplicate
        session ids or duplicate (repo, session_id) entries, unknown top-level
        manifest keys or session-entry keys if not already rejected, and keep
