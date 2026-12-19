@@ -252,10 +252,18 @@ def _find_session_dir(
             f"session {repo_label}/{mission} ({session_id}): sessions directory "
             f"missing at {sessions_dir}"
         )
+    def _name_matches(name: str) -> bool:
+        if session_id in name:
+            return True
+        suffix = name.rsplit("-", 1)[-1]
+        return bool(suffix) and len(suffix) >= 6 and (
+            session_id.startswith(suffix) or suffix.startswith(session_id)
+        )
+
     try:
         candidates = sorted(
             p for p in sessions_dir.iterdir()
-            if p.is_dir() and session_id in p.name
+            if p.is_dir() and _name_matches(p.name)
         )
     except OSError as exc:
         raise ReportError(
@@ -918,9 +926,23 @@ def _validate_session(
                 f"{ctx}: report.json field 'session_id' must be a nonempty "
                 f"string, got {report_session_id!r}"
             )
+        dir_suffix = session_dir_name.rsplit("-", 1)[-1]
+        id_in_dir = (
+            session_id in session_dir_name
+            or report_session_id in session_dir_name
+            or (
+                bool(dir_suffix)
+                and len(dir_suffix) >= 6
+                and (
+                    session_id.startswith(dir_suffix)
+                    or dir_suffix.startswith(session_id)
+                    or report_session_id.startswith(dir_suffix)
+                    or dir_suffix.startswith(report_session_id)
+                )
+            )
+        )
         if (
-            session_id not in session_dir_name
-            or report_session_id not in session_dir_name
+            not id_in_dir
             or not (
                 session_id == report_session_id
                 or session_id in report_session_id

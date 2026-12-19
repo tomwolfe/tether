@@ -29,7 +29,8 @@
     "qed-07b-subtraction-capture",
     "qed-07c-subtraction-capture",
     "two-repo-07-mutation-saturation",
-    "two-repo-08-final-report"
+    "two-repo-08-final-report",
+    "two-repo-03c-report-session-prefix"
   ],
   "historical_policy": "All other mission files are historical/regression/downstream records and are not current gate evidence. Historical session reports using other models are historical records only. Only successful sessions whose report/model pin matches opencode-go/deepseek-v4.1-flash, whose review verdict is approve, and whose cited artifacts agree with live evidence may support current claims."
 }
