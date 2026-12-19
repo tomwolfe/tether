@@ -1,8 +1,8 @@
 {
   "bounded_universe": "tether/ and QED/ only: the finite audit universe declared in tether/TWO_REPO_OBJECTIVE_LEDGER.md (no sibling repositories, no arbitrary LaTeX/Lean, no OS containment). Any minimum/global claim is bounded to this universe.",
   "required_model": "opencode-go/deepseek-v4.1-flash",
-  "tether_head": "06734f9689820967ca01d92702d0842e9ee361ef",
-  "qed_head": "08683ffaa7fe3edcf1e6bdeb58b1e02e9e0c8e4c",
+  "tether_head": "fb0079b0a6d2e6b014f8a115894a64285920cb7d",
+  "qed_head": "0d464ec772769452d67bc09de35570645c0e8e7d",
   "sessions": [
     {
       "repo": "tether",
@@ -108,6 +108,13 @@
       "session_id": "400ff6213650",
       "require_change": true,
       "expect_mutation": false
+    },
+    {
+      "repo": "QED",
+      "mission": "qed-12-parser-branch-tests",
+      "session_id": "a33ab593ea0c",
+      "require_change": true,
+      "expect_mutation": false
     }
   ],
   "baseline_objective": {
@@ -139,10 +146,10 @@
     "Downstream domain correctness outside tether/ and QED/ (ProjectAurelius, VeriTrial, DRIFT, Emergentia, other siblings) is out of scope"
   ],
   "residual_risks": [
-    "STOPPING RULE NOT MET: exhaustive core mutation closure is not achieved. Measured partial results: axiom_audit.py 62/62 (100%); artifact_guard.py 7/7 (100%); claim_binding.py 34/35 killed (97.14%) with one surviving flip_bool at claim_binding.py:170 documented as technically equivalent because Path.cwd() / absolute_path equals absolute_path and relative Path.resolve() resolves against cwd; parser.py 466/549 killed (84.88%) against test_semantic_closure.py + test_parser_mutation.py, 83 survivors remaining; agentic_pipeline.py and all declared Tether core modules remain unmeasured and are NOT counted as zero.",
+    "STOPPING RULE NOT MET: exhaustive core mutation closure is not achieved. Measured partial results: axiom_audit.py 62/62 (100%); artifact_guard.py 7/7 (100%); claim_binding.py 34/35 killed (97.14%) with one surviving flip_bool at claim_binding.py:170 documented as technically equivalent because Path.cwd() / absolute_path equals absolute_path and relative Path.resolve() resolves against cwd; parser.py 516/549 killed (93.99%) against test_semantic_closure.py + test_parser_mutation.py, 33 survivors remaining (including equivalent return-None break_return sites and unresolved branch sites); agentic_pipeline.py and all declared Tether core modules remain unmeasured and are NOT counted as zero.",
     "STOPPING RULE NOT MET: exhaustive mutation closure is not achieved while claim_binding survivors exist and unmeasured core modules remain, even though the two seeded adversarial saturation passes with different statement generators (seed 20261218 explicit-expression generator: 120 accepted + 80 rejected checks, 0 failures; seed 20261219 macro/implicit-expression generator: 100 accepted + 5 rejected checks, 0 failures) and the Tether holdout fault matrix under both seeds (12 passed each) found no new defect class.",
     "One documented bootstrap repair outside a mission was required: tether/scripts/opencode_tty.py now honors OPENCODE_TTY_TIMEOUT and kills the process group on timeout (commit 42935b4), independently verified py_compile/ruff/model-pin tests.",
-    "The report was generated from clean parent commits tether 06734f9689820967ca01d92702d0842e9ee361ef and QED 08683ffaa7fe3edcf1e6bdeb58b1e02e9e0c8e4c; committing this report artifact advances the tether host HEAD by the report commit only, as in the ledger-host self-reference rule.",
+    "The report was generated from clean parent commits tether fb0079b0a6d2e6b014f8a115894a64285920cb7d and QED 0d464ec772769452d67bc09de35570645c0e8e7d; committing this report artifact advances the tether host HEAD by the report commit only, as in the ledger-host self-reference rule.",
     "Gitignored runtime traces.json can be rewritten by QED test commands and is not current evidence; only cited session artifacts and generated report hashes may support current claims."
   ],
   "saturation_passes": [

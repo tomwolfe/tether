@@ -20,6 +20,8 @@
     "QED/.tether/sessions/20261218-234521-qed-10-parser-mutation-tests-32ed51e9/report.json": "739dc3e434f0190ddc9b7cc3885b4b7e8191d5390bd75fa26275db66b4f4626f",
     "QED/.tether/sessions/20261218-234722-qed-11-core-scope-parser-test-400ff621/mission.json": "3fd934868c0470bac4fa36b929f0015f5f79e4797a473e820bd3c055bd316cc6",
     "QED/.tether/sessions/20261218-234722-qed-11-core-scope-parser-test-400ff621/report.json": "d97b5aeeefa79f1189f3e2b78487552ef5a0ca47a90135b928edff8305481330",
+    "QED/.tether/sessions/20261218-235537-qed-12-parser-branch-tests-a33ab593/mission.json": "af3ad4b10da68ef99f7a61da9cf2b646e0005e58d40c9dd0632911332f80f34b",
+    "QED/.tether/sessions/20261218-235537-qed-12-parser-branch-tests-a33ab593/report.json": "08b5af3f10297f4ba0bafdde32c85bc71d88fea30718a87c6a882e7f520369d7",
     "tether/.tether/sessions/20261218-135546-two-repo-02-hygiene-58f77d7e/mission.json": "62b7cd6cc02da7fa6aaa815ce4c1f93b90dd4f8748f663e8c0808a0b31fe3659",
     "tether/.tether/sessions/20261218-135546-two-repo-02-hygiene-58f77d7e/report.json": "d4307d8935a7c1332125e290661da29f325c03104ce683a78f91513170f08c3e",
     "tether/.tether/sessions/20261218-170910-two-repo-03b-salvage-report-20c5f489/mission.json": "ccce76dabe88800dc78feb7ae4410f3376a3ec4e597180a314d170491c90a460",
@@ -59,8 +61,8 @@
     "unreproducible_gate_count": 0
   },
   "live_heads": {
-    "QED": "08683ffaa7fe3edcf1e6bdeb58b1e02e9e0c8e4c",
-    "tether": "06734f9689820967ca01d92702d0842e9ee361ef"
+    "QED": "0d464ec772769452d67bc09de35570645c0e8e7d",
+    "tether": "fb0079b0a6d2e6b014f8a115894a64285920cb7d"
   },
   "non_goals": [
     "OS-level containment of a malicious agent or local process; detection stops at the auditable Git/filesystem/manifest/session boundary",
@@ -69,13 +71,13 @@
     "Downstream domain correctness outside tether/ and QED/ (ProjectAurelius, VeriTrial, DRIFT, Emergentia, other siblings) is out of scope"
   ],
   "qed_clean": true,
-  "qed_head": "08683ffaa7fe3edcf1e6bdeb58b1e02e9e0c8e4c",
+  "qed_head": "0d464ec772769452d67bc09de35570645c0e8e7d",
   "required_model": "opencode-go/deepseek-v4.1-flash",
   "residual_risks": [
-    "STOPPING RULE NOT MET: exhaustive core mutation closure is not achieved. Measured partial results: axiom_audit.py 62/62 (100%); artifact_guard.py 7/7 (100%); claim_binding.py 34/35 killed (97.14%) with one surviving flip_bool at claim_binding.py:170 documented as technically equivalent because Path.cwd() / absolute_path equals absolute_path and relative Path.resolve() resolves against cwd; parser.py 466/549 killed (84.88%) against test_semantic_closure.py + test_parser_mutation.py, 83 survivors remaining; agentic_pipeline.py and all declared Tether core modules remain unmeasured and are NOT counted as zero.",
+    "STOPPING RULE NOT MET: exhaustive core mutation closure is not achieved. Measured partial results: axiom_audit.py 62/62 (100%); artifact_guard.py 7/7 (100%); claim_binding.py 34/35 killed (97.14%) with one surviving flip_bool at claim_binding.py:170 documented as technically equivalent because Path.cwd() / absolute_path equals absolute_path and relative Path.resolve() resolves against cwd; parser.py 516/549 killed (93.99%) against test_semantic_closure.py + test_parser_mutation.py, 33 survivors remaining (including equivalent return-None break_return sites and unresolved branch sites); agentic_pipeline.py and all declared Tether core modules remain unmeasured and are NOT counted as zero.",
     "STOPPING RULE NOT MET: exhaustive mutation closure is not achieved while claim_binding survivors exist and unmeasured core modules remain, even though the two seeded adversarial saturation passes with different statement generators (seed 20261218 explicit-expression generator: 120 accepted + 80 rejected checks, 0 failures; seed 20261219 macro/implicit-expression generator: 100 accepted + 5 rejected checks, 0 failures) and the Tether holdout fault matrix under both seeds (12 passed each) found no new defect class.",
     "One documented bootstrap repair outside a mission was required: tether/scripts/opencode_tty.py now honors OPENCODE_TTY_TIMEOUT and kills the process group on timeout (commit 42935b4), independently verified py_compile/ruff/model-pin tests.",
-    "The report was generated from clean parent commits tether 06734f9689820967ca01d92702d0842e9ee361ef and QED 08683ffaa7fe3edcf1e6bdeb58b1e02e9e0c8e4c; committing this report artifact advances the tether host HEAD by the report commit only, as in the ledger-host self-reference rule.",
+    "The report was generated from clean parent commits tether fb0079b0a6d2e6b014f8a115894a64285920cb7d and QED 0d464ec772769452d67bc09de35570645c0e8e7d; committing this report artifact advances the tether host HEAD by the report commit only, as in the ledger-host self-reference rule.",
     "Gitignored runtime traces.json can be rewritten by QED test commands and is not current evidence; only cited session artifacts and generated report hashes may support current claims."
   ],
   "saturation_passes": [
@@ -1644,8 +1646,101 @@
           "passed": true
         }
       ]
+    },
+    {
+      "actual_model": "opencode-go/deepseek-v4.1-flash",
+      "artifact_hashes": {
+        "mission.json": "af3ad4b10da68ef99f7a61da9cf2b646e0005e58d40c9dd0632911332f80f34b",
+        "patch.diff": "d294211bc7a729eadbdf88aa45ba2a18a7a9a29056ebbd41c0f853fde330edf3",
+        "report.json": "08b5af3f10297f4ba0bafdde32c85bc71d88fea30718a87c6a882e7f520369d7",
+        "resolved-adapter.json": "a7fff0922387a18b92c54d17b9af52acaa4503a705c10241f38821d96139f5f2"
+      },
+      "artifacts": {
+        "mission.json": {
+          "path": ".tether/sessions/20261218-235537-qed-12-parser-branch-tests-a33ab593/mission.json",
+          "repo": "QED",
+          "sha256": "af3ad4b10da68ef99f7a61da9cf2b646e0005e58d40c9dd0632911332f80f34b"
+        },
+        "patch.diff": {
+          "bytes": 4421,
+          "path": ".tether/sessions/20261218-235537-qed-12-parser-branch-tests-a33ab593/patch.diff",
+          "repo": "QED",
+          "sha256": "d294211bc7a729eadbdf88aa45ba2a18a7a9a29056ebbd41c0f853fde330edf3"
+        },
+        "report.json": {
+          "path": ".tether/sessions/20261218-235537-qed-12-parser-branch-tests-a33ab593/report.json",
+          "repo": "QED",
+          "sha256": "08b5af3f10297f4ba0bafdde32c85bc71d88fea30718a87c6a882e7f520369d7"
+        },
+        "resolved-adapter.json": {
+          "path": ".tether/sessions/20261218-235537-qed-12-parser-branch-tests-a33ab593/resolved-adapter.json",
+          "repo": "QED",
+          "sha256": "a7fff0922387a18b92c54d17b9af52acaa4503a705c10241f38821d96139f5f2"
+        }
+      },
+      "changed_files": [
+        "test_parser_mutation.py"
+      ],
+      "checkpoint_expected_head": null,
+      "checkpoint_info": {
+        "created": true,
+        "dirty": false,
+        "is_git_repo": true,
+        "original_head": "f1513aa340fa93783732c5232ae96bfccaf46d0e",
+        "ref": "refs/tether/checkpoint/a33ab593ea0c",
+        "warning": null
+      },
+      "mission": "qed-12-parser-branch-tests",
+      "mission_required_model": "opencode-go/deepseek-v4.1-flash",
+      "mission_sha256": "af3ad4b10da68ef99f7a61da9cf2b646e0005e58d40c9dd0632911332f80f34b",
+      "mutation": null,
+      "mutation_required": false,
+      "patch": {
+        "bytes": 4421,
+        "path": ".tether/sessions/20261218-235537-qed-12-parser-branch-tests-a33ab593/patch.diff",
+        "sha256": "d294211bc7a729eadbdf88aa45ba2a18a7a9a29056ebbd41c0f853fde330edf3"
+      },
+      "repo": "QED",
+      "report_model": "opencode-go/deepseek-v4.1-flash",
+      "report_session_id": "a33ab593ea0c",
+      "report_sha256": "08b5af3f10297f4ba0bafdde32c85bc71d88fea30718a87c6a882e7f520369d7",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "resolved_adapter_model": "opencode-go/deepseek-v4.1-flash",
+      "review": {
+        "adapter": "command",
+        "enabled": true,
+        "reason": "The patch modifies only `test_parser_mutation.py`, matching the specified copy command\u2019s destination, with no other files changed and verification passing.",
+        "verdict": "approve"
+      },
+      "review_verdict": "approve",
+      "sandbox_violations": [],
+      "session_dir": ".tether/sessions/20261218-235537-qed-12-parser-branch-tests-a33ab593",
+      "session_id": "a33ab593ea0c",
+      "status": "success",
+      "verification_commands": [
+        "python3 -m pytest test_parser_mutation.py test_semantic_closure.py -q -p no:cacheprovider",
+        "python3 -m pytest test_axiom_audit.py test_semantic_binding.py test_pipeline.py -q -p no:cacheprovider",
+        "python3 -m pytest test_parser_mutation.py -q -p no:cacheprovider"
+      ],
+      "verification_results": [
+        {
+          "command": "python3 -m pytest test_parser_mutation.py test_semantic_closure.py -q -p no:cacheprovider",
+          "exit_code": 0,
+          "passed": true
+        },
+        {
+          "command": "python3 -m pytest test_axiom_audit.py test_semantic_binding.py test_pipeline.py -q -p no:cacheprovider",
+          "exit_code": 0,
+          "passed": true
+        },
+        {
+          "command": "python3 -m pytest test_parser_mutation.py -q -p no:cacheprovider",
+          "exit_code": 0,
+          "passed": true
+        }
+      ]
     }
   ],
   "tether_clean": true,
-  "tether_head": "06734f9689820967ca01d92702d0842e9ee361ef"
+  "tether_head": "fb0079b0a6d2e6b014f8a115894a64285920cb7d"
 }
