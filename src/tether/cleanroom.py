@@ -78,7 +78,9 @@ def _carry_git_metadata(src: Path, target: Path) -> None:
     git_dst = target / '.git'
     if git_src.is_dir() and (not git_dst.exists()):
         try:
-            shutil.copytree(git_src, git_dst, symlinks=True)
+            shutil.copytree(
+                git_src, git_dst, symlinks=True,
+                ignore=shutil.ignore_patterns('index'))
         except OSError:
             try:
                 git_dst.mkdir(parents=True, exist_ok=True)
@@ -96,6 +98,26 @@ def _carry_git_metadata(src: Path, target: Path) -> None:
             shutil.copy2(git_src, git_dst)
         except OSError:
             pass
+
+def _reset_git_index(dest: Path) -> None:
+    """Recreate a clean index at HEAD inside a materialized room.
+
+    Host staged-only payloads must never leak through copied .git metadata
+    into verification commands that inspect the git index. Fail closed if a
+    present .git directory cannot be reset to a clean HEAD index.
+    """
+    if not (dest / '.git').is_dir():
+        return
+    try:
+        proc = _run_in(dest, ['git', 'reset', '-q', '--mixed', 'HEAD'])
+    except OSError as e:
+        raise CleanRoomError(
+            f'failed to reset clean-room git index: {e}') from e
+    if proc.returncode != 0:
+        stderr = proc.stderr.decode('utf-8', 'replace').strip()
+        raise CleanRoomError(
+            f'failed to reset clean-room git index: {stderr}')
+
 
 def materialize_clean_room(project_dir: Path, checkpoint_ref: str, session_dir: Path, copies: Optional[List[str]], dest: Path) -> None:
     """Materialize a clean room into ``dest`` (which is created).
@@ -123,6 +145,7 @@ def materialize_clean_room(project_dir: Path, checkpoint_ref: str, session_dir: 
         # verification commands that inspect HEAD/dirty state (the six-repo
         # SYSTEM_STATE ledger check) see the same committed tree as the host.
         _carry_git_metadata(project_dir, dest)
+        _reset_git_index(dest)
     except (tarfile.TarError, OSError) as e:
         raise CleanRoomError(f'failed to extract checkpoint into clean room: {e}') from e
     patch = session_dir / 'patch.diff'
@@ -191,6 +214,7 @@ def materialize_clean_room(project_dir: Path, checkpoint_ref: str, session_dir: 
                     target.mkdir(parents=True, exist_ok=True)
                     _extract_archive(_arch.stdout, target)
                     _carry_git_metadata(src, target)
+                    _reset_git_index(target)
                     _sib_patch = session_dir / f'patch_{pure.parts[1]}.diff'
                     if _sib_patch.is_file() and _sib_patch.stat().st_size > 0:
                         _apply_patch(target, _sib_patch)

@@ -1,0 +1,18 @@
+{
+  "schema": "two-repo-holdout-seeds/v1",
+  "purpose": "Two distinct deterministic seeds for the two future holdout saturation passes; each pass uses its own named generator so generated fault probes are independent rather than copied from the visible test matrix.",
+  "seeds": [
+    {
+      "pass": 1,
+      "seed": 20261218,
+      "generator": "two_repo_holdout_saturation_pass_1",
+      "documentation": "Pass 1 (seed 20261218): first independent saturation pass generating randomized holdout fault variants from the documented fault classes."
+    },
+    {
+      "pass": 2,
+      "seed": 20261219,
+      "generator": "two_repo_holdout_saturation_pass_2",
+      "documentation": "Pass 2 (seed 20261219): second independent saturation pass with a distinct seed and generator name so probe sets do not collapse to pass 1."
+    }
+  ]
+}
