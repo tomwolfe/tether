@@ -4,8 +4,11 @@ mission:
   name: two-repo-01b-report-rejects-gaming
   goal: |
     Harden tether/scripts/two_repo_report.py so it fails closed on gaming and
-    stale evidence, and update/extend tests/test_two_repo_report.py. Edit ONLY
-    those two files; do not commit.
+    stale evidence, and update/extend tests/test_two_repo_report.py. You may
+    also update only the synthetic mission.json fixture(s) in
+    tests/test_two_repo_holdout_faults.py to satisfy the new fail-closed
+    contract without weakening any assertion. Edit ONLY those files; do not
+    commit.
 
     Required report-generator validation on each cited session's mission.json:
     1. Reject salvage/copy-in missions: inspect the mission goal text and
@@ -63,14 +66,14 @@ mission:
     clean room afterwards.
 
 constraints:
-  - "Only modify scripts/two_repo_report.py and tests/test_two_repo_report.py."
+  - "Only modify scripts/two_repo_report.py, tests/test_two_repo_report.py, and fixture-only compliant mission.json setup in tests/test_two_repo_holdout_faults.py."
   - "Do not weaken any existing validation, test, or fail-closed check."
   - "No product writes outside allowed paths; no git commits."
 
 git_state_guard: true
 sandbox_mode: enforce
 require_change: true
-allowed_paths: ["scripts/two_repo_report.py", "tests/test_two_repo_report.py", ".ruff_cache/**", ".pytest_cache/**", ".mypy_cache/**", "**/__pycache__/**"]
+allowed_paths: ["scripts/two_repo_report.py", "tests/test_two_repo_report.py", "tests/test_two_repo_holdout_faults.py", ".ruff_cache/**", ".pytest_cache/**", ".mypy_cache/**", "**/__pycache__/**"]
 forbidden_paths: [".git/**", ".tether/**"]
 verification:
   clean_room: true
