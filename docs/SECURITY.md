@@ -10,6 +10,12 @@ Tether orchestrates autonomous coding agents. An agent run is **untrusted
 output with full user privileges**. Tether adds checkpointing, auditability,
 and bounded recovery around that execution — it does not confine it.
 
+### Detection boundary (not OS containment)
+
+Detection stops at the auditable Git/filesystem/manifest/session boundary:
+Tether detects mutations and evidence inconsistencies visible through Git,
+filesystem manifests, and session artifacts. Tether does not claim OS-level containment of a malicious agent/process or a hostile local process; use containers, VMs, or separate users when isolating untrusted agents or processes.
+
 ## What Tether does NOT protect against
 
 ### Untrusted agent output

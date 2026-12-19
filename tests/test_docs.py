@@ -842,3 +842,18 @@ def test_dogfood43_mission_carries_auto_probes_contract():
     assert "auto_probes:" in mission and "enabled: true" in mission
     assert "min_teeth_rate:" in mission
     assert "git_state_guard: true" in mission
+
+
+def test_security_doc_states_detection_boundary_not_os_containment():
+    """The threat model must be explicit: detection stops at the auditable
+    Git/filesystem/manifest/session boundary and never claims OS-level
+    containment of a malicious agent or process."""
+    security = (REPO_ROOT / "docs" / "SECURITY.md").read_text(
+        encoding="utf-8")
+    boundary = security.split("### Detection boundary", 1)[1] \
+                       .split("\n## ", 1)[0]
+    assert "auditable Git/filesystem/manifest/session boundary" in boundary
+    assert "does not claim OS-level containment of a malicious agent/process" \
+        in boundary
+    assert "hostile local process" in boundary
+    assert "containers, VMs, or separate users" in boundary

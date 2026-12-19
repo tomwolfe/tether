@@ -1753,6 +1753,50 @@ class Orchestrator:
                         break
                     excerpt = (excerpt + "\n" + _chunk).strip()
                     _sib_used += len(_chunk)
+                # Sibling untracked file contents: the captured change may be
+                # a new file, so patch_<Repo>.diff is empty while
+                # untracked_<Repo>.txt lists it. Embed ONLY files in that
+                # captured list, bounded, never unrelated sibling files.
+                _sib_ut_budget = (REVIEW_FULL_CONTEXT_BUDGET if full_context
+                                  else REVIEW_EXCERPT_BUDGET) // 2
+                _sib_ut_used = 0
+                for _s in _ws_repos:
+                    _lbl = _P(_s).name
+                    _uf = audit.dir / f"untracked_{_lbl}.txt"
+                    try:
+                        _ut = _uf.read_text(
+                            encoding="utf-8", errors="replace").strip()
+                    except OSError:
+                        continue
+                    if not _ut:
+                        continue
+                    _sib_root = (self.project_dir / _s).resolve()
+                    for _rel in _ut.splitlines():
+                        _rel = _rel.strip().replace("\\", "/")
+                        if not _rel or _rel.startswith("/"):
+                            continue
+                        _parts = [p for p in _rel.split("/") if p]
+                        if (not _parts or ".." in _parts
+                                or _parts[0] in (".git", ".tether")):
+                            continue
+                        _candidate = (_sib_root / _P(*_parts)).resolve()
+                        if _sib_root not in _candidate.parents:
+                            continue
+                        try:
+                            _txt = _candidate.read_text(
+                                encoding="utf-8", errors="replace")
+                        except OSError:
+                            continue
+                        _chunk = (
+                            f"\n--- sibling untracked: {_lbl}/{_rel} ---\n"
+                            f"{_txt}")
+                        if _sib_ut_used + len(_chunk) > _sib_ut_budget:
+                            _chunk = _chunk[: max(
+                                0, _sib_ut_budget - _sib_ut_used)]
+                            excerpt = (excerpt + "\n" + _chunk).strip()
+                            break
+                        excerpt = (excerpt + "\n" + _chunk).strip()
+                        _sib_ut_used += len(_chunk)
             except OSError:
                 pass
         verdict_instruction = (
