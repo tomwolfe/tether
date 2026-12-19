@@ -1,0 +1,61 @@
+# Phase 4 mission B salvage: capture/review the clean-clone gate, reviewer
+# context hardening, and threat-boundary docs recovered from session bf381a93.
+mission:
+  name: two-repo-04b-salvage-cleanroom-gate
+  goal: |
+    Use tools now; do not reply with only a plan. Do not create git commits.
+    Copy these six existing files byte-for-byte into tether/:
+      cp /private/var/folders/02/4rz8kd3n3m76nh_6gnwyhq340000gn/T/opencode/isolated/tether-04b/SECURITY.md docs/SECURITY.md
+      cp /private/var/folders/02/4rz8kd3n3m76nh_6gnwyhq340000gn/T/opencode/isolated/tether-04b/orchestrator.py src/tether/orchestrator.py
+      cp /private/var/folders/02/4rz8kd3n3m76nh_6gnwyhq340000gn/T/opencode/isolated/tether-04b/test_docs.py tests/test_docs.py
+      cp /private/var/folders/02/4rz8kd3n3m76nh_6gnwyhq340000gn/T/opencode/isolated/tether-04b/test_two_repo_cleanroom_gate.py tests/test_two_repo_cleanroom_gate.py
+      cp /private/var/folders/02/4rz8kd3n3m76nh_6gnwyhq340000gn/T/opencode/isolated/tether-04b/test_two_repo_review_context.py tests/test_two_repo_review_context.py
+      cp /private/var/folders/02/4rz8kd3n3m76nh_6gnwyhq340000gn/T/opencode/isolated/tether-04b/two_repo_cleanroom_gate.py tools/two_repo_cleanroom_gate.py
+    Do not change any other file contents. Verification below checks them.
+
+constraints:
+  - "Only write those six files inside tether/; no git commits."
+  - "Keep all six files byte-identical to their isolated source copies."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_two_repo_cleanroom_gate.py tests/test_two_repo_review_context.py -q -p no:cacheprovider"
+    - "ruff check src tests scripts/two_repo_report.py tools/two_repo_cleanroom_gate.py"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_two_repo_cleanroom_gate.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 900
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 1800
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 900
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]
