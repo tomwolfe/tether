@@ -1,8 +1,8 @@
 {
   "bounded_universe": "tether/ and QED/ only: the finite audit universe declared in tether/TWO_REPO_OBJECTIVE_LEDGER.md (no sibling repositories, no arbitrary LaTeX/Lean, no OS containment). Any minimum/global claim is bounded to this universe.",
   "required_model": "opencode-go/deepseek-v4.1-flash",
-  "tether_head": "11d26e2e1719a88bb2a16c863beb89752f0b2f0c",
-  "qed_head": "74c0a36d5e4f54eff61fc111487e4f6702bbabb5",
+  "tether_head": "08b30e92b6b0a8bcdc8505dc7061b1ad42e24c7a",
+  "qed_head": "e71fbe445dbf42e17743bbf31d9abdce5a9e7246",
   "sessions": [
     {
       "repo": "tether",
@@ -80,6 +80,13 @@
       "session_id": "eb97fb3ebee9",
       "require_change": true,
       "expect_mutation": false
+    },
+    {
+      "repo": "QED",
+      "mission": "qed-08-artifact-root-test",
+      "session_id": "34c20917ad86",
+      "require_change": true,
+      "expect_mutation": false
     }
   ],
   "baseline_objective": {
@@ -111,24 +118,30 @@
     "Downstream domain correctness outside tether/ and QED/ (ProjectAurelius, VeriTrial, DRIFT, Emergentia, other siblings) is out of scope"
   ],
   "residual_risks": [
-    "STOPPING RULE NOT MET: exhaustive mutation over all declared Tether and QED core modules was not completed; partial audit measured axiom_audit.py 62/62 (100%), artifact_guard.py 6/7 (85.71%, one surviving break_return mutant in repository_root at artifact_guard.py:75), while parser.py, claim_binding.py, agentic_pipeline.py, and Tether core modules remain unmeasured and are NOT counted as zero.",
-    "STOPPING RULE NOT MET: the two seeded adversarial saturation passes (seeds 20261218 and 20261219 in tools/two_repo_holdout_seeds.json) were not executed; only the independent 35-check QED holdout semantic corpus and the visible fault matrix/cleanroom gate ran.",
+    "STOPPING RULE NOT MET: exhaustive mutation over all declared Tether and QED core modules is incomplete. New partial audit results: axiom_audit.py 62/62 (100%); artifact_guard.py 7/7 (100% after adding the repository_root test in qed-08-artifact-root-test); claim_binding.py 11/35 killed (31.43%) with 24 surviving mutants remaining; parser.py mutation run still in progress/unmeasured at report generation; agentic_pipeline.py and all declared Tether core modules remain unmeasured and are NOT counted as zero.",
+    "STOPPING RULE NOT MET: exhaustive mutation closure is not achieved while claim_binding survivors exist and unmeasured core modules remain, even though the two seeded adversarial saturation passes with different statement generators (seed 20261218 explicit-expression generator: 120 accepted + 80 rejected checks, 0 failures; seed 20261219 macro/implicit-expression generator: 100 accepted + 5 rejected checks, 0 failures) and the Tether holdout fault matrix under both seeds (12 passed each) found no new defect class.",
     "One documented bootstrap repair outside a mission was required: tether/scripts/opencode_tty.py now honors OPENCODE_TTY_TIMEOUT and kills the process group on timeout (commit 42935b4), independently verified py_compile/ruff/model-pin tests.",
-    "The report was generated from clean parent commits tether 16f4eff4b8c63bc62895dd360ea296b4d77b181a and QED 74c0a36d5e4f54eff61fc111487e4f6702bbabb5; committing this report artifact advances the tether host HEAD by the report commit only, as in the ledger-host self-reference rule.",
+    "The report was generated from clean parent commits tether 08b30e92b6b0a8bcdc8505dc7061b1ad42e24c7a and QED e71fbe445dbf42e17743bbf31d9abdce5a9e7246; committing this report artifact advances the tether host HEAD by the report commit only, as in the ledger-host self-reference rule.",
     "Gitignored runtime traces.json can be rewritten by QED test commands and is not current evidence; only cited session artifacts and generated report hashes may support current claims."
   ],
   "saturation_passes": [
     {
       "pass": 1,
       "seed": 20261218,
-      "generator": "two_repo_holdout_saturation_pass_1",
-      "outcome": "not_run_residual_gap"
+      "generator": "explicit_expression_and_malformed_fault_generator",
+      "accepted_checked": 120,
+      "rejected_checked": 80,
+      "failures": 0,
+      "outcome": "no_new_defect_class_found"
     },
     {
       "pass": 2,
       "seed": 20261219,
-      "generator": "two_repo_holdout_saturation_pass_2",
-      "outcome": "not_run_residual_gap"
+      "generator": "macro_implicit_and_qualified_application_generator",
+      "accepted_checked": 100,
+      "rejected_checked": 5,
+      "failures": 0,
+      "outcome": "no_new_defect_class_found"
     }
   ]
 }

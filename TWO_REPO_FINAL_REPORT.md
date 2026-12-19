@@ -2,8 +2,8 @@
 
 - Bounded universe: tether/ and QED/ only: the finite audit universe declared in tether/TWO_REPO_OBJECTIVE_LEDGER.md (no sibling repositories, no arbitrary LaTeX/Lean, no OS containment). Any minimum/global claim is bounded to this universe.
 - Required model: `opencode-go/deepseek-v4.1-flash`
-- Live tether HEAD: `11d26e2e1719a88bb2a16c863beb89752f0b2f0c` (clean: true)
-- Live QED HEAD: `74c0a36d5e4f54eff61fc111487e4f6702bbabb5` (clean: true)
+- Live tether HEAD: `08b30e92b6b0a8bcdc8505dc7061b1ad42e24c7a` (clean: true)
+- Live QED HEAD: `e71fbe445dbf42e17743bbf31d9abdce5a9e7246` (clean: true)
 - Baseline objective: `{"core_lines_of_code": 14205, "false_green_count": 0, "human_rescue_events": 0, "median_sends_to_success": null, "semantic_mismatch_count": 1, "sibling_repo_dependencies": 1, "stale_or_contradictory_claims": 1, "surviving_non_equivalent_mutants": null, "unreproducible_gate_count": 48}`
 - Final objective: `{"core_lines_of_code": 14886, "false_green_count": 0, "human_rescue_events": 0, "median_sends_to_success": 2.0, "semantic_mismatch_count": 0, "sibling_repo_dependencies": 0, "stale_or_contradictory_claims": 0, "surviving_non_equivalent_mutants": null, "unreproducible_gate_count": 0}`
 
@@ -16,16 +16,16 @@
 
 ## Residual risks
 
-- STOPPING RULE NOT MET: exhaustive mutation over all declared Tether and QED core modules was not completed; partial audit measured axiom_audit.py 62/62 (100%), artifact_guard.py 6/7 (85.71%, one surviving break_return mutant in repository_root at artifact_guard.py:75), while parser.py, claim_binding.py, agentic_pipeline.py, and Tether core modules remain unmeasured and are NOT counted as zero.
-- STOPPING RULE NOT MET: the two seeded adversarial saturation passes (seeds 20261218 and 20261219 in tools/two_repo_holdout_seeds.json) were not executed; only the independent 35-check QED holdout semantic corpus and the visible fault matrix/cleanroom gate ran.
+- STOPPING RULE NOT MET: exhaustive mutation over all declared Tether and QED core modules is incomplete. New partial audit results: axiom_audit.py 62/62 (100%); artifact_guard.py 7/7 (100% after adding the repository_root test in qed-08-artifact-root-test); claim_binding.py 11/35 killed (31.43%) with 24 surviving mutants remaining; parser.py mutation run still in progress/unmeasured at report generation; agentic_pipeline.py and all declared Tether core modules remain unmeasured and are NOT counted as zero.
+- STOPPING RULE NOT MET: exhaustive mutation closure is not achieved while claim_binding survivors exist and unmeasured core modules remain, even though the two seeded adversarial saturation passes with different statement generators (seed 20261218 explicit-expression generator: 120 accepted + 80 rejected checks, 0 failures; seed 20261219 macro/implicit-expression generator: 100 accepted + 5 rejected checks, 0 failures) and the Tether holdout fault matrix under both seeds (12 passed each) found no new defect class.
 - One documented bootstrap repair outside a mission was required: tether/scripts/opencode_tty.py now honors OPENCODE_TTY_TIMEOUT and kills the process group on timeout (commit 42935b4), independently verified py_compile/ruff/model-pin tests.
-- The report was generated from clean parent commits tether 16f4eff4b8c63bc62895dd360ea296b4d77b181a and QED 74c0a36d5e4f54eff61fc111487e4f6702bbabb5; committing this report artifact advances the tether host HEAD by the report commit only, as in the ledger-host self-reference rule.
+- The report was generated from clean parent commits tether 08b30e92b6b0a8bcdc8505dc7061b1ad42e24c7a and QED e71fbe445dbf42e17743bbf31d9abdce5a9e7246; committing this report artifact advances the tether host HEAD by the report commit only, as in the ledger-host self-reference rule.
 - Gitignored runtime traces.json can be rewritten by QED test commands and is not current evidence; only cited session artifacts and generated report hashes may support current claims.
 
 ## Saturation passes
 
-- {"generator": "two_repo_holdout_saturation_pass_1", "outcome": "not_run_residual_gap", "pass": 1, "seed": 20261218}
-- {"generator": "two_repo_holdout_saturation_pass_2", "outcome": "not_run_residual_gap", "pass": 2, "seed": 20261219}
+- {"accepted_checked": 120, "failures": 0, "generator": "explicit_expression_and_malformed_fault_generator", "outcome": "no_new_defect_class_found", "pass": 1, "rejected_checked": 80, "seed": 20261218}
+- {"accepted_checked": 100, "failures": 0, "generator": "macro_implicit_and_qualified_application_generator", "outcome": "no_new_defect_class_found", "pass": 2, "rejected_checked": 5, "seed": 20261219}
 
 ## Sessions
 
@@ -247,6 +247,23 @@
   - resolved-adapter.json: `tether/.tether/sessions/20261218-214833-two-repo-03c-report-session-prefix-eb97fb3e/resolved-adapter.json` sha256=`a7fff0922387a18b92c54d17b9af52acaa4503a705c10241f38821d96139f5f2`
   - patch.diff: `tether/.tether/sessions/20261218-214833-two-repo-03c-report-session-prefix-eb97fb3e/patch.diff` sha256=`0ea4180c79bff8eb89c5472d953ec8b67a91e2a389dbce850be13572dbf06bac`
 
+### QED / qed-08-artifact-root-test (`34c20917ad86`)
+
+- Status: `success`
+- Required model: `opencode-go/deepseek-v4.1-flash`
+- Actual model: `opencode-go/deepseek-v4.1-flash`
+- Review verdict: `approve` (enabled: true)
+- Changed files: `["test_semantic_binding.py"]`
+- Verification:
+  - passed=true exit_code=0 command=`python3 -m pytest test_semantic_binding.py -q -p no:cacheprovider`
+  - passed=true exit_code=0 command=`python3 -m pytest test_semantic_binding.py -q -p no:cacheprovider`
+- Mutation: not present
+- Artifacts:
+  - report.json: `QED/.tether/sessions/20261218-221252-qed-08-artifact-root-test-34c20917/report.json` sha256=`0c238330c7e1a25ad669e93d80344585f30c6329ac55e386fe26d9ce01f6c88b`
+  - mission.json: `QED/.tether/sessions/20261218-221252-qed-08-artifact-root-test-34c20917/mission.json` sha256=`cbc765990c67a16ae42c60a4539ac39d36c338bbd899af4db908a71e85b244fe`
+  - resolved-adapter.json: `QED/.tether/sessions/20261218-221252-qed-08-artifact-root-test-34c20917/resolved-adapter.json` sha256=`a7fff0922387a18b92c54d17b9af52acaa4503a705c10241f38821d96139f5f2`
+  - patch.diff: `QED/.tether/sessions/20261218-221252-qed-08-artifact-root-test-34c20917/patch.diff` sha256=`ab648ba779dbb69b341b524e9b432be2324a38ac2552494c559fc2e4273d2f19`
+
 ## Artifact hashes
 
 - `QED/.tether/sessions/20261218-173428-qed-06a-salvage-parser-ast-813d28aa/mission.json`: `8dbb119c6810efa2f9e28687fe96ed898b928ba4a2864c7232694db195c457ea`
@@ -261,6 +278,8 @@
 - `QED/.tether/sessions/20261218-205554-qed-06d2-docs-scope-capture-cffd2d95/report.json`: `89a1594ab9c7ee495630514e9b7668e56a98224cbbab5db74f3a6f1f606515f8`
 - `QED/.tether/sessions/20261218-212603-qed-07c-subtraction-capture-59f1d0b1/mission.json`: `bb12949929e53ec5c8136dc2e83e9da83ccda00ee068e7e454849c7513fd0083`
 - `QED/.tether/sessions/20261218-212603-qed-07c-subtraction-capture-59f1d0b1/report.json`: `a5bfbaaea71eb066b2094bf3d37a178effaf9527e944198fa75bd07a4e02ceba`
+- `QED/.tether/sessions/20261218-221252-qed-08-artifact-root-test-34c20917/mission.json`: `cbc765990c67a16ae42c60a4539ac39d36c338bbd899af4db908a71e85b244fe`
+- `QED/.tether/sessions/20261218-221252-qed-08-artifact-root-test-34c20917/report.json`: `0c238330c7e1a25ad669e93d80344585f30c6329ac55e386fe26d9ce01f6c88b`
 - `tether/.tether/sessions/20261218-135546-two-repo-02-hygiene-58f77d7e/mission.json`: `62b7cd6cc02da7fa6aaa815ce4c1f93b90dd4f8748f663e8c0808a0b31fe3659`
 - `tether/.tether/sessions/20261218-135546-two-repo-02-hygiene-58f77d7e/report.json`: `d4307d8935a7c1332125e290661da29f325c03104ce683a78f91513170f08c3e`
 - `tether/.tether/sessions/20261218-170910-two-repo-03b-salvage-report-20c5f489/mission.json`: `ccce76dabe88800dc78feb7ae4410f3376a3ec4e597180a314d170491c90a460`
