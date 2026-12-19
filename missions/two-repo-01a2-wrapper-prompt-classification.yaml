@@ -7,6 +7,10 @@ mission:
     and add regression tests. Edit ONLY scripts/opencode_tty.py and
     tests/test_opencode_tty_fail_closed.py. Do not commit.
 
+    Planning step: respond with a concise one-line plan and do not call tools
+    or read repository files during planning, so unrelated file text does not
+    enter the execution context.
+
     Observed defects:
     1. The wrapper detects review prompts with `"REVIEW-colon" in prompt`. Large
        execution/agent prompts can include repository test text containing
@@ -14,8 +18,8 @@ mission:
        as a review and fails closed when no verdict line is emitted.
     2. For agent prompts the wrapper substring-scans FAIL_MARKERS across the
        whole combined output. Legitimate agent output, diffs, or quoted test
-       code containing phrases like "I need code to review" or "Please provide
-       the code" then fails an otherwise successful agent send.
+       code containing any of the existing FAIL_MARKERS refusal phrases then
+       fails an otherwise successful agent send.
 
     Required behavior:
     - Classify a review prompt explicitly and safely: a review prompt is the
