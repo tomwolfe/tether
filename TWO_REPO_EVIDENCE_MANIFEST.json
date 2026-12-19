@@ -1,0 +1,134 @@
+{
+  "bounded_universe": "tether/ and QED/ only: the finite audit universe declared in tether/TWO_REPO_OBJECTIVE_LEDGER.md (no sibling repositories, no arbitrary LaTeX/Lean, no OS containment). Any minimum/global claim is bounded to this universe.",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "tether_head": "11d26e2e1719a88bb2a16c863beb89752f0b2f0c",
+  "qed_head": "74c0a36d5e4f54eff61fc111487e4f6702bbabb5",
+  "sessions": [
+    {
+      "repo": "tether",
+      "mission": "two-repo-02-hygiene",
+      "session_id": "58f77d7e8053",
+      "require_change": true,
+      "expect_mutation": false
+    },
+    {
+      "repo": "tether",
+      "mission": "two-repo-03b-salvage-report",
+      "session_id": "20c5f48940c9",
+      "require_change": false,
+      "expect_mutation": true
+    },
+    {
+      "repo": "tether",
+      "mission": "two-repo-04a-salvage-holdout-faults",
+      "session_id": "1dab8011e292",
+      "require_change": true,
+      "expect_mutation": false
+    },
+    {
+      "repo": "tether",
+      "mission": "two-repo-04b-salvage-cleanroom-gate",
+      "session_id": "2d72fe0e6a9a",
+      "require_change": true,
+      "expect_mutation": false
+    },
+    {
+      "repo": "QED",
+      "mission": "qed-06a-salvage-parser-ast",
+      "session_id": "813d28aae37b",
+      "require_change": true,
+      "expect_mutation": false
+    },
+    {
+      "repo": "QED",
+      "mission": "qed-06b1-macro-fix",
+      "session_id": "32b63d92e35b",
+      "require_change": true,
+      "expect_mutation": false
+    },
+    {
+      "repo": "QED",
+      "mission": "qed-06b2d-salvage-ast",
+      "session_id": "c2a7e108d284",
+      "require_change": true,
+      "expect_mutation": false
+    },
+    {
+      "repo": "QED",
+      "mission": "qed-06c3b-binding-capture",
+      "session_id": "97660af4db2c",
+      "require_change": true,
+      "expect_mutation": false
+    },
+    {
+      "repo": "QED",
+      "mission": "qed-06d2-docs-scope-capture",
+      "session_id": "cffd2d95f665",
+      "require_change": true,
+      "expect_mutation": false
+    },
+    {
+      "repo": "QED",
+      "mission": "qed-07c-subtraction-capture",
+      "session_id": "59f1d0b1b934",
+      "require_change": true,
+      "expect_mutation": false
+    },
+    {
+      "repo": "tether",
+      "mission": "two-repo-03c-report-session-prefix",
+      "session_id": "eb97fb3ebee9",
+      "require_change": true,
+      "expect_mutation": false
+    }
+  ],
+  "baseline_objective": {
+    "false_green_count": 0,
+    "semantic_mismatch_count": 1,
+    "unreproducible_gate_count": 48,
+    "surviving_non_equivalent_mutants": null,
+    "stale_or_contradictory_claims": 1,
+    "sibling_repo_dependencies": 1,
+    "human_rescue_events": 0,
+    "median_sends_to_success": null,
+    "core_lines_of_code": 14205
+  },
+  "final_objective": {
+    "false_green_count": 0,
+    "semantic_mismatch_count": 0,
+    "unreproducible_gate_count": 0,
+    "surviving_non_equivalent_mutants": null,
+    "stale_or_contradictory_claims": 0,
+    "sibling_repo_dependencies": 0,
+    "human_rescue_events": 0,
+    "median_sends_to_success": 2.0,
+    "core_lines_of_code": 14886
+  },
+  "non_goals": [
+    "OS-level containment of a malicious agent or local process; detection stops at the auditable Git/filesystem/manifest/session boundary",
+    "Arbitrary LaTeX translation or arbitrary Lean theorem proving; only the declared grammar, declared macro vocabulary, and tactic shapes are claimed",
+    "Unverified adapters (pi and unverified presets) are not claimed as closure adapters",
+    "Downstream domain correctness outside tether/ and QED/ (ProjectAurelius, VeriTrial, DRIFT, Emergentia, other siblings) is out of scope"
+  ],
+  "residual_risks": [
+    "STOPPING RULE NOT MET: exhaustive mutation over all declared Tether and QED core modules was not completed; partial audit measured axiom_audit.py 62/62 (100%), artifact_guard.py 6/7 (85.71%, one surviving break_return mutant in repository_root at artifact_guard.py:75), while parser.py, claim_binding.py, agentic_pipeline.py, and Tether core modules remain unmeasured and are NOT counted as zero.",
+    "STOPPING RULE NOT MET: the two seeded adversarial saturation passes (seeds 20261218 and 20261219 in tools/two_repo_holdout_seeds.json) were not executed; only the independent 35-check QED holdout semantic corpus and the visible fault matrix/cleanroom gate ran.",
+    "One documented bootstrap repair outside a mission was required: tether/scripts/opencode_tty.py now honors OPENCODE_TTY_TIMEOUT and kills the process group on timeout (commit 42935b4), independently verified py_compile/ruff/model-pin tests.",
+    "The report was generated from clean parent commits tether 16f4eff4b8c63bc62895dd360ea296b4d77b181a and QED 74c0a36d5e4f54eff61fc111487e4f6702bbabb5; committing this report artifact advances the tether host HEAD by the report commit only, as in the ledger-host self-reference rule.",
+    "Gitignored runtime traces.json can be rewritten by QED test commands and is not current evidence; only cited session artifacts and generated report hashes may support current claims."
+  ],
+  "saturation_passes": [
+    {
+      "pass": 1,
+      "seed": 20261218,
+      "generator": "two_repo_holdout_saturation_pass_1",
+      "outcome": "not_run_residual_gap"
+    },
+    {
+      "pass": 2,
+      "seed": 20261219,
+      "generator": "two_repo_holdout_saturation_pass_2",
+      "outcome": "not_run_residual_gap"
+    }
+  ]
+}
