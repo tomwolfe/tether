@@ -10,8 +10,8 @@ Handles environment quirks:
 The wrapper performs exactly one opencode attempt per invocation. It fails
 closed (nonzero exit with a stderr diagnostic) on invalid arguments, model-pin
 mismatches, invalid timeouts, spawn/exception failures, timeouts, empty output,
-agent failure-marker responses, and review responses without a parseable
-verdict line. Only genuine successful output is written to stdout.
+and review responses without a parseable verdict line. Only genuine successful
+output is written to stdout.
 """
 import os
 import re
@@ -36,13 +36,7 @@ REPL = {
     "\u00a0": " ",   # non-breaking space
 }
 
-FAIL_MARKERS = (
-    "I need code to review",
-    "What would you like me to review",
-    "I don't have any code",
-    "Please provide the code",
-    "I cannot provide a review",
-)
+REVIEW_PROMPT_MARKER = "You are acting as an adversarial code reviewer"
 
 _ANSI_ESCAPE_RE = re.compile(
     r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07]*(?:\x07|\x1b\\)|[ -/]*[0-~])"
@@ -234,6 +228,18 @@ def _run_once(model, clean_prompt, timeout):
     return (out or "") + (err or ""), proc.returncode
 
 
+def is_review_prompt(prompt):
+    marker = REVIEW_PROMPT_MARKER.casefold()
+    normalized = " ".join(prompt.split()).casefold()
+    if normalized.startswith(marker):
+        return True
+    for line in prompt.splitlines():
+        normalized_line = " ".join(line.split()).casefold()
+        if normalized_line.startswith(marker):
+            return True
+    return False
+
+
 def has_verdict(out):
     for line in _ANSI_ESCAPE_RE.sub("", out).splitlines():
         s = line.strip().lower()
@@ -285,7 +291,7 @@ def main(argv=None):
         return EXIT_USAGE
 
     clean = "".join(REPL.get(c, c) for c in prompt)
-    is_review = "REVIEW:" in prompt
+    is_review = is_review_prompt(prompt)
 
     try:
         output, returncode = _run_once(model, clean, timeout)
@@ -305,19 +311,12 @@ def main(argv=None):
         _diag("opencode returned empty output")
         return EXIT_FAILURE
 
-    if is_review:
-        if not has_verdict(output):
-            _diag(
-                "review output missing parseable verdict line "
-                "(REVIEW: APPROVE or REVIEW: REQUEST_CHANGES)"
-            )
-            return EXIT_FAILURE
-    else:
-        lowered = output.lower()
-        for marker in FAIL_MARKERS:
-            if marker.lower() in lowered:
-                _diag(f"opencode returned failure marker: {marker!r}")
-                return EXIT_FAILURE
+    if is_review and not has_verdict(output):
+        _diag(
+            "review output missing parseable verdict line "
+            "(REVIEW: APPROVE or REVIEW: REQUEST_CHANGES)"
+        )
+        return EXIT_FAILURE
 
     sys.stdout.write(output)
     return 0

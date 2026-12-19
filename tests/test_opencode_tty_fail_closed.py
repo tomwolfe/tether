@@ -17,6 +17,10 @@ import pytest
 TETHER_ROOT = Path(__file__).resolve().parents[1]
 WRAPPER = TETHER_ROOT / "scripts" / "opencode_tty.py"
 MODEL = "opencode-go/test-model"
+REVIEW_PROMPT = (
+    "You are acting as an adversarial code reviewer.\n"
+    "REVIEW: assess the change\n"
+)
 
 GENERIC_STUB = """import json, os, sys
 
@@ -108,6 +112,47 @@ def test_successful_agent_output_preserves_pty_invocation_and_sanitization(
     assert argv[6] == "em-dash 'quote' \"quoted\" ..."
 
 
+def test_agent_prompt_containing_literal_review_verdict_is_not_review(tmp_path):
+    bin_dir = _install_stub(tmp_path)
+    log = tmp_path / "argv.jsonl"
+    prompt = "Update the fixture to include literal REVIEW: APPROVE text.\n"
+    env = _base_env(
+        bin_dir,
+        FAKE_SCRIPT_OUTPUT="agent completed normally\n",
+        FAKE_SCRIPT_LOG=str(log),
+    )
+    proc = _run_wrapper(env, MODEL, prompt)
+
+    assert proc.returncode == 0, proc.stderr
+    assert proc.stdout == "agent completed normally\n"
+    assert proc.stderr == ""
+    lines = log.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 1
+    assert json.loads(lines[0])[6] == prompt
+
+
+def test_agent_prompt_quoting_reviewer_marker_in_text_is_not_review(tmp_path):
+    bin_dir = _install_stub(tmp_path)
+    log = tmp_path / "argv.jsonl"
+    prompt = (
+        'The mission mentions the phrase "You are acting as an adversarial '
+        'code reviewer" as quoted documentation.\n'
+    )
+    env = _base_env(
+        bin_dir,
+        FAKE_SCRIPT_OUTPUT="agent completed normally\n",
+        FAKE_SCRIPT_LOG=str(log),
+    )
+    proc = _run_wrapper(env, MODEL, prompt)
+
+    assert proc.returncode == 0, proc.stderr
+    assert proc.stdout == "agent completed normally\n"
+    assert proc.stderr == ""
+    lines = log.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 1
+    assert json.loads(lines[0])[6] == prompt
+
+
 @pytest.mark.parametrize("output", ["", "   \n\t\n"])
 def test_empty_or_whitespace_output_fails_closed(tmp_path, output):
     bin_dir = _install_stub(tmp_path)
@@ -119,17 +164,29 @@ def test_empty_or_whitespace_output_fails_closed(tmp_path, output):
     assert "empty" in proc.stderr.lower()
 
 
-def test_agent_failure_marker_fails_closed(tmp_path):
+@pytest.mark.parametrize(
+    "phrase",
+    [
+        "I need code to review",
+        "What would you like me to review",
+        "I don't have any code",
+        "Please provide the code",
+        "I cannot provide a review",
+    ],
+)
+def test_agent_output_quoting_marker_phrases_succeeds(tmp_path, phrase):
     bin_dir = _install_stub(tmp_path)
-    env = _base_env(
-        bin_dir,
-        FAKE_SCRIPT_OUTPUT="Please provide the code so I can continue.\n",
+    output = (
+        "Here is the quoted test code:\n"
+        f'EXPECTED = "{phrase}"\n'
+        "done\n"
     )
+    env = _base_env(bin_dir, FAKE_SCRIPT_OUTPUT=output)
     proc = _run_wrapper(env, MODEL, "do the work")
 
-    assert proc.returncode != 0
-    assert proc.stdout == ""
-    assert "failure marker" in proc.stderr.lower()
+    assert proc.returncode == 0, proc.stderr
+    assert proc.stdout == output
+    assert proc.stderr == ""
 
 
 def test_model_pin_mismatch_fails_before_spawning(tmp_path):
@@ -289,7 +346,7 @@ time.sleep(60)
 def test_review_verdicts_pass_through_unchanged(tmp_path, output):
     bin_dir = _install_stub(tmp_path)
     env = _base_env(bin_dir, FAKE_SCRIPT_OUTPUT=output)
-    proc = _run_wrapper(env, MODEL, "REVIEW: assess the change")
+    proc = _run_wrapper(env, MODEL, REVIEW_PROMPT)
 
     assert proc.returncode == 0, proc.stderr
     assert proc.stdout == output
@@ -302,7 +359,7 @@ def test_review_missing_verdict_fails_closed(tmp_path):
         bin_dir,
         FAKE_SCRIPT_OUTPUT="The patch looks plausible, but has no marker.\n",
     )
-    proc = _run_wrapper(env, MODEL, "REVIEW: assess the change")
+    proc = _run_wrapper(env, MODEL, REVIEW_PROMPT)
 
     assert proc.returncode != 0
     assert proc.stdout == ""
@@ -328,7 +385,7 @@ else:
     bin_dir = _install_stub(tmp_path, count_stub)
     count_file = tmp_path / "count.txt"
     env = _base_env(bin_dir, FAKE_COUNT_FILE=str(count_file))
-    proc = _run_wrapper(env, MODEL, "REVIEW: assess the change")
+    proc = _run_wrapper(env, MODEL, REVIEW_PROMPT)
 
     assert proc.returncode != 0
     assert proc.stdout == ""
@@ -347,7 +404,7 @@ count += 1
 with open(path, "w", encoding="utf-8") as fh:
     fh.write(str(count))
 if count == 1:
-    sys.stdout.write("Please provide the code\\n")
+    sys.stdout.write("")
 else:
     sys.stdout.write("done\\n")
 """
