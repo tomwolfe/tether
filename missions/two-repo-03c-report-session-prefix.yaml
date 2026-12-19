@@ -1,0 +1,55 @@
+# Phase 2/7 mission: report generator accepts Tether's 8-char session-dir
+# suffix against the full 12-char report session_id (real session layout).
+mission:
+  name: two-repo-03c-report-session-prefix
+  goal: |
+    Run ONLY this copy command with a shell tool, then reply "DONE" and stop
+    immediately. Tether runs verification automatically after you finish. Do
+    not run other commands or create git commits.
+      cp /private/var/folders/02/4rz8kd3n3m76nh_6gnwyhq340000gn/T/opencode/tether-report-patch/scripts/two_repo_report.py scripts/two_repo_report.py
+    Do not modify any other file.
+
+constraints:
+  - "Only scripts/two_repo_report.py is the source deliverable."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_two_repo_report.py -q -p no:cacheprovider"
+    - "ruff check src tests scripts/two_repo_report.py"
+  probes:
+    - command: "python3 -m pytest tests/test_two_repo_report.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 1200
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "300"
+    timeout_seconds: 420
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "300"
+    timeout_seconds: 420
+allowed_paths: ["**"]
+forbidden_paths: [".git/**", ".tether/**"]
