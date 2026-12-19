@@ -8,9 +8,9 @@ mission:
     tests/test_opencode_tty_fail_closed.py. Do not commit.
 
     Observed defects:
-    1. The wrapper detects review prompts with `"REVIEW:" in prompt`. Large
+    1. The wrapper detects review prompts with `"REVIEW-colon" in prompt`. Large
        execution/agent prompts can include repository test text containing
-       literal `REVIEW: APPROVE`, so an ordinary agent send is misclassified
+       literal `REVIEW-colon APPROVE`, so an ordinary agent send is misclassified
        as a review and fails closed when no verdict line is emitted.
     2. For agent prompts the wrapper substring-scans FAIL_MARKERS across the
        whole combined output. Legitimate agent output, diffs, or quoted test
@@ -21,11 +21,11 @@ mission:
     - Classify a review prompt explicitly and safely: a review prompt is the
       Tether adversarial reviewer instruction, detected by a positive marker
       such as the line/phrase "You are acting as an adversarial code
-      reviewer" (not by any incidental "REVIEW:" substring in quoted files).
-      Normalize only as needed; keep plain "REVIEW:" prompts out of the agent
+      reviewer" (not by any incidental "REVIEW-colon" substring in quoted files).
+      Normalize only as needed; keep plain "REVIEW-colon" prompts out of the agent
       path only when they are truly the reviewer prompt contract.
     - Review prompts still require exactly one opencode attempt, a parseable
-      REVIEW: APPROVE / REVIEW: REQUEST_CHANGES verdict line, pass genuine
+      REVIEW-colon APPROVE / REVIEW-colon REQUEST_CHANGES verdict line, pass genuine
       verdict output through exit 0, and fail closed nonzero with diagnostic
       when no verdict line is emitted (never retry or alter a verdict).
     - Agent prompts fail closed nonzero only on invalid args/model/timeout,
@@ -37,7 +37,7 @@ mission:
       timeout kill.
 
     Tests: keep all existing deterministic offline tests and add regression
-    tests proving (a) an agent prompt containing literal `REVIEW: APPROVE`
+    tests proving (a) an agent prompt containing literal `REVIEW-colon APPROVE`
     text (but not the reviewer instruction) is handled as an agent prompt
     and succeeds with normal agent output, and (b) an agent response quoting
     marker phrases in code/output succeeds when non-empty. Update existing
