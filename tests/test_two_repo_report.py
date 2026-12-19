@@ -152,6 +152,10 @@ class TwoRepoFixture:
         session_dir = root / ".tether" / "sessions" / dirname
         mission_doc: dict[str, Any] = {
             "name": mission,
+            "goal": "produce compliant narrow evidence change",
+            "allowed_paths": (
+                ["src/core.py"] if repo == "tether" else ["parser.py"]
+            ),
             "required_model": REQUIRED_MODEL,
             "adapters": {
                 "opencode": {"command": list(TTY_COMMAND)},
@@ -774,3 +778,182 @@ def test_evidence_artifact_path_rejects_empty_and_whitespace():
     spec.loader.exec_module(module)
     assert module._is_evidence_artifact_path("") is False
     assert module._is_evidence_artifact_path("   ") is False
+
+
+SALVAGE_GOAL_CASES = [
+    (
+        "private_var_external_path_transfer",
+        "Install the prebuilt module from "
+        "/private/var/folders/02/abc/T/opencode/isolated/core.py into repo.",
+    ),
+    (
+        "temp_directory_external_path_transfer",
+        "Install the prebuilt module from /tmp/isolated/tether/core.py "
+        "into the repository.",
+    ),
+    (
+        "wrapped_negative_external_path_clause",
+        "Do not modify files outside the repo and never read\n"
+        "/private/var/folders/02/abc/T/isolated/core.py\n"
+        "or any canonical path.",
+    ),
+    (
+        "negation_then_affirmative_file_transfer",
+        "Do not modify tests, but copy the prebuilt module into the repo.",
+    ),
+    (
+        "negation_only_mention_conservative_reject",
+        "This mission must not copy files from an external folder.",
+    ),
+    (
+        "absolute_cp_executable_command",
+        "Run /usr/bin/cp prebuilt/core.py src/core.py and stop.",
+    ),
+    (
+        "joined_copy_word_sentence",
+        "Copy the generated module into the repository.",
+    ),
+    (
+        "joined_copy_word_inflected",
+        "Copying generated modules from an external folder is forbidden.",
+    ),
+    (
+        "joined_copy_word_uppercase",
+        "PLEASE COPY THE GENERATED MODULE INTO THE REPOSITORY.",
+    ),
+    (
+        "joined_copy_word_substring",
+        "The prebuilt module is uncopyable without manual edits.",
+    ),
+    (
+        "joined_copy_word_past_tense",
+        "The prebuilt module was copied from an external folder.",
+    ),
+    (
+        "run_only_copy_command_sentence",
+        "Include style text before this instruction.\n"
+        'Run ONLY this copy command with a shell tool, then reply "DONE" and '
+        "stop immediately.\n"
+        "Do not modify any other file.",
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("case", "goal"),
+    [pytest.param(case, goal, id=case) for case, goal in SALVAGE_GOAL_CASES],
+)
+def test_salvage_or_copy_in_goal_fails_closed(
+    tmp_path: Path, case: str, goal: str
+):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(
+        fixture.sessions["tether"]["mission_path"],
+        lambda d: d.__setitem__("goal", goal),
+    )
+    _assert_failed(
+        fixture, "tether", "mission.json", "goal", "salvage/copy-in"
+    )
+
+
+@pytest.mark.parametrize(
+    "mission_name",
+    [
+        "salvage",
+        "two-repo-report-salvage",
+        "salvage-two-repo-report",
+        "presalvage-task",
+        "my-salvage-task",
+    ],
+)
+def test_salvage_mission_name_fails_closed(
+    tmp_path: Path, mission_name: str
+):
+    fixture = TwoRepoFixture(tmp_path)
+    info = fixture.sessions["tether"]
+    _mutate_json(
+        info["mission_path"],
+        lambda d: d.__setitem__("name", mission_name),
+    )
+    _mutate_json(
+        info["report_path"],
+        lambda d: d.__setitem__("mission_name", mission_name),
+    )
+    fixture.session_manifest_entry("tether")["mission"] = mission_name
+    fixture.write_manifest()
+    _assert_failed(fixture, "tether", "mission.json", "name", "salvage")
+
+
+@pytest.mark.parametrize(
+    ("case", "allowed_paths"),
+    [
+        ("double_star", ["**"]),
+        ("double_star_tree", ["**/*"]),
+        ("double_star_root", ["/**"]),
+        ("scoped_double_star", ["src/**"]),
+        ("absolute", ["/etc/passwd"]),
+        ("absolute_tmp", ["/tmp/core.py"]),
+        ("windows_absolute", ["C:\\temp\\core.py"]),
+        ("parent_traversal", ["../outside.py"]),
+        ("nested_traversal", ["src/../core.py"]),
+    ],
+)
+def test_broad_or_unsafe_allowed_paths_fails_closed(
+    tmp_path: Path, case: str, allowed_paths: Any
+):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(
+        fixture.sessions["tether"]["mission_path"],
+        lambda d: d.__setitem__("allowed_paths", allowed_paths),
+    )
+    _assert_failed(fixture, "tether", "mission.json", "allowed_paths")
+
+
+@pytest.mark.parametrize(
+    ("case", "mutator"),
+    [
+        ("missing_allowed_paths", lambda d: d.pop("allowed_paths")),
+        (
+            "empty_allowed_paths",
+            lambda d: d.__setitem__("allowed_paths", []),
+        ),
+        (
+            "blank_allowed_path",
+            lambda d: d.__setitem__("allowed_paths", [""]),
+        ),
+        (
+            "non_list_allowed_paths",
+            lambda d: d.__setitem__("allowed_paths", "src/core.py"),
+        ),
+        (
+            "non_string_allowed_path",
+            lambda d: d.__setitem__("allowed_paths", [123]),
+        ),
+    ],
+)
+def test_missing_or_empty_allowed_paths_fails_closed(
+    tmp_path: Path,
+    case: str,
+    mutator: Callable[[dict[str, Any]], None],
+):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(fixture.sessions["tether"]["mission_path"], mutator)
+    _assert_failed(fixture, "tether", "mission.json", "allowed_paths")
+
+
+def test_narrow_explicit_allowed_paths_compliant_case_passes(tmp_path: Path):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(
+        fixture.sessions["tether"]["mission_path"],
+        lambda d: d.__setitem__(
+            "allowed_paths", ["src/core.py", "tests/test_core.py"]
+        ),
+    )
+    _mutate_json(
+        fixture.sessions["QED"]["mission_path"],
+        lambda d: d.__setitem__("allowed_paths", ["parser.py"]),
+    )
+    proc = fixture.run()
+    assert proc.returncode == 0, proc.stderr
+    assert "TWO_REPO REPORT OK" in proc.stdout
+    assert fixture.out_json.is_file() and fixture.out_md.is_file()

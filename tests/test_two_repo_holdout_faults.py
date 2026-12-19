@@ -409,6 +409,8 @@ def _make_evidence_repo(
         "mission:\n"
         f"  name: {mission_name}\n"
         "  goal: produce clean evidence\n"
+        "allowed_paths:\n"
+        "  - src/core.py\n"
         f"required_model: {MODEL}\n"
         "adapters:\n"
         "  opencode:\n"

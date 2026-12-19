@@ -343,6 +343,124 @@ def _validate_command_model(
     return tokens
 
 
+_SALVAGE_NAME_TOKEN_RE = re.compile(r"(?<![a-z0-9])salvage(?![a-z0-9])")
+_EXTERNAL_PATH_TOKEN_RE = re.compile(
+    r"/(?:private/var|var/folders|private/tmp|var/tmp|tmp|temp|isolated)"
+    r"(?![a-z0-9_])"
+)
+_CP_COMMAND_TOKEN_RE = re.compile(r"\bcp\b")
+_COPY_INFLECTION_RE = re.compile(r"\bcop(?:ies|ied)\b")
+_RUN_ONLY_COPY_SENTENCE_RE = re.compile(
+    r'run only this copy command'
+    r'(?: with a shell tool, then reply "done" and stop immediately\.)?'
+)
+
+
+def _mission_name_has_salvage_token(name: str) -> bool:
+    lowered = name.lower()
+    if "salvage-" in lowered:
+        return True
+    return bool(_SALVAGE_NAME_TOKEN_RE.search(lowered))
+
+
+def _validate_mission_goal_and_name(
+    mission_doc: dict[str, Any], mission: str, ctx: str
+) -> None:
+    """Reject salvage transfer goals and salvage mission names (fail closed)."""
+    for candidate in (mission_doc.get("name"), mission):
+        if isinstance(candidate, str) and _mission_name_has_salvage_token(
+            candidate
+        ):
+            raise ReportError(
+                f"{ctx}: mission.json field 'name' {candidate!r} rejected: "
+                "mission name carries forbidden salvage token"
+            )
+    goal = mission_doc.get("goal")
+    if not isinstance(goal, str) or not goal.strip():
+        raise ReportError(
+            f"{ctx}: mission.json field 'goal' must be a nonempty string"
+        )
+    normalized = " ".join(goal.lower().split())
+    if _RUN_ONLY_COPY_SENTENCE_RE.search(normalized) is not None:
+        raise ReportError(
+            f"{ctx}: mission.json field 'goal' rejected as salvage/copy-in: "
+            "forbidden run-only copy command sentence is present"
+        )
+    external = _EXTERNAL_PATH_TOKEN_RE.search(normalized)
+    if external is not None:
+        raise ReportError(
+            f"{ctx}: mission.json field 'goal' rejected as salvage/copy-in: "
+            f"forbidden external pre-built path token {external.group(0)!r}"
+        )
+    cp_match = _CP_COMMAND_TOKEN_RE.search(normalized)
+    if cp_match is not None:
+        raise ReportError(
+            f"{ctx}: mission.json field 'goal' rejected as salvage/copy-in: "
+            "forbidden shell command token 'cp' is present"
+        )
+    if "copy" in normalized or _COPY_INFLECTION_RE.search(normalized):
+        raise ReportError(
+            f"{ctx}: mission.json field 'goal' rejected as salvage/copy-in: "
+            "forbidden file-transfer word token is present"
+        )
+
+
+def _validate_mission_allowed_paths(
+    mission_doc: dict[str, Any], ctx: str
+) -> None:
+    """Require a nonempty list of narrow, relative allowed_paths."""
+    if "allowed_paths" not in mission_doc:
+        raise ReportError(
+            f"{ctx}: mission.json field 'allowed_paths' is missing; a "
+            "nonempty list of narrow relative paths is required"
+        )
+    raw_paths = mission_doc.get("allowed_paths")
+    if not isinstance(raw_paths, list) or not raw_paths:
+        raise ReportError(
+            f"{ctx}: mission.json field 'allowed_paths' must be a nonempty "
+            "list of nonempty relative path strings"
+        )
+    for index, raw_path in enumerate(raw_paths):
+        label = f"{ctx}: mission.json field 'allowed_paths[{index}]'"
+        if not isinstance(raw_path, str) or not raw_path.strip():
+            raise ReportError(
+                f"{label} must be a nonempty relative path string, got "
+                f"{raw_path!r}"
+            )
+        if raw_path != raw_path.strip() or "\x00" in raw_path:
+            raise ReportError(
+                f"{label} rejected broad/unsafe allowed path {raw_path!r}: "
+                "path is padded or contains NUL"
+            )
+        norm = raw_path.replace("\\", "/")
+        if (
+            norm.startswith("/")
+            or norm.startswith("~")
+            or re.match(r"^[A-Za-z]:", norm) is not None
+            or PurePosixPath(norm).is_absolute()
+        ):
+            raise ReportError(
+                f"{label} rejected absolute/unsafe allowed path {raw_path!r}: "
+                "allowed_paths must be relative"
+            )
+        if ".." in norm.split("/") or ".." in norm:
+            raise ReportError(
+                f"{label} rejected traversal allowed path {raw_path!r}: "
+                "'..' traversal is forbidden"
+            )
+        if "*" in norm or "?" in norm:
+            raise ReportError(
+                f"{label} rejected broad/unsafe allowed path {raw_path!r}: "
+                "wildcard globs such as '**', '**/*', and '/**' are forbidden"
+            )
+        parts = [part for part in norm.split("/") if part not in ("", ".")]
+        if not parts:
+            raise ReportError(
+                f"{label} rejected broad/unsafe allowed path {raw_path!r}: "
+                "expected a narrow explicit relative path"
+            )
+
+
 def _validate_mission_adapter_commands(
     mission_doc: dict[str, Any], required_model: str, ctx: str
 ) -> dict[str, Any]:
@@ -903,6 +1021,8 @@ def _validate_session(
     resolved_adapter, resolved_sha, _ = _load_json_artifact(
         adapter_path, f"{ctx} {rel_dir}/resolved-adapter.json"
     )
+    _validate_mission_goal_and_name(mission_doc, mission, ctx)
+    _validate_mission_allowed_paths(mission_doc, ctx)
 
     if report.get("status") != "success":
         raise ReportError(
