@@ -16,13 +16,17 @@ mission:
        contains an external pre-built-path token for the macOS private-var
        folder, var/folders, the temp directory, private/tmp, or an isolated
        temp path (leading-slash path forms), OR a copy-in command phrase
-       using cp/copy to bring files into the repo from outside (including
-       "Run ONLY this copy command" style text). A goal mentioning these
-       tokens even inside a negative constraint is rejected; this avoids
-       fail-open whole-clause negation and line-wrap ambiguity. Reject mission
-       names carrying a salvage token (exact token `salvage`, suffix
-       `-salvage`, or `salvage-` substring). Do not include literal leading-
-       slash external path tokens in this mission goal itself.
+       using cp/copy to bring files into the repo from outside. Match cp with
+       a word boundary so absolute forms like /usr/bin/cp are also caught (no
+       slash lookbehind exemptions). Unconditionally reject the literal
+       run-only copy-command sentence used by salvage missions, with NO
+       style-text lookahead exemption. A goal mentioning these tokens even
+       inside a negative constraint is rejected; this avoids fail-open
+       whole-clause negation and line-wrap ambiguity. Reject mission names
+       carrying a salvage token (exact token `salvage`, suffix `-salvage`, or
+       `salvage-` substring). Do not include literal leading-slash external
+       path tokens or the exact run-only copy-command sentence in this mission
+       goal itself.
     2. Reject broad/unsafe allowed_paths: require a nonempty list of nonempty
        relative path strings; reject `**`, `**/*`, `/**`, absolute paths, and
        any path containing `..` traversal. Narrow explicit paths like
