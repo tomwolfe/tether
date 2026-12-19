@@ -37,6 +37,11 @@ mission:
     Keep stdout as the adapter response on success; diagnostics belong on
     stderr.
 
+    If you run local checks, use PYTHONDONTWRITEBYTECODE=1, pytest
+    -p no:cacheprovider, and ruff --no-cache; do not write product files
+    outside the two allowed source paths. Tether runs the full verification
+    automatically in a clean room after you finish.
+
     Tests in tests/test_opencode_tty_fail_closed.py must be deterministic and
     offline using temporary fake executables / PATH stubs, never a real model
     call. Cover at least: successful agent output exit 0; empty output fails
@@ -55,7 +60,7 @@ constraints:
 git_state_guard: true
 sandbox_mode: enforce
 require_change: true
-allowed_paths: ["scripts/opencode_tty.py", "tests/test_opencode_tty_fail_closed.py"]
+allowed_paths: ["scripts/opencode_tty.py", "tests/test_opencode_tty_fail_closed.py", ".ruff_cache/**", ".pytest_cache/**", ".mypy_cache/**", "**/__pycache__/**"]
 forbidden_paths: [".git/**", ".tether/**"]
 verification:
   clean_room: true
