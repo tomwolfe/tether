@@ -1,0 +1,96 @@
+# Phase 1b2: report generator enforces mission-contract safeguards,
+# adapter timeout/model env pins, and duplicate/stale manifest rejection.
+mission:
+  name: two-repo-01b2-report-mission-safeguards
+  goal: |
+    Harden tether/scripts/two_repo_report.py so cited sessions with weakened
+    mission contracts or stale/duplicate manifest entries fail closed, and
+    update tests. Edit ONLY scripts/two_repo_report.py,
+    tests/test_two_repo_report.py, and fixture-only compliant mission.json
+    setup in tests/test_two_repo_holdout_faults.py. Do not commit.
+
+    Required validation on every cited session's mission.json (fail closed on
+    missing, null, or wrong values; NO legacy/pre-hardening escape hatch):
+    1. forbidden_paths must be a list containing both ".git/**" and
+       ".tether/**".
+    2. sandbox_mode must equal "enforce".
+    3. git_state_guard must be exactly true (boolean true).
+    4. verification must be an object with clean_room exactly true.
+    5. review must be an object with enabled true, required true, and
+       retry_on_rejection exactly false (missing is rejection).
+    6. required_model must equal the manifest required model.
+    7. Every configured adapter in mission.json adapters must have:
+       - command invoking scripts/opencode_tty.py with the required model
+         (preserve the existing check);
+       - env object with OPENCODE_MODEL exactly equal to the required model;
+       - env OPENCODE_TTY_TIMEOUT present, parseable as a positive integer
+         (string digits or int accepted), and >= the mission's
+         verification.timeout_seconds. Reject missing timeout, non-integer,
+         nonpositive, or lower-than-verification-timeout values.
+       Reject an empty adapters object.
+    8. Manifest validation must reject duplicate session_id values, duplicate
+       (repo, session_id) pairs, and unknown top-level/session-entry keys if
+       not already rejected. Preserve all existing fail-closed checks for
+       sessions, HEADs, artifacts/hashes, model pin, review verdict, dirty
+       tree, and mutation kill-rate arithmetic.
+    9. Update the positive-control fixtures in tests/test_two_repo_report.py
+       and tests/test_two_repo_holdout_faults.py to be fully compliant with
+       every new rule (do not weaken assertions). Add explicit negative tests
+       for each new rejection: missing each forbidden path, non-enforce
+       sandbox, false git_state_guard, false/missing clean_room, review
+       disabled/not-required/retry_on_rejection true, missing/wrong adapter
+       model env, missing/low/nonpositive/non-integer timeout, empty adapters,
+       duplicate session_id, duplicate (repo, session_id), and unknown
+       manifest/session keys if not covered. Add a positive compliant case.
+
+    Use PYTHONDONTWRITEBYTECODE=1 and pytest -p no:cacheprovider only for any
+    local targeted checks; Tether runs full verification in a clean room.
+
+constraints:
+  - "Only modify scripts/two_repo_report.py, tests/test_two_repo_report.py, and fixture-only mission.json setup in tests/test_two_repo_holdout_faults.py."
+  - "Do not weaken existing validation, tests, or fail-closed behavior."
+  - "No legacy escape hatch or missing-field fallback for new checks; no commits."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths: ["scripts/two_repo_report.py", "tests/test_two_repo_report.py", "tests/test_two_repo_holdout_faults.py", ".ruff_cache/**", ".pytest_cache/**", ".mypy_cache/**", "**/__pycache__/**"]
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_two_repo_report.py -q -p no:cacheprovider"
+    - "python3 -m pytest tests/test_two_repo_holdout_faults.py tests/test_model_pin.py -q -p no:cacheprovider"
+    - "ruff check scripts/two_repo_report.py tests/test_two_repo_report.py"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_two_repo_report.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
