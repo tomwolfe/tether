@@ -1,0 +1,110 @@
+# Phase 7: refresh the current bounded failure report after mission 01d.
+mission:
+  name: two-repo-01e-refresh-failure-report
+  goal: |
+    Update ONLY TWO_REPO_CURRENT_FAILURE_REPORT.md so it matches the state after
+    mission two-repo-01d-report-computed-objective. Keep status NOT CLOSED and
+    keep every honest residual gap; do not claim closure. Do not commit.
+
+    Apply these exact factual updates:
+    1. Live Tether HEAD measured before this report commit:
+       969b529192f731e3a38f4e9592fe985055fcb018 (clean). QED HEAD unchanged
+       581dc363ecdca24392f7eb314de16cd246e3e64f (clean).
+    2. Objective "after" column changes:
+       - stale_or_contradictory_claims: 0 (the three prior items are fixed by
+         01d: generator now computes objective and rejects manifest-supplied
+         objective fields; current missions includes 01c and 01d; baseline
+         banner no longer points to quarantined final report).
+       - median_sends_to_success: 2.5 over 8 genuine successful current
+         missions excluding salvage (sorted sends [2,2,2,2,3,3,3,3]).
+       - unreproducible_gate_count remains 1 with updated detail: running the
+         report generator against the quarantined historical
+         TWO_REPO_EVIDENCE_MANIFEST.json fails closed with
+         "manifest: unknown top-level field(s): 'baseline_objective',
+         'final_objective', 'historical_quarantined', 'quarantine_note'";
+         current objective_evidence artifacts/session evidence are not
+         materialized for a fresh two-repo clone; no current fresh-clone report
+         has been generated.
+       - other components unchanged (false_green 0 current/19 historical,
+         semantic null, surviving null, sibling 2, rescue 0 pass/19 historical,
+         utility null, core LOC 14,886).
+    3. Replace the stale-claims list with a line stating there are 0 current
+       stale/contradictory claims identified after 01d.
+    4. Add a session table row for:
+       two-repo-01d-report-computed-objective | `904f2811877d` | tether |
+       success | approve | 2 | `969b529`.
+       Update completed-work bullets to describe 01d: generator now computes
+       all 10 objective components from live Git/session data plus hash-pinned
+       evidence artifacts (baseline, mutation registry, utility corpus, rescue
+       ledger, semantic closure, gate evidence, claims audit), rejects manifest
+       baseline_objective/final_objective truth, fails closed on missing/
+       malformed/hash-mismatched artifacts and expected_objective disagreement,
+       with new negative tests; clean-room verification passed.
+    5. Update the Phase 1 residual gap: report-generator computation and its
+       fail-closed tests are implemented by 01d, but current-pass evidence
+       artifacts conforming to the new objective_evidence schema are not yet
+       produced/committed and the quarantined historical manifest cannot drive
+       a current report (hence unreproducible_gate_count=1). Keep all Phase 2-7
+       gaps unchanged.
+    6. Update "Next smallest mission" to:
+       `qed-16-lean-statement-oracle` (QED, narrow paths agentic_pipeline.py,
+       test_pipeline.py, test_semantic_binding.py, test_semantic_closure.py):
+       bind input AST hash, inferred type, binders, positivity assumptions,
+       generated statement, Lean-elaborated statement hash obtained from Lean
+       itself (#check / environment pretty-print) rather than reparsing with
+       QED's parser, proof source hash, and axiom report in every successful
+       result and trace; fail closed on any mismatch; add adversarial tests for
+       Nat truncation, coercion, binder order, implicit multiplication, declared
+       vs unknown macros, qualified application, denominator assumptions, and
+       false statements a truncating reading would prove. Keep note that no
+       product edits were made outside missions this pass.
+
+constraints:
+  - "Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md; keep NOT CLOSED status and all residual gaps honest."
+  - "No commits."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "TWO_REPO_CURRENT_FAILURE_REPORT.md"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"t=open('TWO_REPO_CURRENT_FAILURE_REPORT.md').read(); assert 'NOT CLOSED' in t and '969b529192f731e3a38f4e9592fe985055fcb018' in t and '904f2811877d' in t and 'qed-16-lean-statement-oracle' in t and '2.5' in t and 'sibling_repo_dependencies' in t; print('REPORT OK')\""
+  probes:
+    - command: "python3 -c \"assert 'NOT CLOSED' in open('TWO_REPO_CURRENT_FAILURE_REPORT.md').read(); print('passed')\""
+      contains: "passed"
+  timeout_seconds: 120
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 600
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "300"
+    timeout_seconds: 300
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "300"
+    timeout_seconds: 300
