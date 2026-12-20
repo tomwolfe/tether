@@ -1,0 +1,101 @@
+mission:
+  name: two-repo-01h-refresh-failure-report-03a
+  goal: |
+    Update ONLY TWO_REPO_CURRENT_FAILURE_REPORT.md and
+    TWO_REPO_CURRENT_MISSIONS.json for genuine mission
+    two-repo-03a-operator-v2-operators. Keep NOT CLOSED and all gaps honest;
+    no closure claim; no commits.
+
+    Facts:
+    1. TWO_REPO_CURRENT_MISSIONS.json: keep existing content and append
+       "two-repo-03a-operator-v2-operators" to current_missions.
+    2. TWO_REPO_CURRENT_FAILURE_REPORT.md:
+       - Live state measured before this report commit: Tether HEAD
+         aebe9d3a5bb13f2dce9c169cf362b2ea37ad5ce3 (clean); QED HEAD
+         313cc3a423eb617039b31733b17ba6e92a63862f (clean).
+       - Objective after column: core_lines_of_code 15,193 (Tether 10,274 +
+         QED 4,919); median_sends_to_success 2.0 over 13 genuine successful
+         current missions excluding salvage; other values unchanged (false_green
+         0 current/19 historical, semantic null, unreproducible gate 1,
+         surviving mutants null, stale 0, sibling 2, rescue 0 pass/19
+         historical, utility null).
+       - Add session table row:
+         two-repo-03a-operator-v2-operators | 941f92824a0f | tether | success |
+         approve | 3 | aebe9d3
+       - Preserved failed sessions: append 5a1883e7b292 (operator-v2 first
+         attempt: sandbox violation when recovery wrote test_mutation_killrate.py
+         and test_autoprobes.py outside allowed_paths; rolled back).
+       - Completed work bullet: add 03a implementing exact ordered 11-operator
+         set v2 (constant_perturbation, boundary_shift, swap_operands,
+         statement_deletion, string_literal, slice_index, exception_handler
+         plus existing 4), deterministic multi-operator sites, fresh-parse
+         application, valid Python mutants, updated mutation/docs/autoprobe/
+         killrate tests and README descriptions; clean-room verification passed
+         (full tether suite, ruff, mypy).
+       - Update Phase 3 residual gap: operators implemented by 03a, but
+         coverage-based targeted suite selection, isolated parallel workers,
+         cache keyed by file hash+operator+site+suite hash, timeout as its own
+         result class, per-entry equivalent-mutant registry with technical
+         argument, full enumeration over every declared core module, and
+         module/operator kill-rate closure are still not implemented/measured
+         (surviving_non_equivalent_mutants remains null).
+       - Next smallest mission: `two-repo-03b-mutation-infrastructure` (tether,
+         narrow paths src/tether/verification.py, src/tether/models.py,
+         tools/mutation_killrate.py, tests/test_mutation.py,
+         tests/test_mutation_killrate.py, tests/test_docs.py, README.md as
+         needed): implement timeout result class distinct from killed, cache
+         keyed by (file hash, operator, site, suite hash), isolated parallel
+         worker execution, coverage-based targeted suite selection, and
+         per-entry equivalence registry schema requiring file/site/operator/
+         technical argument (no blanket suppression), with fail-closed tests;
+         then Phase 4 pure-core extraction and survivor closure (do not start by
+         mutating orchestrator with full-suite reruns; extract pure cores first).
+constraints:
+  - "Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md and TWO_REPO_CURRENT_MISSIONS.json; keep NOT CLOSED; no commits."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "TWO_REPO_CURRENT_FAILURE_REPORT.md"
+  - "TWO_REPO_CURRENT_MISSIONS.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json; d=json.load(open('TWO_REPO_CURRENT_MISSIONS.json')); assert 'two-repo-03a-operator-v2-operators' in d['current_missions']; print('MISSIONS OK')\""
+    - "python3 -c \"t=open('TWO_REPO_CURRENT_FAILURE_REPORT.md').read(); assert 'NOT CLOSED' in t and 'aebe9d3a5bb13f2dce9c169cf362b2ea37ad5ce3' in t and '941f92824a0f' in t and '5a1883e7b292' in t and '15,193' in t and 'two-repo-03b-mutation-infrastructure' in t and '2.0 over 13' in t; print('REPORT OK')\""
+  probes:
+    - command: "python3 -c \"assert 'NOT CLOSED' in open('TWO_REPO_CURRENT_FAILURE_REPORT.md').read(); print('passed')\""
+      contains: "passed"
+  timeout_seconds: 120
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 600
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "300"
+    timeout_seconds: 300
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "300"
+    timeout_seconds: 300
