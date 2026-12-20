@@ -14,7 +14,8 @@
     "two-repo-01e-refresh-failure-report",
     "two-repo-01f-refresh-failure-report-qed16",
     "qed-16a-lean-oracle-binding",
-    "qed-16c-adversarial-unit-tests"
+    "qed-16c-adversarial-unit-tests",
+    "two-repo-03a-operator-v2-operators"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",

@@ -14,7 +14,7 @@ quarantined as historical and are not current closure evidence.
 
 ## Live state at delivery
 
-- Tether HEAD (live state measured before this report commit): `e61062059b087af07f53fd35d0c69d2f64404ba5` — clean (`git status --porcelain` empty).
+- Tether HEAD (live state measured before this report commit): `aebe9d3a5bb13f2dce9c169cf362b2ea37ad5ce3` — clean (`git status --porcelain` empty).
 - QED HEAD (live state measured before this report commit): `313cc3a423eb617039b31733b17ba6e92a63862f` — clean (`git status --porcelain` empty).
 - Later mission/report commits advance the tether host HEAD only; the QED HEAD above remains the referenced QED live state.
 - Both `tether/tether.yaml` and `QED/tether.yaml` configure
@@ -37,8 +37,8 @@ record, `TWO_REPO_BASELINE_RECOUNT.json`). `null` means unmeasured, never zero.
 | 6 | `sibling_repo_dependencies` | 2 | 2 (`tether/src/tether/orchestrator.py`, `QED/artifact_guard.py`) |
 | 7 | `human_rescue_events` | 19 historical (18 salvage + 1 bootstrap) | 0 this pass; historical 19 disclosed separately |
 | 8 | `utility_deficit` | null (unmeasured) | null (unmeasured; no sealed holdout corpus) |
-| 9 | `median_sends_to_success` | null | 2.0 over 12 genuine successful current missions excluding salvage (`[2,2,2,2,2,2,2,2,3,3,3,3]`) |
-| 10 | `core_lines_of_code` | 14,886 | 15,102 (Tether 10,183 + QED 4,919) |
+| 9 | `median_sends_to_success` | null | 2.0 over 13 genuine successful current missions excluding salvage (`[2,2,2,2,2,2,2,2,2,3,3,3,3]`) |
+| 10 | `core_lines_of_code` | 14,886 | 15,193 (Tether 10,274 + QED 4,919) |
 
 Current `stale_or_contradictory_claims`: 0 current stale/contradictory claims
 identified after refreshing this report with 01e/01f and genuine QED missions
@@ -74,13 +74,17 @@ All agent and review sends used `opencode-go/deepseek-v4.1-flash` via
 | two-repo-01f-refresh-failure-report-qed16 | `b927bc509676` | tether | success | approve | 2 | (report commit) |
 | qed-16a-lean-oracle-binding | `7a55339c100b` | QED | success | approve | 2 | `9cb99a0` |
 | qed-16c-adversarial-unit-tests | `01704246ab98` | QED | success | approve | 2 | `313cc3a` |
+| two-repo-03a-operator-v2-operators | `941f92824a0f` | tether | success | approve | 3 | `aebe9d3` |
 
 Preserved failed sessions (no payload accepted; trees rolled back clean):
 `ad16d1718721`, `d25aa37ca600` (01a); `1410e76424dd`, `9758bd2c089e` (01a2);
 `d7322dbeac1a`, `7c115b0e4890`, `4ebc0b96e6e6`, `b2d7d414176a` (01b1);
 `7cd54ed75a4d` (01b2 first attempt, empty patch/require_change violation);
 `3fcd380801a0` (qed-16b-adversarial-semantic: execution timeout, empty
-patch/require_change violation; tree clean).
+patch/require_change violation; tree clean);
+`5a1883e7b292` (operator-v2 first attempt: sandbox violation when recovery
+wrote `test_mutation_killrate.py` and `test_autoprobes.py` outside
+`allowed_paths`; rolled back).
 
 Earlier genuine QED mission `qed-16-lean-statement-oracle` was attempted three
 times and did not succeed; evidence preserved and trees rolled back clean:
@@ -126,10 +130,19 @@ Work completed this pass:
   order, implicit multiplication, declared/unknown macros, qualified
   application, denominator assumptions, and false truncating-reading
   statements; clean-room suites passed.
+- `two-repo-03a-operator-v2-operators` (`941f92824a0f`, review approve,
+  commit `aebe9d3`): implemented the exact ordered 11-operator set v2
+  (`constant_perturbation`, `boundary_shift`, `swap_operands`,
+  `statement_deletion`, `string_literal`, `slice_index`, `exception_handler`
+  plus the existing 4), deterministic multi-operator sites, fresh-parse
+  application, and valid Python mutants; updated mutation/docs/autoprobe/
+  killrate tests and README descriptions; clean-room verification passed
+  (full tether suite, ruff, mypy).
 
 ## Mutation kill-rates and survivors
 
-No operator-set-v2 mutation enumeration or registry exists. Therefore:
+Operator set v2 is implemented by 03a, but no full operator-v2 mutation
+enumeration or equivalence registry exists. Therefore:
 - operator-v2 kill-rates by module/operator: **all unmeasured (null)**;
 - operator-v2 surviving mutants: **unmeasured (null)**;
 - `survivors` registry with file/site/operator/technical argument: absent;
@@ -178,11 +191,13 @@ historical fixtures only and are not accepted as the sealed utility corpus.
   `qed-16b-adversarial-semantic` real-Lean suite timed out with an empty patch
   (`3fcd380801a0`); split remaining adversarial real-Lean cases into smaller
   missions if needed.
-- **Phase 3 (mutation infrastructure) not done**: operator set v2 missing
-  `constant_perturbation`, `boundary_shift`, `swap_operands`,
-  `statement_deletion`, `string_literal`, `slice_index`, `exception_handler`;
-  no full enumeration, coverage-targeted suites, isolated parallel workers,
-  caching, timeout class, or per-entry equivalence registry.
+- **Phase 3 (mutation infrastructure) not done**: operators are implemented by
+  03a, but coverage-based targeted suite selection, isolated parallel workers,
+  cache keyed by file hash+operator+site+suite hash, timeout as its own result
+  class, per-entry equivalent-mutant registry with technical argument, full
+  enumeration over every declared core module, and module/operator kill-rate
+  closure are still not implemented/measured
+  (`surviving_non_equivalent_mutants` remains null).
 - **Phase 4 (pure-core extraction + survivor closure) not done**: no extraction
   from orchestrator/cli or parser/agentic_pipeline; no survivor closure for
   claim_binding/axiom_audit/parser/agentic_pipeline or any Tether core module;
@@ -192,7 +207,7 @@ historical fixtures only and are not accepted as the sealed utility corpus.
   no verified holdout proof per declared QED shape, no gated Tether
   arithmetic invariant with axiom audit.
 - **Phase 6 (subtraction) not done**: no deletion/simplification attempts;
-  core LOC grew to 15,102 (Tether 10,183 + QED 4,919), so subtraction is
+  core LOC grew to 15,193 (Tether 10,274 + QED 4,919), so subtraction is
   needed, not reduced.
 - **Phase 7 (saturation + final gate) not done**: no fresh seeded saturation
   passes with independent generators; no fresh-clone final two-repo gate
@@ -202,23 +217,23 @@ historical fixtures only and are not accepted as the sealed utility corpus.
 
 ## Next smallest mission
 
-Phase 3: `two-repo-03a-operator-v2-mutation` (tether, narrow paths
+Phase 3: `two-repo-03b-mutation-infrastructure` (tether, narrow paths
 `src/tether/verification.py`, `src/tether/models.py`,
-`tests/test_mutation.py`, `tests/test_mutation_killrate.py`, optional docs only
-if existing docs-truth tests require):
-- implement the 7 additional operator-set-v2 mutation operators
-  (`constant_perturbation`, `boundary_shift`, `swap_operands`,
-  `statement_deletion`, `string_literal`, `slice_index`, `exception_handler`)
-  with full deterministic enumeration;
-- treat timeout as its own result class;
-- add file/operator/site/suite-hash caching and isolated parallel worker
-  support;
-- add per-entry equivalence registry schema with file/site/operator/technical
-  argument (no blanket suppression), with fail-closed tests.
+`tools/mutation_killrate.py`, `tests/test_mutation.py`,
+`tests/test_mutation_killrate.py`, `tests/test_docs.py`, `README.md` as
+needed):
+- implement timeout as its own result class distinct from killed;
+- add caching keyed by `(file hash, operator, site, suite hash)`;
+- add isolated parallel worker execution;
+- add coverage-based targeted suite selection;
+- add a per-entry equivalence registry schema requiring
+  file/site/operator/technical argument (no blanket suppression), with
+  fail-closed tests.
 
-Then proceed to Phase 4 pure-core/survivor closure before exhaustive module
-runs. Phase 6 core LOC subtraction is needed since core LOC grew to 15,102
-(Tether 10,183 + QED 4,919).
+Then proceed to Phase 4 pure-core extraction and survivor closure (do not start
+by mutating the orchestrator with full-suite reruns; extract pure cores first).
+Phase 6 core LOC subtraction is needed since core LOC grew to 15,193
+(Tether 10,274 + QED 4,919).
 
 Do not edit source by hand outside missions.
 No product edits were made outside missions this pass.
