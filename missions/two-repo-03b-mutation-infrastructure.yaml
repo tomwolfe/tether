@@ -1,0 +1,137 @@
+mission:
+  name: two-repo-03b-mutation-infrastructure
+  goal: |
+    Implement the next Phase 3 mutation infrastructure pieces in Tether:
+    timeout as its own result class, hash-keyed caching, per-entry equivalence
+    registry, and per-operator counts. Do not weaken gates/tests; no commits.
+
+    A. src/tether/models.py:
+       - MutantStatus becomes Literal["killed","survived","timeout","skipped"].
+       - MutationSummary adds timeout: int = 0, cache_hits: int = 0, and
+         per_operator: Dict[str, Dict[str,int]] = Field(default_factory=dict).
+       - MutationSpec adds cache_dir: Optional[str] = None (project-relative
+         directory for mutation cache) and equivalent_registry:
+         Optional[str] = None (project-relative JSON registry path). Keep
+         existing fields/backward compatibility.
+
+    B. src/tether/verification.py:
+       - Timeout classification: in run_mutation_testing catch
+         (subprocess.TimeoutExpired, TimeoutError) as status "timeout" (never
+         killed). Also if run_suite returns (False, detail) where the clipped
+         detail begins with "timed out" (case-insensitive, e.g. "timed out
+         after ...") classify status "timeout". Timeout excluded from kill_rate
+         denominator = killed+survived (not counted as killed).
+       - Aggregate timeout, per_file (killed/survived/timeout), per_operator
+         (killed/survived/timeout), total includes all results.
+       - Cache helper: mutation_cache_key(file_sha256, operator, site,
+         suite_hash) -> sha256 hex. run_mutation_testing gains optional keyword
+         arg suite_hash: str = "". When spec.cache_dir is set:
+           * require nonempty suite_hash else raise ValueError fail-closed;
+           * cache key = (sha256(original file bytes), m.operator, m.site,
+             suite_hash);
+           * store one JSON file <project_dir>/<cache_dir>/<key>.json with
+             {"status": "killed"|"survived"|"timeout"} ONLY after actual
+             execution; malformed existing cache file raises ValueError
+             fail-closed (no silent miss);
+           * on cache hit do not run suite; append MutantResult with cached
+             status/detail "cache hit", increment summary.cache_hits;
+           * skipped/equivalent mutants are never cached or counted as hits.
+       - Per-entry equivalence registry: add
+         load_equivalent_registry(path: Path) -> Dict[Tuple[str,str,str], str]
+         parsing JSON {"schema":"equivalent-mutant-registry/v1","entries":
+         [{"file":str,"site":str,"operator":str,"equivalence_argument":str},
+         ...]}. Require exact nonempty schema, list entries; each entry must
+         have nonempty string file/site/operator/equivalence_argument with no
+         wildcard/glob characters ("*","?","[") in file/site/operator (no
+         blanket suppression); reject duplicate keys; return key
+         (file,site,operator)->argument. In run_mutation_testing if
+         spec.equivalent_registry is set load it relative to project_dir
+         (raise ValueError on missing/malformed); a mutant matching exact
+         (rel, m.site, m.operator) is marked skipped with detail
+         "documented equivalent: <argument>". Keep legacy spec.equivalent
+         behavior compatible (no blanket suppression).
+       - summarize_mutation: keep survivors as status=="survived" only (do not
+         call timeout killed), mention timeout count and cache hits in summary
+         text without breaking existing assertion substrings; expose per
+         operator/module counts in summary output.
+
+    C. tools/mutation_killrate.py: in measure(), catch
+       subprocess.TimeoutExpired as its own "timeout" count (not killed) in
+       report/survivors? Report adds "timeout": int; denominator killed+survived;
+       include timeout count in format_report if nonzero. Keep existing
+       behavior for killed/survived.
+
+    D. Tests (additive, don't weaken):
+       - tests/test_mutation.py: timeout status from exception and from
+         "timed out after" detail, not counted killed, kill_rate denominator
+         excludes timeout; per_operator counts; cache miss writes file, second
+         run hits cache without calling suite, cache key changes for different
+         file/operator/site/suite_hash, missing suite_hash fails closed,
+         malformed cache fails closed, skipped equivalents not cached;
+         equivalence registry valid JSON matches exact file/site/operator with
+         argument, rejects wildcard/missing/invalid schema/duplicate entries,
+         legacy spec.equivalent still works; summarize text includes timeout/
+         cache info.
+       - tests/test_mutation_killrate.py: timeout runner result counted in
+         report["timeout"] and not killed/survived; format_report shows it.
+       Keep all existing tests passing by updating expectations only where
+       new additive fields/counts require (no lowering bars).
+    Run targeted local checks with PYTHONDONTWRITEBYTECODE=1 and
+    pytest -p no:cacheprovider; Tether runs full clean-room verification.
+
+constraints:
+  - "Only modify src/tether/verification.py, src/tether/models.py, tools/mutation_killrate.py, tests/test_mutation.py, tests/test_mutation_killrate.py."
+  - "Do not weaken gates/tests; no commits; keep existing APIs backward compatible."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "src/tether/verification.py"
+  - "src/tether/models.py"
+  - "tools/mutation_killrate.py"
+  - "tests/test_mutation.py"
+  - "tests/test_mutation_killrate.py"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_mutation.py tests/test_mutation_killrate.py tests/test_mutation_killrate.py tests/test_docs.py -q -p no:cacheprovider"
+    - "ruff check src/tether/verification.py src/tether/models.py tools/mutation_killrate.py tests/test_mutation.py tests/test_mutation_killrate.py"
+    - "mypy src/tether/verification.py src/tether/models.py"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_mutation.py tests/test_mutation_killrate.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 900
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
