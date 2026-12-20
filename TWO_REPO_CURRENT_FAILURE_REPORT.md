@@ -14,8 +14,8 @@ quarantined as historical and are not current closure evidence.
 
 ## Live state at delivery
 
-- Tether HEAD: `969b529192f731e3a38f4e9592fe985055fcb018` — clean (`git status --porcelain` empty).
-- QED HEAD: `581dc363ecdca24392f7eb314de16cd246e3e64f` — clean (`git status --porcelain` empty).
+- Tether HEAD: `054531ba313462f05e5f49a3d28c7697abc7e935` — clean (`git status --porcelain` empty).
+- QED HEAD: `c3f2f3633c93e59a53aff0907016c4b48e72c8f5` — clean (`git status --porcelain` empty; includes mission-contract commits only, no product oracle payload).
 - Both `tether/tether.yaml` and `QED/tether.yaml` configure
   `scripts/opencode_tty.py opencode-go/deepseek-v4.1-flash` with
   `OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash`.
@@ -73,6 +73,17 @@ Preserved failed sessions (no payload accepted; trees rolled back clean):
 `ad16d1718721`, `d25aa37ca600` (01a); `1410e76424dd`, `9758bd2c089e` (01a2);
 `d7322dbeac1a`, `7c115b0e4890`, `4ebc0b96e6e6`, `b2d7d414176a` (01b1);
 `7cd54ed75a4d` (01b2 first attempt, empty patch/require_change violation).
+
+Genuine QED mission `qed-16-lean-statement-oracle` was attempted three times
+and did not succeed; evidence preserved and trees rolled back clean:
+- `f3b3d6d7d423` failed write sandbox (`traces.json` outside `allowed_paths`);
+- `3029f9a5b2f1` failed verification (2 mocked-Lean `test_pipeline` tests and
+  a pure binding dict test);
+- `5e306072de30` failed verification (3 semantic-binding tests due
+  `build_statement_binding` invoking Lean and malformed oracle append) then
+  exceeded mission wall budget during recovery.
+No genuine oracle payload is committed; the Phase 2 semantic oracle gap is
+unchanged and `semantic_mismatch_count` remains null.
 
 Work completed this pass:
 - `two-repo-01b2-report-mission-safeguards` (`181e4ff83c2a`, review approve):
@@ -163,16 +174,21 @@ historical fixtures only and are not accepted as the sealed utility corpus.
 
 ## Next smallest mission
 
-`qed-16-lean-statement-oracle` (QED, narrow paths `agentic_pipeline.py`,
-`test_pipeline.py`, `test_semantic_binding.py`, `test_semantic_closure.py`):
-- bind input AST hash, inferred type, binders, positivity assumptions,
-  generated statement, Lean-elaborated statement hash obtained from Lean
-  itself (`#check` / environment pretty-print) rather than reparsing with
-  QED's parser, proof source hash, and axiom report in every successful result
-  and trace;
-- fail closed on any mismatch;
-- add adversarial tests for Nat truncation, coercion, binder order, implicit
-  multiplication, declared vs unknown macros, qualified application,
-  denominator assumptions, and false statements a truncating reading would
-  prove.
+Phase 2 is split into two smaller missions, starting with
+`qed-16a-lean-oracle-binding` (QED, narrow paths `agentic_pipeline.py`,
+`test_semantic_binding.py`, `test_semantic_closure.py`, `test_pipeline.py`):
+- keep `build_statement_binding` pure (no Lean subprocess by default; accept
+  optional precomputed oracle data and unit-test pure fields);
+- add a separate Lean oracle helper that writes
+  `original.rstrip() + "\n\n#check @" + target + "\n"` on its own line, parses
+  the target pretty-printed type, hashes it, and binds `input_ast_hash`,
+  `binders`, `positivity_assumptions`, `generated_statement`,
+  `lean_elaborated_statement`, `lean_elaborated_statement_hash`,
+  `proof_sha256`, and `axiom_report` in every success result/trace;
+- final run gate recomputes and rejects mismatches;
+- update every mocked-Lean test in `test_pipeline.py` to return valid
+  `qed_goal : ...` output for the oracle file without weakening assertions;
+- then `qed-16b` adds the full adversarial semantic suite and real-Lean
+  round-trip.
+Do not edit source by hand outside missions.
 No product edits were made outside missions this pass.
