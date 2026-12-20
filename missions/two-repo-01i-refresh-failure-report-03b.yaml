@@ -16,7 +16,8 @@ mission:
          313cc3a423eb617039b31733b17ba6e92a63862f (clean).
        - Objective after column: core_lines_of_code 15,375 (Tether 10,456 +
          QED 4,919); median_sends_to_success 2.0 over 14 genuine successful
-         current missions excluding salvage; all other component values
+         current missions excluding salvage, with sorted sends [2,2,2,2,2,
+         2,2,2,2,3,3,3,3,3] (9 sends of 2 and 5 sends of 3); all other component values
          unchanged (false_green 0 current/19 historical, semantic null,
          unreproducible gate 1, surviving mutants null, stale 0, sibling 2,
          rescue 0 pass/19 historical, utility null).
