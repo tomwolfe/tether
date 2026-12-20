@@ -24,9 +24,11 @@ from tether.verification import (
     MUTATION_OPERATORS,
     Mutant,
     generate_mutants,
+    load_coverage_map,
     load_equivalent_registry,
     mutation_cache_key,
     run_mutation_testing,
+    select_targeted_suites,
     summarize_mutation,
 )
 
@@ -1314,6 +1316,198 @@ def test_equivalent_registry_missing_or_malformed_fails_closed(tmp_path):
         run_mutation_testing(
             _spec(equivalent_registry="bad.json"), ["mod.py"], tmp_path,
             lambda: (True, ""), 600)
+
+
+# ------------------------------- coverage map and targeted suite selection
+
+
+def test_load_coverage_map_valid_parses_and_normalizes_posix(tmp_path):
+    path = tmp_path / "coverage.json"
+    path.write_text(json.dumps({
+        "schema": "coverage-map/v1",
+        "suites": {
+            "tests\\test_a.py": ["src\\pkg\\mod.py", "src/pkg/other.py"],
+            "tests/test_b.py": ["src/pkg/mod.py"],
+        },
+    }), encoding="utf-8")
+    assert load_coverage_map(path) == {
+        "tests/test_a.py": ["src/pkg/mod.py", "src/pkg/other.py"],
+        "tests/test_b.py": ["src/pkg/mod.py"],
+    }
+
+
+@pytest.mark.parametrize("payload", [
+    "not json",
+    json.dumps([]),
+    json.dumps({"schema": "coverage-map/v2", "suites": {}}),
+    json.dumps({"schema": "coverage-map/v1", "suites": []}),
+    json.dumps({"schema": "coverage-map/v1",
+                "suites": {"tests/a.py": "src/a.py"}}),
+    json.dumps({"schema": "coverage-map/v1",
+                "suites": {"tests/a.py": [123]}}),
+    json.dumps({"schema": "coverage-map/v1",
+                "suites": {"tests/a.py": [""]}}),
+    json.dumps({"schema": "coverage-map/v1",
+                "suites": {"": ["src/a.py"]}}),
+])
+def test_load_coverage_map_rejects_malformed_fail_closed(tmp_path, payload):
+    path = tmp_path / "bad.json"
+    path.write_text(payload, encoding="utf-8")
+    with pytest.raises(ValueError):
+        load_coverage_map(path)
+
+
+def test_load_coverage_map_missing_file_fails_closed(tmp_path):
+    with pytest.raises(ValueError):
+        load_coverage_map(tmp_path / "missing.json")
+
+
+def test_select_targeted_suites_preserves_order_normalizes_no_mutation():
+    candidates = ["tests/test_b.py", "tests/test_c.py", "tests/test_a.py"]
+    coverage = {
+        "tests/test_a.py": ["src/pkg/mod.py"],
+        "tests\\test_b.py": ["src\\pkg\\mod.py"],
+        "tests/test_c.py": ["src/pkg/other.py"],
+    }
+    original_candidates = list(candidates)
+    original_coverage = {
+        k: list(v) for k, v in coverage.items()}
+    selected = select_targeted_suites(
+        "src\\pkg\\mod.py", candidates, coverage)
+    assert selected == ["tests/test_b.py", "tests/test_a.py"]
+    assert candidates == original_candidates
+    assert coverage == original_coverage
+
+
+def test_select_targeted_suites_falls_back_to_all_when_uncovered():
+    candidates = ["tests/test_b.py", "tests/test_a.py"]
+    assert select_targeted_suites(
+        "src/pkg/uncovered.py", candidates,
+        {"tests/test_b.py": ["src/pkg/mod.py"]}) == candidates
+    assert select_targeted_suites("src/pkg/mod.py", candidates, {}) == candidates
+
+
+# ------------------------------------------- isolated parallel mutation workers
+
+
+def test_run_mutation_testing_parallel_isolated_workers_and_ordering(tmp_path):
+    p = _project(tmp_path)
+    original = p.read_bytes()
+    operators = ["flip_bool", "negate_compare", "break_return",
+                 "constant_perturbation", "boundary_shift"]
+    seed = _seed_for("mod.py")
+    mutants = generate_mutants(
+        KILLABLE, operators, seed=seed, max_mutants=20)
+    assert len(mutants) >= 4
+    suppressed = f"mod.py:{mutants[0].site}"
+    behaviors = [
+        (True, ""),
+        (False, "timed out after 5s"),
+        (False, "boom"),
+        TimeoutError("slow"),
+        subprocess.TimeoutExpired("suite", 1),
+    ]
+
+    def behavior_for(text: str):
+        idx = next(
+            (i for i, m in enumerate(mutants) if m.source == text), 0)
+        choice = behaviors[idx % len(behaviors)]
+        if isinstance(choice, BaseException):
+            raise choice
+        return choice
+
+    def sequential_suite():
+        return behavior_for(p.read_text(encoding="utf-8"))
+
+    spec = _spec(operators=operators, max_mutants=20,
+                 equivalent=[suppressed])
+    baseline: list[MutantResult] = []
+    baseline_summary = run_mutation_testing(
+        spec, ["mod.py"], tmp_path, sequential_suite, 600,
+        collect_results=baseline)
+
+    copy_roots: list[Path] = []
+
+    def factory(copy_root: Path):
+        resolved = copy_root.resolve()
+        assert resolved != tmp_path.resolve()
+        assert resolved not in [c.resolve() for c in copy_roots]
+        assert copy_root.is_dir()
+        assert (copy_root / "mod.py").read_bytes() == original
+        copy_roots.append(copy_root)
+        barrier = {"calls": 0}
+
+        def run():
+            barrier["calls"] += 1
+            # The original project must never be mutated by a worker.
+            assert p.read_bytes() == original
+            text = (copy_root / "mod.py").read_text(encoding="utf-8")
+            assert text != KILLABLE
+            return behavior_for(text)
+
+        return run
+
+    collected: list[MutantResult] = []
+    summary = run_mutation_testing(
+        spec, ["mod.py"], tmp_path, lambda: (True, ""), 600,
+        collect_results=collected, parallel_workers=3,
+        worker_suite_factory=factory)
+    assert summary == baseline_summary
+    assert len(copy_roots) == 3
+    assert all(not root.exists() for root in copy_roots)
+    assert [r.model_dump() for r in collected] == \
+        [r.model_dump() for r in baseline]
+    assert collected[0].status == "skipped"
+    assert {r.status for r in collected} >= {
+        "skipped", "survived", "killed", "timeout"}
+    assert p.read_bytes() == original
+    # No worker artifacts leaked into the original project.
+    assert sorted(x.name for x in tmp_path.iterdir()) == ["mod.py"]
+
+
+def test_run_mutation_testing_parallel_uses_spec_worker_count(tmp_path):
+    _project(tmp_path)
+    calls: list[Path] = []
+
+    def factory(copy_root: Path):
+        calls.append(copy_root)
+        return lambda: (False, "boom")
+
+    summary = run_mutation_testing(
+        _spec(parallel_workers=2), ["mod.py"], tmp_path,
+        lambda: (False, "boom"), 600, worker_suite_factory=factory)
+    assert summary.killed == summary.total > 0
+    assert calls and len(calls) <= 2
+    assert all(not root.exists() for root in calls)
+
+
+def test_run_mutation_testing_parallel_invalid_workers_fail_closed(tmp_path):
+    _project(tmp_path)
+    with pytest.raises(ValueError):
+        run_mutation_testing(
+            _spec(), ["mod.py"], tmp_path, lambda: (True, ""),
+            parallel_workers=0)
+    with pytest.raises(ValueError):
+        run_mutation_testing(
+            _spec(), ["mod.py"], tmp_path, lambda: (True, ""),
+            parallel_workers=-1)
+    with pytest.raises(ValueError):
+        run_mutation_testing(
+            _spec(), ["mod.py"], tmp_path, lambda: (True, ""),
+            parallel_workers=2)
+
+
+def test_run_mutation_testing_parallel_with_cache_dir_rejected(tmp_path):
+    _project(tmp_path)
+
+    def factory(copy_root: Path):
+        return lambda: (False, "boom")
+
+    with pytest.raises(ValueError, match="cache_dir"):
+        run_mutation_testing(
+            _spec(cache_dir=".mutation-cache"), ["mod.py"], tmp_path,
+            lambda: (True, ""), suite_hash="suite-v1",
+            parallel_workers=2, worker_suite_factory=factory)
 
 
 def test_summarize_mutation_mentions_timeout_cache_and_per_counts():

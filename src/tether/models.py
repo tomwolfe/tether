@@ -73,6 +73,9 @@ class MutationSpec(BaseModel):
     # Project-relative JSON path for a per-entry equivalence registry
     # (schema "equivalent-mutant-registry/v1"). Default None (OFF).
     equivalent_registry: Optional[str] = None
+    # Number of isolated parallel mutation workers (each operates on its own
+    # temp copy of the project). Default 1 keeps the sequential path unchanged.
+    parallel_workers: int = Field(default=1, ge=1)
 
 
 class AutoProbesSpec(BaseModel):

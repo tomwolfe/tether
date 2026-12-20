@@ -9,9 +9,12 @@ import os
 import random
 import re
 import shlex
+import shutil
 import subprocess
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Callable, Dict, List, Mapping, Optional, Sequence
 
 from pydantic import BaseModel
 
@@ -684,6 +687,135 @@ def load_equivalent_registry(
     return mapping
 
 
+_COVERAGE_MAP_SCHEMA = "coverage-map/v1"
+
+
+def _normalize_posix_path(value: str) -> str:
+    """Normalize a path string to a POSIX-style relative path."""
+    return Path(value.replace("\\", "/")).as_posix()
+
+
+def load_coverage_map(path: Path) -> Dict[str, List[str]]:
+    """Load and validate a coverage map (fail-closed).
+
+    Expects JSON ``{"schema": "coverage-map/v1",
+    "suites": {suite_path: [covered_file, ...]}}``. Missing/malformed
+    files, invalid schemas, non-object ``suites``, non-list entries, and
+    non-string/empty paths raise ``ValueError``. Suite keys and covered
+    paths are normalized to POSIX strings.
+    """
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except OSError as e:
+        raise ValueError(f"cannot read coverage map {path}: {e}") from e
+    try:
+        data = json.loads(raw)
+    except ValueError as e:
+        raise ValueError(f"malformed coverage map {path}: {e}") from e
+    if not isinstance(data, dict):
+        raise ValueError(
+            f"malformed coverage map {path}: expected JSON object")
+    if data.get("schema") != _COVERAGE_MAP_SCHEMA:
+        raise ValueError(
+            f"malformed coverage map {path}: schema must be "
+            f"{_COVERAGE_MAP_SCHEMA!r}")
+    suites = data.get("suites")
+    if not isinstance(suites, dict):
+        raise ValueError(
+            f"malformed coverage map {path}: 'suites' must be an object")
+    mapping: Dict[str, List[str]] = {}
+    for suite_path, covered in suites.items():
+        if not isinstance(suite_path, str) or not suite_path.strip():
+            raise ValueError(
+                f"malformed coverage map {path}: suite path must be a "
+                "nonempty string")
+        if not isinstance(covered, list):
+            raise ValueError(
+                f"malformed coverage map {path}: coverage for "
+                f"{suite_path!r} must be a list")
+        normalized_covered: List[str] = []
+        for item in covered:
+            if not isinstance(item, str) or not item.strip():
+                raise ValueError(
+                    f"malformed coverage map {path}: covered path for "
+                    f"{suite_path!r} must be a nonempty string")
+            normalized_covered.append(_normalize_posix_path(item))
+        key = _normalize_posix_path(suite_path)
+        mapping.setdefault(key, []).extend(normalized_covered)
+    return mapping
+
+
+def select_targeted_suites(
+    target_file: str,
+    candidate_suites: Sequence[str],
+    coverage_map: Mapping[str, Sequence[str]],
+) -> List[str]:
+    """Pick candidate suites covering ``target_file`` (fail-safe).
+
+    Paths in the target, coverage map keys/values, and candidates are
+    normalized to POSIX for matching; candidate order is preserved and
+    inputs are never mutated. If no candidate covers the target, returns
+    ``list(candidate_suites)`` so a missing/empty coverage entry never drops
+    all tests.
+    """
+    target = _normalize_posix_path(target_file)
+    normalized_map: Dict[str, set[str]] = {}
+    for suite_path, covered in coverage_map.items():
+        if not isinstance(suite_path, str):
+            continue
+        key = _normalize_posix_path(suite_path)
+        normalized_map.setdefault(key, set()).update(
+            _normalize_posix_path(item)
+            for item in covered if isinstance(item, str))
+    selected: List[str] = []
+    for suite in candidate_suites:
+        normalized_suite = _normalize_posix_path(suite)
+        if target in normalized_map.get(normalized_suite, set()):
+            selected.append(normalized_suite)
+    if selected:
+        return selected
+    return list(candidate_suites)
+
+
+def _execute_mutant(
+    path: Path,
+    original: bytes,
+    mutant_source: str,
+    run_suite: Callable[[], tuple[bool, str]],
+) -> tuple[MutantStatus, str]:
+    """Run one mutant at ``path`` and restore original bytes in finally.
+
+    Shared by sequential and parallel mutation paths so classification and
+    restoration can never diverge. The caller guarantees ``path`` is either
+    the project file (sequential) or the worker's isolated copy (parallel).
+    """
+    status: MutantStatus = "killed"
+    detail_text = ""
+    try:
+        path.write_text(mutant_source, encoding="utf-8")
+        passed, suite_detail = run_suite()
+        if passed:
+            status, detail_text = "survived", ""
+        else:
+            clipped_detail = clip_output(
+                suite_detail, _MUTATION_DETAIL_BUDGET)
+            if clipped_detail.lower().startswith("timed out"):
+                status = "timeout"
+            else:
+                status = "killed"
+            detail_text = clipped_detail
+    except (subprocess.TimeoutExpired, TimeoutError) as e:
+        status, detail_text = "timeout", f"timed out: {e!r}"
+    except Exception as e:  # noqa: BLE001 - a crashed suite kills
+        status, detail_text = "killed", f"suite error: {e!r}"
+    finally:
+        try:
+            path.write_bytes(original)
+        except OSError as e:  # pragma: no cover - best-effort
+            detail_text = detail_text or f"restore failed ({e})"
+    return status, detail_text
+
+
 def run_mutation_testing(
     spec: MutationSpec,
     changed_files: list[str],
@@ -692,6 +824,10 @@ def run_mutation_testing(
     timeout_seconds: int = 600,
     collect_results: Optional[list[MutantResult]] = None,
     suite_hash: str = "",
+    parallel_workers: Optional[int] = None,
+    worker_suite_factory: Optional[
+        Callable[[Path], Callable[[], tuple[bool, str]]]
+    ] = None,
 ) -> MutationSummary:
     """Mutate changed ``.py`` files and re-run the suite per mutant.
 
@@ -715,7 +851,24 @@ def run_mutation_testing(
     be a nonempty string (fail-closed). When ``spec.equivalent_registry`` is
     configured, exact ``(file, site, operator)`` entries from that registry
     are skipped with their documented justification.
+
+    Parallel mutation (``parallel_workers`` > 1, or ``spec.parallel_workers``
+    > 1) requires ``worker_suite_factory``: a callable receiving an isolated
+    temp copy of ``project_dir`` and returning that copy's suite closure. Each
+    worker mutates only its own copy; results stay in deterministic original
+    mutant order. Parallel execution with ``spec.cache_dir`` configured is
+    rejected fail-closed with ``ValueError`` (cache coordination across
+    workers is not supported).
     """
+    effective_workers = parallel_workers if parallel_workers is not None \
+        else getattr(spec, "parallel_workers", 1)
+    if isinstance(effective_workers, bool) \
+            or not isinstance(effective_workers, int) \
+            or effective_workers < 1:
+        raise ValueError(
+            f"parallel_workers must be an integer >= 1, "
+            f"got {effective_workers!r}")
+
     operators = list(spec.operators) \
         if spec.operators is not None else list(MUTATION_OPERATORS)
     targets: list[str] = []
@@ -726,6 +879,20 @@ def run_mutation_testing(
         if posix == ".tether" or posix.startswith(".tether/"):
             continue
         targets.append(posix)
+
+    if effective_workers > 1:
+        if spec.cache_dir is not None:
+            raise ValueError(
+                "parallel mutation workers are not supported with "
+                "mutation cache_dir configured")
+        if worker_suite_factory is None:
+            raise ValueError(
+                "parallel mutation workers require a callable "
+                "worker_suite_factory")
+        if not callable(worker_suite_factory):
+            raise ValueError(
+                "parallel mutation workers require a callable "
+                "worker_suite_factory")
 
     cache_root: Optional[Path] = None
     if spec.cache_dir is not None:
@@ -742,105 +909,188 @@ def run_mutation_testing(
 
     results: list[MutantResult] = []
     cache_hits = 0
-    for rel in targets:
-        path = project_dir / rel
-        try:
-            original = path.read_bytes()
-        except OSError as e:
-            results.append(MutantResult(
-                file=rel, operator="", site="", status="skipped",
-                detail=f"unreadable file ({e})"))
-            continue
-        try:
-            text = original.decode("utf-8")
-        except UnicodeDecodeError:
-            results.append(MutantResult(
-                file=rel, operator="", site="", status="skipped",
-                detail="file is not valid UTF-8"))
-            continue
-        try:
-            ast.parse(text)
-        except SyntaxError as e:
-            results.append(MutantResult(
-                file=rel, operator="", site="", status="skipped",
-                detail=f"file does not parse ({e})"))
-            continue
-        file_sha256 = hashlib.sha256(original).hexdigest()
-        # Deterministic per-file seed derived from the stable relative path.
-        seed = int.from_bytes(
-            hashlib.sha256(rel.encode("utf-8")).digest()[:8], "big")
-        mutants = generate_mutants(
-            text, operators, seed=seed, max_mutants=spec.max_mutants)
-        suppressed = set(getattr(spec, "equivalent", None) or [])
-        for m in mutants:
-            if f"{rel}:{m.site}" in suppressed:
-                results.append(MutantResult(
-                    file=rel, operator=m.operator, site=m.site,
-                    status="skipped",
-                    detail="documented equivalent (see mission "
-                           "baseline/suppression justification)"))
+    if effective_workers > 1:
+        ordered: list[Optional[MutantResult]] = []
+        jobs: list[tuple[int, str, Mutant, bytes]] = []
+        for rel in targets:
+            path = project_dir / rel
+            try:
+                original = path.read_bytes()
+            except OSError as e:
+                ordered.append(MutantResult(
+                    file=rel, operator="", site="", status="skipped",
+                    detail=f"unreadable file ({e})"))
                 continue
-            registry_argument = registry.get((rel, m.site, m.operator))
-            if registry_argument is not None:
-                results.append(MutantResult(
-                    file=rel, operator=m.operator, site=m.site,
-                    status="skipped",
-                    detail=f"documented equivalent: {registry_argument}"))
+            try:
+                text = original.decode("utf-8")
+            except UnicodeDecodeError:
+                ordered.append(MutantResult(
+                    file=rel, operator="", site="", status="skipped",
+                    detail="file is not valid UTF-8"))
                 continue
-            cache_path: Optional[Path] = None
-            if cache_root is not None:
-                key = mutation_cache_key(
-                    file_sha256, m.operator, m.site, suite_hash)
-                cache_path = cache_root / f"{key}.json"
-                if cache_path.exists():
-                    try:
-                        cached = json.loads(
-                            cache_path.read_text(encoding="utf-8"))
-                    except (OSError, ValueError) as e:
+            try:
+                ast.parse(text)
+            except SyntaxError as e:
+                ordered.append(MutantResult(
+                    file=rel, operator="", site="", status="skipped",
+                    detail=f"file does not parse ({e})"))
+                continue
+            seed = int.from_bytes(
+                hashlib.sha256(rel.encode("utf-8")).digest()[:8], "big")
+            mutants = generate_mutants(
+                text, operators, seed=seed, max_mutants=spec.max_mutants)
+            suppressed = set(getattr(spec, "equivalent", None) or [])
+            for m in mutants:
+                if f"{rel}:{m.site}" in suppressed:
+                    ordered.append(MutantResult(
+                        file=rel, operator=m.operator, site=m.site,
+                        status="skipped",
+                        detail="documented equivalent (see mission "
+                               "baseline/suppression justification)"))
+                    continue
+                registry_argument = registry.get((rel, m.site, m.operator))
+                if registry_argument is not None:
+                    ordered.append(MutantResult(
+                        file=rel, operator=m.operator, site=m.site,
+                        status="skipped",
+                        detail=f"documented equivalent: {registry_argument}"))
+                    continue
+                slot = len(ordered)
+                ordered.append(None)
+                jobs.append((slot, rel, m, original))
+        if jobs:
+            worker_count = min(effective_workers, len(jobs))
+            temp_roots: list[Path] = []
+            try:
+                factory = worker_suite_factory
+                assert factory is not None
+                worker_suites: list[Callable[[], tuple[bool, str]]] = []
+                copy_roots: list[Path] = []
+                for _ in range(worker_count):
+                    temp_root = Path(tempfile.mkdtemp(
+                        prefix="tether-mutation-worker-"))
+                    temp_roots.append(temp_root)
+                    copy_root = temp_root / "project"
+                    shutil.copytree(
+                        project_dir, copy_root,
+                        ignore=shutil.ignore_patterns(".git", ".tether"))
+                    copy_roots.append(copy_root)
+                    closure = factory(copy_root)
+                    if not callable(closure):
                         raise ValueError(
-                            f"malformed mutation cache file {cache_path}: "
-                            f"{e}") from e
-                    if not isinstance(cached, dict) or cached.get(
-                            "status") not in _CACHEABLE_STATUSES:
-                        raise ValueError(
-                            f"malformed mutation cache file {cache_path}: "
-                            f"expected status in {_CACHEABLE_STATUSES!r}")
+                            "worker_suite_factory must return a callable "
+                            "suite closure")
+                    worker_suites.append(closure)
+                assignments = [
+                    jobs[i::worker_count] for i in range(worker_count)]
+
+                def run_worker(
+                    assignment: list[tuple[int, str, Mutant, bytes]],
+                    copy_root: Path,
+                    suite: Callable[[], tuple[bool, str]],
+                ) -> list[tuple[int, MutantResult]]:
+                    produced: list[tuple[int, MutantResult]] = []
+                    for slot, rel, m, original in assignment:
+                        status, detail_text = _execute_mutant(
+                            copy_root / rel, original, m.source, suite)
+                        produced.append((slot, MutantResult(
+                            file=rel, operator=m.operator, site=m.site,
+                            status=status, detail=detail_text)))
+                    return produced
+
+                with ThreadPoolExecutor(
+                        max_workers=worker_count) as executor:
+                    futures = [
+                        executor.submit(
+                            run_worker, assignments[i], copy_roots[i],
+                            worker_suites[i])
+                        for i in range(worker_count)
+                    ]
+                    for future in futures:
+                        for slot, result in future.result():
+                            ordered[slot] = result
+            finally:
+                for temp_root in temp_roots:
+                    shutil.rmtree(temp_root, ignore_errors=True)
+        results = [r for r in ordered if r is not None]
+    else:
+        for rel in targets:
+            path = project_dir / rel
+            try:
+                original = path.read_bytes()
+            except OSError as e:
+                results.append(MutantResult(
+                    file=rel, operator="", site="", status="skipped",
+                    detail=f"unreadable file ({e})"))
+                continue
+            try:
+                text = original.decode("utf-8")
+            except UnicodeDecodeError:
+                results.append(MutantResult(
+                    file=rel, operator="", site="", status="skipped",
+                    detail="file is not valid UTF-8"))
+                continue
+            try:
+                ast.parse(text)
+            except SyntaxError as e:
+                results.append(MutantResult(
+                    file=rel, operator="", site="", status="skipped",
+                    detail=f"file does not parse ({e})"))
+                continue
+            file_sha256 = hashlib.sha256(original).hexdigest()
+            # Deterministic per-file seed derived from the stable relative path.
+            seed = int.from_bytes(
+                hashlib.sha256(rel.encode("utf-8")).digest()[:8], "big")
+            mutants = generate_mutants(
+                text, operators, seed=seed, max_mutants=spec.max_mutants)
+            suppressed = set(getattr(spec, "equivalent", None) or [])
+            for m in mutants:
+                if f"{rel}:{m.site}" in suppressed:
                     results.append(MutantResult(
                         file=rel, operator=m.operator, site=m.site,
-                        status=cached["status"], detail="cache hit"))
-                    cache_hits += 1
+                        status="skipped",
+                        detail="documented equivalent (see mission "
+                               "baseline/suppression justification)"))
                     continue
-            status: MutantStatus = "killed"
-            detail_text = ""
-            try:
-                path.write_text(m.source, encoding="utf-8")
-                passed, suite_detail = run_suite()
-                if passed:
-                    status, detail_text = "survived", ""
-                else:
-                    clipped_detail = clip_output(
-                        suite_detail, _MUTATION_DETAIL_BUDGET)
-                    if clipped_detail.lower().startswith("timed out"):
-                        status = "timeout"
-                    else:
-                        status = "killed"
-                    detail_text = clipped_detail
-            except (subprocess.TimeoutExpired, TimeoutError) as e:
-                status, detail_text = "timeout", f"timed out: {e!r}"
-            except Exception as e:  # noqa: BLE001 - a crashed suite kills
-                status, detail_text = "killed", f"suite error: {e!r}"
-            finally:
-                try:
-                    path.write_bytes(original)
-                except OSError as e:  # pragma: no cover - best-effort
-                    detail_text = detail_text or f"restore failed ({e})"
-            if cache_path is not None:
-                cache_path.parent.mkdir(parents=True, exist_ok=True)
-                cache_path.write_text(
-                    json.dumps({"status": status}), encoding="utf-8")
-            results.append(MutantResult(
-                file=rel, operator=m.operator, site=m.site,
-                status=status, detail=detail_text))
+                registry_argument = registry.get((rel, m.site, m.operator))
+                if registry_argument is not None:
+                    results.append(MutantResult(
+                        file=rel, operator=m.operator, site=m.site,
+                        status="skipped",
+                        detail=f"documented equivalent: {registry_argument}"))
+                    continue
+                cache_path: Optional[Path] = None
+                if cache_root is not None:
+                    key = mutation_cache_key(
+                        file_sha256, m.operator, m.site, suite_hash)
+                    cache_path = cache_root / f"{key}.json"
+                    if cache_path.exists():
+                        try:
+                            cached = json.loads(
+                                cache_path.read_text(encoding="utf-8"))
+                        except (OSError, ValueError) as e:
+                            raise ValueError(
+                                f"malformed mutation cache file {cache_path}: "
+                                f"{e}") from e
+                        if not isinstance(cached, dict) or cached.get(
+                                "status") not in _CACHEABLE_STATUSES:
+                            raise ValueError(
+                                f"malformed mutation cache file {cache_path}: "
+                                f"expected status in {_CACHEABLE_STATUSES!r}")
+                        results.append(MutantResult(
+                            file=rel, operator=m.operator, site=m.site,
+                            status=cached["status"], detail="cache hit"))
+                        cache_hits += 1
+                        continue
+                status, detail_text = _execute_mutant(
+                    path, original, m.source, run_suite)
+                if cache_path is not None:
+                    cache_path.parent.mkdir(parents=True, exist_ok=True)
+                    cache_path.write_text(
+                        json.dumps({"status": status}), encoding="utf-8")
+                results.append(MutantResult(
+                    file=rel, operator=m.operator, site=m.site,
+                    status=status, detail=detail_text))
     if collect_results is not None:
         collect_results.extend(results)
 

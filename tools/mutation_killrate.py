@@ -55,21 +55,36 @@ def measure(
     suites: List[str],
     max_mutants: int = 0,
     runner_factory: Optional[Callable[[Path, List[str]], SuiteRunner]] = None,
+    coverage_map: Optional[dict] = None,
 ) -> dict:
     """Mutate ``target`` (repo-relative POSIX path) and re-run ``suites``.
+
+    When ``coverage_map`` is provided (the dict returned by
+    ``load_coverage_map``), the effective suites are narrowed via
+    ``select_targeted_suites`` and that subset is both passed to the runner
+    factory and stored in ``report["suites"]``; if no suite covers the target
+    the full candidate list is used (fail-safe).
 
     Returns a report dict with killed/survived/skipped counts, kill_rate,
     and one identifier line per surviving mutant. Original file bytes are
     restored in a finally block around every mutant. A crashed suite counts
     as killed, mirroring production semantics.
     """
-    from tether.verification import MUTATION_OPERATORS, generate_mutants
+    from tether.verification import (
+        MUTATION_OPERATORS,
+        generate_mutants,
+        select_targeted_suites,
+    )
 
-    factory = runner_factory or default_suite_runner
-    run_suite = factory(repo_root, suites)
     target = Path(target)
-    path = repo_root / target
     rel = target.as_posix()
+    effective_suites = (
+        select_targeted_suites(rel, suites, coverage_map)
+        if coverage_map is not None else list(suites))
+    factory = runner_factory or default_suite_runner
+    run_suite = factory(
+        repo_root, effective_suites if coverage_map is not None else suites)
+    path = repo_root / target
     original = path.read_bytes()
     text = original.decode("utf-8")
     cap = max_mutants if max_mutants > 0 else 10 ** 9
@@ -136,7 +151,7 @@ def measure(
     kill_rate = round(killed / denominator, 4) if denominator else 0.0
     return {
         "target": rel,
-        "suites": list(suites),
+        "suites": list(effective_suites),
         "generated": len(mutants),
         "killed": killed,
         "survived": survived,
@@ -177,6 +192,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--min-kill-rate", type=float, default=None,
                         help="fail with exit code 2 when the measured kill "
                              "rate is below this value; omit = advisory")
+    parser.add_argument("--coverage-map", type=Path, default=None,
+                        help="path to a coverage-map/v1 JSON file used to "
+                             "select a targeted suite subset")
     args = parser.parse_args(argv)
     if not args.target.endswith(".py"):
         print(f"target must be a .py file: {args.target}", file=sys.stderr)
@@ -185,9 +203,17 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"target not found: {args.repo_root / args.target}",
               file=sys.stderr)
         return 1
+    coverage_map = None
+    if args.coverage_map is not None:
+        from tether.verification import load_coverage_map
+        try:
+            coverage_map = load_coverage_map(args.coverage_map)
+        except ValueError as e:
+            print(f"invalid coverage map: {e}", file=sys.stderr)
+            return 1
     report = measure(
         target=args.target, repo_root=args.repo_root, suites=args.suite,
-        max_mutants=args.max_mutants)
+        max_mutants=args.max_mutants, coverage_map=coverage_map)
     print(format_report(report))
     if args.min_kill_rate is not None \
             and report["kill_rate"] < args.min_kill_rate:

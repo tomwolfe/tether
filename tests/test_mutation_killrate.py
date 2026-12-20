@@ -119,6 +119,69 @@ def test_stable_seed_matches_production_derivation():
     assert mutation_killrate.stable_seed("src/tether/cleanroom.py") == expected
 
 
+def test_measure_coverage_map_targets_subset_and_reports_it(tmp_path):
+    rel = _write_target(tmp_path)
+    seen: list[tuple[Path, list[str]]] = []
+
+    def factory(repo_root, suites):
+        seen.append((repo_root, list(suites)))
+        return _pass_on(set())(repo_root, suites)
+
+    coverage = {
+        "tests/a.py": ["pkg/other.py"],
+        "tests/b.py": ["pkg\\mod.py"],
+        "tests/c.py": ["pkg/mod.py"],
+    }
+    report = mutation_killrate.measure(
+        rel, tmp_path, ["tests/a.py", "tests/b.py", "tests/c.py"],
+        max_mutants=6, runner_factory=factory, coverage_map=coverage)
+    assert seen == [(tmp_path, ["tests/b.py", "tests/c.py"])]
+    assert report["suites"] == ["tests/b.py", "tests/c.py"]
+    assert report["killed"] == report["generated"] == 6
+
+
+def test_measure_coverage_map_falls_back_to_all_suites(tmp_path):
+    rel = _write_target(tmp_path)
+    seen: list[list[str]] = []
+
+    def factory(repo_root, suites):
+        seen.append(list(suites))
+        return _pass_on(set())(repo_root, suites)
+
+    suites = ["tests/a.py", "tests/b.py"]
+    report = mutation_killrate.measure(
+        rel, tmp_path, suites, max_mutants=6, runner_factory=factory,
+        coverage_map={"tests/a.py": ["pkg/other.py"]})
+    assert seen == [suites]
+    assert report["suites"] == suites
+
+
+def test_main_coverage_map_selects_targeted_suites(
+        tmp_path, monkeypatch):
+    rel = _write_target(tmp_path)
+    cov_path = tmp_path / "coverage.json"
+    cov_path.write_text(
+        '{"schema": "coverage-map/v1", "suites": {'
+        '"tests/a.py": ["pkg/mod.py"], '
+        '"tests/b.py": ["pkg/other.py"]}}',
+        encoding="utf-8")
+    seen: list[list[str]] = []
+
+    def fake_default(repo_root, suites):
+        seen.append(list(suites))
+        return _pass_on(set())(repo_root, suites)
+
+    monkeypatch.setattr(mutation_killrate, "default_suite_runner",
+                        fake_default)
+    rc = mutation_killrate.main([
+        "--target", str(rel), "--suite", "tests/a.py",
+        "--suite", "tests/b.py", "--repo-root", str(tmp_path),
+        "--max-mutants", "3", "--coverage-map", str(cov_path),
+    ])
+    assert rc == 0
+    assert seen == [["tests/a.py"]]
+
+
 def test_format_report_lists_survivors_and_none_case():
     base = {"target": "m.py", "suites": ["s.py"], "generated": 2,
             "killed": 1, "survived": 1, "kill_rate": 0.5,
