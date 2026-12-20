@@ -202,7 +202,9 @@ Minimize, in this exact priority order:
 ### 4.1 Utility deficit and utility floor
 
 `utility_deficit` is the genuine mission failure rate plus the QED holdout
-proof failure rate, broken down by declared statement shape. The utility
+proof failure rate, broken down by declared statement shape. `utility_deficit`
+is a required objective component, not optional, and the utility floor per
+declared statement shape/class must be met. The utility
 floor can never be satisfied by rejecting everything or by shrinking scope:
 every declared core statement shape must have at least one verified holdout
 proof, and genuine mission success must be measured rather than hidden by
@@ -239,6 +241,13 @@ genuine mission before claiming closure. A bootstrap repair outside a
 mission also increments `human_rescue_events`. Documented isolated pre-built
 work counts as salvage.
 
+`human_rescue_events` is pass-scoped: it counts only rescue/salvage events in
+the current pass. Historical rescue events from earlier passes (including
+prior salvage sessions and the documented wrapper bootstrap repair) are
+disclosed separately as historical and are not silently zeroed or hidden.
+Salvage/bootstrap work still cannot be closure evidence and must be redone as
+a genuine mission.
+
 ### 4.5 Wrapper fail-closed rules
 
 Retries count as sends. Review retry is permitted only when no verdict line
@@ -264,13 +273,19 @@ unless an explicit no-change audit, review enabled and required, and
   not accepted as full closure.
 - Report generators fail closed when cited session, HEAD, model, review
   verdict, kill rate, or artifact disagrees with underlying evidence.
+- The report generator must compute the objective vector from live Git HEADs,
+  session artifacts, mutation registry, and utility corpus; it must not accept
+  an objective vector supplied by a manifest as truth. Manifest claims must be
+  checked against computed evidence and disagreement fails closed. This
+  requirement does not relax any existing rule.
 
 ## 5. Stopping rule
 
 Stop with a successful bounded closure claim only when all of:
 
 1. objective components 1 through 7 equal zero;
-2. the utility floor in 4.1 is met;
+2. `utility_deficit` is a required objective component, not optional, and the
+   utility floor per declared statement shape/class in 4.1 is met;
 3. exhaustive operator-v2 core mutation is closed except individually
    documented equivalent mutants with technical equivalence arguments; and
 4. two consecutive adversarial saturation passes with different seeds and

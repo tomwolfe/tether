@@ -1,3 +1,5 @@
+> **HISTORICAL / QUARANTINED - NOT CURRENT CLOSURE EVIDENCE.** This historical artifact is excluded from current closure claims; see TWO_REPO_OBJECTIVE_LEDGER.md.
+
 # Two-Repository Evidence Report
 
 - Bounded universe: tether/ and QED/ only: the finite audit universe declared in tether/TWO_REPO_OBJECTIVE_LEDGER.md (no sibling repositories, no arbitrary LaTeX/Lean, no OS containment). Any minimum/global claim is bounded to this universe.

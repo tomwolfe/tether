@@ -1,4 +1,6 @@
 {
+  "historical_quarantined": true,
+  "quarantine_note": "Historical artifact quarantined; not current closure evidence. See TWO_REPO_OBJECTIVE_LEDGER.md.",
   "repos": [
     {
       "repo": "tether",

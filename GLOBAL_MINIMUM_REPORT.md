@@ -1,3 +1,5 @@
+> **HISTORICAL / QUARANTINED - NOT CURRENT CLOSURE EVIDENCE.** This historical artifact is excluded from current closure claims; see TWO_REPO_OBJECTIVE_LEDGER.md.
+
 # Global Minimum Report — tri-repo (Tether / QED / VeriTrial)
 
 <!-- CURRENT-AUTHORITATIVE-PASS-BEGIN -->

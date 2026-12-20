@@ -1,4 +1,6 @@
 {
+  "historical_quarantined": true,
+  "quarantine_note": "Historical artifact quarantined; not current closure evidence. See TWO_REPO_OBJECTIVE_LEDGER.md.",
   "artifact_hashes": {
     "QED/.tether/sessions/20261218-173428-qed-06a-salvage-parser-ast-813d28aa/mission.json": "8dbb119c6810efa2f9e28687fe96ed898b928ba4a2864c7232694db195c457ea",
     "QED/.tether/sessions/20261218-173428-qed-06a-salvage-parser-ast-813d28aa/report.json": "a92ba9b976bf89720cef2f7b4c69263c34ccbf3dfdd2e198f7760c5fbc373efd",

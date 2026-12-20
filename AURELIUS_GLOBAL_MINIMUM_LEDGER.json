@@ -1,4 +1,6 @@
 {
+  "historical_quarantined": true,
+  "quarantine_note": "Historical artifact quarantined; not current closure evidence. See TWO_REPO_OBJECTIVE_LEDGER.md.",
   "artifact_hashes": {
     "ProjectAurelius/audit/GLOBAL_MINIMUM_EVIDENCE.json": "deaf847ebd067b32ce5034f0f8cd68baea2f8117544c38c1b93be4a8cac000b2",
     "ProjectAurelius/audit/GLOBAL_MINIMUM_EVIDENCE.md": "2428dfc9c7843aa9cf69314bcfe82dbe6a0deff4d4e67ddb9e3390e07a512cb5",

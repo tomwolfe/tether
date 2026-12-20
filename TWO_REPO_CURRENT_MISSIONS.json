@@ -4,7 +4,22 @@
   "tty_wrapper": "scripts/opencode_tty.py",
   "current_missions": [
     "two-repo-00-phase0-ledger",
+    "two-repo-01a-wrapper-fail-closed",
+    "two-repo-01a2-wrapper-prompt-classification",
+    "two-repo-01b1-report-salvage-paths",
+    "two-repo-01b2-report-mission-safeguards",
     "two-repo-02-hygiene"
+  ],
+  "quarantined_historical_artifacts": [
+    "TWO_REPO_FINAL_REPORT.md",
+    "TWO_REPO_FINAL_REPORT.json",
+    "TWO_REPO_EVIDENCE_MANIFEST.json",
+    "GLOBAL_MINIMUM_REPORT.md",
+    "AURELIUS_GLOBAL_MINIMUM_FINAL_REPORT.md",
+    "AURELIUS_GLOBAL_MINIMUM_LEDGER.json",
+    "SYSTEM_STATE.json",
+    "TWO_REPO_BASELINE_FAILURE_REPORT.md",
+    "TWO_REPO_BASELINE_RECOUNT.json"
   ],
   "salvage_excluded_missions": [
     "two-repo-03b-salvage-report",

@@ -1,4 +1,6 @@
 {
+  "historical_quarantined": true,
+  "quarantine_note": "Historical artifact quarantined; not current closure evidence. See TWO_REPO_OBJECTIVE_LEDGER.md.",
   "bounded_universe": "tether/ and QED/ only: the finite audit universe declared in tether/TWO_REPO_OBJECTIVE_LEDGER.md (no sibling repositories, no arbitrary LaTeX/Lean, no OS containment). Any minimum/global claim is bounded to this universe.",
   "required_model": "opencode-go/deepseek-v4.1-flash",
   "tether_head": "00134f1b14e19cf0534ac4528b4eee98d57bbbee",

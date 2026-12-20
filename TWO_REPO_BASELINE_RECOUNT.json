@@ -1,4 +1,6 @@
 {
+  "historical_quarantined": true,
+  "quarantine_note": "Historical artifact quarantined; not current closure evidence. See TWO_REPO_OBJECTIVE_LEDGER.md.",
   "schema": "two_repo_baseline_recount_v1",
   "phase": "Phase 0 audit and recount before product fixes",
   "bounded_universe": "tether/ and QED/ only: genome-free fresh clones containing only the two repositories; no sibling repositories; no arbitrary LaTeX/Lean; no OS-level containment. Any minimum claim is bounded to this audit universe.",
