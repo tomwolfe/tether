@@ -13,8 +13,9 @@ sys.path.insert(0, str(TOOLS_DIR))
 
 import mutation_killrate  # noqa: E402
 
-# Sites: negate_compare on ==, flip_bool on True, break_return on
-# `return True`, flip_bool on False, break_return on `return False`.
+# Sites in DFS order: negate_compare on ==, constant_perturbation on 1,
+# break_return on `return True`, flip_bool on True, break_return on
+# `return False`, flip_bool on False (6 total).
 SRC = (
     "def f(a):\n"
     "    if a == 1:\n"
@@ -49,17 +50,17 @@ def _write_target(tmp_path):
 def test_counts_killed_and_survived_with_restored_bytes(tmp_path):
     rel = _write_target(tmp_path)
     report = mutation_killrate.measure(
-        rel, tmp_path, ["tests/x.py"], max_mutants=5,
+        rel, tmp_path, ["tests/x.py"], max_mutants=6,
         runner_factory=_pass_on({1}))
-    assert report["generated"] == 5
-    assert report["killed"] == 4
+    assert report["generated"] == 6
+    assert report["killed"] == 5
     assert report["survived"] == 1
-    assert report["kill_rate"] == 0.8
+    assert report["kill_rate"] == round(5 / 6, 4)
     assert len(report["survivors"]) == 1
-    # Mutant ordinal 1: visit() matches the Return node before its child
-    # Constant, so it is break_return over `return True` on line 3.
-    assert "[break_return]" in report["survivors"][0]
-    assert report["survivors"][0].startswith("pkg/mod.py:3:")
+    # Mutant ordinal 1: the second site is constant_perturbation on the `1`
+    # literal inside `if a == 1:`.
+    assert "[constant_perturbation]" in report["survivors"][0]
+    assert report["survivors"][0].startswith("pkg/mod.py:2:")
     assert (tmp_path / rel).read_bytes() == SRC.encode("utf-8")
 
 
@@ -73,9 +74,10 @@ def test_crashed_suite_counts_as_killed_and_bytes_restore(tmp_path):
         return run
 
     report = mutation_killrate.measure(
-        rel, tmp_path, ["tests/x.py"], max_mutants=5,
+        rel, tmp_path, ["tests/x.py"], max_mutants=6,
         runner_factory=factory)
-    assert report["killed"] == 5
+    assert report["generated"] == 6
+    assert report["killed"] == 6
     assert report["survived"] == 0
     assert report["kill_rate"] == 1.0
     assert (tmp_path / rel).read_bytes() == SRC.encode("utf-8")
@@ -89,14 +91,14 @@ def test_max_mutants_cap_is_deterministic_subset(tmp_path):
     second = mutation_killrate.measure(
         rel, tmp_path, ["tests/x.py"], max_mutants=3,
         runner_factory=_pass_on(set()))
-    assert first["generated"] == 3  # capped below the 5 total sites
+    assert first["generated"] == 3  # capped below the 6 total sites
     assert first["killed"] == 3 and first["survived"] == 0
     assert first["killed"] == second["killed"]
 
 
 def test_max_mutants_zero_means_full_enumeration(tmp_path):
     # Task 2 pins "--max-mutants (0 = all sites)": 0 must measure every
-    # mutable site (5 here), not merely a deterministic subset of it.
+    # mutable site (6 here), not merely a deterministic subset of it.
     rel = _write_target(tmp_path)
     capped = mutation_killrate.measure(
         rel, tmp_path, ["tests/x.py"], max_mutants=3,
@@ -105,8 +107,8 @@ def test_max_mutants_zero_means_full_enumeration(tmp_path):
         rel, tmp_path, ["tests/x.py"], max_mutants=0,
         runner_factory=_pass_on(set()))
     assert capped["generated"] == 3
-    assert full["generated"] == 5 > capped["generated"]
-    assert full["killed"] == 5 and full["survived"] == 0
+    assert full["generated"] == 6 > capped["generated"]
+    assert full["killed"] == 6 and full["survived"] == 0
     assert full["kill_rate"] == 1.0
 
 

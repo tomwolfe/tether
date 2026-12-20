@@ -366,6 +366,13 @@ MUTATION_OPERATORS: tuple[str, ...] = (
     "flip_bool",        # True <-> False,  `not x` <-> x
     "arithmetic",       # + <-> -,  * <-> /
     "break_return",     # `return expr` -> `return None`
+    "constant_perturbation",  # numeric int/float constant +/- 1
+    "boundary_shift",   # < <-> <=,  > <-> >=
+    "swap_operands",    # swap left/right arithmetic binary operands
+    "statement_deletion",  # delete a simple statement from a body
+    "string_literal",   # nonempty -> "", empty -> "mutated"
+    "slice_index",      # x[a:b] -> x[a] (or x[0])
+    "exception_handler",  # handler body -> pass
 )
 
 # Bounded per-mutant failure detail recorded in mutation.json / the report.
@@ -380,12 +387,27 @@ _COMPARE_SWAPS: dict[type, type] = {
     ast.Gt: ast.LtE,
 }
 
+_BOUNDARY_SWAPS: dict[type, type] = {
+    ast.Lt: ast.LtE,
+    ast.LtE: ast.Lt,
+    ast.Gt: ast.GtE,
+    ast.GtE: ast.Gt,
+}
+
 _ARITHMETIC_SWAPS: dict[type, type] = {
     ast.Add: ast.Sub,
     ast.Sub: ast.Add,
     ast.Mult: ast.Div,
     ast.Div: ast.Mult,
 }
+
+_SWAP_OPERAND_OPS = (
+    ast.Add, ast.Sub, ast.Mult, ast.Div, ast.FloorDiv, ast.Mod, ast.Pow,
+)
+
+_STATEMENT_DELETION_TYPES = (
+    ast.Expr, ast.Assign, ast.AnnAssign, ast.AugAssign,
+)
 
 
 class Mutant(BaseModel):
@@ -423,12 +445,24 @@ def _node_at(tree: ast.AST, path: _SitePath) -> ast.AST:
     return node
 
 
+def _is_numeric_constant(node: ast.AST) -> bool:
+    """True for non-bool int/float ``ast.Constant`` nodes."""
+    if not isinstance(node, ast.Constant):
+        return False
+    value = node.value
+    if isinstance(value, bool):
+        return False
+    return isinstance(value, (int, float))
+
+
 def _collect_sites(tree: ast.AST, operators: set[str]) -> \
         list[tuple[str, _SitePath, str]]:
-    """One mutant site per mutable node, in stable DFS walk order.
+    """One mutant site per (operator, node), in DFS then operator order.
 
-    Each AST node matches at most one operator, so sites are unique per node;
-    paths address the exact node so a fresh parse can apply the mutation.
+    A single node may match multiple operators (e.g. a Compare is eligible
+    for both negate_compare and boundary_shift); each pairing gets its own
+    site. Paths address the exact node so a fresh parse can apply each
+    mutation independently.
     """
     sites: list[tuple[str, _SitePath, str]] = []
 
@@ -438,24 +472,52 @@ def _collect_sites(tree: ast.AST, operators: set[str]) -> \
                 and len(node.ops) == 1 \
                 and type(node.ops[0]) in _COMPARE_SWAPS:
             sites.append(("negate_compare", path, _site_id(node)))
-        elif "flip_bool" in operators \
+        if "flip_bool" in operators \
                 and isinstance(node, ast.Constant) \
                 and (node.value is True or node.value is False):
             sites.append(("flip_bool", path, _site_id(node)))
-        elif "flip_bool" in operators \
+        if "flip_bool" in operators \
                 and isinstance(node, ast.UnaryOp) \
                 and isinstance(node.op, ast.Not):
             # `not x` -> x replaces this UnaryOp with its operand; the path
             # addresses the UnaryOp so the parent swap happens at apply time.
             sites.append(("flip_bool", path, _site_id(node)))
-        elif "arithmetic" in operators \
+        if "arithmetic" in operators \
                 and isinstance(node, ast.BinOp) \
                 and type(node.op) in _ARITHMETIC_SWAPS:
             sites.append(("arithmetic", path, _site_id(node)))
-        elif "break_return" in operators \
+        if "break_return" in operators \
                 and isinstance(node, ast.Return) \
                 and node.value is not None:
             sites.append(("break_return", path, _site_id(node)))
+        if "constant_perturbation" in operators \
+                and _is_numeric_constant(node):
+            sites.append(("constant_perturbation", path, _site_id(node)))
+        if "boundary_shift" in operators \
+                and isinstance(node, ast.Compare) \
+                and len(node.ops) == 1 \
+                and type(node.ops[0]) in _BOUNDARY_SWAPS:
+            sites.append(("boundary_shift", path, _site_id(node)))
+        if "swap_operands" in operators \
+                and isinstance(node, ast.BinOp) \
+                and type(node.op) in _SWAP_OPERAND_OPS:
+            sites.append(("swap_operands", path, _site_id(node)))
+        if "statement_deletion" in operators \
+                and isinstance(node, _STATEMENT_DELETION_TYPES) \
+                and path and path[-1][0] == "body" \
+                and path[-1][1] is not None:
+            sites.append(("statement_deletion", path, _site_id(node)))
+        if "string_literal" in operators \
+                and isinstance(node, ast.Constant) \
+                and isinstance(node.value, str):
+            sites.append(("string_literal", path, _site_id(node)))
+        if "slice_index" in operators \
+                and isinstance(node, ast.Subscript) \
+                and isinstance(getattr(node, "slice", None), ast.Slice):
+            sites.append(("slice_index", path, _site_id(node)))
+        if "exception_handler" in operators \
+                and isinstance(node, ast.ExceptHandler):
+            sites.append(("exception_handler", path, _site_id(node)))
         for field, idx, child in _child_slots(node):
             visit(child, path + ((field, idx),))
 
@@ -510,8 +572,37 @@ def generate_mutants(source: str, operators: list[str],
                 container[idx] = operand
         elif operator == "arithmetic":
             node.op = _ARITHMETIC_SWAPS[type(node.op)]()  # type: ignore[attr-defined]
-        else:  # break_return
+        elif operator == "break_return":
             node.value = ast.Constant(value=None)  # type: ignore[attr-defined]
+        elif operator == "constant_perturbation":
+            value = node.value  # type: ignore[attr-defined]
+            if isinstance(value, float):
+                node.value = value + 1.0  # type: ignore[attr-defined]
+            else:
+                node.value = value + 1  # type: ignore[attr-defined]
+        elif operator == "boundary_shift":
+            node.ops[0] = _BOUNDARY_SWAPS[type(node.ops[0])]()  # type: ignore[attr-defined]
+        elif operator == "swap_operands":
+            node.left, node.right = node.right, node.left  # type: ignore[attr-defined]
+        elif operator == "statement_deletion":
+            field, idx = path[-1]
+            assert idx is not None
+            parent = _node_at(fresh, parent_path)
+            container = getattr(parent, field)
+            del container[idx]
+            if not container:
+                container.append(ast.Pass())
+        elif operator == "string_literal":
+            value = node.value  # type: ignore[attr-defined]
+            node.value = "mutated" if value == "" else ""  # type: ignore[attr-defined]
+        elif operator == "slice_index":
+            slice_node = getattr(node, "slice", None)
+            if isinstance(slice_node, ast.Slice):
+                lower = slice_node.lower
+                setattr(node, "slice", lower if lower is not None
+                        else ast.Constant(value=0))
+        else:  # exception_handler
+            node.body = [ast.Pass()]  # type: ignore[attr-defined]
         mutants.append(Mutant(
             operator=operator, site=site, source=ast.unparse(fresh)))
     return mutants

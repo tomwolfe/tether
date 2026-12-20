@@ -46,6 +46,13 @@ ALL_OPS_SOURCE = (
     "    y = not x\n"
     "    z = a < b\n"
     "    w = a - b\n"
+    "    n = 1\n"
+    "    s = \"hi\"\n"
+    "    item = a[0:2]\n"
+    "    try:\n"
+    "        pass\n"
+    "    except ValueError:\n"
+    "        return 0\n"
     "    return z\n"
 )
 
@@ -102,6 +109,162 @@ def test_break_return_makes_return_none():
     ast.parse(m.source)
 
 
+@pytest.mark.parametrize(("source, expected"), [
+    ("x = 1\n", "x = 2"),
+    ("x = 2.5\n", "x = 3.5"),
+])
+def test_constant_perturbation_shifts_numeric(source, expected):
+    (m,) = generate_mutants(source, ["constant_perturbation"], seed=1,
+                            max_mutants=10)
+    assert m.operator == "constant_perturbation"
+    assert m.source == expected
+    ast.parse(m.source)
+
+
+def test_constant_perturbation_ignores_bool():
+    assert generate_mutants("x = True\n", ["constant_perturbation"],
+                            seed=1, max_mutants=10) == []
+
+
+@pytest.mark.parametrize(("source, expected"), [
+    ("x = a < b\n", "x = a <= b"),
+    ("x = a <= b\n", "x = a < b"),
+    ("x = a > b\n", "x = a >= b"),
+    ("x = a >= b\n", "x = a > b"),
+])
+def test_boundary_shift_toggles_strictness(source, expected):
+    (m,) = generate_mutants(source, ["boundary_shift"], seed=1,
+                            max_mutants=10)
+    assert m.operator == "boundary_shift"
+    assert m.source == expected
+    ast.parse(m.source)
+
+
+@pytest.mark.parametrize(("source, expected"), [
+    ("y = a + b\n", "y = b + a"),
+    ("y = a - b\n", "y = b - a"),
+    ("y = a * b\n", "y = b * a"),
+    ("y = a / b\n", "y = b / a"),
+    ("y = a // b\n", "y = b // a"),
+    ("y = a % b\n", "y = b % a"),
+    ("y = a ** b\n", "y = b ** a"),
+])
+def test_swap_operands_reverses_order(source, expected):
+    (m,) = generate_mutants(source, ["swap_operands"], seed=1,
+                            max_mutants=10)
+    assert m.operator == "swap_operands"
+    assert m.source == expected
+    ast.parse(m.source)
+
+
+@pytest.mark.parametrize(("source, expected"), [
+    ("def f():\n    x = 1\n    return x\n",
+     "def f():\n    return x"),
+    ("def f():\n    x: int = 1\n    return x\n",
+     "def f():\n    return x"),
+    ("def f():\n    x += 1\n    return x\n",
+     "def f():\n    return x"),
+    ("def f():\n    side_effect()\n    return 1\n",
+     "def f():\n    return 1"),
+])
+def test_statement_deletion_removes_direct_body_statement(source, expected):
+    (m,) = generate_mutants(source, ["statement_deletion"], seed=1,
+                            max_mutants=10)
+    assert m.operator == "statement_deletion"
+    assert m.source == expected
+    ast.parse(m.source)
+
+
+def test_statement_deletion_injects_pass_for_empty_suite():
+    source = "def f():\n    x = 1\n"
+    (m,) = generate_mutants(source, ["statement_deletion"], seed=1,
+                            max_mutants=10)
+    assert m.source == "def f():\n    pass"
+    ast.parse(m.source)
+    guarded = "if flag:\n    value = 1\n"
+    (m2,) = generate_mutants(guarded, ["statement_deletion"], seed=1,
+                             max_mutants=10)
+    assert m2.source == "if flag:\n    pass"
+    ast.parse(m2.source)
+
+
+@pytest.mark.parametrize(("source, expected"), [
+    ("x = 'hello'\n", "x = ''"),
+    ("x = ''\n", "x = 'mutated'"),
+])
+def test_string_literal_mutation(source, expected):
+    (m,) = generate_mutants(source, ["string_literal"], seed=1,
+                            max_mutants=10)
+    assert m.operator == "string_literal"
+    assert m.source == expected
+    ast.parse(m.source)
+
+
+@pytest.mark.parametrize(("source, expected"), [
+    ("y = x[1:2]\n", "y = x[1]"),
+    ("y = x[:2]\n", "y = x[0]"),
+    ("y = x[:]\n", "y = x[0]"),
+])
+def test_slice_index_collapses_slice(source, expected):
+    (m,) = generate_mutants(source, ["slice_index"], seed=1, max_mutants=10)
+    assert m.operator == "slice_index"
+    assert m.source == expected
+    ast.parse(m.source)
+
+
+def test_exception_handler_swallows_with_pass():
+    source = (
+        "try:\n"
+        "    run()\n"
+        "except ValueError as e:\n"
+        "    handle(e)\n"
+    )
+    (m,) = generate_mutants(source, ["exception_handler"], seed=1,
+                            max_mutants=10)
+    assert m.operator == "exception_handler"
+    assert "except ValueError as e:\n    pass" in m.source
+    ast.parse(m.source)
+
+
+def test_compare_produces_both_negate_and_boundary_sites():
+    source = "x = a < b\n"
+    mutants = generate_mutants(
+        source, ["negate_compare", "boundary_shift"], seed=1, max_mutants=10)
+    assert [m.operator for m in mutants] == \
+        ["negate_compare", "boundary_shift"]
+    assert {m.source for m in mutants} == {"x = a >= b", "x = a <= b"}
+    for m in mutants:
+        ast.parse(m.source)
+
+
+def test_binop_produces_both_arithmetic_and_swap_sites():
+    source = "x = a + b\n"
+    mutants = generate_mutants(
+        source, ["arithmetic", "swap_operands"], seed=1, max_mutants=10)
+    assert [m.operator for m in mutants] == \
+        ["arithmetic", "swap_operands"]
+    assert {m.source for m in mutants} == {"x = a - b", "x = b + a"}
+    for m in mutants:
+        ast.parse(m.source)
+
+
+def test_default_all_includes_all_eleven_operators(tmp_path):
+    assert MUTATION_OPERATORS == (
+        "negate_compare", "flip_bool", "arithmetic", "break_return",
+        "constant_perturbation", "boundary_shift", "swap_operands",
+        "statement_deletion", "string_literal", "slice_index",
+        "exception_handler",
+    )
+    (tmp_path / "all.py").write_text(ALL_OPS_SOURCE, encoding="utf-8")
+    results: list[MutantResult] = []
+    run_mutation_testing(
+        MutationSpec(enabled=True, max_mutants=100), ["all.py"], tmp_path,
+        lambda: (True, ""), collect_results=results)
+    assert {r.operator for r in results} == set(MUTATION_OPERATORS)
+    for r in results:
+        assert r.site and r.file == "all.py"
+
+
 def test_determinism_same_seed_same_mutants_and_cap():
     big = "\n".join(f"x{i} = a{i} * b{i}" for i in range(40)) + "\n"
     first = generate_mutants(big, ["arithmetic"], seed=123, max_mutants=5)
@@ -139,20 +302,23 @@ def _project(tmp_path):
 
 def test_killed_survived_classification_and_kill_rate_math(tmp_path):
     p = _project(tmp_path)
-    answers = iter([(True, ""), (False, "boom"), (False, "bang")])
+    answers = iter([
+        (True, ""), (False, "boom"), (False, "bang"),
+        (False, ""), (False, ""), (False, ""), (False, ""), (False, ""),
+    ])
     collected: list[Mutant] = []
     summary = run_mutation_testing(
         _spec(), ["mod.py"], tmp_path,
         lambda: next(answers), 600, collect_results=collected)
     assert p.read_bytes() == KILLABLE.encode()      # restored
-    assert summary.total == 3
-    assert summary.killed == 2
+    assert summary.total == 8
+    assert summary.killed == 7
     assert summary.survived == 1
-    assert summary.kill_rate == round(2 / 3, 4)
+    assert summary.kill_rate == round(7 / 8, 4)
     assert summary.per_file == {
-        "mod.py": {"killed": 2, "survived": 1}}
-    assert len(collected) == 3
-    assert [r.status for r in collected] == \
+        "mod.py": {"killed": 7, "survived": 1}}
+    assert len(collected) == 8
+    assert [r.status for r in collected[:3]] == \
         ["survived", "killed", "killed"]
     assert collected[1].detail == "boom"
 
@@ -443,7 +609,9 @@ def test_advisory_mode_never_fails_despite_low_kill_rate(tmp_path):
 
 def test_strong_suite_passes_fail_below_gate(tmp_path):
     # Every mutant breaks the asserted behavior, so all are killed.
-    cmd = py_cmd("import mod; assert mod.flag; assert mod.check(0)")
+    cmd = py_cmd(
+        "import mod; assert mod.flag; assert mod.check(0); "
+        "assert mod.check(1); assert not mod.check(2)")
     adapter = WriterAdapter({
         "mod.py": "flag = True\ndef check(v):\n    return v <= 1\n"})
     report = _run(tmp_path, adapter, _mission_text(

@@ -909,12 +909,19 @@ def test_strong_generated_probe_kills_real_mutants(tmp_path):
     py = sys.executable
     (tmp_path / "calc.py").write_text(CALC_SRC)
     probes = [ProbeSpec(
-        command=f'{py} -c "import calc; print(calc.triple(5))"',
+        # -B: never write .pyc, so rapid same-second mutant writes cannot
+        # serve stale bytecode from a previous mutant (mtime has 1s grain).
+        command=f'{py} -B -c "import calc; print(calc.triple(5))"',
         contains="15")]
     assert summarize_probes(run_probes(probes, tmp_path))[0] is True
     summary, mutants = _teeth_run(tmp_path, probes)
-    assert summary.total == 2  # arithmetic site + break_return site
-    assert summary.killed == 2
+    # arithmetic + swap_operands + constant_perturbation + break_return
+    assert summary.total == 4
+    # swap_operands turns `x * 3` into `3 * x`, an equivalent mutant here.
+    assert summary.killed == 3
+    assert summary.survived == 1
+    assert [m.operator for m in mutants if m.status == "survived"] == \
+        ["swap_operands"]
     ok, _ = summarize_teeth(summary, mutants, 0.5)
     assert ok is True
 
@@ -924,9 +931,9 @@ def test_toothless_probe_kills_nothing(tmp_path):
     probes = [ProbeSpec(command=f'{py} -c "print(\'probe ok\')"',
                         contains="probe ok")]
     summary, mutants = _teeth_run(tmp_path, probes)
-    assert summary.total == 2
+    assert summary.total == 4
     assert summary.killed == 0
-    assert summary.survived == 2
+    assert summary.survived == 4
     ok, text = summarize_teeth(summary, mutants, 0.5)
     assert ok is False
 

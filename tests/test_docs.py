@@ -515,7 +515,10 @@ def test_retention_days_contract_matches_clean_fallback():
 def test_mutation_operator_names_match_verification_module():
     from tether.verification import MUTATION_OPERATORS
     assert MUTATION_OPERATORS == (
-        "negate_compare", "flip_bool", "arithmetic", "break_return")
+        "negate_compare", "flip_bool", "arithmetic", "break_return",
+        "constant_perturbation", "boundary_shift", "swap_operands",
+        "statement_deletion", "string_literal", "slice_index",
+        "exception_handler")
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     mutation = readme.split("### Mutation testing", 1)[1] \
                      .split("### Clean-room verification", 1)[0]
