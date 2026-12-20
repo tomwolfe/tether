@@ -1219,7 +1219,7 @@ class Orchestrator:
 
         1. DUPLICATE -- the bare spelling is present and already covers it.
            Dropped, as before.
-        2. SIBLING-ONLY -- e.g. ``VeriTrial/src/.../test_fixed_step.py`` for a
+        2. SIBLING-ONLY -- e.g. a sibling-repo-only path for a
            file that exists ONLY in the sibling repo. Dropping this was WRONG:
            nothing else covers it, so the mutation tier ended up with zero
            readable targets. Every entry was skipped, and because
@@ -1533,7 +1533,7 @@ class Orchestrator:
             "viscosity", "donor", "lumo", "solution_ea", "solution ea",
             "closed_loop", "closed-loop", "sabotage",
             "duplic", "trivial", "depth", "theorem",
-            "cross_repo", "DRIFT", "Emergentia", "VeriTrial",
+            "cross_repo",
             "wall_s", "thr=", "CHANGED", "TOLERANCES", "NOV-MIN",
             "SORRY-FREE", "LEAN=", "HEADN",
             "FROZEN-BARS", "FROZEN-BAR SUMMARY",
@@ -1847,14 +1847,17 @@ class Orchestrator:
                      if (self.project_dir / s).resolve() != _proj]
         scope_instruction = ""
         if _siblings:
-            _rel = ", ".join(f"../{Path(s).name}" for s in _siblings)
+            _rel_paths = [f"../{Path(s).name}" for s in _siblings]
+            _rel = ", ".join(_rel_paths)
+            _first_rel = _rel_paths[0]
+            _last_rel = _rel_paths[-1]
             scope_instruction = (
                 f"You are running with cwd = the project root "
                 f"({self.project_dir}). The mission's sibling repositories are "
                 f"in scope and reachable as RELATIVE paths: {_rel}.\n"
                 f"- Inspect them with SHELL commands spelled relatively: "
-                f"`git -C ../VeriTrial log`, `ls ../QED`, "
-                f"`grep -n ... ../QED/VeriTrialExport.lean`.\n"
+                f"`git -C {_first_rel} log`, `ls {_last_rel}`, "
+                f"`grep -n ... {_first_rel}/path/to/file.lean`.\n"
                 f"- Do NOT `cd` to a parent directory, and do NOT read a "
                 f"sibling with the file-reading tool by absolute path: both "
                 f"are refused by the agent runtime, and a refusal costs you "
@@ -3137,7 +3140,7 @@ class Orchestrator:
             changed_files = changed_files_since(self.project_dir,
                                                 checkpoint.original_head)
             # Workspace missions: the agent's change usually lives in a
-            # sibling repo (e.g. ProjectAurelius), while the primary
+            # sibling repo, while the primary
             # project_dir stays clean. Union the sibling diffs so the
             # final report and downstream gates see the real change set
             # instead of []. Mirrors _gate_and_capture's union.
