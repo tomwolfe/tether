@@ -14,7 +14,7 @@ quarantined as historical and are not current closure evidence.
 
 ## Live state at delivery
 
-- Tether HEAD (live state measured before this report commit): `aebe9d3a5bb13f2dce9c169cf362b2ea37ad5ce3` — clean (`git status --porcelain` empty).
+- Tether HEAD (live state measured before this report commit): `2fe602349867f055be41b377e40b06f20c0bea10` — clean (`git status --porcelain` empty).
 - QED HEAD (live state measured before this report commit): `313cc3a423eb617039b31733b17ba6e92a63862f` — clean (`git status --porcelain` empty).
 - Later mission/report commits advance the tether host HEAD only; the QED HEAD above remains the referenced QED live state.
 - Both `tether/tether.yaml` and `QED/tether.yaml` configure
@@ -37,8 +37,8 @@ record, `TWO_REPO_BASELINE_RECOUNT.json`). `null` means unmeasured, never zero.
 | 6 | `sibling_repo_dependencies` | 2 | 2 (`tether/src/tether/orchestrator.py`, `QED/artifact_guard.py`) |
 | 7 | `human_rescue_events` | 19 historical (18 salvage + 1 bootstrap) | 0 this pass; historical 19 disclosed separately |
 | 8 | `utility_deficit` | null (unmeasured) | null (unmeasured; no sealed holdout corpus) |
-| 9 | `median_sends_to_success` | null | 2.0 over 13 genuine successful current missions excluding salvage (`[2,2,2,2,2,2,2,2,2,3,3,3,3]`) |
-| 10 | `core_lines_of_code` | 14,886 | 15,193 (Tether 10,274 + QED 4,919) |
+| 9 | `median_sends_to_success` | null | 2.0 over 14 genuine successful current missions excluding salvage (`[2,2,2,2,2,2,2,2,2,3,3,3,3,3]`; 9 sends of 2 and 5 sends of 3) |
+| 10 | `core_lines_of_code` | 14,886 | 15,375 (Tether 10,456 + QED 4,919) |
 
 Current `stale_or_contradictory_claims`: 0 current stale/contradictory claims
 identified after refreshing this report with 01e/01f and genuine QED missions
@@ -75,6 +75,7 @@ All agent and review sends used `opencode-go/deepseek-v4.1-flash` via
 | qed-16a-lean-oracle-binding | `7a55339c100b` | QED | success | approve | 2 | `9cb99a0` |
 | qed-16c-adversarial-unit-tests | `01704246ab98` | QED | success | approve | 2 | `313cc3a` |
 | two-repo-03a-operator-v2-operators | `941f92824a0f` | tether | success | approve | 3 | `aebe9d3` |
+| two-repo-03b-mutation-infrastructure | `29b230cc1b95` | tether | success | approve | 2 | `2fe6023` |
 
 Preserved failed sessions (no payload accepted; trees rolled back clean):
 `ad16d1718721`, `d25aa37ca600` (01a); `1410e76424dd`, `9758bd2c089e` (01a2);
@@ -138,15 +139,29 @@ Work completed this pass:
   application, and valid Python mutants; updated mutation/docs/autoprobe/
   killrate tests and README descriptions; clean-room verification passed
   (full tether suite, ruff, mypy).
+- `two-repo-03b-mutation-infrastructure` (`29b230cc1b95`, review approve,
+  commit `2fe6023`): implemented timeout as its own
+  `MutantResult`/`MutationSummary` status excluded from the `kill_rate`
+  denominator (with exception and `"timed out"` detail), hash-keyed mutation
+  cache (`file sha256 + operator + site + suite_hash`, fail-closed on missing
+  `suite_hash`/malformed cache), per-entry equivalence registry JSON requiring
+  file/site/operator/technical argument with wildcard rejection (no blanket
+  suppression), per-operator counts, and tool timeout reporting; additive tests;
+  clean-room verification passed (full tether suite, ruff, mypy).
 
 ## Mutation kill-rates and survivors
 
-Operator set v2 is implemented by 03a, but no full operator-v2 mutation
-enumeration or equivalence registry exists. Therefore:
+Operator set v2 is implemented by 03a, and 03b implements timeout-as-own-status,
+the hash-keyed mutation cache, the per-entry equivalence registry, and
+per-operator counts, but no full operator-v2 mutation enumeration exists.
+Therefore:
 - operator-v2 kill-rates by module/operator: **all unmeasured (null)**;
 - operator-v2 surviving mutants: **unmeasured (null)**;
-- `survivors` registry with file/site/operator/technical argument: absent;
-- timeout result class, parallel isolated workers, suite-hash caching: absent.
+- `survivors` equivalence registry exists as a per-entry schema (file/site/
+  operator/technical argument; wildcard rejection), but no enumerated survivors
+  have been registered;
+- coverage-based targeted suite selection, isolated parallel workers, and full
+  enumeration over every declared core module: absent.
 
 Historical 4-operator (`negate_compare`, `flip_bool`, `arithmetic`,
 `break_return`) measurements only — not closure evidence and not renewed:
@@ -191,12 +206,11 @@ historical fixtures only and are not accepted as the sealed utility corpus.
   `qed-16b-adversarial-semantic` real-Lean suite timed out with an empty patch
   (`3fcd380801a0`); split remaining adversarial real-Lean cases into smaller
   missions if needed.
-- **Phase 3 (mutation infrastructure) not done**: operators are implemented by
-  03a, but coverage-based targeted suite selection, isolated parallel workers,
-  cache keyed by file hash+operator+site+suite hash, timeout as its own result
-  class, per-entry equivalent-mutant registry with technical argument, full
-  enumeration over every declared core module, and module/operator kill-rate
-  closure are still not implemented/measured
+- **Phase 3 (mutation infrastructure) incomplete**: operator set v2, timeout
+  class, cache, equivalence registry, and per-operator counts are now
+  implemented by 03a/03b. Remaining gaps are coverage-based targeted suite
+  selection, isolated parallel workers, full enumeration over every declared
+  core module, and module/operator kill-rate closure
   (`surviving_non_equivalent_mutants` remains null).
 - **Phase 4 (pure-core extraction + survivor closure) not done**: no extraction
   from orchestrator/cli or parser/agentic_pipeline; no survivor closure for
@@ -207,7 +221,7 @@ historical fixtures only and are not accepted as the sealed utility corpus.
   no verified holdout proof per declared QED shape, no gated Tether
   arithmetic invariant with axiom audit.
 - **Phase 6 (subtraction) not done**: no deletion/simplification attempts;
-  core LOC grew to 15,193 (Tether 10,274 + QED 4,919), so subtraction is
+  core LOC grew to 15,375 (Tether 10,456 + QED 4,919), so subtraction is
   needed, not reduced.
 - **Phase 7 (saturation + final gate) not done**: no fresh seeded saturation
   passes with independent generators; no fresh-clone final two-repo gate
@@ -217,23 +231,20 @@ historical fixtures only and are not accepted as the sealed utility corpus.
 
 ## Next smallest mission
 
-Phase 3: `two-repo-03b-mutation-infrastructure` (tether, narrow paths
+Phase 3: `two-repo-03c-mutation-parallel-coverage` (tether, narrow paths
 `src/tether/verification.py`, `src/tether/models.py`,
 `tools/mutation_killrate.py`, `tests/test_mutation.py`,
-`tests/test_mutation_killrate.py`, `tests/test_docs.py`, `README.md` as
-needed):
-- implement timeout as its own result class distinct from killed;
-- add caching keyed by `(file hash, operator, site, suite hash)`;
-- add isolated parallel worker execution;
-- add coverage-based targeted suite selection;
-- add a per-entry equivalence registry schema requiring
-  file/site/operator/technical argument (no blanket suppression), with
-  fail-closed tests.
+`tests/test_mutation_killrate.py`, `tests/test_docs.py`, `README.md`):
+- implement coverage-based targeted suite selection;
+- implement isolated parallel worker execution (separate temp copies per
+  worker, restore source bytes on every exit path, deterministic result
+  ordering/fail closed);
+- add tests for both.
 
-Then proceed to Phase 4 pure-core extraction and survivor closure (do not start
-by mutating the orchestrator with full-suite reruns; extract pure cores first).
-Phase 6 core LOC subtraction is needed since core LOC grew to 15,193
-(Tether 10,274 + QED 4,919).
+Then proceed to Phase 4 pure-core extraction and survivor closure (extract pure
+decision cores before touching the orchestrator).
+Phase 6 core LOC subtraction is needed since core LOC grew to 15,375
+(Tether 10,456 + QED 4,919).
 
 Do not edit source by hand outside missions.
 No product edits were made outside missions this pass.
