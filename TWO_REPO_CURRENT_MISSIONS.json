@@ -10,7 +10,11 @@
     "two-repo-01b2-report-mission-safeguards",
     "two-repo-02-hygiene",
     "two-repo-01c-phase0-ledger-quarantine",
-    "two-repo-01d-report-computed-objective"
+    "two-repo-01d-report-computed-objective",
+    "two-repo-01e-refresh-failure-report",
+    "two-repo-01f-refresh-failure-report-qed16",
+    "qed-16a-lean-oracle-binding",
+    "qed-16c-adversarial-unit-tests"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",

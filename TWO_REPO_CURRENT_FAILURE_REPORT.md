@@ -14,8 +14,9 @@ quarantined as historical and are not current closure evidence.
 
 ## Live state at delivery
 
-- Tether HEAD: `054531ba313462f05e5f49a3d28c7697abc7e935` — clean (`git status --porcelain` empty).
-- QED HEAD: `c3f2f3633c93e59a53aff0907016c4b48e72c8f5` — clean (`git status --porcelain` empty; includes mission-contract commits only, no product oracle payload).
+- Tether HEAD (live state measured before this report commit): `e61062059b087af07f53fd35d0c69d2f64404ba5` — clean (`git status --porcelain` empty).
+- QED HEAD (live state measured before this report commit): `313cc3a423eb617039b31733b17ba6e92a63862f` — clean (`git status --porcelain` empty).
+- Later mission/report commits advance the tether host HEAD only; the QED HEAD above remains the referenced QED live state.
 - Both `tether/tether.yaml` and `QED/tether.yaml` configure
   `scripts/opencode_tty.py opencode-go/deepseek-v4.1-flash` with
   `OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash`.
@@ -29,21 +30,22 @@ record, `TWO_REPO_BASELINE_RECOUNT.json`). `null` means unmeasured, never zero.
 | # | Component | Before (Phase 0 baseline) | After (this pass) |
 |---|-----------|---------------------------|-------------------|
 | 1 | `false_green_count` | 19 (historical, anti-gaming-invalid cited sessions) | 0 current closure claims (historical 19 disclosed separately) |
-| 2 | `semantic_mismatch_count` | null (unmeasured) | null (unmeasured: no Lean-elaborated statement oracle) |
+| 2 | `semantic_mismatch_count` | null (unmeasured) | null (unmeasured: Phase 2 Lean-elaborated statement oracle binding + adversarial unit tests implemented and passing; no sealed/exhaustive closure measurement artifact exists, so never zero) |
 | 3 | `unreproducible_gate_count` | 1 | 1 (quarantined historical manifest fails closed; current `objective_evidence` artifacts/session evidence not materialized for a fresh two-repo clone; no current fresh-clone report generated) |
 | 4 | `surviving_non_equivalent_mutants` | null (unmeasured) | null (unmeasured under operator set v2) |
-| 5 | `stale_or_contradictory_claims` | 12 | 0 (the three prior items are fixed by 01d) |
+| 5 | `stale_or_contradictory_claims` | 12 | 0 |
 | 6 | `sibling_repo_dependencies` | 2 | 2 (`tether/src/tether/orchestrator.py`, `QED/artifact_guard.py`) |
 | 7 | `human_rescue_events` | 19 historical (18 salvage + 1 bootstrap) | 0 this pass; historical 19 disclosed separately |
 | 8 | `utility_deficit` | null (unmeasured) | null (unmeasured; no sealed holdout corpus) |
-| 9 | `median_sends_to_success` | null | 2.5 over 8 genuine successful current missions excluding salvage (`[2,2,2,2,3,3,3,3]`) |
-| 10 | `core_lines_of_code` | 14,886 | 14,886 (Tether 10,183 + QED 4,703) |
+| 9 | `median_sends_to_success` | null | 2.0 over 12 genuine successful current missions excluding salvage (`[2,2,2,2,2,2,2,2,3,3,3,3]`) |
+| 10 | `core_lines_of_code` | 14,886 | 15,102 (Tether 10,183 + QED 4,919) |
 
 Current `stale_or_contradictory_claims`: 0 current stale/contradictory claims
-identified after 01d (the three prior items are fixed: generator now computes
-objective and rejects manifest-supplied objective fields, current missions
-includes 01c and 01d, and baseline banner no longer points to quarantined final
-report).
+identified after refreshing this report with 01e/01f and genuine QED missions
+16a/16c (the three prior items fixed by 01d remain fixed: generator computes
+the objective and rejects manifest-supplied objective fields, current missions
+includes 01c, 01d, 01e, 01f, qed-16a and qed-16c, and the baseline banner no
+longer points to the quarantined final report).
 
 Unreproducible gate detail: running
 `python3 scripts/two_repo_report.py --tether-root . --qed-root ../QED --manifest TWO_REPO_EVIDENCE_MANIFEST.json ...`
@@ -68,22 +70,31 @@ All agent and review sends used `opencode-go/deepseek-v4.1-flash` via
 | two-repo-01b2-report-mission-safeguards | `181e4ff83c2a` | tether | success | approve | 2 | `df89d1d` |
 | two-repo-01c-phase0-ledger-quarantine | `64b23256dbf7` | tether | success | approve | 2 | `0857305` |
 | two-repo-01d-report-computed-objective | `904f2811877d` | tether | success | approve | 2 | `969b529` |
+| two-repo-01e-refresh-failure-report | `bd774606857b` | tether | success | approve | 2 | (report commit) |
+| two-repo-01f-refresh-failure-report-qed16 | `b927bc509676` | tether | success | approve | 2 | (report commit) |
+| qed-16a-lean-oracle-binding | `7a55339c100b` | QED | success | approve | 2 | `9cb99a0` |
+| qed-16c-adversarial-unit-tests | `01704246ab98` | QED | success | approve | 2 | `313cc3a` |
 
 Preserved failed sessions (no payload accepted; trees rolled back clean):
 `ad16d1718721`, `d25aa37ca600` (01a); `1410e76424dd`, `9758bd2c089e` (01a2);
 `d7322dbeac1a`, `7c115b0e4890`, `4ebc0b96e6e6`, `b2d7d414176a` (01b1);
-`7cd54ed75a4d` (01b2 first attempt, empty patch/require_change violation).
+`7cd54ed75a4d` (01b2 first attempt, empty patch/require_change violation);
+`3fcd380801a0` (qed-16b-adversarial-semantic: execution timeout, empty
+patch/require_change violation; tree clean).
 
-Genuine QED mission `qed-16-lean-statement-oracle` was attempted three times
-and did not succeed; evidence preserved and trees rolled back clean:
+Earlier genuine QED mission `qed-16-lean-statement-oracle` was attempted three
+times and did not succeed; evidence preserved and trees rolled back clean:
 - `f3b3d6d7d423` failed write sandbox (`traces.json` outside `allowed_paths`);
 - `3029f9a5b2f1` failed verification (2 mocked-Lean `test_pipeline` tests and
   a pure binding dict test);
 - `5e306072de30` failed verification (3 semantic-binding tests due
   `build_statement_binding` invoking Lean and malformed oracle append) then
   exceeded mission wall budget during recovery.
-No genuine oracle payload is committed; the Phase 2 semantic oracle gap is
-unchanged and `semantic_mismatch_count` remains null.
+These failed attempts are preserved as history only; the Lean-elaborated
+oracle binding and focused adversarial unit tests were later implemented and
+committed by genuine QED missions `qed-16a` (`9cb99a0`) and `qed-16c`
+(`313cc3a`). `semantic_mismatch_count` remains null because no sealed/exhaustive
+closure measurement artifact exists.
 
 Work completed this pass:
 - `two-repo-01b2-report-mission-safeguards` (`181e4ff83c2a`, review approve):
@@ -103,6 +114,18 @@ Work completed this pass:
   rejects manifest `baseline_objective`/`final_objective` truth, fails closed
   on missing/malformed/hash-mismatched artifacts and `expected_objective`
   disagreement, with new negative tests; clean-room verification passed.
+- `qed-16a-lean-oracle-binding` (`7a55339c100b`, QED, review approve,
+  commit `9cb99a0`): real Lean `#check @target` elaborated statement hash
+  bound with `input_ast_hash`, `binders`, `positivity_assumptions`,
+  `generated_statement`, `proof_sha256`, and `axiom_report` in every success
+  result/trace and recomputed in the final gate; pure
+  `build_statement_binding`; mocked-Lean compatibility preserved;
+  clean-room verification passed.
+- `qed-16c-adversarial-unit-tests` (`01704246ab98`, QED, review approve,
+  commit `313cc3a`): 225 lines of focused adversarial unit tests for binder
+  order, implicit multiplication, declared/unknown macros, qualified
+  application, denominator assumptions, and false truncating-reading
+  statements; clean-room suites passed.
 
 ## Mutation kill-rates and survivors
 
@@ -145,12 +168,16 @@ historical fixtures only and are not accepted as the sealed utility corpus.
   artifacts conforming to the new `objective_evidence` schema are not yet
   produced/committed and the quarantined historical manifest cannot drive a
   current report (hence `unreproducible_gate_count=1`).
-- **Phase 2 (QED Lean-oracle semantic closure) not done**: no Lean-elaborated
-  statement oracle (`#check` / environment pretty-print hash bound to input AST
-  hash, inferred type, binders, positivity assumptions, proof source hash,
-  axiom report); no adversarial Nat/coercion/binder/implicit-mult/declared-macro/
-  qualified-application/denominator/truncating-false-statement corpus.
-  `semantic_mismatch_count` remains null.
+- **Phase 2 (QED Lean-oracle semantic closure) incomplete**: core
+  Lean-elaborated oracle binding (`#check @target` statement hash bound to
+  input AST hash, binders, positivity assumptions, generated statement, proof
+  hash, axiom report) and focused adversarial unit tests are now implemented
+  and passing by genuine QED missions `qed-16a` and `qed-16c`. Remaining gap:
+  no sealed/exhaustive semantic closure corpus/measurement artifact exists
+  (so `semantic_mismatch_count` remains null, never zero), and the broader
+  `qed-16b-adversarial-semantic` real-Lean suite timed out with an empty patch
+  (`3fcd380801a0`); split remaining adversarial real-Lean cases into smaller
+  missions if needed.
 - **Phase 3 (mutation infrastructure) not done**: operator set v2 missing
   `constant_perturbation`, `boundary_shift`, `swap_operands`,
   `statement_deletion`, `string_literal`, `slice_index`, `exception_handler`;
@@ -165,7 +192,8 @@ historical fixtures only and are not accepted as the sealed utility corpus.
   no verified holdout proof per declared QED shape, no gated Tether
   arithmetic invariant with axiom audit.
 - **Phase 6 (subtraction) not done**: no deletion/simplification attempts;
-  core LOC 14,886 not reduced.
+  core LOC grew to 15,102 (Tether 10,183 + QED 4,919), so subtraction is
+  needed, not reduced.
 - **Phase 7 (saturation + final gate) not done**: no fresh seeded saturation
   passes with independent generators; no fresh-clone final two-repo gate
   producing a current evidence report (generator fails closed as above).
@@ -174,21 +202,23 @@ historical fixtures only and are not accepted as the sealed utility corpus.
 
 ## Next smallest mission
 
-Phase 2 is split into two smaller missions, starting with
-`qed-16a-lean-oracle-binding` (QED, narrow paths `agentic_pipeline.py`,
-`test_semantic_binding.py`, `test_semantic_closure.py`, `test_pipeline.py`):
-- keep `build_statement_binding` pure (no Lean subprocess by default; accept
-  optional precomputed oracle data and unit-test pure fields);
-- add a separate Lean oracle helper that writes
-  `original.rstrip() + "\n\n#check @" + target + "\n"` on its own line, parses
-  the target pretty-printed type, hashes it, and binds `input_ast_hash`,
-  `binders`, `positivity_assumptions`, `generated_statement`,
-  `lean_elaborated_statement`, `lean_elaborated_statement_hash`,
-  `proof_sha256`, and `axiom_report` in every success result/trace;
-- final run gate recomputes and rejects mismatches;
-- update every mocked-Lean test in `test_pipeline.py` to return valid
-  `qed_goal : ...` output for the oracle file without weakening assertions;
-- then `qed-16b` adds the full adversarial semantic suite and real-Lean
-  round-trip.
+Phase 3: `two-repo-03a-operator-v2-mutation` (tether, narrow paths
+`src/tether/verification.py`, `src/tether/models.py`,
+`tests/test_mutation.py`, `tests/test_mutation_killrate.py`, optional docs only
+if existing docs-truth tests require):
+- implement the 7 additional operator-set-v2 mutation operators
+  (`constant_perturbation`, `boundary_shift`, `swap_operands`,
+  `statement_deletion`, `string_literal`, `slice_index`, `exception_handler`)
+  with full deterministic enumeration;
+- treat timeout as its own result class;
+- add file/operator/site/suite-hash caching and isolated parallel worker
+  support;
+- add per-entry equivalence registry schema with file/site/operator/technical
+  argument (no blanket suppression), with fail-closed tests.
+
+Then proceed to Phase 4 pure-core/survivor closure before exhaustive module
+runs. Phase 6 core LOC subtraction is needed since core LOC grew to 15,102
+(Tether 10,183 + QED 4,919).
+
 Do not edit source by hand outside missions.
 No product edits were made outside missions this pass.
