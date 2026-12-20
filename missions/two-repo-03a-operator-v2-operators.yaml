@@ -47,11 +47,21 @@ mission:
         to the 11 names (do not weaken the assertion).
       - README.md: update the "### Mutation testing" operators description to
         list/describe all 11 operators so docs-truth test sees each name.
+      - tests/test_mutation_killrate.py and tests/test_autoprobes.py: existing
+        tests pin the old 5-site default enumeration and specific survivor
+        ordinals/operators. Update those expectations additively to the new
+        deterministic 11-operator enumeration (do not weaken assertions or
+        lower bars): e.g. full generated count/order and survivor operator at
+        ordinal 1 now include constant_perturbation; autoprobe expectations
+        should account for new default-operator mutants. Keep all existing
+        test intent/assertions meaningful.
+    Ensure `mypy src/tether/verification.py` passes (e.g. guard/type-narrow
+    Subscript slice access safely rather than assuming AST has .slice).
     Use PYTHONDONTWRITEBYTECODE=1 and pytest -p no:cacheprovider for targeted
     local checks only; Tether runs full verification in a clean room.
 
 constraints:
-  - "Only modify src/tether/verification.py, tests/test_mutation.py, tests/test_docs.py, README.md."
+  - "Only modify src/tether/verification.py, tests/test_mutation.py, tests/test_docs.py, tests/test_mutation_killrate.py, tests/test_autoprobes.py, README.md."
   - "Preserve existing operator semantics/tests; no commits; do not weaken docs-truth or mutation tests."
 
 git_state_guard: true
@@ -61,6 +71,8 @@ allowed_paths:
   - "src/tether/verification.py"
   - "tests/test_mutation.py"
   - "tests/test_docs.py"
+  - "tests/test_mutation_killrate.py"
+  - "tests/test_autoprobes.py"
   - "README.md"
   - ".ruff_cache/**"
   - ".pytest_cache/**"
