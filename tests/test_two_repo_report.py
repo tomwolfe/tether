@@ -156,13 +156,35 @@ class TwoRepoFixture:
             "allowed_paths": (
                 ["src/core.py"] if repo == "tether" else ["parser.py"]
             ),
+            "forbidden_paths": [".git/**", ".tether/**"],
+            "sandbox_mode": "enforce",
+            "git_state_guard": True,
             "required_model": REQUIRED_MODEL,
+            "review": {
+                "enabled": True,
+                "required": True,
+                "retry_on_rejection": False,
+            },
             "adapters": {
-                "opencode": {"command": list(TTY_COMMAND)},
-                "command": {"command": list(TTY_COMMAND)},
+                "opencode": {
+                    "command": list(TTY_COMMAND),
+                    "env": {
+                        "OPENCODE_MODEL": REQUIRED_MODEL,
+                        "OPENCODE_TTY_TIMEOUT": "900",
+                    },
+                },
+                "command": {
+                    "command": list(TTY_COMMAND),
+                    "env": {
+                        "OPENCODE_MODEL": REQUIRED_MODEL,
+                        "OPENCODE_TTY_TIMEOUT": 900,
+                    },
+                },
             },
             "verification": {
                 "commands": ["pytest -q"],
+                "timeout_seconds": 600,
+                "clean_room": True,
                 "mutation": (
                     {"enabled": True, "fail_below": 1.0}
                     if expect_mutation else None
@@ -956,4 +978,460 @@ def test_narrow_explicit_allowed_paths_compliant_case_passes(tmp_path: Path):
     proc = fixture.run()
     assert proc.returncode == 0, proc.stderr
     assert "TWO_REPO REPORT OK" in proc.stdout
+    assert fixture.out_json.is_file() and fixture.out_md.is_file()
+
+
+
+@pytest.mark.parametrize("missing_forbidden", [".git/**", ".tether/**"])
+def test_missing_required_forbidden_path_fails_closed(
+    tmp_path: Path, missing_forbidden: str
+):
+    fixture = TwoRepoFixture(tmp_path)
+
+    def mutate(d: dict[str, Any]) -> None:
+        d["forbidden_paths"] = [
+            path for path in d["forbidden_paths"]
+            if path != missing_forbidden
+        ]
+
+    _mutate_json(fixture.sessions["tether"]["mission_path"], mutate)
+    _assert_failed(fixture, "tether", "forbidden_paths", missing_forbidden)
+
+
+@pytest.mark.parametrize(
+    ("case", "mutator"),
+    [
+        ("missing", lambda d: d.pop("forbidden_paths")),
+        ("null", lambda d: d.__setitem__("forbidden_paths", None)),
+        ("string", lambda d: d.__setitem__("forbidden_paths", ".git/**")),
+        ("empty", lambda d: d.__setitem__("forbidden_paths", [])),
+        (
+            "non_string_entry",
+            lambda d: d.__setitem__(
+                "forbidden_paths", [".git/**", ".tether/**", 1]
+            ),
+        ),
+    ],
+)
+def test_malformed_forbidden_paths_fails_closed(
+    tmp_path: Path,
+    case: str,
+    mutator: Callable[[dict[str, Any]], None],
+):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(fixture.sessions["tether"]["mission_path"], mutator)
+    _assert_failed(fixture, "tether", "forbidden_paths")
+
+
+MISSION_CONTRACT_MUTATIONS: list[
+    tuple[str, Callable[[dict[str, Any]], None], str]
+] = [
+    (
+        "sandbox_warn",
+        lambda d: d.__setitem__("sandbox_mode", "warn"),
+        "sandbox_mode",
+    ),
+    (
+        "sandbox_missing",
+        lambda d: d.pop("sandbox_mode"),
+        "sandbox_mode",
+    ),
+    (
+        "sandbox_null",
+        lambda d: d.__setitem__("sandbox_mode", None),
+        "sandbox_mode",
+    ),
+    (
+        "git_state_guard_false",
+        lambda d: d.__setitem__("git_state_guard", False),
+        "git_state_guard",
+    ),
+    (
+        "git_state_guard_missing",
+        lambda d: d.pop("git_state_guard"),
+        "git_state_guard",
+    ),
+    (
+        "git_state_guard_null",
+        lambda d: d.__setitem__("git_state_guard", None),
+        "git_state_guard",
+    ),
+    (
+        "git_state_guard_truthy_int",
+        lambda d: d.__setitem__("git_state_guard", 1),
+        "git_state_guard",
+    ),
+    (
+        "verification_missing",
+        lambda d: d.pop("verification"),
+        "verification",
+    ),
+    (
+        "verification_null",
+        lambda d: d.__setitem__("verification", None),
+        "verification",
+    ),
+    (
+        "verification_not_object",
+        lambda d: d.__setitem__("verification", []),
+        "verification",
+    ),
+    (
+        "clean_room_false",
+        lambda d: d["verification"].__setitem__("clean_room", False),
+        "clean_room",
+    ),
+    (
+        "clean_room_missing",
+        lambda d: d["verification"].pop("clean_room"),
+        "clean_room",
+    ),
+    (
+        "clean_room_null",
+        lambda d: d["verification"].__setitem__("clean_room", None),
+        "clean_room",
+    ),
+    (
+        "clean_room_truthy_int",
+        lambda d: d["verification"].__setitem__("clean_room", 1),
+        "clean_room",
+    ),
+    (
+        "review_missing",
+        lambda d: d.pop("review"),
+        "review",
+    ),
+    (
+        "review_null",
+        lambda d: d.__setitem__("review", None),
+        "review",
+    ),
+    (
+        "review_disabled",
+        lambda d: d["review"].__setitem__("enabled", False),
+        "review.enabled",
+    ),
+    (
+        "review_enabled_missing",
+        lambda d: d["review"].pop("enabled"),
+        "review.enabled",
+    ),
+    (
+        "review_not_required",
+        lambda d: d["review"].__setitem__("required", False),
+        "review.required",
+    ),
+    (
+        "review_required_missing",
+        lambda d: d["review"].pop("required"),
+        "review.required",
+    ),
+    (
+        "review_retry_on_rejection_true",
+        lambda d: d["review"].__setitem__("retry_on_rejection", True),
+        "retry_on_rejection",
+    ),
+    (
+        "review_retry_on_rejection_missing",
+        lambda d: d["review"].pop("retry_on_rejection"),
+        "retry_on_rejection",
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("case", "mutator", "needle"),
+    [
+        pytest.param(case, mutator, needle, id=case)
+        for case, mutator, needle in MISSION_CONTRACT_MUTATIONS
+    ],
+)
+def test_weakened_mission_contract_fails_closed(
+    tmp_path: Path,
+    case: str,
+    mutator: Callable[[dict[str, Any]], None],
+    needle: str,
+):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(fixture.sessions["tether"]["mission_path"], mutator)
+    _assert_failed(fixture, "tether", "mission.json", needle)
+
+
+MISSION_TIMEOUT_MUTATIONS: list[
+    tuple[str, Callable[[dict[str, Any]], None], str]
+] = [
+    (
+        "verification_timeout_missing",
+        lambda d: d["verification"].pop("timeout_seconds"),
+        "verification.timeout_seconds",
+    ),
+    (
+        "verification_timeout_null",
+        lambda d: d["verification"].__setitem__("timeout_seconds", None),
+        "verification.timeout_seconds",
+    ),
+    (
+        "verification_timeout_zero",
+        lambda d: d["verification"].__setitem__("timeout_seconds", 0),
+        "verification.timeout_seconds",
+    ),
+    (
+        "verification_timeout_negative",
+        lambda d: d["verification"].__setitem__("timeout_seconds", -1),
+        "verification.timeout_seconds",
+    ),
+    (
+        "verification_timeout_bool",
+        lambda d: d["verification"].__setitem__("timeout_seconds", True),
+        "verification.timeout_seconds",
+    ),
+    (
+        "verification_timeout_non_integer",
+        lambda d: d["verification"].__setitem__("timeout_seconds", "600"),
+        "verification.timeout_seconds",
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("case", "mutator", "needle"),
+    [
+        pytest.param(case, mutator, needle, id=case)
+        for case, mutator, needle in MISSION_TIMEOUT_MUTATIONS
+    ],
+)
+def test_invalid_verification_timeout_fails_closed(
+    tmp_path: Path,
+    case: str,
+    mutator: Callable[[dict[str, Any]], None],
+    needle: str,
+):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(fixture.sessions["tether"]["mission_path"], mutator)
+    _assert_failed(fixture, "tether", "mission.json", needle)
+
+
+ADAPTER_CONTRACT_MUTATIONS: list[
+    tuple[str, Callable[[dict[str, Any]], None], str]
+] = [
+    (
+        "empty_adapters",
+        lambda d: d.__setitem__("adapters", {}),
+        "adapters",
+    ),
+    (
+        "missing_adapters",
+        lambda d: d.pop("adapters"),
+        "adapters",
+    ),
+    (
+        "null_adapters",
+        lambda d: d.__setitem__("adapters", None),
+        "adapters",
+    ),
+    (
+        "missing_adapter_env",
+        lambda d: d["adapters"]["command"].pop("env"),
+        "env",
+    ),
+    (
+        "null_adapter_env",
+        lambda d: d["adapters"]["opencode"].__setitem__("env", None),
+        "env",
+    ),
+    (
+        "missing_adapter_model_env",
+        lambda d: d["adapters"]["opencode"]["env"].pop("OPENCODE_MODEL"),
+        "OPENCODE_MODEL",
+    ),
+    (
+        "null_adapter_model_env",
+        lambda d: d["adapters"]["command"]["env"].__setitem__(
+            "OPENCODE_MODEL", None
+        ),
+        "OPENCODE_MODEL",
+    ),
+    (
+        "wrong_adapter_model_env",
+        lambda d: d["adapters"]["opencode"]["env"].__setitem__(
+            "OPENCODE_MODEL", "other/model"
+        ),
+        "OPENCODE_MODEL",
+    ),
+    (
+        "missing_adapter_timeout_env",
+        lambda d: d["adapters"]["opencode"]["env"].pop(
+            "OPENCODE_TTY_TIMEOUT"
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+    (
+        "missing_other_adapter_timeout_env",
+        lambda d: d["adapters"]["command"]["env"].pop(
+            "OPENCODE_TTY_TIMEOUT"
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+    (
+        "low_timeout_string",
+        lambda d: d["adapters"]["opencode"]["env"].__setitem__(
+            "OPENCODE_TTY_TIMEOUT", "599"
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+    (
+        "low_timeout_int",
+        lambda d: d["adapters"]["command"]["env"].__setitem__(
+            "OPENCODE_TTY_TIMEOUT", 599
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+    (
+        "zero_timeout_string",
+        lambda d: d["adapters"]["opencode"]["env"].__setitem__(
+            "OPENCODE_TTY_TIMEOUT", "0"
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+    (
+        "zero_timeout_int",
+        lambda d: d["adapters"]["opencode"]["env"].__setitem__(
+            "OPENCODE_TTY_TIMEOUT", 0
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+    (
+        "negative_timeout_string",
+        lambda d: d["adapters"]["opencode"]["env"].__setitem__(
+            "OPENCODE_TTY_TIMEOUT", "-1"
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+    (
+        "negative_timeout_int",
+        lambda d: d["adapters"]["opencode"]["env"].__setitem__(
+            "OPENCODE_TTY_TIMEOUT", -1
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+    (
+        "non_integer_timeout_text",
+        lambda d: d["adapters"]["opencode"]["env"].__setitem__(
+            "OPENCODE_TTY_TIMEOUT", "not-a-number"
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+    (
+        "non_integer_timeout_float_string",
+        lambda d: d["adapters"]["opencode"]["env"].__setitem__(
+            "OPENCODE_TTY_TIMEOUT", "600.0"
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+    (
+        "non_integer_timeout_padded",
+        lambda d: d["adapters"]["opencode"]["env"].__setitem__(
+            "OPENCODE_TTY_TIMEOUT", " 900 "
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+    (
+        "non_integer_timeout_float",
+        lambda d: d["adapters"]["opencode"]["env"].__setitem__(
+            "OPENCODE_TTY_TIMEOUT", 900.0
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+    (
+        "non_integer_timeout_bool",
+        lambda d: d["adapters"]["opencode"]["env"].__setitem__(
+            "OPENCODE_TTY_TIMEOUT", True
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+    (
+        "non_integer_timeout_null",
+        lambda d: d["adapters"]["opencode"]["env"].__setitem__(
+            "OPENCODE_TTY_TIMEOUT", None
+        ),
+        "OPENCODE_TTY_TIMEOUT",
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("case", "mutator", "needle"),
+    [
+        pytest.param(case, mutator, needle, id=case)
+        for case, mutator, needle in ADAPTER_CONTRACT_MUTATIONS
+    ],
+)
+def test_weakened_adapter_contract_fails_closed(
+    tmp_path: Path,
+    case: str,
+    mutator: Callable[[dict[str, Any]], None],
+    needle: str,
+):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(fixture.sessions["tether"]["mission_path"], mutator)
+    _assert_failed(fixture, "tether", "mission.json", needle)
+
+
+def test_duplicate_stale_manifest_session_entry_fails_closed(tmp_path: Path):
+    fixture = TwoRepoFixture(tmp_path)
+    duplicate = dict(fixture.session_manifest_entry("tether"))
+    duplicate["expected_checkpoint_head"] = "0" * 40
+    duplicate["mission_sha256"] = "f" * 64
+    fixture.manifest["sessions"].append(duplicate)
+    fixture.write_manifest()
+    _assert_failed(
+        fixture, "tether", "duplicate (repo, session_id)", "aaaa11112222"
+    )
+
+
+def test_duplicate_session_id_across_repos_fails_closed(tmp_path: Path):
+    fixture = TwoRepoFixture(tmp_path)
+    fixture.session_manifest_entry("QED")["session_id"] = (
+        fixture.session_manifest_entry("tether")["session_id"]
+    )
+    fixture.write_manifest()
+    _assert_failed(fixture, "duplicate session_id", "aaaa11112222")
+
+
+def test_unknown_manifest_top_level_key_fails_closed(tmp_path: Path):
+    fixture = TwoRepoFixture(tmp_path)
+    fixture.manifest["stale_extra_field"] = {"stale": True}
+    fixture.write_manifest()
+    _assert_failed(fixture, "unknown top-level", "stale_extra_field")
+
+
+def test_unknown_manifest_session_entry_key_fails_closed(tmp_path: Path):
+    fixture = TwoRepoFixture(tmp_path)
+    fixture.session_manifest_entry("tether")["stale_session_field"] = True
+    fixture.write_manifest()
+    _assert_failed(fixture, "unknown session field", "stale_session_field")
+
+
+def test_positive_fully_compliant_mission_contract_passes(tmp_path: Path):
+    fixture = TwoRepoFixture(tmp_path)
+
+    def mutate(d: dict[str, Any]) -> None:
+        d["forbidden_paths"] = [".git/**", ".tether/**", "secrets/**"]
+        d["verification"]["timeout_seconds"] = 120
+        d["verification"]["clean_room"] = True
+        d["review"] = {
+            "enabled": True,
+            "required": True,
+            "retry_on_rejection": False,
+        }
+        d["adapters"]["opencode"]["env"]["OPENCODE_TTY_TIMEOUT"] = "120"
+        d["adapters"]["command"]["env"]["OPENCODE_TTY_TIMEOUT"] = 120
+
+    _mutate_json(fixture.sessions["tether"]["mission_path"], mutate)
+    _mutate_json(fixture.sessions["QED"]["mission_path"], mutate)
+    proc = fixture.run()
+    assert proc.returncode == 0, proc.stderr
+    data = _read_json(fixture.out_json)
+    assert data["sessions"][0]["session_id"] == "aaaa11112222"
+    assert data["sessions"][1]["session_id"] == "bbbb22223333"
     assert fixture.out_json.is_file() and fixture.out_md.is_file()

@@ -61,6 +61,18 @@ HEX40 = re.compile(r"^[0-9a-fA-F]{40}$")
 HEX64 = re.compile(r"^[0-9a-fA-F]{64}$")
 REPO_LABELS = ("tether", "QED")
 ARTIFACT_NAMES = ("report.json", "mission.json", "resolved-adapter.json", "patch.diff")
+MANIFEST_KEYS = frozenset({
+    "bounded_universe", "required_model", "tether_head", "qed_head",
+    "sessions", "baseline_objective", "final_objective", "non_goals",
+    "residual_risks", "saturation_passes", "artifact_hashes",
+})
+SESSION_ENTRY_KEYS = frozenset({
+    "repo", "mission", "session_id", "expected_checkpoint_head",
+    "require_change", "expect_mutation", "report_sha256",
+    "expected_report_sha256", "mission_sha256", "expected_mission_sha256",
+    "artifact_hashes",
+})
+REQUIRED_FORBIDDEN_PATHS = (".git/**", ".tether/**")
 
 
 class ReportError(RuntimeError):
@@ -146,6 +158,12 @@ def _require_nonempty_str(value: Any, field: str) -> str:
 
 
 def _validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
+    unknown_keys = sorted(set(manifest) - MANIFEST_KEYS)
+    if unknown_keys:
+        raise ReportError(
+            "manifest: unknown top-level field(s): "
+            + ", ".join(repr(key) for key in unknown_keys)
+        )
     for key in (
         "bounded_universe", "required_model", "tether_head", "qed_head",
         "sessions", "baseline_objective", "final_objective", "non_goals",
@@ -184,10 +202,18 @@ def _validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
             "manifest field 'sessions': expected a nonempty list"
         )
     sessions: list[dict[str, Any]] = []
+    seen_session_ids: dict[str, str] = {}
+    seen_repo_session_ids: dict[tuple[str, str], str] = {}
     for index, raw in enumerate(raw_sessions):
         ctx = f"manifest sessions[{index}]"
         if not isinstance(raw, dict):
             raise ReportError(f"{ctx}: expected JSON object")
+        unknown_session_keys = sorted(set(raw) - SESSION_ENTRY_KEYS)
+        if unknown_session_keys:
+            raise ReportError(
+                f"{ctx}: unknown session field(s): "
+                + ", ".join(repr(key) for key in unknown_session_keys)
+            )
         repo = raw.get("repo")
         if repo not in REPO_LABELS:
             raise ReportError(
@@ -207,6 +233,20 @@ def _validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
             raise ReportError(
                 f"{ctx} field 'session_id': expected nonempty path-safe string"
             )
+        pair = (repo, session_id)
+        if pair in seen_repo_session_ids:
+            raise ReportError(
+                f"{ctx}: duplicate (repo, session_id) entry {pair!r} "
+                f"(duplicate session_id {session_id!r}) also cited at "
+                f"{seen_repo_session_ids[pair]}"
+            )
+        if session_id in seen_session_ids:
+            raise ReportError(
+                f"{ctx}: duplicate session_id {session_id!r} also cited at "
+                f"{seen_session_ids[session_id]}"
+            )
+        seen_repo_session_ids[pair] = ctx
+        seen_session_ids[session_id] = ctx
         checkpoint = raw.get("expected_checkpoint_head")
         if checkpoint is not None:
             if not isinstance(checkpoint, str) or not HEX40.match(checkpoint):
@@ -461,6 +501,109 @@ def _validate_mission_allowed_paths(
             )
 
 
+def _require_positive_int(value: Any, label: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+        raise ReportError(f"{label}: expected a positive integer, got {value!r}")
+    return value
+
+
+def _parse_env_timeout(value: Any, label: str) -> int:
+    if isinstance(value, bool):
+        raise ReportError(
+            f"{label}: expected a positive integer timeout, got {value!r}"
+        )
+    if isinstance(value, int):
+        parsed = value
+    elif (
+        isinstance(value, str)
+        and value.isascii()
+        and value.isdigit()
+    ):
+        parsed = int(value)
+    else:
+        raise ReportError(
+            f"{label}: expected a positive integer timeout, got {value!r}"
+        )
+    if parsed <= 0:
+        raise ReportError(
+            f"{label}: expected a positive integer timeout, got {value!r}"
+        )
+    return parsed
+
+
+def _validate_mission_contract(
+    mission_doc: dict[str, Any], required_model: str, ctx: str
+) -> None:
+    forbidden = mission_doc.get("forbidden_paths")
+    if not isinstance(forbidden, list) or not all(
+        isinstance(path, str) and path.strip() for path in forbidden
+    ):
+        raise ReportError(
+            f"{ctx}: mission.json field 'forbidden_paths' must be a list of "
+            "nonempty path strings"
+        )
+    missing_forbidden = [
+        path for path in REQUIRED_FORBIDDEN_PATHS if path not in forbidden
+    ]
+    if missing_forbidden:
+        raise ReportError(
+            f"{ctx}: mission.json field 'forbidden_paths' must include "
+            + ", ".join(repr(path) for path in missing_forbidden)
+        )
+    if mission_doc.get("sandbox_mode") != "enforce":
+        raise ReportError(
+            f"{ctx}: mission.json field 'sandbox_mode' must be 'enforce', "
+            f"got {mission_doc.get('sandbox_mode')!r}"
+        )
+    if mission_doc.get("git_state_guard") is not True:
+        raise ReportError(
+            f"{ctx}: mission.json field 'git_state_guard' must be true, "
+            f"got {mission_doc.get('git_state_guard')!r}"
+        )
+    verification = mission_doc.get("verification")
+    if not isinstance(verification, dict):
+        raise ReportError(
+            f"{ctx}: mission.json field 'verification' must be an object "
+            "with clean_room=true"
+        )
+    if verification.get("clean_room") is not True:
+        raise ReportError(
+            f"{ctx}: mission.json field 'verification.clean_room' must be "
+            f"true, got {verification.get('clean_room')!r}"
+        )
+    _require_positive_int(
+        verification.get("timeout_seconds"),
+        f"{ctx} mission.json verification.timeout_seconds",
+    )
+    review = mission_doc.get("review")
+    if not isinstance(review, dict):
+        raise ReportError(
+            f"{ctx}: mission.json field 'review' must be an object with "
+            "enabled=true, required=true, and retry_on_rejection=false"
+        )
+    if review.get("enabled") is not True:
+        raise ReportError(
+            f"{ctx}: mission.json field 'review.enabled' must be true, "
+            f"got {review.get('enabled')!r}"
+        )
+    if review.get("required") is not True:
+        raise ReportError(
+            f"{ctx}: mission.json field 'review.required' must be true, "
+            f"got {review.get('required')!r}"
+        )
+    if review.get("retry_on_rejection") is not False:
+        raise ReportError(
+            f"{ctx}: mission.json field 'review.retry_on_rejection' must be "
+            f"false, got {review.get('retry_on_rejection')!r}"
+        )
+    if mission_doc.get("required_model") != required_model:
+        raise ReportError(
+            f"{ctx}: mission.json field 'required_model' "
+            f"{mission_doc.get('required_model')!r} != manifest field "
+            f"'required_model' {required_model!r}"
+        )
+
+
 def _validate_mission_adapter_commands(
     mission_doc: dict[str, Any], required_model: str, ctx: str
 ) -> dict[str, Any]:
@@ -469,6 +612,16 @@ def _validate_mission_adapter_commands(
         raise ReportError(
             f"{ctx}: mission.json field 'adapters' must be a nonempty object"
         )
+    verification = mission_doc.get("verification")
+    if not isinstance(verification, dict):
+        raise ReportError(
+            f"{ctx}: mission.json field 'verification' must be an object "
+            "with clean_room=true"
+        )
+    verification_timeout = _require_positive_int(
+        verification.get("timeout_seconds"),
+        f"{ctx} mission.json verification.timeout_seconds",
+    )
     checked = 0
     for adapter_name, adapter_cfg in adapters.items():
         field_label = f"{ctx} mission.json adapters.{adapter_name}"
@@ -482,13 +635,33 @@ def _validate_mission_adapter_commands(
             adapter_cfg.get("command"), required_model, f"{field_label}.command"
         )
         env = adapter_cfg.get("env")
-        if isinstance(env, dict) and "OPENCODE_MODEL" in env:
-            if env["OPENCODE_MODEL"] != required_model:
-                raise ReportError(
-                    f"{field_label}.env.OPENCODE_MODEL: "
-                    f"{env['OPENCODE_MODEL']!r} != required model "
-                    f"{required_model!r}"
-                )
+        if not isinstance(env, dict):
+            raise ReportError(
+                f"{field_label}.env: expected JSON object"
+            )
+        if (
+            "OPENCODE_MODEL" not in env
+            or env["OPENCODE_MODEL"] != required_model
+        ):
+            raise ReportError(
+                f"{field_label}.env.OPENCODE_MODEL: "
+                f"{env.get('OPENCODE_MODEL')!r} != required model "
+                f"{required_model!r}"
+            )
+        if "OPENCODE_TTY_TIMEOUT" not in env:
+            raise ReportError(
+                f"{field_label}.env.OPENCODE_TTY_TIMEOUT: missing timeout"
+            )
+        env_timeout = _parse_env_timeout(
+            env["OPENCODE_TTY_TIMEOUT"],
+            f"{field_label}.env.OPENCODE_TTY_TIMEOUT",
+        )
+        if env_timeout < verification_timeout:
+            raise ReportError(
+                f"{field_label}.env.OPENCODE_TTY_TIMEOUT: {env_timeout} is "
+                f"less than verification.timeout_seconds "
+                f"{verification_timeout}"
+            )
         checked += 1
     if checked == 0:
         raise ReportError(
@@ -1023,6 +1196,7 @@ def _validate_session(
     )
     _validate_mission_goal_and_name(mission_doc, mission, ctx)
     _validate_mission_allowed_paths(mission_doc, ctx)
+    _validate_mission_contract(mission_doc, required_model, ctx)
 
     if report.get("status") != "success":
         raise ReportError(

@@ -444,6 +444,27 @@ def _make_evidence_repo(
     assert report["status"] == "success", report["next_steps"]
     session_dir = find_session_dir(root, ".tether/sessions", session_id)
     assert session_dir is not None
+    mission_json_path = session_dir / "mission.json"
+    mission_payload = json.loads(mission_json_path.read_text(encoding="utf-8"))
+    mission_payload.update({
+        "forbidden_paths": [".git/**", ".tether/**"],
+        "sandbox_mode": "enforce",
+        "git_state_guard": True,
+        "required_model": MODEL,
+    })
+    mission_payload["verification"]["clean_room"] = True
+    mission_payload["verification"]["timeout_seconds"] = 600
+    mission_payload["review"].update({
+        "enabled": True,
+        "required": True,
+        "retry_on_rejection": False,
+    })
+    for adapter_cfg in mission_payload["adapters"].values():
+        adapter_cfg["env"] = {
+            "OPENCODE_MODEL": MODEL,
+            "OPENCODE_TTY_TIMEOUT": "900",
+        }
+    _write_json(mission_json_path, mission_payload)
     return {
         "root": root,
         "head": head,
