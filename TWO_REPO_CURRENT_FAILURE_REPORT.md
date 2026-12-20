@@ -14,7 +14,7 @@ quarantined as historical and are not current closure evidence.
 
 ## Live state at delivery
 
-- Tether HEAD: `085730552f874379b91663b2b8b89148978666c7` — clean (`git status --porcelain` empty).
+- Tether HEAD: `969b529192f731e3a38f4e9592fe985055fcb018` — clean (`git status --porcelain` empty).
 - QED HEAD: `581dc363ecdca24392f7eb314de16cd246e3e64f` — clean (`git status --porcelain` empty).
 - Both `tether/tether.yaml` and `QED/tether.yaml` configure
   `scripts/opencode_tty.py opencode-go/deepseek-v4.1-flash` with
@@ -30,33 +30,28 @@ record, `TWO_REPO_BASELINE_RECOUNT.json`). `null` means unmeasured, never zero.
 |---|-----------|---------------------------|-------------------|
 | 1 | `false_green_count` | 19 (historical, anti-gaming-invalid cited sessions) | 0 current closure claims (historical 19 disclosed separately) |
 | 2 | `semantic_mismatch_count` | null (unmeasured) | null (unmeasured: no Lean-elaborated statement oracle) |
-| 3 | `unreproducible_gate_count` | 1 | 1 (`scripts/two_repo_report.py` fails closed on current manifest) |
+| 3 | `unreproducible_gate_count` | 1 | 1 (quarantined historical manifest fails closed; current `objective_evidence` artifacts/session evidence not materialized for a fresh two-repo clone; no current fresh-clone report generated) |
 | 4 | `surviving_non_equivalent_mutants` | null (unmeasured) | null (unmeasured under operator set v2) |
-| 5 | `stale_or_contradictory_claims` | 12 | 3 (listed below) |
+| 5 | `stale_or_contradictory_claims` | 12 | 0 (the three prior items are fixed by 01d) |
 | 6 | `sibling_repo_dependencies` | 2 | 2 (`tether/src/tether/orchestrator.py`, `QED/artifact_guard.py`) |
 | 7 | `human_rescue_events` | 19 historical (18 salvage + 1 bootstrap) | 0 this pass; historical 19 disclosed separately |
 | 8 | `utility_deficit` | null (unmeasured) | null (unmeasured; no sealed holdout corpus) |
-| 9 | `median_sends_to_success` | null | 3.0 over 7 genuine successful current missions excluding salvage (`[2,2,2,3,3,3,3]`) |
+| 9 | `median_sends_to_success` | null | 2.5 over 8 genuine successful current missions excluding salvage (`[2,2,2,2,3,3,3,3]`) |
 | 10 | `core_lines_of_code` | 14,886 | 14,886 (Tether 10,183 + QED 4,703) |
 
-Current `stale_or_contradictory_claims` (3):
-1. `scripts/two_repo_report.py` still copies `baseline_objective` and
-   `final_objective` from the manifest as authoritative, contradicting ledger
-   §4.6 (generator must compute the objective and reject manifest-supplied
-   truth).
-2. `TWO_REPO_CURRENT_MISSIONS.json` omits the genuine successful current mission
-   `two-repo-01c-phase0-ledger-quarantine`.
-3. `TWO_REPO_BASELINE_FAILURE_REPORT.md` banner still says it is superseded by
-   `TWO_REPO_FINAL_REPORT.md` for "the latest evidence-backed status", but that
-   final report is now quarantined historical.
+Current `stale_or_contradictory_claims`: 0 current stale/contradictory claims
+identified after 01d (the three prior items are fixed: generator now computes
+objective and rejects manifest-supplied objective fields, current missions
+includes 01c and 01d, and baseline banner no longer points to quarantined final
+report).
 
 Unreproducible gate detail: running
 `python3 scripts/two_repo_report.py --tether-root . --qed-root ../QED --manifest TWO_REPO_EVIDENCE_MANIFEST.json ...`
-currently exits 1 with
-`TWO_REPO REPORT FAILED: manifest: unknown top-level field(s): 'historical_quarantined', 'quarantine_note'`
-and writes no outputs (fail closed). On a fresh two-repo clone it also cannot
-read gitignored `.tether/sessions` evidence and the manifest HEAD pins are
-historical.
+against the quarantined historical manifest fails closed with
+`manifest: unknown top-level field(s): 'baseline_objective', 'final_objective', 'historical_quarantined', 'quarantine_note'`
+and writes no outputs. Current `objective_evidence` artifacts/session evidence are
+not materialized for a fresh two-repo clone; no current fresh-clone report has
+been generated.
 
 ## Genuine current-pass missions and preserved sessions
 
@@ -72,6 +67,7 @@ All agent and review sends used `opencode-go/deepseek-v4.1-flash` via
 | two-repo-01b1-report-salvage-paths | `2f3b1a7fea2f` | tether | success | approve | 2 | `ecc22dd` |
 | two-repo-01b2-report-mission-safeguards | `181e4ff83c2a` | tether | success | approve | 2 | `df89d1d` |
 | two-repo-01c-phase0-ledger-quarantine | `64b23256dbf7` | tether | success | approve | 2 | `0857305` |
+| two-repo-01d-report-computed-objective | `904f2811877d` | tether | success | approve | 2 | `969b529` |
 
 Preserved failed sessions (no payload accepted; trees rolled back clean):
 `ad16d1718721`, `d25aa37ca600` (01a); `1410e76424dd`, `9758bd2c089e` (01a2);
@@ -89,6 +85,13 @@ Work completed this pass:
   ledger amendments (pass-scoped rescue with historical disclosure,
   `utility_deficit` required, generator must compute objective) and visible
   quarantine of the historical reports/manifest/SYSTEM_STATE.
+- `two-repo-01d-report-computed-objective` (`904f2811877d`, review approve):
+  generator now computes all 10 objective components from live Git/session data
+  plus hash-pinned evidence artifacts (baseline, mutation registry, utility
+  corpus, rescue ledger, semantic closure, gate evidence, claims audit),
+  rejects manifest `baseline_objective`/`final_objective` truth, fails closed
+  on missing/malformed/hash-mismatched artifacts and `expected_objective`
+  disagreement, with new negative tests; clean-room verification passed.
 
 ## Mutation kill-rates and survivors
 
@@ -126,12 +129,11 @@ historical fixtures only and are not accepted as the sealed utility corpus.
 
 ## Exact residual gaps
 
-- **Phase 1 (measurement integrity) incomplete**: generator still accepts
-  manifest-supplied objectives; no computed objective vector from git HEADs,
-  session artifacts, mutation registry, and utility corpus; missing fail-closed
-  tests for manifest-supplied objective, missing utility component, and
-  report-level recycled evidence; current-missions manifest omits 01c; baseline
-  report banner points at quarantined final report.
+- **Phase 1 (measurement integrity) incomplete**: report-generator computation
+  and its fail-closed tests are implemented by 01d, but current-pass evidence
+  artifacts conforming to the new `objective_evidence` schema are not yet
+  produced/committed and the quarantined historical manifest cannot drive a
+  current report (hence `unreproducible_gate_count=1`).
 - **Phase 2 (QED Lean-oracle semantic closure) not done**: no Lean-elaborated
   statement oracle (`#check` / environment pretty-print hash bound to input AST
   hash, inferred type, binders, positivity assumptions, proof source hash,
@@ -161,18 +163,16 @@ historical fixtures only and are not accepted as the sealed utility corpus.
 
 ## Next smallest mission
 
-`two-repo-01d-report-computed-objective` (tether, narrow paths
-`scripts/two_repo_report.py`, `tests/test_two_repo_report.py`,
-`tests/test_two_repo_holdout_faults.py`):
-- remove manifest-supplied objective authority; compute the 10-component
-  objective vector from live Git HEADs, validated session artifacts, a
-  hash-pinned mutation registry, and a hash-pinned utility corpus;
-- fail closed with no output when a required component/artifact is missing,
-  malformed, or disagrees with a manifest claim, while preserving `null` for
-  genuinely unmeasured components;
-- add the missing negative tests (manifest-supplied objective, missing utility
-  component, recycled evidence, wrong model, stale HEAD, weakened bar, salvage
-  cited as closure);
-- then update `TWO_REPO_CURRENT_MISSIONS.json` to include 01c and align the
-  baseline report banner.
+`qed-16-lean-statement-oracle` (QED, narrow paths `agentic_pipeline.py`,
+`test_pipeline.py`, `test_semantic_binding.py`, `test_semantic_closure.py`):
+- bind input AST hash, inferred type, binders, positivity assumptions,
+  generated statement, Lean-elaborated statement hash obtained from Lean
+  itself (`#check` / environment pretty-print) rather than reparsing with
+  QED's parser, proof source hash, and axiom report in every successful result
+  and trace;
+- fail closed on any mismatch;
+- add adversarial tests for Nat truncation, coercion, binder order, implicit
+  multiplication, declared vs unknown macros, qualified application,
+  denominator assumptions, and false statements a truncating reading would
+  prove.
 No product edits were made outside missions this pass.
