@@ -1,0 +1,118 @@
+# Phase 0/1: clarify ledger amendments and visibly quarantine historical
+# reports/SYSTEM_STATE so current claims cannot cite them.
+mission:
+  name: two-repo-01c-phase0-ledger-quarantine
+  goal: |
+    Make small, precise documentation/evidence edits only in the listed files.
+    Do not weaken any bar, rule, or test. Do not commit.
+
+    1. TWO_REPO_OBJECTIVE_LEDGER.md: add clarifying amendments (stricter or
+       clarifying only, never easier):
+       - In section 4.4 (Salvage/rescue counting): clarify that
+         human_rescue_events is pass-scoped: count only rescue/salvage events
+         in the current pass, while historical rescue events from earlier
+         passes (including prior salvage sessions and the documented wrapper
+         bootstrap repair) are disclosed separately as historical and are not
+         silently zeroed or hidden. Salvage/bootstrap work still cannot be
+         closure evidence and must be redone as a genuine mission.
+       - In section 4.1 and the section 5 stopping rule: explicitly state that
+         utility_deficit is a required objective component, not optional, and
+         the utility floor per declared shape/class must be met.
+       - In section 4.6: state explicitly that the report generator must
+         compute the objective vector from live Git HEADs, session artifacts,
+         mutation registry, and utility corpus; it must not accept an
+         objective vector supplied by a manifest as truth (manifest claims
+         must be checked against computed evidence and disagreement fails
+         closed). This may not relax any existing rule.
+    2. TWO_REPO_CURRENT_MISSIONS.json: update the current_missions list to the
+       genuine successful current-pass missions:
+       ["two-repo-00-phase0-ledger", "two-repo-01a-wrapper-fail-closed",
+        "two-repo-01a2-wrapper-prompt-classification",
+        "two-repo-01b1-report-salvage-paths",
+        "two-repo-01b2-report-mission-safeguards", "two-repo-02-hygiene"].
+       Add a top-level key "quarantined_historical_artifacts" listing these
+       files as visibly quarantined historical artifacts not usable as current
+       closure evidence: TWO_REPO_FINAL_REPORT.md, TWO_REPO_FINAL_REPORT.json,
+       TWO_REPO_EVIDENCE_MANIFEST.json, GLOBAL_MINIMUM_REPORT.md,
+       AURELIUS_GLOBAL_MINIMUM_FINAL_REPORT.md,
+       AURELIUS_GLOBAL_MINIMUM_LEDGER.json, SYSTEM_STATE.json,
+       TWO_REPO_BASELINE_FAILURE_REPORT.md, TWO_REPO_BASELINE_RECOUNT.json.
+       Preserve existing salvage_excluded_missions and historical_missions
+       entries (remove duplicates from current_missions only).
+    3. Visibly quarantine the historical artifacts by prepending a clear
+       banner: for markdown files add a top blockquote starting exactly
+       "> **HISTORICAL / QUARANTINED — NOT CURRENT CLOSURE EVIDENCE.**" and
+       one sentence saying it is excluded from current claims; for JSON files
+       add (or update) top-level keys "historical_quarantined": true and
+       "quarantine_note": "Historical artifact quarantined; not current
+       closure evidence. See TWO_REPO_OBJECTIVE_LEDGER.md." while preserving
+       all other existing fields exactly (valid JSON required).
+       Files: TWO_REPO_FINAL_REPORT.md, TWO_REPO_FINAL_REPORT.json,
+       TWO_REPO_EVIDENCE_MANIFEST.json, GLOBAL_MINIMUM_REPORT.md,
+       AURELIUS_GLOBAL_MINIMUM_FINAL_REPORT.md,
+       AURELIUS_GLOBAL_MINIMUM_LEDGER.json, SYSTEM_STATE.json,
+       TWO_REPO_BASELINE_RECOUNT.json. (TWO_REPO_BASELINE_FAILURE_REPORT.md
+       already has a historical banner; leave it unchanged.)
+
+constraints:
+  - "Only modify the listed documentation/evidence files; do not touch product code or tests."
+  - "Do not weaken any rule, bar, or existing content; JSON must remain valid and preserve existing fields."
+  - "No commits."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "TWO_REPO_OBJECTIVE_LEDGER.md"
+  - "TWO_REPO_CURRENT_MISSIONS.json"
+  - "TWO_REPO_FINAL_REPORT.md"
+  - "TWO_REPO_FINAL_REPORT.json"
+  - "TWO_REPO_EVIDENCE_MANIFEST.json"
+  - "GLOBAL_MINIMUM_REPORT.md"
+  - "AURELIUS_GLOBAL_MINIMUM_FINAL_REPORT.md"
+  - "AURELIUS_GLOBAL_MINIMUM_LEDGER.json"
+  - "SYSTEM_STATE.json"
+  - "TWO_REPO_BASELINE_RECOUNT.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json; [json.load(open(f)) for f in ['TWO_REPO_CURRENT_MISSIONS.json','TWO_REPO_FINAL_REPORT.json','TWO_REPO_EVIDENCE_MANIFEST.json','AURELIUS_GLOBAL_MINIMUM_LEDGER.json','SYSTEM_STATE.json','TWO_REPO_BASELINE_RECOUNT.json']]; print('JSON OK')\""
+    - "python3 -c \"import json; d=json.load(open('TWO_REPO_CURRENT_MISSIONS.json')); assert 'two-repo-01b2-report-mission-safeguards' in d['current_missions']; assert d.get('quarantined_historical_artifacts'); print('MISSIONS OK')\""
+    - "python3 -c \"t=open('TWO_REPO_OBJECTIVE_LEDGER.md').read(); assert 'pass-scoped' in t and 'utility_deficit' in t and 'compute the objective' in t.lower(); print('LEDGER OK')\""
+    - "python3 -m pytest tests/test_docs.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_docs.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 300
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1200
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 600
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 600
