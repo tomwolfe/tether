@@ -475,6 +475,62 @@ def _make_evidence_repo(
     }
 
 
+_HOLDOUT_EVIDENCE_PAYLOADS: dict[str, dict] = {
+    "baseline": {
+        "schema": "baseline-objective/v1",
+        "objective_vector": {"false_green_count": 1},
+    },
+    "mutation_registry": {
+        "schema": "mutation-registry/v1",
+        "measured": True,
+        "entries": [
+            {
+                "file": "parser.py",
+                "site": "1",
+                "operator": "negate_compare",
+                "status": "killed",
+            },
+            {
+                "file": "parser.py",
+                "site": "2",
+                "operator": "flip_bool",
+                "status": "equivalent",
+                "equivalence_argument": "documented technical equivalence",
+            },
+        ],
+    },
+    "utility_corpus": {
+        "schema": "utility-corpus/v1",
+        "shapes": {"equality": {"total": 2, "verified": 2}},
+        "fault_classes": {"type_error": {"total": 2, "verified": 2}},
+    },
+    "rescue_ledger": {
+        "schema": "rescue-ledger/v1",
+        "current_pass": [],
+        "historical": [],
+    },
+    "semantic_closure": {
+        "schema": "semantic-closure/v1",
+        "measured": True,
+        "mismatches": [],
+    },
+    "gate_evidence": {
+        "schema": "gate-evidence/v1",
+        "gates": [
+            {
+                "name": "pytest",
+                "command": "python3 -m pytest -q -p no:cacheprovider",
+                "passed": True,
+            }
+        ],
+    },
+    "claims_audit": {
+        "schema": "claims-audit/v1",
+        "claims": [{"claim": "no stale claims", "stale": False}],
+    },
+}
+
+
 class _EvidenceFixture:
     def __init__(self, tmp_path: Path) -> None:
         self.tmp_path = tmp_path
@@ -488,6 +544,19 @@ class _EvidenceFixture:
             "qed-holdout-evidence",
             "bbbb2222",
         )
+        evidence_dir = (
+            self.tether["root"] / ".tether" / "evidence"
+        )
+        evidence_refs: dict[str, dict[str, str]] = {}
+        for name, payload in _HOLDOUT_EVIDENCE_PAYLOADS.items():
+            path = evidence_dir / f"{name}.json"
+            _write_json(path, payload)
+            evidence_refs[name] = {
+                "path": f".tether/evidence/{name}.json",
+                "sha256": hashlib.sha256(
+                    path.read_bytes()
+                ).hexdigest(),
+            }
         self.manifest: dict = {
             "bounded_universe": "tether and QED only",
             "required_model": MODEL,
@@ -507,8 +576,7 @@ class _EvidenceFixture:
                     ("QED", self.qed),
                 )
             ],
-            "baseline_objective": {"false_green_count": 1},
-            "final_objective": {"false_green_count": 0},
+            "objective_evidence": evidence_refs,
             "non_goals": ["no sibling repos"],
             "residual_risks": ["no OS containment"],
             "saturation_passes": [{"seed": 1, "passed": True}],

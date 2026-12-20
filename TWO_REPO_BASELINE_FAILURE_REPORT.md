@@ -1,10 +1,10 @@
 # Bounded Two-Repository Baseline and Failure Report — Tether / QED
 
-> **HISTORICAL INTERIM RECORD (superseded by `TWO_REPO_FINAL_REPORT.md`).**
+> **HISTORICAL INTERIM RECORD.**
 > This file records the first Phase 1 measurement and an earlier stop point.
 > Its final objective vector and residual-gap list are historical only and
-> MUST NOT be cited as current closure evidence. See the current generated
-> `TWO_REPO_FINAL_REPORT.md` for the latest evidence-backed status.
+> MUST NOT be cited as current closure evidence. Current status is recorded in
+> `TWO_REPO_CURRENT_FAILURE_REPORT.md` or a newly generated report.
 
 **Historical status at that stop point: NOT CLOSED. The bounded stopping rule was NOT met.**
 Bounded universe: ONLY `tether/` and `QED/` cloned/dogfooded as two repos; no

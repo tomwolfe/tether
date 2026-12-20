@@ -6,6 +6,7 @@ an error naming the disagreeing session/field/artifact.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import importlib.util
 import json
@@ -99,6 +100,7 @@ class TwoRepoFixture:
             require_change=True,
             expect_mutation=True,
             with_mutation=True,
+            send_count=3,
         )
         self._make_session(
             "QED",
@@ -108,7 +110,149 @@ class TwoRepoFixture:
             require_change=False,
             expect_mutation=False,
             with_mutation=False,
+            send_count=2,
         )
+        self.evidence_dir = (
+            self.tether_root / ".tether" / "evidence"
+        )
+        self.evidence_payloads: dict[str, dict[str, Any]] = {
+            "baseline": {
+                "schema": "baseline-objective/v1",
+                "objective_vector": {
+                    "false_green_count": 7,
+                    "semantic_mismatch_count": None,
+                    "unreproducible_gate_count": 3,
+                    "surviving_non_equivalent_mutants": None,
+                    "stale_or_contradictory_claims": 2,
+                    "sibling_repo_dependencies": 1,
+                    "human_rescue_events": 2,
+                    "utility_deficit": None,
+                    "median_sends_to_success": None,
+                    "core_lines_of_code": 100,
+                },
+            },
+            "mutation_registry": {
+                "schema": "mutation-registry/v1",
+                "measured": True,
+                "entries": [
+                    {
+                        "file": "parser.py",
+                        "site": "1",
+                        "operator": "negate_compare",
+                        "status": "killed",
+                    },
+                    {
+                        "file": "parser.py",
+                        "site": "2",
+                        "operator": "flip_bool",
+                        "status": "equivalent",
+                        "equivalence_argument": (
+                            "idempotent path normalization is technically "
+                            "equivalent"
+                        ),
+                    },
+                    {
+                        "file": "parser.py",
+                        "site": "3",
+                        "operator": "arithmetic",
+                        "status": "survived",
+                    },
+                    {
+                        "file": "parser.py",
+                        "site": "4",
+                        "operator": "break_return",
+                        "status": "timeout",
+                    },
+                ],
+            },
+            "utility_corpus": {
+                "schema": "utility-corpus/v1",
+                "shapes": {
+                    "equality": {"total": 4, "verified": 3},
+                    "ode": {"total": 2, "verified": 1},
+                },
+                "fault_classes": {
+                    "type_error": {"total": 3, "verified": 2},
+                    "unsupported_shape": {"total": 3, "verified": 2},
+                },
+            },
+            "rescue_ledger": {
+                "schema": "rescue-ledger/v1",
+                "current_pass": [],
+                "historical": [{"note": "historical rescue event"}],
+            },
+            "semantic_closure": {
+                "schema": "semantic-closure/v1",
+                "measured": True,
+                "mismatches": [{"id": "mismatch-1"}],
+            },
+            "gate_evidence": {
+                "schema": "gate-evidence/v1",
+                "gates": [
+                    {
+                        "name": "pytest",
+                        "command": (
+                            "python3 -m pytest -q -p no:cacheprovider"
+                        ),
+                        "passed": True,
+                    },
+                    {
+                        "name": "ruff",
+                        "command": (
+                            "ruff check src tests "
+                            "scripts/two_repo_report.py"
+                        ),
+                        "passed": True,
+                    },
+                ],
+            },
+            "claims_audit": {
+                "schema": "claims-audit/v1",
+                "claims": [
+                    {
+                        "claim": "current report matches live HEAD",
+                        "stale": False,
+                    },
+                    {
+                        "claim": "old report matches live HEAD",
+                        "stale": True,
+                    },
+                ],
+            },
+        }
+        self.evidence_paths: dict[str, Path] = {}
+        for name, payload in self.evidence_payloads.items():
+            target = self.evidence_dir / f"{name}.json"
+            _write_json(target, payload)
+            self.evidence_paths[name] = target
+        self.baseline_objective = copy.deepcopy(
+            self.evidence_payloads["baseline"]["objective_vector"]
+        )
+        self.expected_utility_deficit: dict[str, Any] = {
+            "overall": (4 - 3 + 2 - 1) / (4 + 2),
+            "by_shape": {
+                "equality": (4 - 3) / 4,
+                "ode": (2 - 1) / 2,
+            },
+            "by_fault_class": {
+                "type_error": (3 - 2) / 3,
+                "unsupported_shape": (3 - 2) / 3,
+            },
+        }
+        self.expected_objective: dict[str, Any] = {
+            "false_green_count": 0,
+            "semantic_mismatch_count": 1,
+            "unreproducible_gate_count": 0,
+            "surviving_non_equivalent_mutants": 2,
+            "stale_or_contradictory_claims": 1,
+            "sibling_repo_dependencies": 0,
+            "human_rescue_events": 0,
+            "utility_deficit": copy.deepcopy(
+                self.expected_utility_deficit
+            ),
+            "median_sends_to_success": 2.5,
+            "core_lines_of_code": 1,
+        }
         self.manifest: dict[str, Any] = {
             "bounded_universe": "tether and QED only",
             "required_model": REQUIRED_MODEL,
@@ -125,8 +269,16 @@ class TwoRepoFixture:
                 }
                 for repo, info in self.sessions.items()
             ],
-            "baseline_objective": {"false_green_count": 1, "status": "baseline"},
-            "final_objective": {"false_green_count": 0, "status": "final"},
+            "objective_evidence": {
+                name: {
+                    "path": (
+                        f".tether/evidence/{name}.json"
+                    ),
+                    "sha256": _sha256(self.evidence_paths[name]),
+                }
+                for name in self.evidence_paths
+            },
+            "expected_objective": copy.deepcopy(self.expected_objective),
             "non_goals": ["no sibling repo changes"],
             "residual_risks": ["no OS containment"],
             "saturation_passes": [{"seed": 1, "passed": True}],
@@ -146,6 +298,7 @@ class TwoRepoFixture:
         require_change: bool,
         expect_mutation: bool,
         with_mutation: bool,
+        send_count: int = 1,
     ) -> None:
         root = self.tether_root if repo == "tether" else self.qed_root
         dirname = f"20261218-000000-{mission}-{session_id}"
@@ -211,6 +364,7 @@ class TwoRepoFixture:
                 }
             ],
             "sandbox_violations": [],
+            "cumulative_usage": {"send_count": send_count},
             "changed_files": ["src/core.py"] if require_change else [],
             "checkpoint_info": {
                 "created": True,
@@ -261,6 +415,24 @@ class TwoRepoFixture:
 
     def write_manifest(self) -> None:
         _write_json(self.manifest_path, self.manifest)
+
+    def write_evidence(
+        self,
+        name: str,
+        payload: dict[str, Any],
+        *,
+        update_pin: bool = True,
+        write_manifest: bool = True,
+    ) -> None:
+        path = self.evidence_paths[name]
+        _write_json(path, payload)
+        self.evidence_payloads[name] = payload
+        if update_pin:
+            self.manifest["objective_evidence"][name]["sha256"] = _sha256(
+                path
+            )
+        if write_manifest:
+            self.write_manifest()
 
     def session_manifest_entry(self, repo: str) -> dict[str, Any]:
         for entry in self.manifest["sessions"]:
@@ -325,8 +497,46 @@ def test_positive_control_outputs_json_markdown_and_hashes(fx: TwoRepoFixture):
     assert data["qed_clean"] is True
     assert data["required_model"] == REQUIRED_MODEL
     assert data["bounded_universe"] == "tether and QED only"
-    assert data["baseline_objective"] == fx.manifest["baseline_objective"]
-    assert data["final_objective"] == fx.manifest["final_objective"]
+    expected_keys = [
+        "false_green_count",
+        "semantic_mismatch_count",
+        "unreproducible_gate_count",
+        "surviving_non_equivalent_mutants",
+        "stale_or_contradictory_claims",
+        "sibling_repo_dependencies",
+        "human_rescue_events",
+        "utility_deficit",
+        "median_sends_to_success",
+        "core_lines_of_code",
+    ]
+    assert list(data["objective"].keys()) == expected_keys
+    assert list(data["final_objective"].keys()) == expected_keys
+    assert data["objective"] == fx.expected_objective
+    assert data["objective"]["false_green_count"] == 0
+    assert data["objective"]["semantic_mismatch_count"] == 1
+    assert data["objective"]["unreproducible_gate_count"] == 0
+    assert data["objective"]["surviving_non_equivalent_mutants"] == 2
+    assert data["objective"]["stale_or_contradictory_claims"] == 1
+    assert data["objective"]["sibling_repo_dependencies"] == 0
+    assert data["objective"]["human_rescue_events"] == 0
+    assert data["objective"]["utility_deficit"] == (
+        fx.expected_utility_deficit
+    )
+    assert data["objective"]["median_sends_to_success"] == 2.5
+    assert data["objective"]["core_lines_of_code"] == 1
+    assert data["final_objective"] == data["objective"]
+    assert data["baseline_objective"] == fx.baseline_objective
+    assert data["baseline_objective"] != data["final_objective"]
+    assert data["rescue_historical_count"] == 1
+    assert data["utility_breakdown"] == fx.expected_utility_deficit
+    assert data["computed_evidence"]["rescue_historical_count"] == 1
+    assert data["computed_evidence"]["utility_breakdown"] == (
+        fx.expected_utility_deficit
+    )
+    assert (
+        data["computed_evidence"]["evidence_artifacts"]["baseline"]["sha256"]
+        == _sha256(fx.evidence_paths["baseline"])
+    )
     assert data["non_goals"] == fx.manifest["non_goals"]
     assert data["residual_risks"] == fx.manifest["residual_risks"]
     assert data["saturation_passes"] == fx.manifest["saturation_passes"]
@@ -1435,3 +1645,526 @@ def test_positive_fully_compliant_mission_contract_passes(tmp_path: Path):
     assert data["sessions"][0]["session_id"] == "aaaa11112222"
     assert data["sessions"][1]["session_id"] == "bbbb22223333"
     assert fixture.out_json.is_file() and fixture.out_md.is_file()
+
+
+def _evidence_payload(
+    fixture: TwoRepoFixture, name: str
+) -> dict[str, Any]:
+    return copy.deepcopy(fixture.evidence_payloads[name])
+
+
+def _commit_file_and_resync(
+    fixture: TwoRepoFixture, repo: str, rel: str, content: str
+) -> str:
+    root = (
+        fixture.tether_root if repo == "tether" else fixture.qed_root
+    )
+    new_head = _commit_file(root, rel, content, f"update {rel}")
+    if repo == "tether":
+        fixture.manifest["tether_head"] = new_head
+    else:
+        fixture.manifest["qed_head"] = new_head
+    info = fixture.sessions[repo]
+    _mutate_json(
+        info["report_path"],
+        lambda d: d["checkpoint_info"].__setitem__(
+            "original_head", new_head
+        ),
+    )
+    fixture.session_manifest_entry(repo)["expected_checkpoint_head"] = (
+        new_head
+    )
+    info["original_head"] = new_head
+    fixture.write_manifest()
+    return new_head
+
+
+@pytest.mark.parametrize(
+    "key", ["baseline_objective", "final_objective"]
+)
+def test_manifest_supplied_objective_keys_rejected(
+    tmp_path: Path, key: str
+):
+    fixture = TwoRepoFixture(tmp_path)
+    fixture.manifest[key] = {"false_green_count": 0}
+    fixture.write_manifest()
+    _assert_failed(
+        fixture, "manifest", "unknown top-level", key
+    )
+
+
+@pytest.mark.parametrize(
+    ("component", "mutator"),
+    [
+        (
+            "false_green_count",
+            lambda expected: expected.__setitem__(
+                "false_green_count", 1
+            ),
+        ),
+        (
+            "surviving_non_equivalent_mutants",
+            lambda expected: expected.__setitem__(
+                "surviving_non_equivalent_mutants", 0
+            ),
+        ),
+        (
+            "utility_deficit",
+            lambda expected: expected["utility_deficit"].__setitem__(
+                "overall", 0.99
+            ),
+        ),
+    ],
+)
+def test_expected_objective_disagreement_fails_closed(
+    tmp_path: Path,
+    component: str,
+    mutator: Callable[[dict[str, Any]], None],
+):
+    fixture = TwoRepoFixture(tmp_path)
+    mutator(fixture.manifest["expected_objective"])
+    fixture.write_manifest()
+    _assert_failed(
+        fixture,
+        "expected_objective",
+        component,
+        "disagreement",
+    )
+
+
+def test_missing_objective_evidence_manifest_key_fails_closed(
+    tmp_path: Path,
+):
+    fixture = TwoRepoFixture(tmp_path)
+    fixture.manifest.pop("objective_evidence")
+    fixture.write_manifest()
+    _assert_failed(
+        fixture, "manifest", "objective_evidence", "missing required"
+    )
+
+
+@pytest.mark.parametrize(
+    "artifact",
+    [
+        "baseline",
+        "mutation_registry",
+        "utility_corpus",
+        "rescue_ledger",
+        "semantic_closure",
+        "gate_evidence",
+        "claims_audit",
+    ],
+)
+def test_missing_objective_evidence_component_ref_fails_closed(
+    tmp_path: Path, artifact: str
+):
+    fixture = TwoRepoFixture(tmp_path)
+    fixture.manifest["objective_evidence"].pop(artifact)
+    fixture.write_manifest()
+    _assert_failed(
+        fixture,
+        "objective_evidence",
+        artifact,
+        "missing required",
+    )
+
+
+@pytest.mark.parametrize(
+    "artifact", ["utility_corpus", "claims_audit"]
+)
+def test_missing_objective_evidence_artifact_file_fails_closed(
+    tmp_path: Path, artifact: str
+):
+    fixture = TwoRepoFixture(tmp_path)
+    fixture.evidence_paths[artifact].unlink()
+    _assert_failed(
+        fixture,
+        f"objective_evidence.{artifact}",
+        "field 'path'",
+        "cannot read",
+    )
+
+
+def test_objective_evidence_path_outside_repo_roots_fails_closed(
+    tmp_path: Path,
+):
+    fixture = TwoRepoFixture(tmp_path)
+    outside = tmp_path / "outside_claims.json"
+    _write_json(outside, _evidence_payload(fixture, "claims_audit"))
+    fixture.manifest["objective_evidence"]["claims_audit"] = {
+        "path": str(outside),
+        "sha256": _sha256(outside),
+    }
+    fixture.write_manifest()
+    _assert_failed(
+        fixture,
+        "objective_evidence.claims_audit",
+        "field 'path'",
+        "outside the two repo roots",
+    )
+
+
+@pytest.mark.parametrize(
+    "artifact", ["mutation_registry", "utility_corpus"]
+)
+def test_objective_evidence_sha256_mismatch_fails_closed(
+    tmp_path: Path, artifact: str
+):
+    fixture = TwoRepoFixture(tmp_path)
+    payload = _evidence_payload(fixture, artifact)
+    if artifact == "utility_corpus":
+        payload["shapes"]["equality"]["verified"] = 0
+    else:
+        payload["measured"] = False
+    fixture.write_evidence(artifact, payload, update_pin=False)
+    _assert_failed(
+        fixture,
+        f"objective_evidence.{artifact}",
+        "sha256",
+        "mismatch",
+        "stale/contradictory",
+    )
+
+
+MALFORMED_MUTATION_REGISTRY_CASES: list[
+    tuple[str, Callable[[dict[str, Any]], None], str]
+] = [
+    (
+        "bad_schema",
+        lambda payload: payload.__setitem__(
+            "schema", "mutation-registry/v2"
+        ),
+        "schema",
+    ),
+    (
+        "bad_status",
+        lambda payload: payload["entries"][0].__setitem__(
+            "status", "unknown"
+        ),
+        "status",
+    ),
+    (
+        "equivalent_without_argument",
+        lambda payload: payload["entries"][1].pop(
+            "equivalence_argument"
+        ),
+        "equivalence_argument",
+    ),
+    (
+        "equivalent_blank_argument",
+        lambda payload: payload["entries"][1].__setitem__(
+            "equivalence_argument", "   "
+        ),
+        "equivalence_argument",
+    ),
+    (
+        "empty_entries_measured",
+        lambda payload: payload.__setitem__("entries", []),
+        "entries",
+    ),
+    (
+        "bad_measured",
+        lambda payload: payload.__setitem__("measured", "yes"),
+        "measured",
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("case", "mutator", "needle"),
+    [
+        pytest.param(case, mutator, needle, id=case)
+        for case, mutator, needle in MALFORMED_MUTATION_REGISTRY_CASES
+    ],
+)
+def test_malformed_mutation_registry_fails_closed(
+    tmp_path: Path,
+    case: str,
+    mutator: Callable[[dict[str, Any]], None],
+    needle: str,
+):
+    fixture = TwoRepoFixture(tmp_path)
+    payload = _evidence_payload(fixture, "mutation_registry")
+    mutator(payload)
+    fixture.write_evidence("mutation_registry", payload)
+    _assert_failed(
+        fixture, "objective_evidence.mutation_registry", needle
+    )
+
+
+INVALID_UTILITY_CORPUS_CASES: list[
+    tuple[str, Callable[[dict[str, Any]], None], str]
+] = [
+    (
+        "missing_shapes",
+        lambda payload: payload.pop("shapes"),
+        "shapes",
+    ),
+    (
+        "missing_fault_classes",
+        lambda payload: payload.pop("fault_classes"),
+        "fault_classes",
+    ),
+    (
+        "empty_shapes",
+        lambda payload: payload.__setitem__("shapes", {}),
+        "shapes",
+    ),
+    (
+        "empty_fault_classes",
+        lambda payload: payload.__setitem__("fault_classes", {}),
+        "fault_classes",
+    ),
+    (
+        "zero_total",
+        lambda payload: payload["shapes"]["equality"].__setitem__(
+            "total", 0
+        ),
+        "total",
+    ),
+    (
+        "bool_total",
+        lambda payload: payload["shapes"]["equality"].__setitem__(
+            "total", True
+        ),
+        "total",
+    ),
+    (
+        "verified_above_total",
+        lambda payload: payload["shapes"]["equality"].__setitem__(
+            "verified", 5
+        ),
+        "verified",
+    ),
+    (
+        "bool_verified",
+        lambda payload: payload["shapes"]["equality"].__setitem__(
+            "verified", False
+        ),
+        "verified",
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("case", "mutator", "needle"),
+    [
+        pytest.param(case, mutator, needle, id=case)
+        for case, mutator, needle in INVALID_UTILITY_CORPUS_CASES
+    ],
+)
+def test_missing_or_invalid_utility_corpus_component_fails_closed(
+    tmp_path: Path,
+    case: str,
+    mutator: Callable[[dict[str, Any]], None],
+    needle: str,
+):
+    fixture = TwoRepoFixture(tmp_path)
+    payload = _evidence_payload(fixture, "utility_corpus")
+    mutator(payload)
+    fixture.write_evidence("utility_corpus", payload)
+    _assert_failed(
+        fixture, "objective_evidence.utility_corpus", needle
+    )
+
+
+MALFORMED_EVIDENCE_CASES: list[
+    tuple[str, Callable[[dict[str, Any]], None], str]
+] = [
+    (
+        "semantic_closure",
+        lambda payload: payload.__setitem__(
+            "schema", "semantic-closure/v2"
+        ),
+        "schema",
+    ),
+    (
+        "semantic_closure",
+        lambda payload: payload.__setitem__("measured", 1),
+        "measured",
+    ),
+    (
+        "semantic_closure",
+        lambda payload: payload.__setitem__("mismatches", {}),
+        "mismatches",
+    ),
+    (
+        "gate_evidence",
+        lambda payload: payload.__setitem__(
+            "schema", "gate-evidence/v2"
+        ),
+        "schema",
+    ),
+    (
+        "gate_evidence",
+        lambda payload: payload.__setitem__("gates", []),
+        "gates",
+    ),
+    (
+        "gate_evidence",
+        lambda payload: payload["gates"][0].__setitem__(
+            "passed", "yes"
+        ),
+        "passed",
+    ),
+    (
+        "gate_evidence",
+        lambda payload: payload["gates"][0].pop("name"),
+        "name",
+    ),
+    (
+        "rescue_ledger",
+        lambda payload: payload.__setitem__(
+            "schema", "rescue-ledger/v2"
+        ),
+        "schema",
+    ),
+    (
+        "rescue_ledger",
+        lambda payload: payload.__setitem__("current_pass", {}),
+        "current_pass",
+    ),
+    (
+        "rescue_ledger",
+        lambda payload: payload.__setitem__("historical", "no"),
+        "historical",
+    ),
+    (
+        "claims_audit",
+        lambda payload: payload.__setitem__(
+            "schema", "claims-audit/v2"
+        ),
+        "schema",
+    ),
+    (
+        "claims_audit",
+        lambda payload: payload.__setitem__("claims", {}),
+        "claims",
+    ),
+    (
+        "claims_audit",
+        lambda payload: payload["claims"][0].__setitem__(
+            "stale", "no"
+        ),
+        "stale",
+    ),
+    (
+        "baseline",
+        lambda payload: payload.pop("objective_vector"),
+        "objective_vector",
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("artifact", "mutator", "needle"),
+    [
+        pytest.param(artifact, mutator, needle, id=f"{artifact}-{needle}")
+        for artifact, mutator, needle in MALFORMED_EVIDENCE_CASES
+    ],
+)
+def test_malformed_objective_evidence_artifact_fails_closed(
+    tmp_path: Path,
+    artifact: str,
+    mutator: Callable[[dict[str, Any]], None],
+    needle: str,
+):
+    fixture = TwoRepoFixture(tmp_path)
+    payload = _evidence_payload(fixture, artifact)
+    mutator(payload)
+    fixture.write_evidence(artifact, payload)
+    _assert_failed(
+        fixture, f"objective_evidence.{artifact}", needle
+    )
+
+
+@pytest.mark.parametrize(
+    ("case", "content", "needle"),
+    [
+        ("malformed_json", "{not json", "CORE_SCOPE.json"),
+        (
+            "missing_core_modules",
+            json.dumps({"other": []}),
+            "core_modules",
+        ),
+        (
+            "empty_core_modules",
+            json.dumps({"core_modules": []}),
+            "core_modules",
+        ),
+        (
+            "wrong_type_core_modules",
+            json.dumps({"core_modules": "parser.py"}),
+            "core_modules",
+        ),
+        (
+            "missing_listed_module",
+            json.dumps({"core_modules": ["does_not_exist.py"]}),
+            "does_not_exist.py",
+        ),
+    ],
+)
+def test_malformed_or_missing_core_scope_fails_closed(
+    tmp_path: Path,
+    case: str,
+    content: str,
+    needle: str,
+):
+    fixture = TwoRepoFixture(tmp_path)
+    _commit_file_and_resync(
+        fixture, "QED", "CORE_SCOPE.json", content
+    )
+    _assert_failed(fixture, "CORE_SCOPE.json", needle)
+
+
+MISSING_SEND_COUNT_CASES: list[
+    tuple[str, Callable[[dict[str, Any]], None]]
+] = [
+    (
+        "missing_cumulative_usage",
+        lambda payload: payload.pop("cumulative_usage"),
+    ),
+    (
+        "missing_send_count",
+        lambda payload: payload["cumulative_usage"].pop("send_count"),
+    ),
+    (
+        "zero_send_count",
+        lambda payload: payload["cumulative_usage"].__setitem__(
+            "send_count", 0
+        ),
+    ),
+    (
+        "bool_send_count",
+        lambda payload: payload["cumulative_usage"].__setitem__(
+            "send_count", True
+        ),
+    ),
+    (
+        "string_send_count",
+        lambda payload: payload["cumulative_usage"].__setitem__(
+            "send_count", "2"
+        ),
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("case", "mutator"),
+    [
+        pytest.param(case, mutator, id=case)
+        for case, mutator in MISSING_SEND_COUNT_CASES
+    ],
+)
+def test_missing_or_invalid_cumulative_send_count_fails_closed(
+    tmp_path: Path,
+    case: str,
+    mutator: Callable[[dict[str, Any]], None],
+):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(
+        fixture.sessions["QED"]["report_path"], mutator
+    )
+    _assert_failed(
+        fixture, "QED", "cumulative_usage.send_count"
+    )

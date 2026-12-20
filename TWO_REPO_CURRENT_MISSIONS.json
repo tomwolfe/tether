@@ -8,7 +8,9 @@
     "two-repo-01a2-wrapper-prompt-classification",
     "two-repo-01b1-report-salvage-paths",
     "two-repo-01b2-report-mission-safeguards",
-    "two-repo-02-hygiene"
+    "two-repo-02-hygiene",
+    "two-repo-01c-phase0-ledger-quarantine",
+    "two-repo-01d-report-computed-objective"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",

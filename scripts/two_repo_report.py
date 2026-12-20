@@ -23,12 +23,24 @@ Manifest JSON schema:
           "expect_mutation": true | false
         }
       ],
-      "baseline_objective": {...},
-      "final_objective": {...},
+      "objective_evidence": {
+        "baseline": {"path": "...", "sha256": "<64-hex>"},
+        "mutation_registry": {"path": "...", "sha256": "<64-hex>"},
+        "utility_corpus": {"path": "...", "sha256": "<64-hex>"},
+        "rescue_ledger": {"path": "...", "sha256": "<64-hex>"},
+        "semantic_closure": {"path": "...", "sha256": "<64-hex>"},
+        "gate_evidence": {"path": "...", "sha256": "<64-hex>"},
+        "claims_audit": {"path": "...", "sha256": "<64-hex>"}
+      },
+      "expected_objective": {...},  // optional declared claim, checked after compute
       "non_goals": [...],
       "residual_risks": [...],
       "saturation_passes": [...]
     }
+
+The objective vector is computed from live repository/session data plus the
+hash-pinned evidence artifacts; manifest-supplied objective dictionaries are
+rejected as unknown top-level keys.
 
 Optional artifact pinning (checked against recomputed SHA-256 values):
   * Top-level ``artifact_hashes`` may map an artifact reference (for example
@@ -51,6 +63,7 @@ import math
 import os
 import re
 import shlex
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -63,9 +76,38 @@ REPO_LABELS = ("tether", "QED")
 ARTIFACT_NAMES = ("report.json", "mission.json", "resolved-adapter.json", "patch.diff")
 MANIFEST_KEYS = frozenset({
     "bounded_universe", "required_model", "tether_head", "qed_head",
-    "sessions", "baseline_objective", "final_objective", "non_goals",
+    "sessions", "objective_evidence", "expected_objective", "non_goals",
     "residual_risks", "saturation_passes", "artifact_hashes",
 })
+OBJECTIVE_EVIDENCE_NAMES = (
+    "baseline",
+    "mutation_registry",
+    "utility_corpus",
+    "rescue_ledger",
+    "semantic_closure",
+    "gate_evidence",
+    "claims_audit",
+)
+OBJECTIVE_COMPONENT_KEYS = (
+    "false_green_count",
+    "semantic_mismatch_count",
+    "unreproducible_gate_count",
+    "surviving_non_equivalent_mutants",
+    "stale_or_contradictory_claims",
+    "sibling_repo_dependencies",
+    "human_rescue_events",
+    "utility_deficit",
+    "median_sends_to_success",
+    "core_lines_of_code",
+)
+_QED_DEFAULT_CORE_MODULES = (
+    "parser.py",
+    "agentic_pipeline.py",
+    "axiom_audit.py",
+    "claim_binding.py",
+    "artifact_guard.py",
+)
+_SIBLING_REPO_TOKENS = ("ProjectAurelius", "VeriTrial", "DRIFT", "Emergentia")
 SESSION_ENTRY_KEYS = frozenset({
     "repo", "mission", "session_id", "expected_checkpoint_head",
     "require_change", "expect_mutation", "report_sha256",
@@ -157,6 +199,61 @@ def _require_nonempty_str(value: Any, field: str) -> str:
     return value
 
 
+def _validate_objective_evidence_spec(raw: Any) -> dict[str, dict[str, str]]:
+    if not isinstance(raw, dict):
+        raise ReportError(
+            "manifest field 'objective_evidence': expected JSON object"
+        )
+    unknown = sorted(set(raw) - set(OBJECTIVE_EVIDENCE_NAMES))
+    if unknown:
+        raise ReportError(
+            "manifest field 'objective_evidence': unknown artifact(s): "
+            + ", ".join(repr(key) for key in unknown)
+        )
+    missing = [
+        name for name in OBJECTIVE_EVIDENCE_NAMES if name not in raw
+    ]
+    if missing:
+        raise ReportError(
+            "manifest field 'objective_evidence': missing required artifact(s): "
+            + ", ".join(repr(name) for name in missing)
+        )
+    normalized: dict[str, dict[str, str]] = {}
+    for name in OBJECTIVE_EVIDENCE_NAMES:
+        ref = raw[name]
+        label = f"manifest field 'objective_evidence.{name}'"
+        if not isinstance(ref, dict):
+            raise ReportError(
+                f"{label}: expected object with 'path' and 'sha256'"
+            )
+        unknown_ref = sorted(set(ref) - {"path", "sha256"})
+        if unknown_ref:
+            raise ReportError(
+                f"{label}: unknown field(s): "
+                + ", ".join(repr(key) for key in unknown_ref)
+            )
+        for field in ("path", "sha256"):
+            if field not in ref:
+                raise ReportError(
+                    f"{label}.{field}: missing required field"
+                )
+        raw_path = ref["path"]
+        if not isinstance(raw_path, str) or not raw_path.strip():
+            raise ReportError(
+                f"{label}.path: expected nonempty string"
+            )
+        if raw_path != raw_path.strip() or "\x00" in raw_path:
+            raise ReportError(
+                f"{label}.path: rejected padded or NUL-containing path "
+                f"{raw_path!r}"
+            )
+        digest = _parse_expected_sha(
+            ref["sha256"], f"{label}.sha256"
+        )
+        normalized[name] = {"path": raw_path, "sha256": digest}
+    return normalized
+
+
 def _validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
     unknown_keys = sorted(set(manifest) - MANIFEST_KEYS)
     if unknown_keys:
@@ -166,7 +263,7 @@ def _validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
         )
     for key in (
         "bounded_universe", "required_model", "tether_head", "qed_head",
-        "sessions", "baseline_objective", "final_objective", "non_goals",
+        "sessions", "objective_evidence", "non_goals",
         "residual_risks", "saturation_passes",
     ):
         if key not in manifest:
@@ -187,11 +284,15 @@ def _validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
             )
         heads[repo_label] = value.lower()
 
-    for key in ("baseline_objective", "final_objective"):
-        if not isinstance(manifest[key], dict):
-            raise ReportError(
-                f"manifest field '{key}': expected JSON object"
-            )
+    objective_evidence = _validate_objective_evidence_spec(
+        manifest["objective_evidence"]
+    )
+    if "expected_objective" in manifest and not isinstance(
+        manifest["expected_objective"], dict
+    ):
+        raise ReportError(
+            "manifest field 'expected_objective': expected JSON object"
+        )
     for key in ("non_goals", "residual_risks", "saturation_passes"):
         if not isinstance(manifest[key], list):
             raise ReportError(f"manifest field '{key}': expected list")
@@ -279,8 +380,515 @@ def _validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
         "tether_head": heads["tether"],
         "qed_head": heads["QED"],
         "sessions": sessions,
+        "objective_evidence": objective_evidence,
     })
     return normalized
+
+
+def _load_pinned_evidence_artifact(
+    tether_root: Path,
+    qed_root: Path,
+    name: str,
+    ref: dict[str, str],
+) -> tuple[dict[str, Any], dict[str, str]]:
+    raw_path = ref["path"]
+    label = f"artifact objective_evidence.{name}"
+    candidate = Path(raw_path)
+    if not candidate.is_absolute():
+        candidate = tether_root / candidate
+    try:
+        resolved = candidate.resolve()
+    except OSError as exc:
+        raise ReportError(
+            f"{label}: field 'path' cannot resolve {raw_path!r}: {exc}"
+        ) from exc
+    roots = (tether_root.resolve(), qed_root.resolve())
+    if not any(
+        resolved == root or root in resolved.parents for root in roots
+    ):
+        raise ReportError(
+            f"{label}: field 'path' resolves outside the two repo roots: "
+            f"{raw_path!r}"
+        )
+    try:
+        raw = resolved.read_bytes()
+    except OSError as exc:
+        raise ReportError(
+            f"{label}: field 'path' cannot read {raw_path!r} "
+            f"({resolved}): {exc}"
+        ) from exc
+    actual = hashlib.sha256(raw).hexdigest()
+    expected = ref["sha256"]
+    if actual != expected:
+        raise ReportError(
+            f"{label}: field 'sha256' mismatch (stale/contradictory "
+            f"evidence): expected {expected} but recomputed {actual}"
+        )
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise ReportError(
+            f"{label}: field 'path' invalid UTF-8 in {raw_path!r}: {exc}"
+        ) from exc
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ReportError(
+            f"{label}: field 'path' malformed JSON in {raw_path!r}: {exc}"
+        ) from exc
+    if not isinstance(payload, dict):
+        raise ReportError(
+            f"{label}: field 'path' expected a JSON object in {raw_path!r}"
+        )
+    return payload, {
+        "path": raw_path,
+        "sha256": actual,
+        "resolved_path": str(resolved),
+    }
+
+
+def _require_evidence_schema(
+    payload: dict[str, Any], label: str, expected: str
+) -> None:
+    schema = payload.get("schema")
+    if schema != expected:
+        raise ReportError(
+            f"{label}: field 'schema' expected {expected!r}, got {schema!r}"
+        )
+
+
+def _parse_baseline_artifact(payload: dict[str, Any]) -> dict[str, Any]:
+    label = "artifact objective_evidence.baseline"
+    if "objective_vector" not in payload:
+        raise ReportError(
+            f"{label}: field 'objective_vector' is missing"
+        )
+    vector = payload["objective_vector"]
+    if not isinstance(vector, dict):
+        raise ReportError(
+            f"{label}: field 'objective_vector' expected JSON object"
+        )
+    return dict(vector)
+
+
+def _parse_semantic_closure(payload: dict[str, Any]) -> int | None:
+    label = "artifact objective_evidence.semantic_closure"
+    _require_evidence_schema(payload, label, "semantic-closure/v1")
+    measured = payload.get("measured")
+    if not isinstance(measured, bool):
+        raise ReportError(
+            f"{label}: field 'measured' expected boolean, got {measured!r}"
+        )
+    mismatches = payload.get("mismatches")
+    if not isinstance(mismatches, list):
+        raise ReportError(
+            f"{label}: field 'mismatches' expected list, got {mismatches!r}"
+        )
+    if not measured:
+        return None
+    return len(mismatches)
+
+
+def _parse_gate_evidence(payload: dict[str, Any]) -> int:
+    label = "artifact objective_evidence.gate_evidence"
+    _require_evidence_schema(payload, label, "gate-evidence/v1")
+    gates = payload.get("gates")
+    if not isinstance(gates, list) or not gates:
+        raise ReportError(
+            f"{label}: field 'gates' must be a nonempty list"
+        )
+    failing = 0
+    for index, gate in enumerate(gates):
+        base = f"{label}: field 'gates[{index}]'"
+        if not isinstance(gate, dict):
+            raise ReportError(f"{base} must be an object")
+        for key in ("name", "command"):
+            value = gate.get(key)
+            if not isinstance(value, str) or not value.strip():
+                raise ReportError(
+                    f"{base}.{key} must be a nonempty string, got {value!r}"
+                )
+        passed = gate.get("passed")
+        if not isinstance(passed, bool):
+            raise ReportError(
+                f"{base}.passed must be boolean, got {passed!r}"
+            )
+        if passed is not True:
+            failing += 1
+    return failing
+
+
+def _parse_mutation_registry(payload: dict[str, Any]) -> int | None:
+    label = "artifact objective_evidence.mutation_registry"
+    _require_evidence_schema(payload, label, "mutation-registry/v1")
+    measured = payload.get("measured")
+    if not isinstance(measured, bool):
+        raise ReportError(
+            f"{label}: field 'measured' expected boolean, got {measured!r}"
+        )
+    entries = payload.get("entries")
+    if not isinstance(entries, list):
+        raise ReportError(
+            f"{label}: field 'entries' expected list, got {entries!r}"
+        )
+    if measured and not entries:
+        raise ReportError(
+            f"{label}: field 'entries' must be nonempty when measured is true"
+        )
+    allowed_statuses = {"killed", "survived", "timeout", "equivalent"}
+    for index, entry in enumerate(entries):
+        base = f"{label}: field 'entries[{index}]'"
+        if not isinstance(entry, dict):
+            raise ReportError(f"{base} must be an object")
+        for key in ("file", "site", "operator"):
+            value = entry.get(key)
+            if not isinstance(value, str) or not value.strip():
+                raise ReportError(
+                    f"{base}.{key} must be a nonempty string, got {value!r}"
+                )
+        status = entry.get("status")
+        if not isinstance(status, str) or status not in allowed_statuses:
+            raise ReportError(
+                f"{base}.status must be one of "
+                f"{sorted(allowed_statuses)}, got {status!r}"
+            )
+        if "equivalence_argument" in entry and not isinstance(
+            entry["equivalence_argument"], str
+        ):
+            raise ReportError(
+                f"{base}.equivalence_argument must be a string, got "
+                f"{entry['equivalence_argument']!r}"
+            )
+        if status == "equivalent":
+            argument = entry.get("equivalence_argument")
+            if not isinstance(argument, str) or not argument.strip():
+                raise ReportError(
+                    f"{base}: status 'equivalent' requires nonempty field "
+                    "'equivalence_argument'"
+                )
+    if not measured:
+        return None
+    return sum(
+        1 for entry in entries if entry["status"] in {"survived", "timeout"}
+    )
+
+
+def _parse_claims_audit(payload: dict[str, Any]) -> int:
+    label = "artifact objective_evidence.claims_audit"
+    _require_evidence_schema(payload, label, "claims-audit/v1")
+    claims = payload.get("claims")
+    if not isinstance(claims, list):
+        raise ReportError(
+            f"{label}: field 'claims' expected list, got {claims!r}"
+        )
+    stale_count = 0
+    for index, entry in enumerate(claims):
+        base = f"{label}: field 'claims[{index}]'"
+        if not isinstance(entry, dict):
+            raise ReportError(f"{base} must be an object")
+        claim = entry.get("claim")
+        if not isinstance(claim, str):
+            raise ReportError(
+                f"{base}.claim must be a string, got {claim!r}"
+            )
+        stale = entry.get("stale")
+        if not isinstance(stale, bool):
+            raise ReportError(
+                f"{base}.stale must be boolean, got {stale!r}"
+            )
+        if stale is True:
+            stale_count += 1
+    return stale_count
+
+
+def _parse_rescue_ledger(payload: dict[str, Any]) -> tuple[int, int]:
+    label = "artifact objective_evidence.rescue_ledger"
+    _require_evidence_schema(payload, label, "rescue-ledger/v1")
+    counts: dict[str, int] = {}
+    for field_name in ("current_pass", "historical"):
+        items = payload.get(field_name)
+        if not isinstance(items, list):
+            raise ReportError(
+                f"{label}: field '{field_name}' expected list, got {items!r}"
+            )
+        for index, item in enumerate(items):
+            if not isinstance(item, dict):
+                raise ReportError(
+                    f"{label}: field '{field_name}[{index}]' must be an object"
+                )
+        counts[field_name] = len(items)
+    return counts["current_pass"], counts["historical"]
+
+
+def _validate_utility_map(
+    raw: Any, field_name: str, label: str
+) -> dict[str, tuple[int, int]]:
+    if not isinstance(raw, dict) or not raw:
+        raise ReportError(
+            f"{label}: field '{field_name}' must be a nonempty object"
+        )
+    parsed: dict[str, tuple[int, int]] = {}
+    for name, entry in raw.items():
+        if not isinstance(name, str) or not name.strip():
+            raise ReportError(
+                f"{label}: field '{field_name}' contains invalid name {name!r}"
+            )
+        if not isinstance(entry, dict):
+            raise ReportError(
+                f"{label}: field '{field_name}.{name}' must be an object "
+                "with total and verified"
+            )
+        total = entry.get("total")
+        verified = entry.get("verified")
+        if isinstance(total, bool) or not isinstance(total, int) or total < 1:
+            raise ReportError(
+                f"{label}: field '{field_name}.{name}.total' must be an "
+                f"integer >= 1, got {total!r}"
+            )
+        if (
+            isinstance(verified, bool)
+            or not isinstance(verified, int)
+            or verified < 0
+            or verified > total
+        ):
+            raise ReportError(
+                f"{label}: field '{field_name}.{name}.verified' must be an "
+                f"integer in [0, {total}], got {verified!r}"
+            )
+        parsed[name] = (total, verified)
+    return parsed
+
+
+def _parse_utility_corpus(payload: dict[str, Any]) -> dict[str, Any]:
+    label = "artifact objective_evidence.utility_corpus"
+    _require_evidence_schema(payload, label, "utility-corpus/v1")
+    shapes = _validate_utility_map(
+        payload.get("shapes"), "shapes", label
+    )
+    fault_classes = _validate_utility_map(
+        payload.get("fault_classes"), "fault_classes", label
+    )
+    shape_total = sum(total for total, _ in shapes.values())
+    shape_misses = sum(
+        total - verified for total, verified in shapes.values()
+    )
+    return {
+        "overall": shape_misses / shape_total,
+        "by_shape": {
+            name: (total - verified) / total
+            for name, (total, verified) in shapes.items()
+        },
+        "by_fault_class": {
+            name: (total - verified) / total
+            for name, (total, verified) in fault_classes.items()
+        },
+    }
+
+
+def _read_qed_core_module_paths(qed_root: Path) -> list[Path]:
+    scope_path = qed_root / "CORE_SCOPE.json"
+    if scope_path.exists() or scope_path.is_symlink():
+        label = "artifact CORE_SCOPE.json"
+        try:
+            raw = scope_path.read_bytes()
+        except OSError as exc:
+            raise ReportError(
+                f"{label}: field 'core_modules' cannot read {scope_path}: "
+                f"{exc}"
+            ) from exc
+        try:
+            payload = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ReportError(
+                f"{label}: malformed JSON: {exc}"
+            ) from exc
+        if not isinstance(payload, dict):
+            raise ReportError(f"{label}: expected a JSON object")
+        if "core_modules" not in payload:
+            raise ReportError(
+                f"{label}: field 'core_modules' is missing"
+            )
+        modules = payload["core_modules"]
+        if not isinstance(modules, list) or not modules:
+            raise ReportError(
+                f"{label}: field 'core_modules' must be a nonempty list "
+                "of module paths"
+            )
+        qed_resolved = qed_root.resolve()
+        paths: list[Path] = []
+        for index, module in enumerate(modules):
+            base = f"{label}: field 'core_modules[{index}]'"
+            if (
+                not isinstance(module, str)
+                or not module.strip()
+                or module != module.strip()
+                or "\x00" in module
+            ):
+                raise ReportError(
+                    f"{base} must be a nonempty path string, got {module!r}"
+                )
+            norm = module.replace("\\", "/")
+            if (
+                norm.startswith("/")
+                or PurePosixPath(norm).is_absolute()
+                or ".." in PurePosixPath(norm).parts
+            ):
+                raise ReportError(
+                    f"{base} rejected unsafe module path {module!r}"
+                )
+            candidate = qed_root / module
+            try:
+                resolved = candidate.resolve()
+            except OSError as exc:
+                raise ReportError(
+                    f"{base}: cannot resolve {module!r}: {exc}"
+                ) from exc
+            if not (
+                resolved == qed_resolved
+                or qed_resolved in resolved.parents
+            ):
+                raise ReportError(
+                    f"{base} resolves outside QED root: {module!r}"
+                )
+            if not resolved.is_file():
+                raise ReportError(
+                    f"{base} listed QED module file is missing: {module!r}"
+                )
+            paths.append(resolved)
+        return paths
+    paths = []
+    for module in _QED_DEFAULT_CORE_MODULES:
+        candidate = qed_root / module
+        try:
+            if candidate.is_file():
+                paths.append(candidate.resolve())
+        except OSError as exc:
+            raise ReportError(
+                f"artifact QED core module {module}: cannot resolve "
+                f"{candidate}: {exc}"
+            ) from exc
+    return paths
+
+
+def _collect_core_source_metrics(
+    tether_root: Path, qed_root: Path
+) -> tuple[int, int]:
+    tether_src = tether_root / "src" / "tether"
+    tether_files: list[Path] = []
+    if tether_src.is_dir():
+        try:
+            tether_files = sorted(
+                path.resolve()
+                for path in tether_src.rglob("*.py")
+                if path.is_file()
+            )
+        except OSError as exc:
+            raise ReportError(
+                f"tether core source scan failed under {tether_src}: {exc}"
+            ) from exc
+    qed_files = _read_qed_core_module_paths(qed_root)
+    seen: set[Path] = set()
+    files: list[Path] = []
+    for path in [*tether_files, *qed_files]:
+        if path not in seen:
+            seen.add(path)
+            files.append(path)
+    dependencies = 0
+    lines = 0
+    for path in files:
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as exc:
+            raise ReportError(
+                f"core source file {path}: cannot read: {exc}"
+            ) from exc
+        if any(token in text for token in _SIBLING_REPO_TOKENS):
+            dependencies += 1
+        lines += len(text.splitlines())
+    return dependencies, lines
+
+
+def _count_false_green_sessions(
+    session_outputs: list[dict[str, Any]]
+) -> int:
+    count = 0
+    for session in session_outputs:
+        if session.get("status") != "success":
+            continue
+        if session.get("review_verdict") != "approve":
+            continue
+        violation = False
+        results = session.get("verification_results")
+        if not isinstance(results, list) or any(
+            not isinstance(entry, dict) or entry.get("passed") is not True
+            for entry in results
+        ):
+            violation = True
+        if session.get("sandbox_violations") != []:
+            violation = True
+        if session.get("required_model") != session.get("actual_model"):
+            violation = True
+        review = session.get("review")
+        if not isinstance(review, dict) or review.get("verdict") != "approve":
+            violation = True
+        if violation:
+            count += 1
+    return count
+
+
+def _compute_median_sends_to_success(
+    session_outputs: list[dict[str, Any]]
+) -> int | float | None:
+    counts: list[int] = []
+    for session in session_outputs:
+        if not (
+            session.get("status") == "success"
+            and session.get("review_verdict") == "approve"
+            and session.get("required_model") == session.get("actual_model")
+        ):
+            continue
+        send_count = session.get("send_count")
+        if (
+            isinstance(send_count, bool)
+            or not isinstance(send_count, int)
+            or send_count <= 0
+        ):
+            raise ReportError(
+                f"session {session.get('repo')}/{session.get('mission')} "
+                f"({session.get('session_id')}): report.json field "
+                f"'cumulative_usage.send_count' missing or invalid: "
+                f"{send_count!r}"
+            )
+        counts.append(send_count)
+    if not counts:
+        return None
+    return statistics.median(counts)
+
+
+def _objective_values_equal(claimed: Any, computed: Any) -> bool:
+    if claimed is None or computed is None:
+        return claimed is None and computed is None
+    if isinstance(claimed, bool) or isinstance(computed, bool):
+        return (
+            isinstance(claimed, bool)
+            and isinstance(computed, bool)
+            and claimed == computed
+        )
+    if isinstance(claimed, (int, float)) and isinstance(computed, (int, float)):
+        return claimed == computed
+    if isinstance(claimed, dict) and isinstance(computed, dict):
+        if set(claimed) != set(computed):
+            return False
+        return all(
+            _objective_values_equal(claimed[key], computed[key])
+            for key in claimed
+        )
+    if isinstance(claimed, list) and isinstance(computed, list):
+        return len(claimed) == len(computed) and all(
+            _objective_values_equal(left, right)
+            for left, right in zip(claimed, computed)
+        )
+    return type(claimed) is type(computed) and claimed == computed
 
 
 def _find_session_dir(
@@ -1281,6 +1889,25 @@ def _validate_session(
     review = _validate_review(report, ctx)
     verification_results = _validate_verification(report, ctx)
 
+    cumulative_usage = report.get("cumulative_usage")
+    if not isinstance(cumulative_usage, dict):
+        raise ReportError(
+            f"{ctx}: report.json field 'cumulative_usage.send_count': "
+            "expected cumulative_usage object containing positive integer "
+            f"'send_count', got {cumulative_usage!r}"
+        )
+    raw_send_count = cumulative_usage.get("send_count")
+    if (
+        isinstance(raw_send_count, bool)
+        or not isinstance(raw_send_count, int)
+        or raw_send_count <= 0
+    ):
+        raise ReportError(
+            f"{ctx}: report.json field 'cumulative_usage.send_count': "
+            f"expected positive integer, got {raw_send_count!r}"
+        )
+    send_count = raw_send_count
+
     changed_files = report.get("changed_files")
     if changed_files is None:
         changed_files = []
@@ -1457,6 +2084,7 @@ def _validate_session(
         "artifact_hashes": dict(sorted(actual_hashes.items())),
         "report_sha256": report_sha,
         "mission_sha256": mission_sha,
+        "send_count": send_count,
     }
     top_hashes = {
         "report.json": report_sha,
@@ -1476,6 +2104,43 @@ def generate_report(
         manifest_path, f"manifest {manifest_path}"
     )
     manifest = _validate_manifest(manifest)
+
+    evidence_payloads: dict[str, dict[str, Any]] = {}
+    evidence_metadata: dict[str, dict[str, str]] = {}
+    for name in OBJECTIVE_EVIDENCE_NAMES:
+        payload, metadata = _load_pinned_evidence_artifact(
+            tether_root,
+            qed_root,
+            name,
+            manifest["objective_evidence"][name],
+        )
+        evidence_payloads[name] = payload
+        evidence_metadata[name] = metadata
+    baseline_objective = _parse_baseline_artifact(
+        evidence_payloads["baseline"]
+    )
+    semantic_mismatch_count = _parse_semantic_closure(
+        evidence_payloads["semantic_closure"]
+    )
+    unreproducible_gate_count = _parse_gate_evidence(
+        evidence_payloads["gate_evidence"]
+    )
+    surviving_non_equivalent_mutants = _parse_mutation_registry(
+        evidence_payloads["mutation_registry"]
+    )
+    stale_or_contradictory_claims = _parse_claims_audit(
+        evidence_payloads["claims_audit"]
+    )
+    rescue_current_pass, rescue_historical = _parse_rescue_ledger(
+        evidence_payloads["rescue_ledger"]
+    )
+    utility_deficit = _parse_utility_corpus(
+        evidence_payloads["utility_corpus"]
+    )
+    sibling_repo_dependencies, core_lines_of_code = (
+        _collect_core_source_metrics(tether_root, qed_root)
+    )
+
     repo_roots = {"tether": tether_root, "QED": qed_root}
     live_heads = {
         "tether": _check_repo_state(
@@ -1502,6 +2167,37 @@ def generate_report(
                 entry["sha256"]
             )
     _validate_top_level_hash_pins(manifest, all_artifacts)
+
+    objective = {
+        "false_green_count": _count_false_green_sessions(session_outputs),
+        "semantic_mismatch_count": semantic_mismatch_count,
+        "unreproducible_gate_count": unreproducible_gate_count,
+        "surviving_non_equivalent_mutants": (
+            surviving_non_equivalent_mutants
+        ),
+        "stale_or_contradictory_claims": stale_or_contradictory_claims,
+        "sibling_repo_dependencies": sibling_repo_dependencies,
+        "human_rescue_events": rescue_current_pass,
+        "utility_deficit": utility_deficit,
+        "median_sends_to_success": _compute_median_sends_to_success(
+            session_outputs
+        ),
+        "core_lines_of_code": core_lines_of_code,
+    }
+    if "expected_objective" in manifest:
+        for component, claimed_value in manifest["expected_objective"].items():
+            if component not in objective:
+                raise ReportError(
+                    f"manifest field 'expected_objective.{component}': "
+                    "unknown objective component"
+                )
+            computed_value = objective[component]
+            if not _objective_values_equal(claimed_value, computed_value):
+                raise ReportError(
+                    f"manifest field 'expected_objective.{component}': "
+                    f"disagreement: claimed {claimed_value!r} != computed "
+                    f"{computed_value!r}"
+                )
     return {
         "schema": "two-repo-evidence-report/v1",
         "bounded_universe": manifest["bounded_universe"],
@@ -1513,8 +2209,16 @@ def generate_report(
         "live_heads": dict(live_heads),
         "clean": {"tether": True, "QED": True},
         "sessions": session_outputs,
-        "baseline_objective": manifest["baseline_objective"],
-        "final_objective": manifest["final_objective"],
+        "baseline_objective": baseline_objective,
+        "objective": objective,
+        "final_objective": dict(objective),
+        "rescue_historical_count": rescue_historical,
+        "utility_breakdown": utility_deficit,
+        "computed_evidence": {
+            "rescue_historical_count": rescue_historical,
+            "utility_breakdown": utility_deficit,
+            "evidence_artifacts": evidence_metadata,
+        },
         "non_goals": manifest["non_goals"],
         "residual_risks": manifest["residual_risks"],
         "saturation_passes": manifest["saturation_passes"],
@@ -1540,6 +2244,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"(clean: {str(report['qed_clean']).lower()})",
         f"- Baseline objective: `{_markdown_value(report['baseline_objective'])}`",
         f"- Final objective: `{_markdown_value(report['final_objective'])}`",
+        f"- Rescue historical events: {report['rescue_historical_count']}",
         "",
         "## Non-goals",
         "",
@@ -1653,7 +2358,7 @@ def main(argv: list[str] | None = None) -> int:
         report = generate_report(
             args.tether_root, args.qed_root, args.manifest
         )
-        json_text = json.dumps(report, indent=2, sort_keys=True) + "\n"
+        json_text = json.dumps(report, indent=2) + "\n"
         md_text = render_markdown(report)
         _write_outputs(args.out_json, args.out_md, json_text, md_text)
     except ReportError as exc:
