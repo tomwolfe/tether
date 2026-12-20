@@ -1,6 +1,7 @@
 """Mutation testing meta-verification (dogfood-22): generator, runner,
 orchestration gating, telemetry, and docs."""
 import ast
+import hashlib
 import json
 import subprocess
 import sys
@@ -23,6 +24,8 @@ from tether.verification import (
     MUTATION_OPERATORS,
     Mutant,
     generate_mutants,
+    load_equivalent_registry,
+    mutation_cache_key,
     run_mutation_testing,
     summarize_mutation,
 )
@@ -316,7 +319,7 @@ def test_killed_survived_classification_and_kill_rate_math(tmp_path):
     assert summary.survived == 1
     assert summary.kill_rate == round(7 / 8, 4)
     assert summary.per_file == {
-        "mod.py": {"killed": 7, "survived": 1}}
+        "mod.py": {"killed": 7, "survived": 1, "timeout": 0}}
     assert len(collected) == 8
     assert [r.status for r in collected[:3]] == \
         ["survived", "killed", "killed"]
@@ -341,8 +344,9 @@ def test_no_targets_gives_zero_summary_without_running_suite(tmp_path):
         _spec(), [], tmp_path, lambda: calls.append(1) or (True, ""), 600)
     assert calls == []
     assert summary.model_dump() == {
-        "total": 0, "killed": 0, "survived": 0, "skipped": 0,
-        "kill_rate": 0.0, "per_file": {}, "target_source": "changed"}
+        "total": 0, "killed": 0, "survived": 0, "timeout": 0, "skipped": 0,
+        "cache_hits": 0, "kill_rate": 0.0, "per_file": {},
+        "per_operator": {}, "target_source": "changed"}
 
 
 def test_only_py_changed_files_mutated_and_tether_excluded(tmp_path):
@@ -978,3 +982,362 @@ def test_mutation_targets_keep_prefixed_file_that_really_exists(tmp_path):
         WriterAdapter({}), TetherConfig(audit_dir=".tether/sessions"), tmp_path)
     targets = orch._mutation_targets(load_mission(mp), ["tether/scripts/y.py"])
     assert targets == ["tether/scripts/y.py"]
+
+
+# ------------------- Phase 3: timeout / cache / registry / per-operator
+
+
+def _seed_for(rel: str) -> int:
+    return int.from_bytes(hashlib.sha256(rel.encode("utf-8")).digest()[:8],
+                          "big")
+
+
+def test_timeout_from_exception_and_detail_excluded_from_kill_rate(tmp_path):
+    p = _project(tmp_path)
+    answers: list[object] = [
+        subprocess.TimeoutExpired("suite", 1),
+        (False, "timed out after 30s"),
+        TimeoutError("slow suite"),
+        (False, "TIMED OUT after 5s"),
+        (True, ""),
+        (False, "boom"),
+        (False, "boom"),
+        (False, "boom"),
+    ]
+    iterator = iter(answers)
+    collected: list[MutantResult] = []
+
+    def suite():
+        nxt = next(iterator)
+        if isinstance(nxt, BaseException):
+            raise nxt
+        return nxt
+
+    summary = run_mutation_testing(
+        _spec(operators=["flip_bool", "statement_deletion", "negate_compare",
+                         "break_return", "constant_perturbation",
+                         "boundary_shift"]),
+        ["mod.py"], tmp_path, suite, 600, collect_results=collected)
+    assert p.read_bytes() == KILLABLE.encode()
+    assert summary.total == 8
+    assert summary.timeout == 4
+    assert summary.survived == 1
+    assert summary.killed == 3          # timeouts are never killed
+    assert summary.killed + summary.survived == 4
+    assert summary.kill_rate == round(3 / 4, 4)
+    assert [r.status for r in collected[:4]] == ["timeout"] * 4
+    assert collected[1].detail.lower().startswith("timed out")
+    assert summary.per_file == {
+        "mod.py": {"killed": 3, "survived": 1, "timeout": 4}}
+    assert sum(v["killed"] for v in summary.per_operator.values()) == 3
+    assert sum(v["survived"] for v in summary.per_operator.values()) == 1
+    assert sum(v["timeout"] for v in summary.per_operator.values()) == 4
+    for op in summary.per_operator:
+        assert set(summary.per_operator[op]) == {
+            "killed", "survived", "timeout"}
+
+
+def test_per_operator_counts_aggregate_exactly(tmp_path):
+    _project(tmp_path)
+    summary = run_mutation_testing(
+        _spec(operators=["flip_bool", "negate_compare", "boundary_shift"]),
+        ["mod.py"], tmp_path, lambda: (False, "boom"), 600)
+    assert summary.per_operator == {
+        "flip_bool": {"killed": 1, "survived": 0, "timeout": 0},
+        "negate_compare": {"killed": 1, "survived": 0, "timeout": 0},
+        "boundary_shift": {"killed": 1, "survived": 0, "timeout": 0},
+    }
+
+
+def test_cache_key_changes_for_each_component():
+    base = mutation_cache_key("a" * 64, "flip_bool", "1:7", "suite-v1")
+    assert len(base) == 64
+    int(base, 16)
+    assert base == mutation_cache_key(
+        "a" * 64, "flip_bool", "1:7", "suite-v1")
+    variants = {
+        base,
+        mutation_cache_key("b" * 64, "flip_bool", "1:7", "suite-v1"),
+        mutation_cache_key("a" * 64, "arithmetic", "1:7", "suite-v1"),
+        mutation_cache_key("a" * 64, "flip_bool", "2:7", "suite-v1"),
+        mutation_cache_key("a" * 64, "flip_bool", "1:7", "suite-v2"),
+    }
+    assert len(variants) == 5
+
+
+def test_cache_miss_writes_json_and_second_run_hits_without_suite(tmp_path):
+    _project(tmp_path)
+    spec = _spec(operators=["flip_bool"], cache_dir=".mutation_cache")
+    calls = []
+
+    def first_suite():
+        calls.append("first")
+        return False, "boom"
+
+    first_results: list[MutantResult] = []
+    first = run_mutation_testing(
+        spec, ["mod.py"], tmp_path, first_suite, 600,
+        collect_results=first_results, suite_hash="suite-v1")
+    assert calls == ["first"]
+    assert first.total == 1
+    assert first.killed == 1
+    assert first.cache_hits == 0
+    cache_files = list((tmp_path / ".mutation_cache").glob("*.json"))
+    assert len(cache_files) == 1
+    assert json.loads(cache_files[0].read_text(encoding="utf-8")) == {
+        "status": "killed"}
+
+    def forbidden_suite():
+        raise AssertionError("suite must not run on a cache hit")
+
+    second_results: list[MutantResult] = []
+    second = run_mutation_testing(
+        spec, ["mod.py"], tmp_path, forbidden_suite, 600,
+        collect_results=second_results, suite_hash="suite-v1")
+    assert second.total == 1
+    assert second.killed == 1
+    assert second.cache_hits == 1
+    assert second.kill_rate == 1.0
+    assert second_results[0].status == "killed"
+    assert second_results[0].detail == "cache hit"
+
+
+@pytest.mark.parametrize("cached_status", ["survived", "timeout"])
+def test_cache_roundtrips_survived_and_timeout_status(tmp_path, cached_status):
+    _project(tmp_path)
+    spec = _spec(operators=["flip_bool"], cache_dir=".cache")
+    if cached_status == "timeout":
+        def first_suite():
+            raise subprocess.TimeoutExpired("suite", 1)
+    else:
+        def first_suite():
+            return True, ""
+    expected_status = "survived" if cached_status == "survived" else "timeout"
+    run_mutation_testing(
+        spec, ["mod.py"], tmp_path, first_suite, 600, suite_hash="h")
+    cache_file = next((tmp_path / ".cache").glob("*.json"))
+    assert json.loads(cache_file.read_text(encoding="utf-8")) == {
+        "status": expected_status}
+    results: list[MutantResult] = []
+    summary = run_mutation_testing(
+        spec, ["mod.py"], tmp_path,
+        lambda: (_ for _ in ()).throw(AssertionError("suite ran")),
+        600, collect_results=results, suite_hash="h")
+    assert summary.cache_hits == 1
+    assert results[0].status == expected_status
+    assert results[0].detail == "cache hit"
+
+
+def test_cache_requires_nonempty_suite_hash(tmp_path):
+    _project(tmp_path)
+    calls = []
+    spec = _spec(operators=["flip_bool"], cache_dir=".mutation_cache")
+    with pytest.raises(ValueError):
+        run_mutation_testing(
+            spec, ["mod.py"], tmp_path,
+            lambda: calls.append(1) or (True, ""), 600)
+    with pytest.raises(ValueError):
+        run_mutation_testing(
+            spec, ["mod.py"], tmp_path,
+            lambda: calls.append(1) or (True, ""), 600, suite_hash="")
+    assert calls == []
+    assert not (tmp_path / ".mutation_cache").exists()
+
+
+def test_malformed_cache_file_fails_closed(tmp_path):
+    _project(tmp_path)
+    rel = "mod.py"
+    seed = _seed_for(rel)
+    (m,) = generate_mutants(KILLABLE, ["flip_bool"], seed=seed,
+                            max_mutants=20)
+    key = mutation_cache_key(
+        hashlib.sha256(KILLABLE.encode()).hexdigest(),
+        m.operator, m.site, "suite-v1")
+    cache_dir = tmp_path / ".mutation_cache"
+    cache_dir.mkdir()
+    cache_file = cache_dir / f"{key}.json"
+    spec = _spec(operators=["flip_bool"], cache_dir=".mutation_cache")
+    calls = []
+
+    def suite():
+        calls.append(1)
+        return True, ""
+
+    for payload in ("{not json", '{"status": "skipped"}', "[]"):
+        cache_file.write_text(payload, encoding="utf-8")
+        with pytest.raises(ValueError):
+            run_mutation_testing(
+                spec, [rel], tmp_path, suite, 600, suite_hash="suite-v1")
+    assert calls == []
+
+
+def test_skipped_equivalents_are_not_cached_or_cache_hits(tmp_path):
+    _project(tmp_path)
+    seed = _seed_for("mod.py")
+    (m,) = generate_mutants(KILLABLE, ["flip_bool"], seed=seed,
+                            max_mutants=20)
+    registry = tmp_path / "registry.json"
+    registry.write_text(json.dumps({
+        "schema": "equivalent-mutant-registry/v1",
+        "entries": [{
+            "file": "mod.py", "site": m.site, "operator": m.operator,
+            "equivalence_argument": "provably equivalent for this input",
+        }],
+    }), encoding="utf-8")
+    spec = _spec(operators=["flip_bool"], cache_dir=".cache",
+                 equivalent_registry="registry.json")
+    results: list[MutantResult] = []
+    summary = run_mutation_testing(
+        spec, ["mod.py"], tmp_path,
+        lambda: (_ for _ in ()).throw(AssertionError("suite ran")),
+        600, collect_results=results, suite_hash="suite-v1")
+    assert summary.skipped == 1
+    assert summary.cache_hits == 0
+    assert summary.total == 1
+    assert results[0].status == "skipped"
+    assert results[0].detail == (
+        "documented equivalent: provably equivalent for this input")
+    assert list((tmp_path / ".cache").glob("*.json")) == []
+
+
+def test_legacy_equivalent_skips_exact_and_no_blanket_wildcard(tmp_path):
+    _project(tmp_path)
+    seed = _seed_for("mod.py")
+    (m,) = generate_mutants(KILLABLE, ["flip_bool"], seed=seed,
+                            max_mutants=20)
+    wildcard = _spec(operators=["flip_bool"], equivalent=["mod.py:*"])
+    wild_results: list[MutantResult] = []
+    run_mutation_testing(
+        wildcard, ["mod.py"], tmp_path, lambda: (False, "boom"), 600,
+        collect_results=wild_results)
+    assert all(r.status != "skipped" for r in wild_results)
+
+    exact = _spec(operators=["flip_bool"],
+                  equivalent=[f"mod.py:{m.site}"])
+    exact_results: list[MutantResult] = []
+    summary = run_mutation_testing(
+        exact, ["mod.py"], tmp_path,
+        lambda: (_ for _ in ()).throw(AssertionError("suite ran")), 600,
+        collect_results=exact_results)
+    assert summary.skipped == 1
+    assert exact_results[0].status == "skipped"
+
+
+def test_equivalent_registry_valid_and_exact_match(tmp_path):
+    source = "a = True\nb = False\n"
+    (tmp_path / "mod.py").write_text(source, encoding="utf-8")
+    seed = _seed_for("mod.py")
+    mutants = generate_mutants(source, ["flip_bool"], seed=seed,
+                               max_mutants=20)
+    assert len(mutants) == 2
+    first = mutants[0]
+    registry = tmp_path / "reg.json"
+    registry.write_text(json.dumps({
+        "schema": "equivalent-mutant-registry/v1",
+        "entries": [{
+            "file": "mod.py", "site": first.site,
+            "operator": first.operator,
+            "equivalence_argument": "identical observable behavior",
+        }],
+    }), encoding="utf-8")
+    loaded = load_equivalent_registry(registry)
+    assert loaded == {
+        ("mod.py", first.site, first.operator): "identical observable behavior"}
+    results: list[MutantResult] = []
+    summary = run_mutation_testing(
+        _spec(operators=["flip_bool"], equivalent_registry="reg.json"),
+        ["mod.py"], tmp_path, lambda: (False, "killed"), 600,
+        collect_results=results)
+    skipped = [r for r in results if r.status == "skipped"]
+    assert len(skipped) == 1
+    assert skipped[0].site == first.site
+    assert skipped[0].detail == (
+        "documented equivalent: identical observable behavior")
+    assert summary.total == 2 and summary.skipped == 1
+    assert summary.killed == 1
+
+
+def _registry_doc(entries, schema="equivalent-mutant-registry/v1"):
+    return {"schema": schema, "entries": entries}
+
+
+def _entry(**overrides):
+    entry = {
+        "file": "mod.py",
+        "site": "1:7",
+        "operator": "flip_bool",
+        "equivalence_argument": "arg",
+    }
+    entry.update(overrides)
+    return entry
+
+
+@pytest.mark.parametrize("bad_doc", [
+    _registry_doc([_entry(file="*.py")]),
+    _registry_doc([_entry(file="mod?.py")]),
+    _registry_doc([_entry(file="mod[0].py")]),
+    _registry_doc([_entry(site="*")]),
+    _registry_doc([_entry(site="1:?")]),
+    _registry_doc([_entry(site="1:[0]")]),
+    _registry_doc([_entry(operator="flip_*")]),
+    _registry_doc([_entry(operator="flip?")]),
+    _registry_doc([_entry(operator="flip[")]),
+    _registry_doc([_entry(file="")]),
+    _registry_doc([_entry(site="")]),
+    _registry_doc([_entry(operator="")]),
+    _registry_doc([_entry(equivalence_argument="")]),
+    {"schema": "equivalent-mutant-registry/v2", "entries": []},
+    {"schema": "", "entries": []},
+    {"entries": []},
+    _registry_doc([_entry(), _entry(equivalence_argument="dup")]),
+    {"schema": "equivalent-mutant-registry/v1", "entries": {}},
+    {"schema": "equivalent-mutant-registry/v1", "entries": [{}]},
+])
+def test_equivalent_registry_rejects_malformed_and_wildcards(tmp_path, bad_doc):
+    path = tmp_path / "bad.json"
+    path.write_text(json.dumps(bad_doc), encoding="utf-8")
+    with pytest.raises(ValueError):
+        load_equivalent_registry(path)
+
+
+def test_equivalent_registry_missing_or_malformed_fails_closed(tmp_path):
+    _project(tmp_path)
+    with pytest.raises(ValueError):
+        load_equivalent_registry(tmp_path / "missing.json")
+    with pytest.raises(ValueError):
+        run_mutation_testing(
+            _spec(equivalent_registry="missing.json"), ["mod.py"], tmp_path,
+            lambda: (True, ""), 600)
+    bad = tmp_path / "bad.json"
+    bad.write_text("{not json", encoding="utf-8")
+    with pytest.raises(ValueError):
+        run_mutation_testing(
+            _spec(equivalent_registry="bad.json"), ["mod.py"], tmp_path,
+            lambda: (True, ""), 600)
+
+
+def test_summarize_mutation_mentions_timeout_cache_and_per_counts():
+    summary = MutationSummary(
+        total=3, killed=1, survived=1, timeout=1, cache_hits=2,
+        kill_rate=0.5,
+        per_file={"mod.py": {"killed": 1, "survived": 1, "timeout": 1}},
+        per_operator={"flip_bool": {"killed": 1, "survived": 1,
+                                    "timeout": 1}},
+    )
+    mutants = [
+        MutantResult(file="mod.py", operator="flip_bool", site="1:0",
+                     status="survived"),
+        MutantResult(file="mod.py", operator="flip_bool", site="2:0",
+                     status="timeout"),
+        MutantResult(file="mod.py", operator="flip_bool", site="3:0",
+                     status="killed"),
+    ]
+    passed, text = summarize_mutation(summary, mutants, fail_below=0.8)
+    assert passed is False
+    assert "timeout 1" in text
+    assert "cache hits 2" in text
+    assert "per_operator" in text and "flip_bool" in text
+    assert "per_file" in text and "mod.py" in text
+    assert "mod.py:1:0 [flip_bool]" in text
+    assert "mod.py:2:0 [flip_bool]" not in text
+    assert "killed 1/2" in text

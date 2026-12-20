@@ -67,6 +67,12 @@ class MutationSpec(BaseModel):
     # branches, exit-status-identical returns); line drift fails closed by
     # missing the match and running the mutant.
     equivalent: Optional[List[str]] = None
+    # Project-relative directory for hash-keyed mutation result caching.
+    # Default None (OFF) so existing missions work unchanged.
+    cache_dir: Optional[str] = None
+    # Project-relative JSON path for a per-entry equivalence registry
+    # (schema "equivalent-mutant-registry/v1"). Default None (OFF).
+    equivalent_registry: Optional[str] = None
 
 
 class AutoProbesSpec(BaseModel):
@@ -308,7 +314,7 @@ class AssertionResult(BaseModel):
     detail: str = ""
 
 
-MutantStatus = Literal["killed", "survived", "skipped"]
+MutantStatus = Literal["killed", "survived", "timeout", "skipped"]
 
 
 class MutantResult(BaseModel):
@@ -330,9 +336,12 @@ class MutationSummary(BaseModel):
     total: int = 0
     killed: int = 0
     survived: int = 0
+    timeout: int = 0
     skipped: int = 0
+    cache_hits: int = 0
     kill_rate: float = 0.0
     per_file: Dict[str, Dict[str, int]] = Field(default_factory=dict)
+    per_operator: Dict[str, Dict[str, int]] = Field(default_factory=dict)
     # Where targets came from: "changed" (agent's files), "baseline"
     # (regression net for verify-only runs), or "none" (nothing ran).
     target_source: str = "changed"

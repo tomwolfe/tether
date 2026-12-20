@@ -4,6 +4,7 @@ from __future__ import annotations
 import ast
 import fnmatch
 import hashlib
+import json
 import os
 import random
 import re
@@ -608,6 +609,81 @@ def generate_mutants(source: str, operators: list[str],
     return mutants
 
 
+_EQUIVALENT_REGISTRY_SCHEMA = "equivalent-mutant-registry/v1"
+_CACHEABLE_STATUSES = ("killed", "survived", "timeout")
+
+
+def mutation_cache_key(file_sha256: str, operator: str, site: str,
+                       suite_hash: str) -> str:
+    """Stable SHA-256 hex cache key for one mutant result."""
+    payload = json.dumps(
+        [file_sha256, operator, site, suite_hash],
+        separators=(",", ":"), ensure_ascii=False,
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def load_equivalent_registry(
+    path: Path,
+) -> dict[tuple[str, str, str], str]:
+    """Load and validate a per-entry equivalence registry (fail-closed).
+
+    Expects JSON ``{"schema": "equivalent-mutant-registry/v1",
+    "entries": [{"file", "site", "operator", "equivalence_argument"}, ...]}``.
+    Every key field must be a nonempty string without wildcard/glob
+    characters so a registry entry can only suppress one exact mutant site.
+    Missing/malformed files, invalid schemas, and duplicate keys raise
+    ``ValueError``.
+    """
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except OSError as e:
+        raise ValueError(
+            f"cannot read equivalence registry {path}: {e}") from e
+    try:
+        data = json.loads(raw)
+    except ValueError as e:
+        raise ValueError(
+            f"malformed equivalence registry {path}: {e}") from e
+    if not isinstance(data, dict):
+        raise ValueError(
+            f"malformed equivalence registry {path}: expected JSON object")
+    if data.get("schema") != _EQUIVALENT_REGISTRY_SCHEMA:
+        raise ValueError(
+            f"malformed equivalence registry {path}: schema must be "
+            f"{_EQUIVALENT_REGISTRY_SCHEMA!r}")
+    entries = data.get("entries")
+    if not isinstance(entries, list):
+        raise ValueError(
+            f"malformed equivalence registry {path}: 'entries' must be a list")
+    mapping: dict[tuple[str, str, str], str] = {}
+    for idx, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            raise ValueError(
+                f"malformed equivalence registry {path}: entry {idx} "
+                "must be an object")
+        values: dict[str, str] = {}
+        for field in ("file", "site", "operator", "equivalence_argument"):
+            value = entry.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(
+                    f"malformed equivalence registry {path}: entry {idx} "
+                    f"requires nonempty string {field!r}")
+            values[field] = value
+        for field in ("file", "site", "operator"):
+            if any(ch in values[field] for ch in ("*", "?", "[")):
+                raise ValueError(
+                    f"malformed equivalence registry {path}: entry {idx} "
+                    f"{field!r} must not contain wildcard/glob characters")
+        key = (values["file"], values["site"], values["operator"])
+        if key in mapping:
+            raise ValueError(
+                f"malformed equivalence registry {path}: duplicate entry "
+                f"for {key!r}")
+        mapping[key] = values["equivalence_argument"]
+    return mapping
+
+
 def run_mutation_testing(
     spec: MutationSpec,
     changed_files: list[str],
@@ -615,6 +691,7 @@ def run_mutation_testing(
     run_suite: Callable[[], tuple[bool, str]],
     timeout_seconds: int = 600,
     collect_results: Optional[list[MutantResult]] = None,
+    suite_hash: str = "",
 ) -> MutationSummary:
     """Mutate changed ``.py`` files and re-run the suite per mutant.
 
@@ -622,14 +699,22 @@ def run_mutation_testing(
     green attempt (run_verification + check_assertions + run_probes over the
     declared commands/assertions/probes) and return ``(passed, detail)``. A
     passing suite against a mutant counts as SURVIVED; a failing (or
-    crashing) suite counts as killed. Original file bytes are restored in a
-    try/finally around every mutant so the project tree stays byte-identical
-    after the run. Only files ending in ``.py`` are touched; anything under
-    ``.tether/`` is never mutated. ``timeout_seconds`` is accepted for
-    signature parity; the bound run_suite closure owns its own deadlines.
+    crashing) suite counts as killed; a timed-out suite is recorded as its
+    own TIMEOUT status and excluded from the kill-rate denominator. Original
+    file bytes are restored in a try/finally around every mutant so the
+    project tree stays byte-identical after the run. Only files ending in
+    ``.py`` are touched; anything under ``.tether/`` is never mutated.
+    ``timeout_seconds`` is accepted for signature parity; the bound run_suite
+    closure owns its own deadlines.
     When ``collect_results`` is a list, per-mutant :class:`MutantResult`
     entries are appended to it so callers can persist full detail without a
     second pass (the return value stays the aggregate summary).
+
+    When ``spec.cache_dir`` is configured, results are cached per
+    ``(file sha256, operator, site, suite_hash)`` key and ``suite_hash`` must
+    be a nonempty string (fail-closed). When ``spec.equivalent_registry`` is
+    configured, exact ``(file, site, operator)`` entries from that registry
+    are skipped with their documented justification.
     """
     operators = list(spec.operators) \
         if spec.operators is not None else list(MUTATION_OPERATORS)
@@ -642,7 +727,21 @@ def run_mutation_testing(
             continue
         targets.append(posix)
 
+    cache_root: Optional[Path] = None
+    if spec.cache_dir is not None:
+        if not suite_hash:
+            raise ValueError(
+                "mutation cache_dir requires a nonempty suite_hash")
+        if not spec.cache_dir:
+            raise ValueError("mutation cache_dir must not be empty")
+        cache_root = project_dir / spec.cache_dir
+    registry: dict[tuple[str, str, str], str] = {}
+    if spec.equivalent_registry is not None:
+        registry = load_equivalent_registry(
+            project_dir / spec.equivalent_registry)
+
     results: list[MutantResult] = []
+    cache_hits = 0
     for rel in targets:
         path = project_dir / rel
         try:
@@ -666,6 +765,7 @@ def run_mutation_testing(
                 file=rel, operator="", site="", status="skipped",
                 detail=f"file does not parse ({e})"))
             continue
+        file_sha256 = hashlib.sha256(original).hexdigest()
         # Deterministic per-file seed derived from the stable relative path.
         seed = int.from_bytes(
             hashlib.sha256(rel.encode("utf-8")).digest()[:8], "big")
@@ -680,14 +780,53 @@ def run_mutation_testing(
                     detail="documented equivalent (see mission "
                            "baseline/suppression justification)"))
                 continue
+            registry_argument = registry.get((rel, m.site, m.operator))
+            if registry_argument is not None:
+                results.append(MutantResult(
+                    file=rel, operator=m.operator, site=m.site,
+                    status="skipped",
+                    detail=f"documented equivalent: {registry_argument}"))
+                continue
+            cache_path: Optional[Path] = None
+            if cache_root is not None:
+                key = mutation_cache_key(
+                    file_sha256, m.operator, m.site, suite_hash)
+                cache_path = cache_root / f"{key}.json"
+                if cache_path.exists():
+                    try:
+                        cached = json.loads(
+                            cache_path.read_text(encoding="utf-8"))
+                    except (OSError, ValueError) as e:
+                        raise ValueError(
+                            f"malformed mutation cache file {cache_path}: "
+                            f"{e}") from e
+                    if not isinstance(cached, dict) or cached.get(
+                            "status") not in _CACHEABLE_STATUSES:
+                        raise ValueError(
+                            f"malformed mutation cache file {cache_path}: "
+                            f"expected status in {_CACHEABLE_STATUSES!r}")
+                    results.append(MutantResult(
+                        file=rel, operator=m.operator, site=m.site,
+                        status=cached["status"], detail="cache hit"))
+                    cache_hits += 1
+                    continue
             status: MutantStatus = "killed"
             detail_text = ""
             try:
                 path.write_text(m.source, encoding="utf-8")
                 passed, suite_detail = run_suite()
-                status = "survived" if passed else "killed"
-                detail_text = "" if passed else clip_output(
-                    suite_detail, _MUTATION_DETAIL_BUDGET)
+                if passed:
+                    status, detail_text = "survived", ""
+                else:
+                    clipped_detail = clip_output(
+                        suite_detail, _MUTATION_DETAIL_BUDGET)
+                    if clipped_detail.lower().startswith("timed out"):
+                        status = "timeout"
+                    else:
+                        status = "killed"
+                    detail_text = clipped_detail
+            except (subprocess.TimeoutExpired, TimeoutError) as e:
+                status, detail_text = "timeout", f"timed out: {e!r}"
             except Exception as e:  # noqa: BLE001 - a crashed suite kills
                 status, detail_text = "killed", f"suite error: {e!r}"
             finally:
@@ -695,6 +834,10 @@ def run_mutation_testing(
                     path.write_bytes(original)
                 except OSError as e:  # pragma: no cover - best-effort
                     detail_text = detail_text or f"restore failed ({e})"
+            if cache_path is not None:
+                cache_path.parent.mkdir(parents=True, exist_ok=True)
+                cache_path.write_text(
+                    json.dumps({"status": status}), encoding="utf-8")
             results.append(MutantResult(
                 file=rel, operator=m.operator, site=m.site,
                 status=status, detail=detail_text))
@@ -703,17 +846,26 @@ def run_mutation_testing(
 
     killed = sum(1 for r in results if r.status == "killed")
     survived = sum(1 for r in results if r.status == "survived")
+    timeout_count = sum(1 for r in results if r.status == "timeout")
     skipped = sum(1 for r in results if r.status == "skipped")
     denominator = killed + survived
     kill_rate = round(killed / denominator, 4) if denominator else 0.0
     per_file: dict[str, dict[str, int]] = {}
+    per_operator: dict[str, dict[str, int]] = {}
     for r in results:
-        counts = per_file.setdefault(r.file, {"killed": 0, "survived": 0})
-        if r.status in ("killed", "survived"):
+        counts = per_file.setdefault(
+            r.file, {"killed": 0, "survived": 0, "timeout": 0})
+        if r.status in _CACHEABLE_STATUSES:
             counts[r.status] += 1
+        if r.operator:
+            op_counts = per_operator.setdefault(
+                r.operator, {"killed": 0, "survived": 0, "timeout": 0})
+            if r.status in _CACHEABLE_STATUSES:
+                op_counts[r.status] += 1
     return MutationSummary(
         total=len(results), killed=killed, survived=survived,
-        skipped=skipped, kill_rate=kill_rate, per_file=per_file,
+        timeout=timeout_count, skipped=skipped, cache_hits=cache_hits,
+        kill_rate=kill_rate, per_file=per_file, per_operator=per_operator,
     )
 
 
@@ -744,10 +896,28 @@ def summarize_mutation(
         core = (
             f"kill rate {summary.kill_rate:.0%} "
             f"(kill_rate {summary.kill_rate}, killed "
-            f"{summary.killed}/{denominator} mutants{skipped_note})")
+            f"{summary.killed}/{denominator} mutants{skipped_note}, "
+            f"timeout {summary.timeout}, cache hits {summary.cache_hits})")
     else:
         core = ("kill rate n/a (kill_rate "
-                f"{summary.kill_rate}, no mutants ran)")
+                f"{summary.kill_rate}, no mutants ran, timeout "
+                f"{summary.timeout}, cache hits {summary.cache_hits})")
+    count_parts: list[str] = []
+    if summary.per_operator:
+        op_text = ", ".join(
+            f"{op} killed={c.get('killed', 0)} "
+            f"survived={c.get('survived', 0)} "
+            f"timeout={c.get('timeout', 0)}"
+            for op, c in sorted(summary.per_operator.items()))
+        count_parts.append(f"per_operator: {op_text}")
+    if summary.per_file:
+        file_text = ", ".join(
+            f"{name} killed={c.get('killed', 0)} "
+            f"survived={c.get('survived', 0)} "
+            f"timeout={c.get('timeout', 0)}"
+            for name, c in sorted(summary.per_file.items()))
+        count_parts.append(f"per_file: {file_text}")
+    counts_suffix = ("; " + "; ".join(count_parts)) if count_parts else ""
     survivors = sorted(
         f"{m.file}:{m.site} [{m.operator}]" for m in mutants
         if m.status == "survived")
@@ -758,7 +928,8 @@ def summarize_mutation(
     if fail_below is None:
         return True, (
             f"mutation testing (advisory): {core}; no fail_below "
-            f"configured; surviving mutants: {survivor_text}")
+            f"configured; surviving mutants: {survivor_text}"
+            f"{counts_suffix}")
     if denominator == 0:
         # Zero mutants does NOT gate, and that is deliberate: a mission with
         # no mutable target (a docs-only change) has nothing to mutate, and
@@ -771,11 +942,13 @@ def summarize_mutation(
         return True, (
             f"mutation testing did not gate: {core}; with no mutant ran the "
             f"kill rate is UNMEASURED, so fail_below {fail_below} is neither "
-            f"met nor missed. Surviving mutants: {survivor_text}")
+            f"met nor missed. Surviving mutants: {survivor_text}"
+            f"{counts_suffix}")
     if summary.kill_rate < fail_below:
         return False, (
             f"mutation testing exposed weak verification: {core} is below "
-            f"fail_below {fail_below}; surviving mutants: {survivor_text}")
+            f"fail_below {fail_below}; surviving mutants: {survivor_text}"
+            f"{counts_suffix}")
     return True, (
         f"mutation testing: {core} meets fail_below {fail_below}; "
-        f"surviving mutants: {survivor_text}")
+        f"surviving mutants: {survivor_text}{counts_suffix}")

@@ -5,6 +5,7 @@ real end-to-end path is exercised by the dogfood-40 mission's verification
 command against src/tether/cleanroom.py x tests/test_cleanroom.py.
 """
 import hashlib
+import subprocess
 import sys
 from pathlib import Path
 
@@ -178,3 +179,34 @@ def test_main_rejects_non_py_target(tmp_path):
 def test_gate_semantics_are_inclusive():
     assert (0.8 >= 0.8) is True
     assert (0.79 >= 0.8) is False
+
+
+def test_timeout_runner_result_counted_separately_and_reported(tmp_path):
+    rel = _write_target(tmp_path)
+
+    def factory(repo_root, suites):
+        state = {"n": 0}
+
+        def run():
+            i = state["n"]
+            state["n"] += 1
+            if i == 0:
+                raise subprocess.TimeoutExpired("pytest", 1)
+            return i == 1, f"call {i}"
+
+        return run
+
+    report = mutation_killrate.measure(
+        rel, tmp_path, ["tests/x.py"], max_mutants=6,
+        runner_factory=factory)
+    assert report["generated"] == 6
+    assert report["timeout"] == 1
+    assert report["survived"] == 1
+    assert report["killed"] == 4          # timeout is not killed
+    assert report["kill_rate"] == round(4 / 5, 4)
+    assert len(report["survivors"]) == 1
+    assert (tmp_path / rel).read_bytes() == SRC.encode("utf-8")
+    text = mutation_killrate.format_report(report)
+    assert "timeout" in text
+    assert "1 timeout" in text
+    assert "0.8000" in text

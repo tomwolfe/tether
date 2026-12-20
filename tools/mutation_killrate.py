@@ -76,7 +76,7 @@ def measure(
     mutants = generate_mutants(
         text, list(MUTATION_OPERATORS), seed=stable_seed(rel), max_mutants=cap)
     lines = text.splitlines()
-    killed = survived = 0
+    killed = survived = timeout = 0
     survivors: List[str] = []
 
     # The target is mutated IN PLACE, so it must be restored on every exit
@@ -111,12 +111,16 @@ def measure(
                 path.write_text(m.source, encoding="utf-8")
                 passed, _detail = run_suite()
                 status = "survived" if passed else "killed"
+            except subprocess.TimeoutExpired:
+                status = "timeout"
             except Exception:  # noqa: BLE001 - a crashed suite kills
                 status = "killed"
             finally:
                 path.write_bytes(original)
             if status == "killed":
                 killed += 1
+            elif status == "timeout":
+                timeout += 1
             else:
                 survived += 1
                 lineno = int(m.site.split(":")[0])
@@ -136,6 +140,7 @@ def measure(
         "generated": len(mutants),
         "killed": killed,
         "survived": survived,
+        "timeout": timeout,
         "kill_rate": kill_rate,
         "survivors": survivors,
     }
@@ -143,12 +148,14 @@ def measure(
 
 def format_report(report: dict) -> str:
     denom = report["killed"] + report["survived"]
+    timeout = report.get("timeout", 0)
+    timeout_note = f", {timeout} timeout" if timeout else ""
     head = (
         f"mutation kill rate for {report['target']} "
         f"against {' '.join(report['suites'])}: "
         f"{report['kill_rate']:.4f} "
         f"(killed {report['killed']}/{denom} of "
-        f"{report['generated']} generated mutants)")
+        f"{report['generated']} generated mutants{timeout_note})")
     if report["survivors"]:
         return head + "\nsurviving mutants:\n" + \
             "\n".join(f"  {s}" for s in report["survivors"])
