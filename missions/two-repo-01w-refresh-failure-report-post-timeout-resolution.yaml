@@ -15,12 +15,19 @@ mission:
        - Live state measured before this report commit: Tether HEAD
          665bd8251f67d6cd07c5e7edc1c2aec882d18d14 (clean); QED HEAD
          1136774aabc932ff8c05263283cf9f2592505ec3 (clean).
-       - Objective vector after values unchanged from prior refresh:
+       - Objective vector after values unchanged from prior refresh except
+         update the median-sends explanatory count consistently EVERYWHERE:
+         median_sends_to_success is 2.0 over 34 genuine successful current
+         missions excluding salvage (28 sends of 2, 6 sends of 3), replacing
+         any earlier 32-mission/26-twos/6-threes wording; update every
+         occurrence in the report (objective vector row, historical table
+         counts, any residual-gap text) so no stale 32-mission or 26-twos
+         count remains. Other after values:
          false_green 0 current/19 historical, semantic null,
          unreproducible_gate_count 0, surviving_non_equivalent_mutants null
          (overall full enumeration over all declared core modules still
          absent), stale 0, sibling 0, rescue 0 pass/19 historical, utility
-         null, median 2.0, core LOC 15649. Keep NOT CLOSED.
+         null, core LOC 15649. Keep NOT CLOSED.
        - Add session table rows (opencode-go/deepseek-v4.1-flash, approve,
          2 sends):
          qed-21a-claim-binding-timeout-termination-test | aee140021c23 | QED
