@@ -1,0 +1,118 @@
+mission:
+  name: two-repo-01v-refresh-failure-report-post-holdout-generators
+  goal: |
+    Refresh TWO_REPO_CURRENT_FAILURE_REPORT.md and
+    TWO_REPO_CURRENT_MISSIONS.json after genuine missions qed-20a, qed-20b,
+    and two-repo-05a (sealed holdout generators). Keep NOT CLOSED and all
+    residual gaps honest; no closure claim; no commits.
+
+    Facts:
+    1. TWO_REPO_CURRENT_MISSIONS.json: append these three names to
+       current_missions preserving existing entries and fields:
+       "qed-20a-sealed-holdout-generator",
+       "qed-20b-sealed-generator-raw-seed-derivation",
+       "two-repo-05a-sealed-fault-matrix-generator".
+    2. TWO_REPO_CURRENT_FAILURE_REPORT.md:
+       - Live state measured before this report commit: Tether HEAD
+         a85d1587813c4151617ac4682cb1696be2c0b83e (clean); QED HEAD
+         63ba4b929e1f4ac8b14229a9fdb88ddad59e0d04 (clean).
+       - Keep the objective vector after values unchanged from the prior
+         refresh (false_green 0 current/19 historical, semantic null,
+         unreproducible_gate_count 0 measured fresh-clone report, surviving
+         mutants null, stale 0, sibling 0, rescue 0 pass/19 historical,
+         utility null, median 2.0, core LOC 15649). Explicitly note
+         semantic_mismatch_count and utility_deficit remain null because the
+         sealed seeds were NOT revealed and no holdout corpus was generated or
+         verified yet; the per-shape utility floor is still unmet.
+       - Add session table rows (all opencode-go/deepseek-v4.1-flash, review
+         approve, 2 sends):
+         qed-20a-sealed-holdout-generator | 87170e44e872 | QED | success |
+         approve | 2 | ef67dcb;
+         qed-20b-sealed-generator-raw-seed-derivation | f2e583124b90 | QED |
+         success | approve | 2 | 63ba4b9;
+         two-repo-05a-sealed-fault-matrix-generator | d615e146ccff | tether |
+         success | approve | 2 | a85d158.
+       - Preserved failed sessions: append 05ac9ef41ccd (two-repo-05a first
+         attempt: review rejected deriving parameters from public seed_sha256
+         instead of raw seed; rolled back clean).
+       - Completed work bullets:
+         qed-20a added sealed_holdout_generator.py (deterministic sealed
+         semantic + per-shape utility corpus for all 9 declared shapes and 6
+         adversarial classes), HOLDOUT_SEED_HASHES.json (only SHA-256
+         commitment for generator qed_semantic_utility_v1), and
+         test_holdout_generator.py; qed-20b fixed derivation to use
+         HMAC-SHA256(raw_seed, label) so the public hash cannot regenerate the
+         corpus, with sealing tests; clean-room QED suites passed.
+         two-repo-05a added tools/generate_holdout_fault_matrix.py (15
+         declared fault classes, >=2 deterministic cases each),
+         tools/HOLDOUT_FAULT_SEED_HASHES.json (hash commitment only), and
+         tests/test_holdout_fault_generator.py using HMAC-SHA256(raw_seed,
+         label); clean-room tether full suite/ruff/mypy passed. Raw sealed
+         seeds are stored outside both repos and must be revealed only at
+         saturation; generators fail closed on missing/wrong seed.
+       - Update Phase 5 residual gap: sealed generator code and seed hash
+         commitments now exist for QED semantic/utility and Tether fault
+         matrix, but raw seeds are intentionally unrevealed, so no holdout
+         corpus has been materialized/executed, utility/semantic remain null,
+         and no verified holdout proof per QED shape exists yet. Note next
+         phases unchanged.
+       - Update "Next smallest mission" to priority (c) timeout-mutant
+         resolution: claim_binding 7 and parser 12 timeout mutants; shrink
+         per-mutant suites via coverage map so timeouts become kills or prove
+         non-termination; timeout is never counted as killed without proof.
+         Keep all Phase 2-7 gaps honest.
+       - Keep line "No product edits were made outside missions this pass."
+
+constraints:
+  - "Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md and TWO_REPO_CURRENT_MISSIONS.json."
+  - "Do not commit; preserve NOT CLOSED, historical quarantine, and all residual gaps honestly."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "TWO_REPO_CURRENT_FAILURE_REPORT.md"
+  - "TWO_REPO_CURRENT_MISSIONS.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json; d=json.load(open('TWO_REPO_CURRENT_MISSIONS.json')); names={'qed-20a-sealed-holdout-generator','qed-20b-sealed-generator-raw-seed-derivation','two-repo-05a-sealed-fault-matrix-generator'}; assert names.issubset(set(d['current_missions'])); print('MISSIONS OK')\""
+    - "python3 -c \"t=open('TWO_REPO_CURRENT_FAILURE_REPORT.md').read(); assert 'NOT CLOSED' in t; assert 'a85d158' in t and '63ba4b9' in t; assert '05ac9ef41ccd' in t and 'd615e146ccff' in t and '87170e44e872' in t and 'f2e583124b90' in t; print('REPORT OK')\""
+    - "python3 -m pytest tests/test_docs.py tests/test_two_repo_report.py -q -p no:cacheprovider"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_two_repo_report.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1200
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
