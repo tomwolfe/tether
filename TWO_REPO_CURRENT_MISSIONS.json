@@ -17,7 +17,9 @@
     "qed-16c-adversarial-unit-tests",
     "two-repo-03a-operator-v2-operators",
     "two-repo-03b-mutation-infrastructure",
-    "two-repo-03c-mutation-parallel-coverage"
+    "two-repo-03c-mutation-parallel-coverage",
+    "two-repo-04b-remove-sibling-refs-tether",
+    "two-repo-04c-remove-sibling-refs-qed"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
