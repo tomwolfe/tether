@@ -20,7 +20,8 @@
     "two-repo-03c-mutation-parallel-coverage",
     "two-repo-04b-remove-sibling-refs-tether",
     "two-repo-04c-remove-sibling-refs-qed",
-    "two-repo-04a-pure-core-extraction"
+    "two-repo-04a-pure-core-extraction",
+    "qed-17a-claim-binding-tests"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
