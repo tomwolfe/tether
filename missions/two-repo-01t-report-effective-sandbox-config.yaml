@@ -1,0 +1,90 @@
+mission:
+  name: two-repo-01t-report-effective-sandbox-config
+  goal: |
+    Phase 1 fresh-clone report reproducibility fix: Tether serializes a real
+    session's mission.json without a top-level sandbox_mode field because
+    sandbox_mode is resolved from project tether.yaml into resolved-config.json
+    (which contains sandbox_mode: enforce). The report validator currently
+    requires mission.json sandbox_mode == "enforce" and therefore rejects every
+    genuine session. Fix this fail-closed using the effective resolved config.
+    Do not commit.
+
+    In scripts/two_repo_report.py:
+    - Extend _validate_mission_contract to accept an optional resolved_config
+      argument. Effective sandbox_mode is mission_doc.get("sandbox_mode"); if
+      that is not exactly "enforce", also accept resolved_config.get(
+      "sandbox_mode") == "enforce" ONLY when resolved_config is a dict. If
+      neither is exactly "enforce", fail closed naming mission.json /
+      resolved-config.json field sandbox_mode and the actual values. Do NOT
+      accept "warn" or anything else.
+    - In _validate_session, if session_dir/"resolved-config.json" exists,
+      load and validate it as a JSON object with the existing fail-closed
+      artifact helper (malformed/non-object fails closed naming the artifact),
+      and pass it to _validate_mission_contract. If it does not exist, pass
+      None so existing fixtures/behavior still require mission.json
+      sandbox_mode enforce. Do not change any other validation or artifact
+      requirement.
+    - Add tests in tests/test_two_repo_report.py:
+      * positive: remove sandbox_mode from fixture mission.json but write a
+        resolved-config.json {"sandbox_mode":"enforce"} in that session dir;
+        report generation succeeds.
+      * negative: mission.json lacks sandbox_mode AND no resolved-config.json
+        still fails closed on sandbox_mode.
+      * negative: resolved-config.json {"sandbox_mode":"warn"} fails closed.
+      * negative: malformed resolved-config.json fails closed naming
+        resolved-config.json.
+      Keep all existing tests passing.
+
+constraints:
+  - "Only modify scripts/two_repo_report.py and tests/test_two_repo_report.py."
+  - "Do not commit; never accept sandbox_mode warn; fail closed on malformed resolved-config.json."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "scripts/two_repo_report.py"
+  - "tests/test_two_repo_report.py"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_two_repo_report.py tests/test_objective_evidence_generator.py tests/test_two_repo_holdout_faults.py -q -p no:cacheprovider"
+    - "ruff check scripts/two_repo_report.py tests/test_two_repo_report.py"
+    - "mypy src/tether"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_two_repo_report.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1200
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
