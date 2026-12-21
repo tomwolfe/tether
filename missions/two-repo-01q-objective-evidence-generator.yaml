@@ -60,12 +60,30 @@ mission:
             with an injectable runner for tests.
           - claims_audit: compute live and write
             {"schema":"claims-audit/v1","claims":[{"claim":str,"stale":bool}]}.
-            At minimum check as separate claims: tether.yaml contains the
+            At minimum check as separate claims: tether.yaml configures the
             pinned wrapper invocation and required model; QED tether.yaml
-            contains the same; TWO_REPO_CURRENT_MISSIONS.json required_model
+            configures the same; TWO_REPO_CURRENT_MISSIONS.json required_model
             equals the pinned model and has a nonempty current_missions list.
             A claim is stale True when its check fails (missing file => stale).
-            Expose build_claims_audit(tether_root, qed_root, required_model).
+            IMPORTANT: validate the YAML structurally with yaml.safe_load (no
+            text/substring matching, no comments satisfying checks): parse
+            adapters.opencode.command as a token list (or shlex.split string)
+            and require a token exactly equal to scripts/opencode_tty.py (or
+            ending in /scripts/opencode_tty.py after stripping leading ./)
+            IMMEDIATELY followed by a token EXACTLY equal to required_model;
+            require adapters.opencode.env.OPENCODE_MODEL EXACTLY equal to
+            required_model (string equality, so a model with a suffix such as
+            "opencode-go/deepseek-v4.1-flash-old" fails; the literal model in
+            a YAML comment must NOT satisfy the claim). Also validate the
+            tether.yaml adapters.command review adapter or top-level adapter
+            config if required by the mission contract; at minimum both
+            tether.yaml files must pass the exact command/env token check.
+            Expose build_claims_audit(tether_root, qed_root, required_model)
+            and add tests that a tampered command containing
+            "opencode-go/deepseek-v4.1-flash-old" (extra suffix token or
+            trailing suffix), a wrong env model value, and a model value
+            appearing only in a YAML comment are all reported stale true.
+            Clean exact-pin YAML must be stale false.
        3. Discover committed/available genuine session evidence by scanning
           <repo>/.tether/sessions/*/report.json and mission.json in both repos.
           Include a session only when: mission name is in
