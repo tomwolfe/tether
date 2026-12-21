@@ -1,0 +1,107 @@
+mission:
+  name: two-repo-01o-refresh-failure-report-qed18abc
+  goal: |
+    Update ONLY TWO_REPO_CURRENT_FAILURE_REPORT.md and
+    TWO_REPO_CURRENT_MISSIONS.json after genuine QED missions qed-18a/b/c.
+    Keep NOT CLOSED and all gaps honest; no closure claim; no commits.
+
+    Facts:
+    1. TWO_REPO_CURRENT_MISSIONS.json: append
+       "qed-18a-axiom-audit-survivor-tests",
+       "qed-18b-axiom-audit-residual-closure", and
+       "qed-18c-axiom-audit-registry-complete" to current_missions; preserve
+       existing entries.
+    2. TWO_REPO_CURRENT_FAILURE_REPORT.md:
+       - Live state measured before this report commit: Tether HEAD
+         b116af88310ccf6663297a76366be87bd3e06115 (clean); QED HEAD
+         69dcf7396d299b0e079ee07a713472d5d367f94b (clean).
+       - Objective after column: core_lines_of_code 15,649 (Tether 10,731 +
+         QED 4,918); median_sends_to_success 2.0 over 24 genuine successful
+         current missions excluding salvage (18 sends of 2, 6 sends of 3);
+         all other values unchanged (false_green 0 current/19 historical,
+         semantic null, unreproducible gate 1, surviving mutants null overall,
+         stale 0, sibling 0, rescue 0 pass/19 historical, utility null).
+       - Add session table rows:
+         qed-18a-axiom-audit-survivor-tests | 56d2728942b3 | QED | success |
+         approve | 2 | 7b425e1
+         qed-18b-axiom-audit-residual-closure | 4d6e41d5ab39 | QED | success |
+         approve | 2 | 9963749
+         qed-18c-axiom-audit-registry-complete | edfe559cf64e | QED | success |
+         approve | 2 | 69dcf73
+       - Completed work bullet: record axiom_audit operator-v2 full enumeration
+         measurement history: initial 256/347 killed (73.78%), 0 timeout, 91
+         survivors; after 18a (579 lines tests) 323/347 killed, 24 survivors;
+         after 18b (385 lines tests + 5-entry registry) final re-measurement
+         339/347 killed (97.69%), 0 timeout, 8 survivors; 18c completed
+         axiom_audit_equivalents.json to 8 exact entries covering all 8 survivor
+         unique keys (including three redundant leading-quote regex entries).
+         State AXIOM_AUDIT MODULE IS CLOSED under operator-v2 full enumeration:
+         347 mutants enumerated, 339 killed, 8 individually documented
+         technically equivalent entries, 0 non-equivalent survivors, 0 timeout.
+       - Also state claim_binding remains: 148/157 killed, 7 timeout, 9 survivors
+         mapped to 8 exact equivalence entries; its 7 timeout mutants are still
+         unresolved so claim_binding is not declared closed yet.
+       - Update Phase 4 residual gap: QED axiom_audit closed; claim_binding has
+         unresolved 7 timeout mutants; QED parser.py and agentic_pipeline.py
+         and ALL declared Tether core modules are still unmeasured/not closed
+         under operator-v2 full enumeration; Phase 3 evidence artifacts,
+         Phase 5 utility holdout, Phase 6 subtraction (core LOC 15,649), Phase 7
+         saturation/final gate remain.
+       - Next smallest mission: `qed-19-parser-operator-v2-survey` (QED, split
+         into bounded measurement + survivor-test/registry missions because
+         parser.py is large): run operator-v2 full enumeration on parser.py
+         with the pinned QED core suites, record killed/timeout/survivors by
+         module/operator, then add behavioral tests or exact per-entry
+         equivalence registry entries with technical arguments in small chunks;
+         separately resolve/document claim_binding 7 timeout mutants, then
+         agentic_pipeline.py, Tether core modules smallest first, orchestrator/
+         cli, Phase 5-7. Do not claim closure of any unmeasured module.
+constraints:
+  - "Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md and TWO_REPO_CURRENT_MISSIONS.json; keep NOT CLOSED; no commits."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "TWO_REPO_CURRENT_FAILURE_REPORT.md"
+  - "TWO_REPO_CURRENT_MISSIONS.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json; d=json.load(open('TWO_REPO_CURRENT_MISSIONS.json')); assert all(x in d['current_missions'] for x in ('qed-18a-axiom-audit-survivor-tests','qed-18b-axiom-audit-residual-closure','qed-18c-axiom-audit-registry-complete')); print('MISSIONS OK')\""
+    - "python3 -c \"t=open('TWO_REPO_CURRENT_FAILURE_REPORT.md').read(); assert 'NOT CLOSED' in t and '69dcf7396d299b0e079ee07a713472d5d367f94b' in t and '56d2728942b3' in t and '4d6e41d5ab39' in t and 'edfe559cf64e' in t and '339/347' in t and 'AXIOM_AUDIT MODULE IS CLOSED' in t and '24 genuine' in t and 'qed-19-parser-operator-v2-survey' in t; print('REPORT OK')\""
+  probes:
+    - command: "python3 -c \"assert 'NOT CLOSED' in open('TWO_REPO_CURRENT_FAILURE_REPORT.md').read(); print('passed')\""
+      contains: "passed"
+  timeout_seconds: 120
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 600
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "300"
+    timeout_seconds: 300
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "300"
+    timeout_seconds: 300
