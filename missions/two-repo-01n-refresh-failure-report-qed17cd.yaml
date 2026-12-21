@@ -34,7 +34,12 @@ mission:
          to 8 unique EXACT (file,site,operator) keys; 17d added the two remaining
          entries (93:19 swap_operands covering nested commutative additions and
          93:29 constant_perturbation upper-mid binary-search argument) giving
-         claim_binding_equivalents.json with 8 exact entries. Do NOT claim
+         claim_binding_equivalents.json with 8 exact entries. Also REMOVE any
+         stale earlier sentence in the completed-work bullet/residual gap
+         saying survivors/timeouts were "not re-run after adding tests" or
+         "17a not yet re-measured": the post-17c remeasurement was run and
+         found 148/157 killed, 7 timeout, 9 survivors all covered by the exact
+         registry keys; do not leave contradictory text. Do NOT claim
          claim_binding is fully closed: 7 timeout mutants remain separate
          timeout class (not killed, not documented non-terminating), and the
          module is not declared closed under the stopping rule until that is
