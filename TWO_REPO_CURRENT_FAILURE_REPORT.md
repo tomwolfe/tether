@@ -14,8 +14,8 @@ quarantined as historical and are not current closure evidence.
 
 ## Live state at delivery
 
-- Tether HEAD (live state measured before this report commit): `3f1f872f368a523ec6e4c554302620b81663744c` — clean (`git status --porcelain` empty).
-- QED HEAD (live state measured before this report commit): `bc20833f1a9cd0837803c32545c84a27e11c2aef` — clean (`git status --porcelain` empty).
+- Tether HEAD (live state measured before this report commit): `a85d1587813c4151617ac4682cb1696be2c0b83e` — clean (`git status --porcelain` empty).
+- QED HEAD (live state measured before this report commit): `63ba4b929e1f4ac8b14229a9fdb88ddad59e0d04` — clean (`git status --porcelain` empty).
 - Later mission/report commits advance the tether host HEAD only; the QED HEAD above remains the referenced QED live state.
 - Both `tether/tether.yaml` and `QED/tether.yaml` configure
   `scripts/opencode_tty.py opencode-go/deepseek-v4.1-flash` with
@@ -30,19 +30,19 @@ record, `TWO_REPO_BASELINE_RECOUNT.json`). `null` means unmeasured, never zero.
 | # | Component | Before (Phase 0 baseline) | After (this pass) |
 |---|-----------|---------------------------|-------------------|
 | 1 | `false_green_count` | 19 (historical, anti-gaming-invalid cited sessions) | 0 current closure claims (historical 19 disclosed separately) |
-| 2 | `semantic_mismatch_count` | null (unmeasured) | null (unmeasured: Phase 2 Lean-elaborated statement oracle binding + adversarial unit tests implemented and passing; no sealed/exhaustive closure measurement artifact exists, so never zero) |
+| 2 | `semantic_mismatch_count` | null (unmeasured) | null (unmeasured: Phase 2 Lean-elaborated statement oracle binding + adversarial unit tests implemented and passing; sealed holdout generator code and seed hash commitment now exist, but the raw sealed seed was NOT revealed and no holdout corpus was generated or verified yet, so never zero) |
 | 3 | `unreproducible_gate_count` | 1 | 0 (measured from a fresh clone of only `tether/` and `QED/` with no prior `.tether` state at the live HEADs above; all five gates passed; historical manifest still fails closed) |
 | 4 | `surviving_non_equivalent_mutants` | null (unmeasured) | null (unmeasured under operator set v2) |
 | 5 | `stale_or_contradictory_claims` | 12 | 0 |
 | 6 | `sibling_repo_dependencies` | Phase 0: 2 | 0 (no `ProjectAurelius`/`VeriTrial`/`DRIFT`/`Emergentia` tokens remain in declared Tether/QED core modules) |
 | 7 | `human_rescue_events` | 19 historical (18 salvage + 1 bootstrap) | 0 this pass; historical 19 disclosed separately |
-| 8 | `utility_deficit` | null (unmeasured) | null (unmeasured; no sealed holdout corpus) |
-| 9 | `median_sends_to_success` | null | 2.0 over 29 genuine successful current missions excluding salvage (`[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3]`; 23 sends of 2 and 6 sends of 3) |
+| 8 | `utility_deficit` | null (unmeasured) | null (unmeasured: sealed holdout generator code and seed hash commitments exist for QED semantic/utility and Tether fault matrix, but the raw sealed seeds were NOT revealed and no holdout corpus was generated or verified yet; per-shape utility floor still unmet) |
+| 9 | `median_sends_to_success` | null | 2.0 over 32 genuine successful current missions excluding salvage (`[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3]`; 26 sends of 2 and 6 sends of 3) |
 | 10 | `core_lines_of_code` | 14,886 | 15,649 (Tether 10,731 + QED 4,918) |
 
 Current `stale_or_contradictory_claims`: 0 current stale/contradictory claims
 identified after refreshing this report with genuine missions
-two-repo-01q/01r/01s/01t (plus prior qed-18a/qed-18b/qed-18c/qed-19a, 04b/04c,
+qed-20a/qed-20b/two-repo-05a (plus prior two-repo-01q/01r/01s/01t, qed-18a/qed-18b/qed-18c/qed-19a, 04b/04c,
 qed-17a/17c/17d, 01e/01f and genuine QED missions 16a/16c) (the three prior
 items fixed by 01d remain fixed: generator computes the objective and rejects
 manifest-supplied objective fields, current missions includes 01c, 01d, 01e,
@@ -57,7 +57,10 @@ qed-19a-parser-docstring-tests,
 two-repo-01q-objective-evidence-generator,
 two-repo-01r-session-checkpoint-optional,
 two-repo-01s-report-cache-path-allowlist,
-two-repo-01t-report-effective-sandbox-config, and the baseline banner no longer
+two-repo-01t-report-effective-sandbox-config,
+qed-20a-sealed-holdout-generator,
+qed-20b-sealed-generator-raw-seed-derivation,
+two-repo-05a-sealed-fault-matrix-generator, and the baseline banner no longer
 points to the quarantined final report).
 
 Unreproducible gate detail: running
@@ -117,6 +120,9 @@ All agent and review sends used `opencode-go/deepseek-v4.1-flash` via
 | two-repo-01r-session-checkpoint-optional | `90e40186606e` | tether | success | approve | 2 | `5a2d946` |
 | two-repo-01s-report-cache-path-allowlist | `3675de503b72` | tether | success | approve | 2 | `027d0d7` |
 | two-repo-01t-report-effective-sandbox-config | `2381a2db30c6` | tether | success | approve | 2 | `0427315` |
+| qed-20a-sealed-holdout-generator | `87170e44e872` | QED | success | approve | 2 | `ef67dcb` |
+| qed-20b-sealed-generator-raw-seed-derivation | `f2e583124b90` | QED | success | approve | 2 | `63ba4b9` |
+| two-repo-05a-sealed-fault-matrix-generator | `d615e146ccff` | tether | success | approve | 2 | `a85d158` |
 
 Evidence-preservation commits (not missions): tether `3f1f872` preserving
 genuine session evidence for `two-repo-04a-pure-core-extraction` (session
@@ -142,7 +148,10 @@ did not kill `startswith` dot-literal; rolled back);
 `dae67b23c386` (qed-19a second attempt: review rejected `AttributeError`
 special-case for non-top-level nested helper; rolled back);
 `d50bc6331f51` (01q first attempt: review rejected substring-based
-claims-audit check; payload had to be restored to checkpoint; tree clean).
+claims-audit check; payload had to be restored to checkpoint; tree clean);
+`05ac9ef41ccd` (two-repo-05a first attempt: review rejected deriving
+parameters from public `seed_sha256` instead of the raw seed; rolled back
+clean).
 
 Earlier genuine QED mission `qed-16-lean-statement-oracle` was attempted three
 times and did not succeed; evidence preserved and trees rolled back clean:
@@ -295,6 +304,24 @@ Work completed this pass:
 - Fresh-clone report generation now succeeds and cites the two committed genuine
   session evidence dirs (`two-repo-04a-pure-core-extraction` session
   `4932af7834c7`, `qed-19a-parser-docstring-tests` session `058a73a15d6e`).
+- `qed-20a-sealed-holdout-generator` (`87170e44e872`, QED, review approve,
+  commit `ef67dcb`): added `sealed_holdout_generator.py` (deterministic
+  sealed semantic + per-shape utility corpus for all 9 declared shapes and 6
+  adversarial classes), `HOLDOUT_SEED_HASHES.json` (only SHA-256 commitment
+  for generator `qed_semantic_utility_v1`), and `test_holdout_generator.py`;
+  clean-room QED suites passed.
+- `qed-20b-sealed-generator-raw-seed-derivation` (`f2e583124b90`, QED, review
+  approve, commit `63ba4b9`): fixed derivation to use
+  `HMAC-SHA256(raw_seed, label)` so the public hash cannot regenerate the
+  corpus, with sealing tests; clean-room QED suites passed.
+- `two-repo-05a-sealed-fault-matrix-generator` (`d615e146ccff`, tether, review
+  approve, commit `a85d158`): added `tools/generate_holdout_fault_matrix.py`
+  (15 declared fault classes, >=2 deterministic cases each),
+  `tools/HOLDOUT_FAULT_SEED_HASHES.json` (hash commitment only), and
+  `tests/test_holdout_fault_generator.py` using `HMAC-SHA256(raw_seed, label)`;
+  clean-room tether full suite/ruff/mypy passed. Raw sealed seeds are stored
+  outside both repos and must be revealed only at saturation; generators fail
+  closed on missing/wrong seed.
 
 **AXIOM_AUDIT MODULE IS CLOSED under operator-v2 full enumeration**: 347
 mutants enumerated, 339 killed, 8 individually documented technically
@@ -376,10 +403,13 @@ Historical 4-operator (`negate_compare`, `flip_bool`, `arithmetic`,
 
 ## Utility deficit by shape/class
 
-`utility_deficit` is **null (unmeasured)**. No sealed holdout generators for
-declared QED statement shapes or the Tether fault/repair matrix are present as
-current closure evidence; the floor (at least one verified holdout proof per
-declared QED shape) is not met or measured. Existing
+`utility_deficit` is **null (unmeasured)**. Sealed generator code and seed
+hash commitments now exist for QED semantic/utility (`qed-20a`/`qed-20b`) and
+the Tether fault matrix (`two-repo-05a`), but the raw sealed seeds are
+intentionally unrevealed, so no holdout corpus has been materialized or
+executed, `utility_deficit` and `semantic_mismatch_count` remain null, and no
+verified holdout proof per declared QED shape exists yet; the per-shape
+utility floor is still unmet. Existing
 `tests/test_two_repo_holdout_faults.py` and the historical two-seed runs are
 historical fixtures only and are not accepted as the sealed utility corpus.
 
@@ -405,9 +435,11 @@ historical fixtures only and are not accepted as the sealed utility corpus.
   Lean-elaborated oracle binding (`#check @target` statement hash bound to
   input AST hash, binders, positivity assumptions, generated statement, proof
   hash, axiom report) and focused adversarial unit tests are now implemented
-  and passing by genuine QED missions `qed-16a` and `qed-16c`. Remaining gap:
-  no sealed/exhaustive semantic closure corpus/measurement artifact exists
-  (so `semantic_mismatch_count` remains null, never zero), and the broader
+  and passing by genuine QED missions `qed-16a` and `qed-16c`. Sealed
+  generator code and seed hash commitment now exist (`qed-20a`/`qed-20b`), but
+  the raw seeds are intentionally unrevealed so no holdout corpus has been
+  materialized/executed (so `semantic_mismatch_count` remains null, never
+  zero); the broader
   `qed-16b-adversarial-semantic` real-Lean suite timed out with an empty patch
   (`3fcd380801a0`); split remaining adversarial real-Lean cases into smaller
   missions if needed.
@@ -444,9 +476,14 @@ historical fixtures only and are not accepted as the sealed utility corpus.
   enumeration. Phase 3 evidence artifacts, Phase 5 utility holdout, Phase 6
   subtraction (core LOC 15,649), and Phase 7 saturation/final gate remain
   undone.
-- **Phase 5 (utility holdout) not done**: no sealed holdout generators/corpus,
-  no verified holdout proof per declared QED shape, no gated Tether
-  arithmetic invariant with axiom audit.
+- **Phase 5 (utility holdout) not done**: sealed generator code and seed hash
+  commitments now exist for QED semantic/utility (`qed-20a`/`qed-20b`) and the
+  Tether fault matrix (`two-repo-05a`), but the raw seeds are intentionally
+  unrevealed, so no holdout corpus has been materialized/executed,
+  `utility_deficit` and `semantic_mismatch_count` remain null, and no verified
+  holdout proof per declared QED shape exists yet (per-shape utility floor
+  still unmet); no gated Tether arithmetic invariant with axiom audit. Next
+  phases (Phase 6 subtraction and Phase 7 saturation/final gate) are unchanged.
 - **Phase 6 (subtraction) not done**: no deletion/simplification attempts;
   core LOC is 15,649 (Tether 10,731 + QED 4,918), so subtraction is needed,
   not reduced; core LOC must not grow in phase 6.
@@ -459,13 +496,12 @@ historical fixtures only and are not accepted as the sealed utility corpus.
 
 ## Next smallest mission
 
-Phase 5/holdout priority (b): implement sealed holdout generators for the QED
-semantic + per-shape utility corpus and the Tether fault matrix; commit
-generator code and seed hashes now, reveal seeds only at saturation, and ensure
-fixing missions must not see holdout cases; split into small QED and Tether
-missions. All Phase 2–7 residual gaps remain open: Phase 3 evidence artifacts,
-Phase 5 utility holdout, Phase 6 subtraction (core LOC 15,649), and Phase 7
-saturation/final gate remain undone, and the stopping rule is NOT met.
+Priority (c) timeout-mutant resolution: resolve the 7 `claim_binding` and 12
+`parser` timeout mutants by shrinking per-mutant suites via the coverage map
+so timeouts become kills or prove non-termination; timeout is never counted as
+killed without proof. All Phase 2–7 residual gaps remain open: Phase 3 evidence
+artifacts, Phase 5 utility holdout, Phase 6 subtraction (core LOC 15,649), and
+Phase 7 saturation/final gate remain undone, and the stopping rule is NOT met.
 
 Objectives remain far from closure: remaining gaps above remain open, no
 overall closure is claimed, and the bounded stopping rule is NOT met.

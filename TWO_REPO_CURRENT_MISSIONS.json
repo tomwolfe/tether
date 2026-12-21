@@ -31,7 +31,10 @@
     "two-repo-01q-objective-evidence-generator",
     "two-repo-01r-session-checkpoint-optional",
     "two-repo-01s-report-cache-path-allowlist",
-    "two-repo-01t-report-effective-sandbox-config"
+    "two-repo-01t-report-effective-sandbox-config",
+    "qed-20a-sealed-holdout-generator",
+    "qed-20b-sealed-generator-raw-seed-derivation",
+    "two-repo-05a-sealed-fault-matrix-generator"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
