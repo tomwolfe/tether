@@ -37,8 +37,17 @@ mission:
          nonempty, sha256(raw.encode("utf-8")) must equal committed
          seed_sha256; fail closed (nonzero, no output) on mismatch. Never
          print/embed raw seed; output has only seed_sha256.
-       - Derive deterministic parameters with hashlib-derived seeding, NOT
-         Python hash(); same seed => byte-identical output.
+       - CRITICAL SEALING: derive ALL deterministic parameters from the RAW
+         SEED bytes, NEVER from the public seed_sha256/hash/commitment. Use
+         HMAC-SHA256 with the raw seed bytes as key and a per-parameter label
+         as message (e.g. hmac.new(raw_seed_bytes, label.encode(),
+         hashlib.sha256).digest()), or equivalently sha256(raw_seed_bytes +
+         b":" + label), with no Python hash(). A reader who only has the
+         committed seed_sha256 must be able to reproduce the verification
+         hash but NOT the generated corpus. Same raw seed => byte-identical
+         output; different raw seeds => different generated parameters.
+         Remove the raw seed from memory/variables after derivation as far as
+         practical and never write/print it.
        - Output JSON schema "tether-holdout-fault-matrix/v1" with fields:
          generator, seed_sha256, fault_classes (exact ordered list),
          cases (list of objects).
@@ -69,7 +78,12 @@ mission:
        tmp_path with a temp commitment file (never use or attempt to discover
        the sealed seed). Cover:
        - determinism: same seed -> byte-identical output; different seed ->
-         different generated parameters.
+         different generated parameters. Sealing test: assert the derivation
+         helper matches an HMAC-SHA256(raw_seed, label) test vector and that
+         the generated parameters are a function of raw_seed bytes, not of
+         seed_sha256 (e.g. changing the raw seed while updating the temp
+         commitment changes the corpus; and passing the hex digest string as
+         if it were a raw seed does not equal the real output).
        - all 15 fault classes appear in exact order, each with >=2 cases,
          unique ids, nonempty parameter dicts, expected_behavior in allowed
          set, transient_provider_errors uses bounded_retry_then_succeed.
