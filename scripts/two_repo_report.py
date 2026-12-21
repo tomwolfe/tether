@@ -128,6 +128,12 @@ SESSION_ENTRY_KEYS = frozenset({
     "artifact_hashes",
 })
 REQUIRED_FORBIDDEN_PATHS = (".git/**", ".tether/**")
+CACHE_ALLOWED_PATHS = frozenset({
+    ".ruff_cache/**",
+    ".pytest_cache/**",
+    ".mypy_cache/**",
+    "**/__pycache__/**",
+})
 
 
 class ReportError(RuntimeError):
@@ -1083,7 +1089,11 @@ def _validate_mission_goal_and_name(
 def _validate_mission_allowed_paths(
     mission_doc: dict[str, Any], ctx: str
 ) -> None:
-    """Require a nonempty list of narrow, relative allowed_paths."""
+    """Require a nonempty list of narrow, relative allowed_paths.
+
+    The exact cache patterns in CACHE_ALLOWED_PATHS are the only permitted
+    wildcard entries; every other wildcard form is rejected.
+    """
     if "allowed_paths" not in mission_doc:
         raise ReportError(
             f"{ctx}: mission.json field 'allowed_paths' is missing; a "
@@ -1123,7 +1133,7 @@ def _validate_mission_allowed_paths(
                 f"{label} rejected traversal allowed path {raw_path!r}: "
                 "'..' traversal is forbidden"
             )
-        if "*" in norm or "?" in norm:
+        if ("*" in norm or "?" in norm) and raw_path not in CACHE_ALLOWED_PATHS:
             raise ReportError(
                 f"{label} rejected broad/unsafe allowed path {raw_path!r}: "
                 "wildcard globs such as '**', '**/*', and '/**' are forbidden"

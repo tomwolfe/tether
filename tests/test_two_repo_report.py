@@ -1123,6 +1123,11 @@ def test_salvage_mission_name_fails_closed(
         ("double_star_tree", ["**/*"]),
         ("double_star_root", ["/**"]),
         ("scoped_double_star", ["src/**"]),
+        ("python_star", ["*.py"]),
+        ("src_tree_star", ["src/**/*"]),
+        ("ruff_cache_single_star", [".ruff_cache/*"]),
+        ("cache_double_star", ["cache/**"]),
+        ("padded_cache_pattern", [" .ruff_cache/**"]),
         ("absolute", ["/etc/passwd"]),
         ("absolute_tmp", ["/tmp/core.py"]),
         ("windows_absolute", ["C:\\temp\\core.py"]),
@@ -1190,6 +1195,27 @@ def test_narrow_explicit_allowed_paths_compliant_case_passes(tmp_path: Path):
     assert "TWO_REPO REPORT OK" in proc.stdout
     assert fixture.out_json.is_file() and fixture.out_md.is_file()
 
+
+def test_cache_allowed_paths_with_narrow_explicit_paths_passes(tmp_path: Path):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(
+        fixture.sessions["tether"]["mission_path"],
+        lambda d: d.__setitem__(
+            "allowed_paths",
+            [
+                "src/core.py",
+                "tests/test_core.py",
+                ".ruff_cache/**",
+                ".pytest_cache/**",
+                ".mypy_cache/**",
+                "**/__pycache__/**",
+            ],
+        ),
+    )
+    proc = fixture.run()
+    assert proc.returncode == 0, proc.stderr
+    assert "TWO_REPO REPORT OK" in proc.stdout
+    assert fixture.out_json.is_file() and fixture.out_md.is_file()
 
 
 @pytest.mark.parametrize("missing_forbidden", [".git/**", ".tether/**"])
