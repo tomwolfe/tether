@@ -36,7 +36,9 @@
     "qed-20b-sealed-generator-raw-seed-derivation",
     "two-repo-05a-sealed-fault-matrix-generator",
     "qed-21a-claim-binding-timeout-termination-test",
-    "qed-21b-parser-timeout-termination-test"
+    "qed-21b-parser-timeout-termination-test",
+    "qed-19b-parse-survivors",
+    "qed-19b-expand-latex-macros-survivors"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
