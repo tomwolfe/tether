@@ -1177,7 +1177,10 @@ def _parse_env_timeout(value: Any, label: str) -> int:
 
 
 def _validate_mission_contract(
-    mission_doc: dict[str, Any], required_model: str, ctx: str
+    mission_doc: dict[str, Any],
+    required_model: str,
+    ctx: str,
+    resolved_config: dict[str, Any] | None = None,
 ) -> None:
     forbidden = mission_doc.get("forbidden_paths")
     if not isinstance(forbidden, list) or not all(
@@ -1195,10 +1198,20 @@ def _validate_mission_contract(
             f"{ctx}: mission.json field 'forbidden_paths' must include "
             + ", ".join(repr(path) for path in missing_forbidden)
         )
-    if mission_doc.get("sandbox_mode") != "enforce":
+    mission_sandbox_mode = mission_doc.get("sandbox_mode")
+    resolved_sandbox_mode = (
+        resolved_config.get("sandbox_mode")
+        if isinstance(resolved_config, dict)
+        else None
+    )
+    if mission_sandbox_mode != "enforce" and not (
+        isinstance(resolved_config, dict)
+        and resolved_sandbox_mode == "enforce"
+    ):
         raise ReportError(
-            f"{ctx}: mission.json field 'sandbox_mode' must be 'enforce', "
-            f"got {mission_doc.get('sandbox_mode')!r}"
+            f"{ctx}: mission.json / resolved-config.json field 'sandbox_mode' "
+            f"must be 'enforce'; mission.json got {mission_sandbox_mode!r}, "
+            f"resolved-config.json got {resolved_sandbox_mode!r}"
         )
     if mission_doc.get("git_state_guard") is not True:
         raise ReportError(
@@ -1839,9 +1852,19 @@ def _validate_session(
     resolved_adapter, resolved_sha, _ = _load_json_artifact(
         adapter_path, f"{ctx} {rel_dir}/resolved-adapter.json"
     )
+    resolved_config_path = session_dir / "resolved-config.json"
+    resolved_config: dict[str, Any] | None
+    if resolved_config_path.exists():
+        resolved_config, _, _ = _load_json_artifact(
+            resolved_config_path, f"{ctx} {rel_dir}/resolved-config.json"
+        )
+    else:
+        resolved_config = None
     _validate_mission_goal_and_name(mission_doc, mission, ctx)
     _validate_mission_allowed_paths(mission_doc, ctx)
-    _validate_mission_contract(mission_doc, required_model, ctx)
+    _validate_mission_contract(
+        mission_doc, required_model, ctx, resolved_config
+    )
 
     if report.get("status") != "success":
         raise ReportError(

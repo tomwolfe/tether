@@ -1393,6 +1393,59 @@ def test_weakened_mission_contract_fails_closed(
     _assert_failed(fixture, "tether", "mission.json", needle)
 
 
+def test_resolved_config_sandbox_enforce_satisfies_missing_mission_field(
+    tmp_path: Path,
+):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(
+        fixture.sessions["tether"]["mission_path"],
+        lambda d: d.pop("sandbox_mode"),
+    )
+    _write_json(
+        fixture.sessions["tether"]["dir"] / "resolved-config.json",
+        {"sandbox_mode": "enforce"},
+    )
+    proc = fixture.run()
+    assert proc.returncode == 0, proc.stderr
+    assert fixture.out_json.is_file() and fixture.out_md.is_file()
+
+
+def test_missing_mission_sandbox_and_missing_resolved_config_fails_closed(
+    tmp_path: Path,
+):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(
+        fixture.sessions["tether"]["mission_path"],
+        lambda d: d.pop("sandbox_mode"),
+    )
+    _assert_failed(fixture, "tether", "sandbox_mode")
+
+
+def test_resolved_config_sandbox_warn_fails_closed(tmp_path: Path):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(
+        fixture.sessions["tether"]["mission_path"],
+        lambda d: d.pop("sandbox_mode"),
+    )
+    _write_json(
+        fixture.sessions["tether"]["dir"] / "resolved-config.json",
+        {"sandbox_mode": "warn"},
+    )
+    _assert_failed(fixture, "tether", "sandbox_mode", "warn")
+
+
+def test_malformed_resolved_config_fails_closed(tmp_path: Path):
+    fixture = TwoRepoFixture(tmp_path)
+    _mutate_json(
+        fixture.sessions["tether"]["mission_path"],
+        lambda d: d.pop("sandbox_mode"),
+    )
+    (
+        fixture.sessions["tether"]["dir"] / "resolved-config.json"
+    ).write_text("{not valid json", encoding="utf-8")
+    _assert_failed(fixture, "tether", "resolved-config.json")
+
+
 MISSION_TIMEOUT_MUTATIONS: list[
     tuple[str, Callable[[dict[str, Any]], None], str]
 ] = [
