@@ -14,8 +14,8 @@ quarantined as historical and are not current closure evidence.
 
 ## Live state at delivery
 
-- Tether HEAD (live state measured before this report commit): `a85d1587813c4151617ac4682cb1696be2c0b83e` — clean (`git status --porcelain` empty).
-- QED HEAD (live state measured before this report commit): `63ba4b929e1f4ac8b14229a9fdb88ddad59e0d04` — clean (`git status --porcelain` empty).
+- Tether HEAD (live state measured before this report commit): `665bd8251f67d6cd07c5e7edc1c2aec882d18d14` — clean (`git status --porcelain` empty).
+- QED HEAD (live state measured before this report commit): `1136774aabc932ff8c05263283cf9f2592505ec3` — clean (`git status --porcelain` empty).
 - Later mission/report commits advance the tether host HEAD only; the QED HEAD above remains the referenced QED live state.
 - Both `tether/tether.yaml` and `QED/tether.yaml` configure
   `scripts/opencode_tty.py opencode-go/deepseek-v4.1-flash` with
@@ -37,12 +37,12 @@ record, `TWO_REPO_BASELINE_RECOUNT.json`). `null` means unmeasured, never zero.
 | 6 | `sibling_repo_dependencies` | Phase 0: 2 | 0 (no `ProjectAurelius`/`VeriTrial`/`DRIFT`/`Emergentia` tokens remain in declared Tether/QED core modules) |
 | 7 | `human_rescue_events` | 19 historical (18 salvage + 1 bootstrap) | 0 this pass; historical 19 disclosed separately |
 | 8 | `utility_deficit` | null (unmeasured) | null (unmeasured: sealed holdout generator code and seed hash commitments exist for QED semantic/utility and Tether fault matrix, but the raw sealed seeds were NOT revealed and no holdout corpus was generated or verified yet; per-shape utility floor still unmet) |
-| 9 | `median_sends_to_success` | null | 2.0 over 32 genuine successful current missions excluding salvage (`[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3]`; 26 sends of 2 and 6 sends of 3) |
+| 9 | `median_sends_to_success` | null | 2.0 over 34 genuine successful current missions excluding salvage (`[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3]`; 28 sends of 2 and 6 sends of 3) |
 | 10 | `core_lines_of_code` | 14,886 | 15,649 (Tether 10,731 + QED 4,918) |
 
 Current `stale_or_contradictory_claims`: 0 current stale/contradictory claims
 identified after refreshing this report with genuine missions
-qed-20a/qed-20b/two-repo-05a (plus prior two-repo-01q/01r/01s/01t, qed-18a/qed-18b/qed-18c/qed-19a, 04b/04c,
+qed-20a/qed-20b/two-repo-05a/qed-21a/qed-21b (plus prior two-repo-01q/01r/01s/01t, qed-18a/qed-18b/qed-18c/qed-19a, 04b/04c,
 qed-17a/17c/17d, 01e/01f and genuine QED missions 16a/16c) (the three prior
 items fixed by 01d remain fixed: generator computes the objective and rejects
 manifest-supplied objective fields, current missions includes 01c, 01d, 01e,
@@ -60,7 +60,9 @@ two-repo-01s-report-cache-path-allowlist,
 two-repo-01t-report-effective-sandbox-config,
 qed-20a-sealed-holdout-generator,
 qed-20b-sealed-generator-raw-seed-derivation,
-two-repo-05a-sealed-fault-matrix-generator, and the baseline banner no longer
+two-repo-05a-sealed-fault-matrix-generator,
+qed-21a-claim-binding-timeout-termination-test,
+qed-21b-parser-timeout-termination-test, and the baseline banner no longer
 points to the quarantined final report).
 
 Unreproducible gate detail: running
@@ -123,6 +125,8 @@ All agent and review sends used `opencode-go/deepseek-v4.1-flash` via
 | qed-20a-sealed-holdout-generator | `87170e44e872` | QED | success | approve | 2 | `ef67dcb` |
 | qed-20b-sealed-generator-raw-seed-derivation | `f2e583124b90` | QED | success | approve | 2 | `63ba4b9` |
 | two-repo-05a-sealed-fault-matrix-generator | `d615e146ccff` | tether | success | approve | 2 | `a85d158` |
+| qed-21a-claim-binding-timeout-termination-test | `aee140021c23` | QED | success | approve | 2 | `1edde39` |
+| qed-21b-parser-timeout-termination-test | `a92b27b125b1` | QED | success | approve | 2 | `1136774` |
 
 Evidence-preservation commits (not missions): tether `3f1f872` preserving
 genuine session evidence for `two-repo-04a-pure-core-extraction` (session
@@ -284,8 +288,8 @@ Work completed this pass:
   (`058a73a15d6e`, QED, review approve, commit `8a81eae`) added a 66-name
   explicit top-level docstring-presence test (79 lines) to
   `test_semantic_closure.py` killing docstring deletion/empty mutants;
-  clean-room QED suites passed. Parser survivors/timeouts remain open because
-  the survey was not re-run after qed-19a.
+  clean-room QED suites passed. The parser measurement was re-run at live QED
+  HEAD after `qed-21b` (see below).
 - `two-repo-01q-objective-evidence-generator` (`d7eb0db71dae`, review approve,
   commit `f8d6450` after review-rejected first attempt `d50bc6331f51`): added
   `scripts/generate_objective_evidence.py` runtime manifest/evidence generator;
@@ -322,6 +326,25 @@ Work completed this pass:
   clean-room tether full suite/ruff/mypy passed. Raw sealed seeds are stored
   outside both repos and must be revealed only at saturation; generators fail
   closed on missing/wrong seed.
+- `qed-21a-claim-binding-timeout-termination-test` (`aee140021c23`, QED,
+  review approve, commit `1edde39`): added `test_claim_binding_termination.py`
+  (bounded 3s subprocess termination behavior test for
+  `discover_statements`/`line_of`) killing all 7 `claim_binding` timeout
+  mutants; clean-room QED suites passed. Re-measurement at live QED HEAD after
+  qed-21a: `claim_binding` operator-v2 full enumeration 164 mutants generated,
+  155 killed, 9 survivors all mapped to the 8 exact keys in
+  `claim_binding_equivalents.json`, 0 non-equivalent survivors, 0 timeout =>
+  **CLAIM_BINDING MODULE IS CLOSED** under operator-v2 full enumeration.
+- `qed-21b-parser-timeout-termination-test` (`a92b27b125b1`, QED, review
+  approve, commit `1136774`): added `test_parser_termination.py` (bounded 3s
+  subprocess termination behavior test exercising implicit multiplication
+  loops, token normalization, and macro scanning) killing parser timeout
+  mutants; clean-room QED suites passed. Re-measurement at live QED HEAD with
+  suite order `[test_parser_termination.py, test_semantic_closure.py,
+  test_parser_mutation.py]`: `parser.py` operator-v2 full enumeration 1579
+  mutants, 1387 killed, 192 survivors, 0 timeout, kill rate 0.8784; parser
+  remains NOT CLOSED because 192 survivors are unresolved (docstring presence
+  tests from qed-19a already applied; cluster/survivor closure pending).
 
 **AXIOM_AUDIT MODULE IS CLOSED under operator-v2 full enumeration**: 347
 mutants enumerated, 339 killed, 8 individually documented technically
@@ -329,37 +352,21 @@ equivalent entries, 0 non-equivalent survivors, 0 timeout. This module-level
 closure does not change the overall NOT CLOSED status or close any other
 module.
 
-`claim_binding` remains not closed: 148/157 killed, 7 timeout, 9 survivors
-mapped to 8 exact equivalence entries in `claim_binding_equivalents.json`; its
-7 timeout mutants are still unresolved, so `claim_binding` is not declared
-closed yet.
+**CLAIM_BINDING MODULE IS CLOSED under operator-v2 full enumeration**: 164
+mutants enumerated, 155 killed, 9 survivor rows all mapped to the 8 exact
+registry keys in `claim_binding_equivalents.json`, 0 non-equivalent survivors,
+0 timeout. This module-level closure does not change the overall NOT CLOSED
+status or close any other module. `parser.py` remains not closed: 1579
+mutants enumerated, 1387 killed, 192 survivors, 0 timeout, with survivor
+cluster/registry closure pending.
 
 ## Mutation kill-rates and survivors
 
 Operator set v2 is implemented by 03a, 03b implements timeout-as-own-status,
 the hash-keyed mutation cache, the per-entry equivalence registry, and
 per-operator counts, and 03c implements coverage-targeted suite selection and
-isolated parallel workers. Operator-v2 measurements exist for
-`QED/claim_binding.py`, `QED/axiom_audit.py`, and a pre-qed-19a parallel
-survey of `QED/parser.py`; `parser.py` is not closed and its survey has not
-been re-run after qed-19a.
-`claim_binding.py` against `test_axiom_audit.py` was measured after qed-17a at
-146/157 killed, 7 timeout, 11 survivors; the final re-measurement after
-qed-17c killed 148/157 (94.27%), 7 timeout, 9 survivors, with all 9 survivor
-mutant rows mapped to 8 unique EXACT `(file,site,operator)` keys in
-`claim_binding_equivalents.json` (6 entries by qed-17c plus the 2 remaining
-entries by qed-17d), giving 0 non-equivalent `claim_binding` survivors after
-exact registry accounting. The 7 timeout mutants remain a separate unresolved
-timeout class (not killed, not documented non-terminating) and `claim_binding`
-is not declared closed.
-`parser.py` was surveyed in parallel under operator-v2 before qed-19a with 8
-isolated shadow workers against `test_semantic_closure.py` +
-`test_parser_mutation.py`, measuring 1579 mutants, 1242 killed, 325 survivors,
-12 timeout, kill rate 0.7926. qed-19a added a 66-name explicit top-level
-docstring-presence test (79 lines) to `test_semantic_closure.py` killing
-docstring deletion/empty mutants; the survey was not re-run after qed-19a, so
-the 325 survivors and 12 timeouts remain unresolved and `parser.py` is not
-declared closed.
+isolated parallel workers. Live operator-v2 full-enumeration measurements now
+exist for `QED/axiom_audit.py`, `QED/claim_binding.py`, and `QED/parser.py`.
 `axiom_audit.py` full enumeration measured 256/347 killed (73.78%), 0 timeout,
 91 survivors initially; after qed-18a (579 lines of tests) 323/347 killed, 24
 survivors; and after qed-18b (385 lines of tests plus a 5-entry registry) the
@@ -369,24 +376,35 @@ all 8 survivor unique keys (including three redundant leading-quote regex
 entries), leaving 0 non-equivalent survivors. **AXIOM_AUDIT MODULE IS CLOSED
 under operator-v2 full enumeration**: 347 mutants enumerated, 339 killed, 8
 individually documented technically equivalent entries, 0 non-equivalent
-survivors, 0 timeout. No full operator-v2 enumeration over all declared core
-modules exists yet. Therefore:
-- operator-v2 kill-rates by module/operator: `claim_binding` aggregate kill
-  rate is 148/157 (94.27%) with 7 timeout and 9 exact-registry-covered
-  survivors; `axiom_audit` aggregate kill rate is 339/347 (97.69%) with 0
-  timeout, 8 documented equivalent survivors and 0 non-equivalent survivors
-  (module closed under operator-v2 full enumeration); `parser.py` pre-qed-19a
-  parallel survey aggregate has 1579 mutants, 1242 killed, 325 survivors,
-  12 timeout, kill rate 0.7926, with survivors/timeouts unresolved because the
-  survey was not re-run after qed-19a; per-operator breakdowns and all other
-  modules are **unmeasured (null)**;
+survivors, 0 timeout.
+`claim_binding.py` live operator-v2 full enumeration after qed-21a recorded 164
+mutants generated, 155 killed, 9 survivors all mapped to the 8 exact entries in
+`claim_binding_equivalents.json`, 0 non-equivalent survivors, 0 timeout;
+**CLAIM_BINDING MODULE IS CLOSED under operator-v2 full enumeration** (its 7
+former timeout mutants are now killed by the bounded 3s termination tests, not
+equivalence/non-termination suppression).
+`parser.py` live operator-v2 full enumeration after qed-21b, with suite order
+`[test_parser_termination.py, test_semantic_closure.py,
+test_parser_mutation.py]`, recorded 1579 mutants enumerated, 1387 killed, 192
+survivors, 0 timeout, kill rate 0.8784 (docstring presence tests from qed-19a
+already applied). Parser remains open because the 192 survivors are unresolved
+(cluster/survivor closure pending); no full operator-v2 enumeration over all
+declared core modules exists yet. Therefore:
+- operator-v2 kill-rates by module/operator: `axiom_audit` aggregate kill rate
+  is 339/347 (97.69%) with 0 timeout, 8 documented equivalent survivors and 0
+  non-equivalent survivors (module closed under operator-v2 full enumeration);
+  `claim_binding` aggregate kill rate is 155/164 with 0 timeout, 9
+  exact-registry-covered survivors and 0 non-equivalent survivors (module
+  closed under operator-v2 full enumeration); `parser.py` aggregate has 1579
+  mutants, 1387 killed, 192 survivors, 0 timeout, kill rate 0.8784, with 192
+  survivors unresolved (module remains open); per-operator breakdowns and all
+  other declared QED/Tether core modules are **unmeasured (null)**;
 - operator-v2 surviving mutants: **overall unmeasured (null)** because other
-  modules lack full enumeration/registry artifacts; `claim_binding` has 0
-  non-equivalent survivors after exact registry accounting, with 7 timeout
-  mutants unresolved; `axiom_audit` has 0 non-equivalent survivors, 8
-  documented equivalent entries, and 0 timeout; `parser.py` has a pre-qed-19a
-  survey with 325 survivors and 12 timeout mutants unresolved, and its survey
-  has not been re-run after qed-19a;
+  declared core modules lack full enumeration/registry artifacts;
+  `axiom_audit` has 0 non-equivalent survivors, 8 documented equivalent
+  entries, and 0 timeout; `claim_binding` has 0 non-equivalent survivors, 8
+  exact registry entries covering 9 survivor rows, and 0 timeout; `parser.py`
+  has 192 survivors unresolved and 0 timeout;
 - `survivors` equivalence registry exists as a per-entry schema (file/site/
   operator/technical argument; wildcard rejection) and contains 8 exact
   `claim_binding` entries and 8 exact `axiom_audit` entries; no equivalent
@@ -446,18 +464,21 @@ historical fixtures only and are not accepted as the sealed utility corpus.
 - **Phase 3 (mutation infrastructure) incomplete**: operator v2, timeout class,
   cache, equivalence registry, per-operator counts, coverage-targeted suite
   selection, and isolated parallel workers are now implemented by 03a/03b/03c;
-  `claim_binding` has a measured operator-v2 result and an 8-entry exact
-  equivalence registry, with 7 timeout mutants still unresolved, and
-  `axiom_audit` is closed under operator-v2 full enumeration (347 mutants, 339
-  killed, 8 individually documented technically equivalent entries, 0
-  non-equivalent survivors, 0 timeout). `parser.py` has a pre-qed-19a
-  operator-v2 survey (325 survivors, 12 timeout) and remains open pending
-  re-measurement and closure. Remaining gaps are full operator-v2 closure
-  enumeration over every other declared Tether/QED core module beyond
-  `claim_binding`, `axiom_audit`, and surveyed `parser.py`, module/operator
-  kill-rate reports for those modules, survivor closure/registry entries for
-  every remaining surviving mutant, and full registry/utility artifacts for
-  the computed objective (`surviving_non_equivalent_mutants` remains null).
+  the timeout class for `claim_binding` and `parser` is resolved (0 timeouts via
+  bounded termination tests, not equivalence/non-termination suppression).
+  `axiom_audit` remains closed under operator-v2 full enumeration (347 mutants,
+  339 killed, 8 individually documented technically equivalent entries, 0
+  non-equivalent survivors, 0 timeout); `claim_binding` is now closed under
+  operator-v2 full enumeration (164 mutants, 155 killed, 9 survivor rows covered
+  by 8 exact registry keys, 0 non-equivalent survivors, 0 timeout); `parser.py`
+  has 1579 mutants enumerated, 1387 killed, 192 survivors, 0 timeout and
+  remains open pending survivor closure. Remaining gaps are full operator-v2
+  closure enumeration over every other declared Tether/QED core module beyond
+  `claim_binding`, `axiom_audit`, and `parser.py` (all still unmeasured),
+  module/operator kill-rate reports for those modules, survivor
+  closure/registry entries for every remaining surviving mutant (including the
+  192 `parser.py` survivors), and full registry/utility artifacts for the
+  computed objective (`surviving_non_equivalent_mutants` remains null).
 - **Component 6 `sibling_repo_dependencies` now 0**: no
   `ProjectAurelius`/`VeriTrial`/`DRIFT`/`Emergentia` tokens remain in declared
   Tether/QED core modules after genuine missions 04b and 04c.
@@ -466,16 +487,19 @@ historical fixtures only and are not accepted as the sealed utility corpus.
   total 15,649 must be reduced in Phase 6 subtraction); QED `axiom_audit` is
   closed under operator-v2 full enumeration (347 mutants enumerated, 339
   killed, 8 individually documented technically equivalent entries, 0
-  non-equivalent survivors, 0 timeout). `claim_binding` has 148/157 killed,
-  7 timeout, and 9 survivors mapped to 8 exact equivalence entries, but its 7
-  timeout mutants are still unresolved and the module is not declared closed.
-  `parser.py` has an operator-v2 survey with 325 survivors and 12 timeouts
-  before qed-19a and remains open pending re-measurement after qed-19a and
-  remaining behavioral tests/registry; QED `agentic_pipeline.py` and ALL
-  declared Tether core modules remain unmeasured under operator-v2 full
-  enumeration. Phase 3 evidence artifacts, Phase 5 utility holdout, Phase 6
-  subtraction (core LOC 15,649), and Phase 7 saturation/final gate remain
-  undone.
+  non-equivalent survivors, 0 timeout). `claim_binding` is now closed under
+  operator-v2 full enumeration (164 mutants enumerated, 155 killed, 9 survivor
+  rows covered by 8 exact registry keys, 0 non-equivalent survivors, 0
+  timeout). The timeout class for both `claim_binding` and `parser` is resolved
+  (0 timeouts via bounded termination tests, not equivalence/non-termination
+  suppression). `parser.py` has 1579 mutants enumerated, 1387 killed, 192
+  survivors, 0 timeout and remains open pending survivor closure (cluster the
+  192 survivors, add bounded behavioral tests for non-equivalent clusters and
+  exact per-entry registry entries for true equivalents); QED
+  `agentic_pipeline.py` and ALL other declared Tether/QED core modules remain
+  unmeasured under operator-v2 full enumeration. Phase 3 evidence artifacts,
+  Phase 5 utility holdout, Phase 6 subtraction (core LOC 15,649), and Phase 7
+  saturation/final gate remain undone.
 - **Phase 5 (utility holdout) not done**: sealed generator code and seed hash
   commitments now exist for QED semantic/utility (`qed-20a`/`qed-20b`) and the
   Tether fault matrix (`two-repo-05a`), but the raw seeds are intentionally
@@ -496,12 +520,14 @@ historical fixtures only and are not accepted as the sealed utility corpus.
 
 ## Next smallest mission
 
-Priority (c) timeout-mutant resolution: resolve the 7 `claim_binding` and 12
-`parser` timeout mutants by shrinking per-mutant suites via the coverage map
-so timeouts become kills or prove non-termination; timeout is never counted as
-killed without proof. All Phase 2–7 residual gaps remain open: Phase 3 evidence
-artifacts, Phase 5 utility holdout, Phase 6 subtraction (core LOC 15,649), and
-Phase 7 saturation/final gate remain undone, and the stopping rule is NOT met.
+Priority (d) qed-19b parser survivor closure: cluster the 192 `parser.py`
+survivors by operator/site pattern, add bounded behavioral tests for
+non-equivalent clusters and exact per-entry equivalence registry entries
+(file/site/operator/technical argument, no wildcards) for true equivalents; do
+not chase docstring mutants beyond one generic docstring-presence test per
+module. All Phase 2–7 residual gaps remain open: Phase 3 evidence artifacts,
+Phase 5 utility holdout, Phase 6 subtraction (core LOC 15,649), and Phase 7
+saturation/final gate remain undone, and the stopping rule is NOT met.
 
 Objectives remain far from closure: remaining gaps above remain open, no
 overall closure is claimed, and the bounded stopping rule is NOT met.
