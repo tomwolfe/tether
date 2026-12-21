@@ -27,7 +27,11 @@
     "qed-18a-axiom-audit-survivor-tests",
     "qed-18b-axiom-audit-residual-closure",
     "qed-18c-axiom-audit-registry-complete",
-    "qed-19a-parser-docstring-tests"
+    "qed-19a-parser-docstring-tests",
+    "two-repo-01q-objective-evidence-generator",
+    "two-repo-01r-session-checkpoint-optional",
+    "two-repo-01s-report-cache-path-allowlist",
+    "two-repo-01t-report-effective-sandbox-config"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
