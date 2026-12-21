@@ -1,0 +1,102 @@
+mission:
+  name: two-repo-01l-refresh-failure-report-04a
+  goal: |
+    Update ONLY TWO_REPO_CURRENT_FAILURE_REPORT.md and
+    TWO_REPO_CURRENT_MISSIONS.json for genuine mission
+    two-repo-04a-pure-core-extraction. Keep NOT CLOSED and all gaps honest;
+    no closure claim; no commits.
+
+    Facts:
+    1. TWO_REPO_CURRENT_MISSIONS.json: append
+       "two-repo-04a-pure-core-extraction" to current_missions; preserve
+       existing content.
+    2. TWO_REPO_CURRENT_FAILURE_REPORT.md:
+       - Live state measured before this report commit: Tether HEAD
+         2a30f403334e808bc690878471672daf005b030d (clean); QED HEAD
+         abbfa28142873d82d94c3ffdc0d48a25cd32d263 (clean).
+       - Objective after column: core_lines_of_code 15,650 (Tether 10,731 +
+         QED 4,919); median_sends_to_success 2.0 over 18 genuine successful
+         current missions excluding salvage, sorted sends
+         [2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3] (12 sends of 2 and 6 sends of 3);
+         all other values unchanged (false_green 0 current/19 historical,
+         semantic null, unreproducible gate 1, surviving mutants null, stale 0,
+         sibling 0, rescue 0 pass/19 historical, utility null).
+       - Add session table row:
+         two-repo-04a-pure-core-extraction | 4932af7834c7 | tether | success |
+         approve | 2 | 2a30f40
+       - Completed work bullet: add 04a extracting pure review/budget helpers
+         (_resolved_adapter_model, _adapter_log_fields, _verdict_lines,
+         _parse_review_verdict, _failure_signature, _OscillationDetector,
+         _budget_breach, _budget_message) from orchestrator.py into new pure
+         module src/tether/review_policy.py (171 lines) with re-exports and
+         tests/test_review_policy.py; orchestrator.py shrank by net ~152 lines
+         (3253->3101 in this pass); clean-room full tether suite, ruff, mypy
+         passed.
+       - Update Phase 4 residual gap: pure-core extraction started with 04a
+         (orchestrator mutable surface reduced; core LOC total 15,650 grew by 19
+         due new module/imports and must be reduced in Phase 6 subtraction);
+         survivor closure for QED claim_binding/axiom_audit, parser,
+         agentic_pipeline, Tether pure modules smallest first, then
+         orchestrator/cli still not done; full operator-v2 enumeration and
+         registry artifacts still absent (surviving mutants null).
+       - Next smallest mission: `qed-17-claim-binding-survivor-closure` (QED,
+         narrow paths claim_binding.py, test_axiom_audit.py,
+         test_semantic_closure.py, test_semantic_binding.py, CORE_SCOPE.json /
+         NEW equivalences registry file if needed): run operator-set-v2 full
+         enumeration on claim_binding.py with the QED core tests via
+         tools/mutation_killrate.py or Tether mutation infra (measure and record
+         kill-rate by operator; add behavioral tests killing every
+         non-equivalent survivor or a per-entry equivalence registry JSON with
+         file/site/operator/technical equivalence argument; timeout separate
+         class; no blanket suppression), then axiom_audit; follow with parser,
+         agentic_pipeline, Tether pure modules, orchestrator/cli; Phase 5-7
+         remain undone.
+constraints:
+  - "Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md and TWO_REPO_CURRENT_MISSIONS.json; keep NOT CLOSED; no commits."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "TWO_REPO_CURRENT_FAILURE_REPORT.md"
+  - "TWO_REPO_CURRENT_MISSIONS.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json; d=json.load(open('TWO_REPO_CURRENT_MISSIONS.json')); assert 'two-repo-04a-pure-core-extraction' in d['current_missions']; print('MISSIONS OK')\""
+    - "python3 -c \"t=open('TWO_REPO_CURRENT_FAILURE_REPORT.md').read(); assert 'NOT CLOSED' in t and '2a30f403334e808bc690878471672daf005b030d' in t and '4932af7834c7' in t and '15,650' in t and '18 genuine' in t and '12 sends of 2 and 6 sends of 3' in t and 'qed-17-claim-binding-survivor-closure' in t; print('REPORT OK')\""
+  probes:
+    - command: "python3 -c \"assert 'NOT CLOSED' in open('TWO_REPO_CURRENT_FAILURE_REPORT.md').read(); print('passed')\""
+      contains: "passed"
+  timeout_seconds: 120
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 600
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "300"
+    timeout_seconds: 300
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "300"
+    timeout_seconds: 300
