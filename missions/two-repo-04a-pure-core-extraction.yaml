@@ -1,0 +1,93 @@
+mission:
+  name: two-repo-04a-pure-core-extraction
+  goal: |
+    Phase 4 pure-core extraction: move cohesive pure decision helpers out of the
+    large tether/src/tether/orchestrator.py into a new small pure module
+    src/tether/review_policy.py, preserving behavior exactly and keeping
+    orchestrator as a thin import/use shell for them. Do not commit.
+
+    Specifically extract these top-level pure functions/classes from
+    orchestrator.py into src/tether/review_policy.py:
+      - _resolved_adapter_model
+      - _adapter_log_fields
+      - _verdict_lines
+      - _parse_review_verdict
+      - _failure_signature
+      - _OscillationDetector
+      - _budget_breach
+      - _budget_message
+    Keep exact names, signatures, docstrings/behavior, and any minimal imports
+    they need (e.g. json/re/typing/AgentAdapter Any). Do NOT move I/O/probe
+    shells (_run_credibility_probe), lock/git helpers, exception classes, or
+    Orchestrator methods. In orchestrator.py replace their definitions with
+    `from tether.review_policy import (...)` re-exports so existing imports and
+    monkeypatch targets on `tether.orchestrator` keep working unchanged. Keep
+    orchestrator.py at least 150 lines shorter than before; the new module
+    should be pure (no subprocess/filesystem/git I/O).
+    Add focused tests to an existing or new test file? Prefer adding a small
+    test block to tests/test_core.py or a new tests/test_review_policy.py
+    verifying pure behaviors (verdict parsing approve/request_changes/missing,
+    failure signature stability, oscillation detector threshold, budget breach
+    fields) and that orchestrator re-exports the same objects. Do not weaken
+    existing tests. Ensure ruff and mypy pass for src and tests.
+
+    Run targeted tests locally if helpful with PYTHONDONTWRITEBYTECODE=1 and
+    pytest -p no:cacheprovider; Tether runs full clean-room verification.
+
+constraints:
+  - "Only modify src/tether/orchestrator.py, src/tether/review_policy.py (new), and tests (new tests/test_review_policy.py or additive block in an existing test file)."
+  - "Preserve exact behavior/names/signatures; do not move I/O shells or weaken tests; no commits."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "src/tether/orchestrator.py"
+  - "src/tether/review_policy.py"
+  - "tests/test_review_policy.py"
+  - "tests/test_core.py"
+  - "tests/test_review_gate.py"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"a=len(open('src/tether/orchestrator.py').read().splitlines()); b=len(open('src/tether/review_policy.py').read().splitlines()); assert a <= 3103 and b > 30; print('EXTRACT OK', a, b)\""
+    - "ruff check src/tether/orchestrator.py src/tether/review_policy.py tests"
+    - "mypy src/tether"
+    - "python3 -m pytest tests/test_review_policy.py -q -p no:cacheprovider"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_review_policy.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 900
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
