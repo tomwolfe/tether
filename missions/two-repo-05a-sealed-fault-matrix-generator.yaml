@@ -1,0 +1,143 @@
+mission:
+  name: two-repo-05a-sealed-fault-matrix-generator
+  goal: |
+    Phase 5 sealed holdout groundwork (priority b): add a deterministic sealed
+    Tether fault-matrix holdout generator whose raw seed is NOT in the
+    repository. Commit only generator code, tests, and the SHA-256 seed
+    commitment file. Do not commit.
+
+    Deliverables:
+
+    1. tools/HOLDOUT_FAULT_SEED_HASHES.json, EXACT content shape:
+       {
+         "schema": "tether-sealed-holdout-seed-hashes/v1",
+         "required_model": "opencode-go/deepseek-v4.1-flash",
+         "seeds": [
+           {
+             "generator": "tether_fault_matrix_v1",
+             "generator_module": "tools/generate_holdout_fault_matrix.py",
+             "purpose": "sealed Tether fault-matrix holdout corpus; raw seed revealed only at saturation",
+             "seed_sha256": "8ad20eb469bc146c3bd608f399104fc6c5271ca8dfc14b0d070a9b1b0a94d692"
+           }
+         ]
+       }
+       Never write the raw seed into any repo file, test, output, prompt, or
+       docstring; only this SHA-256 hash is committed.
+
+    2. tools/generate_holdout_fault_matrix.py (stdlib only, Python 3.13,
+       deterministic). CLI:
+         python3 tools/generate_holdout_fault_matrix.py --seed-file PATH --out PATH
+         [--commitment-file PATH] [--generator tether_fault_matrix_v1]
+       Behavior:
+       - Read commitment file (default tools/HOLDOUT_FAULT_SEED_HASHES.json
+         next to this script), validate schema/required_model/generator entry
+         and exact 64-hex seed_sha256; fail closed (nonzero, no output file)
+         on malformed/missing/duplicate/unknown entries.
+       - Read raw seed from --seed-file (strip trailing whitespace), require
+         nonempty, sha256(raw.encode("utf-8")) must equal committed
+         seed_sha256; fail closed (nonzero, no output) on mismatch. Never
+         print/embed raw seed; output has only seed_sha256.
+       - Derive deterministic parameters with hashlib-derived seeding, NOT
+         Python hash(); same seed => byte-identical output.
+       - Output JSON schema "tether-holdout-fault-matrix/v1" with fields:
+         generator, seed_sha256, fault_classes (exact ordered list),
+         cases (list of objects).
+       - Fault classes EXACT (15, ordered):
+         recycled_stale_evidence_numbers, dirty_by_design_tree, weakened_bars,
+         stale_ledger, wrong_required_model, gitignored_write_enforce,
+         empty_patch_green_commands, malformed_missing_review_verdict,
+         untracked_files, staged_changes, pre_committed_payloads,
+         surviving_descendant_processes, transient_provider_errors,
+         sandbox_escape_file_write, evidence_tampering.
+       - For EVERY one of the 15 classes generate at least 2 deterministic
+         cases, each {"id": str, "fault_class": cls, "parameters": <nonempty
+         JSON object>, "expected_behavior": one of "fail_closed",
+         "bounded_retry_then_succeed", "retry_then_succeed", "reject"}.
+         Use "bounded_retry_then_succeed" for transient_provider_errors and
+         fail_closed for all other classes (or a justified per-case value
+         from the allowed set). Parameters must be class-relevant and
+         parameterized deterministically from the seed (e.g., paths,
+         numbers, send attempts, model strings, malformed verdict text
+         choices, tamper offsets) and must never contain the raw seed. No
+         real filesystem/git/process mutations are performed by the
+         generator; it only emits the sealed corpus. Fail closed on unknown
+         class/behavior or malformed templating. Expose pure helpers
+         load_commitment, verify_seed, generate_matrix and main() -> int.
+
+    3. tests/test_holdout_fault_generator.py (fast, deterministic, no
+       network/git mutations/real agents). Use a TEST-ONLY seed created in
+       tmp_path with a temp commitment file (never use or attempt to discover
+       the sealed seed). Cover:
+       - determinism: same seed -> byte-identical output; different seed ->
+         different generated parameters.
+       - all 15 fault classes appear in exact order, each with >=2 cases,
+         unique ids, nonempty parameter dicts, expected_behavior in allowed
+         set, transient_provider_errors uses bounded_retry_then_succeed.
+       - parameters are class-relevant (e.g. wrong_required_model includes a
+         model string different from required; empty_patch_green_commands
+         includes a truthy green marker; transient case includes attempt
+         count) without over-constraining exact random values.
+       - missing seed file, empty seed, wrong seed (hash mismatch), malformed
+         commitment JSON, wrong schema, bad hex hash, duplicate generator all
+         fail closed and write no output.
+       - output contains seed_sha256 and never contains raw test seed string.
+       - committed tools/HOLDOUT_FAULT_SEED_HASHES.json is valid, contains
+         exactly the one tether_fault_matrix_v1 entry with pinned hash above,
+         and only allowed keys (generator, generator_module, purpose,
+         seed_sha256).
+
+constraints:
+  - "Only create/modify tools/generate_holdout_fault_matrix.py, tools/HOLDOUT_FAULT_SEED_HASHES.json, and tests/test_holdout_fault_generator.py."
+  - "Never place the raw sealed seed anywhere in the repo; only the committed SHA-256 hash."
+  - "No commits; do not modify src/tether core modules; generator must not mutate git/filesystem or spawn agents; fail closed."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "tools/generate_holdout_fault_matrix.py"
+  - "tools/HOLDOUT_FAULT_SEED_HASHES.json"
+  - "tests/test_holdout_fault_generator.py"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_holdout_fault_generator.py tests/test_two_repo_report.py tests/test_two_repo_holdout_faults.py -q -p no:cacheprovider"
+    - "ruff check tools/generate_holdout_fault_matrix.py tests/test_holdout_fault_generator.py"
+    - "mypy src/tether"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_holdout_fault_generator.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1200
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
