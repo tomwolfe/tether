@@ -1,0 +1,63 @@
+{
+  "schema": "rescue-ledger/v1",
+  "current_pass": [],
+  "historical": [
+    {
+      "note": "Historical salvage copy-in session: two-repo-03b-salvage-report (tether, session 20c5f48940c9); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: two-repo-04a-salvage-holdout-faults (tether, session 1dab8011e292); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: two-repo-04b-salvage-cleanroom-gate (tether, session 2d72fe0e6a9a); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-06a-salvage-parser-ast (QED, session 813d28aae37b); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-06b1-macro-fix (QED, session 32b63d92e35b); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-06b2d-salvage-ast (QED, session c2a7e108d284); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-06c3b-binding-capture (QED, session 97660af4db2c); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-06d2-docs-scope-capture (QED, session cffd2d95f665); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-07c-subtraction-capture (QED, session 59f1d0b1b934); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: two-repo-03c-report-session-prefix (tether, session eb97fb3ebee9); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-08-artifact-root-test (QED, session 34c20917ad86); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-09-claim-binding-tests (QED, session 874e285dd991); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-10-parser-mutation-tests (QED, session 32ed51e99f85); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-11-core-scope-parser-test (QED, session 400ff6213650); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-12-parser-branch-tests (QED, session a33ab593ea0c); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-13-parser-deep-edge-tests (QED, session b96052ec2b26); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-14-axiom-audit-coverage (QED, session 95bb95ad608f); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical salvage copy-in session: qed-15-axiom-audit-tests-edge (QED, session 8499e0c518fe); excluded from current closure evidence."
+    },
+    {
+      "note": "Historical bootstrap repair outside a mission: scripts/opencode_tty.py timeout/process-group handling (commit 42935b4); disclosed separately as historical, not a current-pass rescue."
+    }
+  ]
+}

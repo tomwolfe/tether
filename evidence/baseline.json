@@ -1,0 +1,15 @@
+{
+  "schema": "baseline-objective/v1",
+  "objective_vector": {
+    "false_green_count": 19,
+    "semantic_mismatch_count": null,
+    "unreproducible_gate_count": 1,
+    "surviving_non_equivalent_mutants": null,
+    "stale_or_contradictory_claims": 12,
+    "sibling_repo_dependencies": 2,
+    "human_rescue_events": 19,
+    "utility_deficit": null,
+    "median_sends_to_success": null,
+    "core_lines_of_code": 14886
+  }
+}

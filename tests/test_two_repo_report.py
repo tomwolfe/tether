@@ -1943,6 +1943,33 @@ INVALID_UTILITY_CORPUS_CASES: list[
         ),
         "verified",
     ),
+    (
+        "measured_string",
+        lambda payload: payload.__setitem__("measured", "yes"),
+        "measured",
+    ),
+    (
+        "measured_int",
+        lambda payload: payload.__setitem__("measured", 1),
+        "measured",
+    ),
+    (
+        "measured_none",
+        lambda payload: payload.__setitem__("measured", None),
+        "measured",
+    ),
+    (
+        "measured_true_empty_shapes",
+        lambda payload: payload.update({"measured": True, "shapes": {}}),
+        "shapes",
+    ),
+    (
+        "measured_true_empty_fault_classes",
+        lambda payload: payload.update(
+            {"measured": True, "fault_classes": {}}
+        ),
+        "fault_classes",
+    ),
 ]
 
 
@@ -1966,6 +1993,23 @@ def test_missing_or_invalid_utility_corpus_component_fails_closed(
     _assert_failed(
         fixture, "objective_evidence.utility_corpus", needle
     )
+
+
+def test_utility_corpus_measured_false_yields_null_utility_deficit(
+    tmp_path: Path,
+):
+    fixture = TwoRepoFixture(tmp_path)
+    payload = _evidence_payload(fixture, "utility_corpus")
+    payload.update({"measured": False, "shapes": {}, "fault_classes": {}})
+    fixture.manifest["expected_objective"]["utility_deficit"] = None
+    fixture.write_evidence("utility_corpus", payload)
+    proc = fixture.run()
+    assert proc.returncode == 0, proc.stderr
+    data = _read_json(fixture.out_json)
+    assert data["objective"]["utility_deficit"] is None
+    assert data["final_objective"]["utility_deficit"] is None
+    assert data["utility_breakdown"] is None
+    assert data["computed_evidence"]["utility_breakdown"] is None
 
 
 MALFORMED_EVIDENCE_CASES: list[

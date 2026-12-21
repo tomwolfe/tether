@@ -42,6 +42,19 @@ The objective vector is computed from live repository/session data plus the
 hash-pinned evidence artifacts; manifest-supplied objective dictionaries are
 rejected as unknown top-level keys.
 
+Objective evidence ``utility_corpus`` artifact schema note:
+    {
+      "schema": "utility-corpus/v1",
+      "measured": true | false,  // optional; absent means true
+      "shapes": { "<shape>": {"total": <int >= 1>, "verified": <int 0..total>} },
+      "fault_classes": { "<class>": {"total": <int >= 1>, "verified": <int>} }
+    }
+If ``measured`` is present it must be a boolean (non-booleans fail closed).
+When ``measured`` is false the corpus is explicitly unmeasured: empty
+``shapes``/``fault_classes`` objects are allowed and computed ``utility_deficit``
+is null, never zero. When ``measured`` is true or absent, the existing
+nonempty-map and total/verified validation rules apply unchanged.
+
 Optional artifact pinning (checked against recomputed SHA-256 values):
   * Top-level ``artifact_hashes`` may map an artifact reference (for example
     ``"tether/.tether/sessions/<dir>/report.json"``, ``"<session_id>/mission.json"``,
@@ -659,9 +672,23 @@ def _validate_utility_map(
     return parsed
 
 
-def _parse_utility_corpus(payload: dict[str, Any]) -> dict[str, Any]:
+def _parse_utility_corpus(payload: dict[str, Any]) -> dict[str, Any] | None:
     label = "artifact objective_evidence.utility_corpus"
     _require_evidence_schema(payload, label, "utility-corpus/v1")
+    if "measured" in payload:
+        measured = payload["measured"]
+        if not isinstance(measured, bool):
+            raise ReportError(
+                f"{label}: field 'measured' expected boolean, got {measured!r}"
+            )
+        if measured is False:
+            for field_name in ("shapes", "fault_classes"):
+                if not isinstance(payload.get(field_name), dict):
+                    raise ReportError(
+                        f"{label}: field '{field_name}' expected object when "
+                        "measured is false"
+                    )
+            return None
     shapes = _validate_utility_map(
         payload.get("shapes"), "shapes", label
     )
