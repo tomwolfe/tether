@@ -1,0 +1,110 @@
+{
+  "mission": {
+    "name": "two-repo-04a-pure-core-extraction",
+    "goal": "Phase 4 pure-core extraction: move cohesive pure decision helpers out of the\nlarge tether/src/tether/orchestrator.py into a new small pure module\nsrc/tether/review_policy.py, preserving behavior exactly and keeping\norchestrator as a thin import/use shell for them. Do not commit.\n\nSpecifically extract these top-level pure functions/classes from\norchestrator.py into src/tether/review_policy.py:\n  - _resolved_adapter_model\n  - _adapter_log_fields\n  - _verdict_lines\n  - _parse_review_verdict\n  - _failure_signature\n  - _OscillationDetector\n  - _budget_breach\n  - _budget_message\nKeep exact names, signatures, docstrings/behavior, and any minimal imports\nthey need (e.g. json/re/typing/AgentAdapter Any). Do NOT move I/O/probe\nshells (_run_credibility_probe), lock/git helpers, exception classes, or\nOrchestrator methods. In orchestrator.py replace their definitions with\n`from tether.review_policy import (...)` re-exports so existing imports and\nmonkeypatch targets on `tether.orchestrator` keep working unchanged. Keep\norchestrator.py at least 150 lines shorter than before; the new module\nshould be pure (no subprocess/filesystem/git I/O).\nAdd focused tests to an existing or new test file? Prefer adding a small\ntest block to tests/test_core.py or a new tests/test_review_policy.py\nverifying pure behaviors (verdict parsing approve/request_changes/missing,\nfailure signature stability, oscillation detector threshold, budget breach\nfields) and that orchestrator re-exports the same objects. Do not weaken\nexisting tests. Ensure ruff and mypy pass for src and tests.\n\nRun targeted tests locally if helpful with PYTHONDONTWRITEBYTECODE=1 and\npytest -p no:cacheprovider; Tether runs full clean-room verification.\n"
+  },
+  "name": "two-repo-04a-pure-core-extraction",
+  "goal": "Phase 4 pure-core extraction: move cohesive pure decision helpers out of the\nlarge tether/src/tether/orchestrator.py into a new small pure module\nsrc/tether/review_policy.py, preserving behavior exactly and keeping\norchestrator as a thin import/use shell for them. Do not commit.\n\nSpecifically extract these top-level pure functions/classes from\norchestrator.py into src/tether/review_policy.py:\n  - _resolved_adapter_model\n  - _adapter_log_fields\n  - _verdict_lines\n  - _parse_review_verdict\n  - _failure_signature\n  - _OscillationDetector\n  - _budget_breach\n  - _budget_message\nKeep exact names, signatures, docstrings/behavior, and any minimal imports\nthey need (e.g. json/re/typing/AgentAdapter Any). Do NOT move I/O/probe\nshells (_run_credibility_probe), lock/git helpers, exception classes, or\nOrchestrator methods. In orchestrator.py replace their definitions with\n`from tether.review_policy import (...)` re-exports so existing imports and\nmonkeypatch targets on `tether.orchestrator` keep working unchanged. Keep\norchestrator.py at least 150 lines shorter than before; the new module\nshould be pure (no subprocess/filesystem/git I/O).\nAdd focused tests to an existing or new test file? Prefer adding a small\ntest block to tests/test_core.py or a new tests/test_review_policy.py\nverifying pure behaviors (verdict parsing approve/request_changes/missing,\nfailure signature stability, oscillation detector threshold, budget breach\nfields) and that orchestrator re-exports the same objects. Do not weaken\nexisting tests. Ensure ruff and mypy pass for src and tests.\n\nRun targeted tests locally if helpful with PYTHONDONTWRITEBYTECODE=1 and\npytest -p no:cacheprovider; Tether runs full clean-room verification.\n",
+  "context": [],
+  "constraints": [
+    "Only modify src/tether/orchestrator.py, src/tether/review_policy.py (new), and tests (new tests/test_review_policy.py or additive block in an existing test file).",
+    "Preserve exact behavior/names/signatures; do not move I/O shells or weaken tests; no commits."
+  ],
+  "verification": {
+    "commands": [
+      "python3 -c \"a=len(open('src/tether/orchestrator.py').read().splitlines()); b=len(open('src/tether/review_policy.py').read().splitlines()); assert a <= 3103 and b > 30; print('EXTRACT OK', a, b)\"",
+      "ruff check src/tether/orchestrator.py src/tether/review_policy.py tests",
+      "mypy src/tether",
+      "python3 -m pytest tests/test_review_policy.py -q -p no:cacheprovider",
+      "python3 -m pytest -q -p no:cacheprovider"
+    ],
+    "timeout_seconds": 900,
+    "artifacts": null,
+    "assertions": null,
+    "probes": [
+      {
+        "command": "python3 -m pytest tests/test_review_policy.py -q -p no:cacheprovider",
+        "contains": "passed",
+        "matches": null
+      }
+    ],
+    "mutation": null,
+    "clean_room": true,
+    "clean_room_copy": null,
+    "auto_probes": {
+      "enabled": false,
+      "adapter": null,
+      "max_probes": 6,
+      "min_teeth_rate": null,
+      "max_mutants": 10
+    }
+  },
+  "recovery": {
+    "max_attempts": 2,
+    "strategy": "cumulative"
+  },
+  "review": {
+    "enabled": true,
+    "required": true,
+    "adapter": "command",
+    "retry_on_rejection": false,
+    "context": "excerpt",
+    "credibility_probe": null,
+    "reviewers": null,
+    "consensus": "all"
+  },
+  "budget": {
+    "max_wall_seconds": 2400,
+    "max_sends": 8,
+    "max_usage": null
+  },
+  "adapter": "opencode",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "adapters": {
+    "opencode": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "900"
+      },
+      "timeout_seconds": 900
+    },
+    "command": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "900"
+      },
+      "timeout_seconds": 900
+    }
+  },
+  "allowed_paths": [
+    "src/tether/orchestrator.py",
+    "src/tether/review_policy.py",
+    "tests/test_review_policy.py",
+    "tests/test_core.py",
+    "tests/test_review_gate.py",
+    ".ruff_cache/**",
+    ".pytest_cache/**",
+    ".mypy_cache/**",
+    "**/__pycache__/**"
+  ],
+  "forbidden_paths": [
+    ".git/**",
+    ".tether/**"
+  ],
+  "context_files": [],
+  "git_state_guard": true,
+  "workspace_repos": null,
+  "require_change": true
+}

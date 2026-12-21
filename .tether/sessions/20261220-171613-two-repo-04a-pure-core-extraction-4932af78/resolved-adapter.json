@@ -1,0 +1,11 @@
+{
+  "adapter": "opencode",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "command": [
+    "python3",
+    "scripts/opencode_tty.py",
+    "opencode-go/deepseek-v4.1-flash",
+    "{prompt}"
+  ],
+  "required_model": "opencode-go/deepseek-v4.1-flash"
+}

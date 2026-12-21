@@ -1,0 +1,100 @@
+{
+  "session_id": "4932af7834c7",
+  "mission_name": "two-repo-04a-pure-core-extraction",
+  "adapter": "opencode",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "status": "success",
+  "started_at": "2026-12-21T00:16:13+00:00",
+  "finished_at": "2026-12-21T00:24:10+00:00",
+  "verification_results": [
+    {
+      "command": "python3 -c \"a=len(open('src/tether/orchestrator.py').read().splitlines()); b=len(open('src/tether/review_policy.py').read().splitlines()); assert a <= 3103 and b > 30; print('EXTRACT OK', a, b)\"",
+      "exit_code": 0,
+      "stdout": "EXTRACT OK 3101 171\n",
+      "stderr": "",
+      "timed_out": false,
+      "skipped_dry_run": false,
+      "passed": true
+    },
+    {
+      "command": "ruff check src/tether/orchestrator.py src/tether/review_policy.py tests",
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": "",
+      "timed_out": false,
+      "skipped_dry_run": false,
+      "passed": true
+    },
+    {
+      "command": "mypy src/tether",
+      "exit_code": 0,
+      "stdout": "Success: no issues found in 27 source files\n",
+      "stderr": "",
+      "timed_out": false,
+      "skipped_dry_run": false,
+      "passed": true
+    },
+    {
+      "command": "python3 -m pytest tests/test_review_policy.py -q -p no:cacheprovider",
+      "exit_code": 0,
+      "stdout": ".........                                                                [100%]\n9 passed in 0.19s\n",
+      "stderr": "",
+      "timed_out": false,
+      "skipped_dry_run": false,
+      "passed": true
+    },
+    {
+      "command": "python3 -m pytest -q -p no:cacheprovider",
+      "exit_code": 0,
+      "stdout": "........................................................................ [  5%]\n............sssssssssssssssssssssssssssssssssssssssssssssss............. [ 11%]\n........................................................................ [ 17%]\n........................................................................ [ 22%]\n........................................................................ [ 28%]\n........................................................................ [ 34%]\n........................................................................ [ 39%]\n........................................................................ [ 45%]\n........................................................................ [ 51%]\n........................................................................ [ 56%]\n........................................................................ [ 62%]\n........................................................................ [ 68%]\n........................................................................ [ 73%]\n........................................................................ [ 79%]\n........................................................................ [ 85%]\n........................................................................ [ 90%]\n........................................................................ [ 96%]\n...........................................                              [100%]\n1220 passed, 47 skipped in 233.27s (0:03:53)\n",
+      "stderr": "",
+      "timed_out": false,
+      "skipped_dry_run": false,
+      "passed": true
+    },
+    {
+      "command": "python3 -m pytest tests/test_review_policy.py -q -p no:cacheprovider",
+      "passed": true,
+      "exit_code": 0,
+      "matched": true,
+      "detail": ""
+    }
+  ],
+  "recovery_attempts": [],
+  "changed_files": [
+    "src/tether/orchestrator.py",
+    "src/tether/review_policy.py",
+    "tests/test_review_policy.py"
+  ],
+  "sandbox_violations": [],
+  "usage": {
+    "elapsed_seconds": 128.22328437498072,
+    "exit_code": 0
+  },
+  "cumulative_usage": {
+    "elapsed_seconds": 161.58320391597226,
+    "exit_code": 0.0,
+    "wall_seconds": 476.519715,
+    "send_count": 2
+  },
+  "checkpoint_info": {
+    "created": true,
+    "is_git_repo": true,
+    "original_head": "db2706e37523ccf71d12d00752ca7ebf9813dea1",
+    "ref": "refs/tether/checkpoint/4932af7834c7",
+    "dirty": false,
+    "warning": null
+  },
+  "plan": "$ python3 scripts/opencode_tty.py opencode-go/deepseek-v4.1-flash 'You are asked to produce a short step-by-step plan for the following mission. Do not modify any files yet.\n\nMission:\n# Mission: two-repo-04a-pure-core-extraction\nGoal: Phase 4 pure-core extraction: move cohesive pure decision helpers out of the\nlarge tether/src/tether/orchestrator.py into a new small pure module\nsrc/tether/review_policy.py, preserving behavior exactly and keeping\norchestrator as a thin import/use shell for them. Do not commit.\n\nSpecifically extract these top-level pure functions/classes from\norchestrator.py into src/tether/review_policy.py:\n  - _resolved_adapter_model\n  - _adapter_log_fields\n  - _verdict_lines\n  - _parse_review_verdict\n  - _failure_signature\n  - _OscillationDetector\n  - _budget_breach\n  - _budget_message\nKeep exact names, signatures, docstrings/behavior, and any minimal imports\nthey need (e.g. json/re/typing/AgentAdapter Any). Do NOT move I/O/probe\nshells (_run_credibility_probe), lock/git helpers, exception classes, or\nOrchestrator methods. In orchestrator.py replace their definitions with\n`from tether.review_policy import (...)` re-exports so existing imports and\nmonkeypatch targets on `tether.orchestrator` keep working unchanged. Keep\norchestrator.py at least 150 lines shorter than before; the new module\nshould be pure (no subprocess/filesystem/git I/O).\nAdd focused tests to an existing or new test file? Prefer adding a small\ntest block to tests/test_core.py or a new tests/test_review_policy.py\nverifying pure behaviors (verdict parsing approve/request_changes/missing,\nfailure signature stability, oscillation detector threshold, budget breach\nfields) and that orchestrator re-exports the same objects. Do not weaken\nexisting tests. Ensure ruff and mypy pass for src and tests.\n\nRun targeted tests locally if helpful with PYTHONDONTWRITEBYTECODE=1 and\npytest -p no:cacheprovider; Tether runs full clean-room verification.\n\nConstraints:\n- Only modify src/tether/orchestrato",
+  "next_steps": [
+    "Incomplete previous session(s) detected (no session_end event): 20261002-214053-qed-veritrial-formal-pipeline-ee7bdd23, 20261003-204214-tri-repo-full-stack-gate-ade33e44, 20261004-010639-tri-repo-full-stack-gate-336675cf, 20261005-124127-tri-repo-full-stack-gate-gate-smo, 20261005-124202-tri-repo-full-stack-gate-gate-smo, 20261005-134144-tri-repo-full-stack-gate-gate-ful, 20261015-010426-tri-repo-full-stack-gate-48962e3c, 20261015-011632-tri-repo-full-stack-gate-2360b606, 20261015-022553-tri-repo-full-stack-gate-a3f4a2d6, 20261015-102353-tri-repo-full-stack-gate-reviewre, 20261019-000248-dogfood-45-reviewer-untracked-f79a5b11, 20261019-000831-dogfood-46-git-metadata-guard-615bb439, 20261019-124831-dogfood-46-git-metadata-guard-e6862d3e, 20261019-130118-dogfood-46-git-metadata-guard-052e584c, 20261019-133143-dogfood-46-git-metadata-guard-092bf405, 20261019-141509-dogfood-44-quantitative-gates-93eaf9ac, 20261019-144551-dogfood-44-quantitative-gates-5f2d3469, 20261021-231721-quad-repo-full-stack-gate-1f59d493, 20261023-123202-quad-repo-full-stack-gate-d8df58f7, 20261023-124539-quad-repo-full-stack-gate-25915bba, 20261023-124715-quad-repo-full-stack-gate-c8c18141, 20261023-125036-quad-repo-full-stack-gate-34a73dfa, 20261023-125244-quad-repo-full-stack-gate-753a934a, 20261023-125347-quad-repo-full-stack-gate-7720f52e, 20261023-125349-quad-repo-full-stack-gate-a5550cc1, 20261023-125904-quad-repo-full-stack-gate-51e1b38e, 20261023-195141-dogfood-01-graceful-interrupt-cc0c961e, 20261023-195342-dogfood-01-graceful-interrupt-c138b16a, 20261023-195543-dogfood-01-graceful-interrupt-0187c844, 20261023-195744-dogfood-01-graceful-interrupt-3166db6b, 20261023-213611-dogfood-40-cleanroom-killrate-closure-ad2fdb55, 20261023-213812-dogfood-40-cleanroom-killrate-closure-387d8a29, 20261027-224716-quad-repo-full-stack-gate-d56aca5a, 20261027-234606-quad-repo-full-stack-gate-87fc8cbd, 20261028-224053-tri-repo-full-stack-gate-67c5778d, 20261029-162457-quad-repo-full-stack-gate-7530a472, 20261029-210220-quad-repo-full-stack-gate-2aa50b63, 20261029-214842-quad-repo-full-stack-gate-e0e4b12a, 20261106-121557-sext-aurelius-global-e07a93e2, 20261113-205934-aurelius-global-closure-e4b105de, 20261113-213401-aurelius-global-closure-v2-01592c01, 20261114-140524-aurelius-global-closure-v2-91f68efb, 20261116-204308-aurelius-global-closure-v3-f47440d3, 20261118-035745-aurelius-global-closure-v6-0df10677, 20261118-103627-aurelius-global-closure-v6-b49e13d9, 20261118-110207-aurelius-global-closure-v7-e44179d1, 20261119-134008-aurelius-tasks-approve-44b90520, 20261119-135408-aurelius-tasks-approve-4004b3b5, 20261119-201642-aurelius-tasks-approve-091926d3, 20261120-005404-aurelius-tasks-approve-e3248a47, 20261120-072158-aurelius-tasks-final-proof-c7c1e1e0, 20261120-093820-aurelius-tasks-final-proof-cc169c6d, 20261120-123223-aurelius-tasks-final-proof-ce8a763d, 20261122-192359-aurelius-global-closure-v6-performance-plus-science-39233637, 20261126-004733-aurelius-global-closure-v6-df58eefe, 20261126-135318-aurelius-global-closure-v6-8c55b6cd, 20261126-141843-aurelius-global-closure-v6-f090a8e0, 20261130-165714-aurelius-global-closure-v10-3ea4f06a, 20261206-122838-aurelius-global-closure-v9-1a899077, 20261210-191344-aurelius-global-closure-v10-6dac5e18, 20261212-203808-aurelius-global-closure-v11-f14099d8, 20261216-164959-qed-multi-axiom-gate-4bd3a1ac, 20261218-115912-phase2-aurelius-empirical-5cc04cc1, 20261218-123241-aurelius-global-minimum-final-gate-aeaffcd0, 20261218-160027-two-repo-03-evidence-report-dcb0402f, 20261219-104200-two-repo-00-phase0-ledger-fc4eb655; inspect manually or prune old sessions with `tether sessions clean --older-than <duration> --confirm`."
+  ],
+  "audit_dir": "/Users/tom/Documents/apps/tether/.tether/sessions/20261220-171613-two-repo-04a-pure-core-extraction-4932af78",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "review": {
+    "enabled": true,
+    "adapter": "command",
+    "verdict": "approve",
+    "reason": "All eight helpers were moved verbatim with exact names/signatures/docstrings, orchestrator re-exports them and is 152 lines shorter, the new module contains only pure logic, and focused tests plus full verification pass."
+  }
+}
