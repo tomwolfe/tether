@@ -409,6 +409,9 @@ def discover_sessions(
     qed_root: Path,
     required_model: str,
     current_missions: Sequence[str] | None = None,
+    *,
+    runner: CommandRunner = run_command,
+    live_heads: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """Discover genuine session evidence and build manifest session entries."""
     tether_root = Path(tether_root).resolve()
@@ -417,7 +420,8 @@ def discover_sessions(
         current = set(_load_current_missions(tether_root))
     else:
         current = set(current_missions)
-    sessions: list[dict[str, Any]] = []
+    injected_live_heads = dict(live_heads) if live_heads is not None else {}
+    pending: list[tuple[dict[str, Any], Path, str]] = []
     seen_session_ids: set[str] = set()
     for repo_label, root in (("tether", tether_root), ("QED", qed_root)):
         sessions_dir = root / ".tether" / "sessions"
@@ -496,14 +500,37 @@ def discover_sessions(
                 if isinstance(mutation, dict)
                 else False
             )
-            sessions.append({
-                "repo": repo_label,
-                "mission": mission_name,
-                "session_id": session_id,
-                "expected_checkpoint_head": original_head,
-                "require_change": bool(report.get("changed_files")),
-                "expect_mutation": expect_mutation,
-            })
+            pending.append((
+                {
+                    "repo": repo_label,
+                    "mission": mission_name,
+                    "session_id": session_id,
+                    "require_change": bool(report.get("changed_files")),
+                    "expect_mutation": expect_mutation,
+                },
+                root,
+                original_head,
+            ))
+    resolved_heads: dict[Path, str] = {}
+    sessions: list[dict[str, Any]] = []
+    for pending_entry, root, original_head in pending:
+        repo_label = pending_entry["repo"]
+        if repo_label in injected_live_heads:
+            live_head = injected_live_heads[repo_label]
+        else:
+            if root not in resolved_heads:
+                resolved_heads[root] = _resolve_head(root, runner)
+            live_head = resolved_heads[root]
+        entry: dict[str, Any] = {
+            "repo": repo_label,
+            "mission": pending_entry["mission"],
+            "session_id": pending_entry["session_id"],
+        }
+        if original_head == live_head:
+            entry["expected_checkpoint_head"] = original_head
+        entry["require_change"] = pending_entry["require_change"]
+        entry["expect_mutation"] = pending_entry["expect_mutation"]
+        sessions.append(entry)
     return sessions
 
 
@@ -584,7 +611,12 @@ def generate_objective_evidence(
     claims_audit = build_claims_audit(
         tether_root, qed_root, REQUIRED_MODEL
     )
-    sessions = discover_sessions(tether_root, qed_root, REQUIRED_MODEL)
+    sessions = discover_sessions(
+        tether_root,
+        qed_root,
+        REQUIRED_MODEL,
+        live_heads={"tether": tether_head, "QED": qed_head},
+    )
 
     artifact_bytes: dict[str, bytes] = dict(seed_bytes)
     artifact_bytes.update({

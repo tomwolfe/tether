@@ -433,7 +433,10 @@ def test_discover_sessions_filters_and_derives_manifest_fields(
     )
 
     sessions = GEN.discover_sessions(
-        tether_root, qed_root, REQUIRED_MODEL
+        tether_root,
+        qed_root,
+        REQUIRED_MODEL,
+        live_heads={"tether": head1, "QED": head2},
     )
     assert sessions == [
         {
@@ -535,6 +538,39 @@ def test_discover_sessions_invalid_checkpoint_head_fails_closed(
         GEN.discover_sessions(tether_root, qed_root, REQUIRED_MODEL)
 
 
+def test_discover_sessions_missing_checkpoint_head_fails_closed(
+    tmp_path: Path,
+):
+    tether_root = tmp_path / "tether"
+    qed_root = tmp_path / "QED"
+    tether_root.mkdir(parents=True)
+    qed_root.mkdir(parents=True)
+    _write_json(
+        tether_root / "TWO_REPO_CURRENT_MISSIONS.json",
+        {
+            "required_model": REQUIRED_MODEL,
+            "current_missions": ["current-mission"],
+        },
+    )
+    session_dir = _make_session(
+        tether_root,
+        "20261220-000000-current-mission-missinghead",
+        "current-mission",
+        "1" * 40,
+    )
+    report_path = session_dir / "report.json"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report["checkpoint_info"].pop("original_head")
+    _write_json(report_path, report)
+    with pytest.raises(GEN.EvidenceError, match="original_head"):
+        GEN.discover_sessions(
+            tether_root,
+            qed_root,
+            REQUIRED_MODEL,
+            live_heads={"tether": "1" * 40},
+        )
+
+
 def test_discover_sessions_duplicate_session_id_fails_closed(
     tmp_path: Path,
 ):
@@ -593,6 +629,61 @@ def _init_git_repo(repo: Path, files: dict[str, str]) -> str:
     _git(repo, "add", "-A")
     _git(repo, "commit", "-q", "-m", "initial")
     return _git(repo, "rev-parse", "HEAD")
+
+
+def test_discover_sessions_expected_checkpoint_head_only_at_live_head(
+    tmp_path: Path,
+):
+    tether_root = tmp_path / "tether"
+    qed_root = tmp_path / "QED"
+    old_head = _init_git_repo(tether_root, {"src/core.py": "VALUE = 1\n"})
+    (tether_root / "src" / "core.py").write_text(
+        "VALUE = 2\n", encoding="utf-8"
+    )
+    _git(tether_root, "add", "-A")
+    _git(tether_root, "commit", "-q", "-m", "later product commit")
+    live_head = _git(tether_root, "rev-parse", "HEAD")
+    _init_git_repo(qed_root, {"parser.py": "VALUE = 1\n"})
+    _write_json(
+        tether_root / "TWO_REPO_CURRENT_MISSIONS.json",
+        {
+            "required_model": REQUIRED_MODEL,
+            "current_missions": ["mission-live", "mission-older"],
+        },
+    )
+    _make_session(
+        tether_root,
+        "20261220-000000-mission-live-111111111111",
+        "mission-live",
+        live_head,
+    )
+    _make_session(
+        tether_root,
+        "20261220-000001-mission-older-222222222222",
+        "mission-older",
+        old_head,
+    )
+    sessions = GEN.discover_sessions(
+        tether_root, qed_root, REQUIRED_MODEL
+    )
+    assert sessions == [
+        {
+            "repo": "tether",
+            "mission": "mission-live",
+            "session_id": "111111111111",
+            "expected_checkpoint_head": live_head,
+            "require_change": False,
+            "expect_mutation": False,
+        },
+        {
+            "repo": "tether",
+            "mission": "mission-older",
+            "session_id": "222222222222",
+            "require_change": False,
+            "expect_mutation": False,
+        },
+    ]
+    assert "expected_checkpoint_head" not in sessions[1]
 
 
 def _write_valid_generated_session(
