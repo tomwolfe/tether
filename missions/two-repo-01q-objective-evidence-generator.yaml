@@ -1,0 +1,200 @@
+mission:
+  name: two-repo-01q-objective-evidence-generator
+  goal: |
+    Phase 1 objective evidence reproducibility: add a runtime evidence and
+    manifest generator so scripts/two_repo_report.py can generate a CURRENT
+    two-repo report from a fresh clone of only tether/ and QED/ with no
+    pre-existing .tether session state (tracked session evidence may exist).
+    A static manifest cannot pin the commit that contains it, so the manifest
+    must be generated at run time from live HEADs. Do not commit.
+
+    Implement exactly:
+
+    A. Extend scripts/two_repo_report.py utility_corpus schema to support an
+       explicit unmeasured state so unmeasured is null, never zero:
+       - If payload contains "measured": it must be a bool (non-bool fails
+         closed naming field measured). If measured is false, allow empty
+         shapes/fault_classes and return None for utility_deficit (so the
+         computed objective utility_deficit is null).
+       - If "measured" is absent, preserve existing behavior (treat as true
+         and require nonempty shapes/fault_classes with valid total/verified).
+       - If measured is true, keep all existing nonempty/validation checks.
+       Update the module docstring schema note. Add focused tests in
+       tests/test_two_repo_report.py: measured false => utility_deficit None
+       (and no failure), non-bool measured => fail closed, measured true with
+       empty maps still fails closed. Do not weaken any existing check.
+
+    B. Add scripts/generate_objective_evidence.py (stdlib only, Python 3.13).
+       CLI:
+         python3 scripts/generate_objective_evidence.py \
+           --tether-root . --qed-root ../QED \
+           --out-dir .tether/evidence \
+           --out-json .tether/evidence/REPORT.json \
+           --out-md .tether/evidence/REPORT.md
+       Defaults: tether-root ".", qed-root "../QED", out-dir
+       ".tether/evidence", out-json "<out-dir>/REPORT.json", out-md
+       "<out-dir>/REPORT.md". It must:
+       1. Resolve live 40-hex HEADs via git rev-parse HEAD in both roots.
+       2. Copy/emit the seven required objective_evidence JSON artifacts into
+          out-dir, with paths reported relative to tether-root when inside it:
+          - baseline, mutation_registry, utility_corpus, rescue_ledger,
+            semantic_closure: read the committed seed files from
+            <tether-root>/evidence/<name>.json (fail closed if missing or
+            invalid JSON object); copy the exact bytes/payload to out-dir.
+          - gate_evidence: run the real gates NOW in the given roots and write
+            {"schema":"gate-evidence/v1","gates":[...]} with one entry per
+            gate: {"name": str, "command": str, "passed": bool}. Gates:
+            tether pytest ["python3","-m","pytest","-q","-p","no:cacheprovider"],
+            tether ruff ["ruff","check","src","tests"],
+            tether mypy ["mypy","src/tether"],
+            QED pytest ["python3","-m","pytest","test_axiom_audit.py",
+              "test_semantic_closure.py","test_pipeline.py",
+              "test_semantic_binding.py","-q","-p","no:cacheprovider"],
+            cleanroom clone/toolchain check ["python3",
+              "tools/two_repo_cleanroom_gate.py","--tether-root",<abs tether>,
+              "--qed-root",<abs qed>,"--skip-tests"].
+            command strings are shlex.join(argv). passed = (returncode == 0).
+            A failing gate records passed false (honest), never crashes the
+            generator. Do not fabricate passed true; do not shell=True.
+            Expose build_gate_evidence(tether_root, qed_root, runner=run_command)
+            with an injectable runner for tests.
+          - claims_audit: compute live and write
+            {"schema":"claims-audit/v1","claims":[{"claim":str,"stale":bool}]}.
+            At minimum check as separate claims: tether.yaml contains the
+            pinned wrapper invocation and required model; QED tether.yaml
+            contains the same; TWO_REPO_CURRENT_MISSIONS.json required_model
+            equals the pinned model and has a nonempty current_missions list.
+            A claim is stale True when its check fails (missing file => stale).
+            Expose build_claims_audit(tether_root, qed_root, required_model).
+       3. Discover committed/available genuine session evidence by scanning
+          <repo>/.tether/sessions/*/report.json and mission.json in both repos.
+          Include a session only when: mission name is in
+          TWO_REPO_CURRENT_MISSIONS.json "current_missions"; report status ==
+          "success"; report model and required_model == required_model;
+          report review verdict == "approve"; mission.json required_model ==
+          required_model. Build manifest session entry:
+          {"repo": "tether"|"QED", "mission": name,
+           "session_id": report session_id or directory suffix after last '-',
+           "expected_checkpoint_head": report checkpoint_info.original_head,
+           "require_change": bool(report changed_files),
+           "expect_mutation": bool(mission verification.mutation.enabled)}.
+          Fail closed if a selected session lacks a valid 40-hex
+          expected_checkpoint_head. Reject duplicate session_id across the
+          manifest. Expose discover_sessions(...) for tests. Never fabricate a
+          session; if none found, still write the manifest then let
+          two_repo_report fail closed.
+       4. Build manifest {"bounded_universe": "tether/ and QED/ only; sibling
+          repos absent", "required_model":
+          "opencode-go/deepseek-v4.1-flash", "tether_head": live,
+          "qed_head": live, "sessions": [...], "objective_evidence": {name:
+          {"path": <relative path from tether-root or absolute>, "sha256":
+          sha256hex of artifact bytes}}, "non_goals": [list], "residual_risks":
+          [list], "saturation_passes": []}. Do NOT include expected_objective
+          or any objective values in the manifest. non_goals/residual_risks may
+          be concise constants consistent with the ledger.
+       5. Invoke scripts/two_repo_report.py with shell-free subprocess
+          [sys.executable, str(tether_root/"scripts/two_repo_report.py"),
+          "--tether-root", str(tether_root), "--qed-root", str(qed_root),
+          "--manifest", str(manifest_path), "--out-json", str(out_json),
+          "--out-md", str(out_md)]. Propagate nonzero exit and do not write
+          success claims on failure. Expose a callable
+          generate_objective_evidence(tether_root, qed_root, out_dir,
+          manifest_path, out_json, out_md, *, runner=run_command,
+          gate_runner=run_command) for tests.
+
+    C. Add committed seed evidence files under tether evidence/ (exact JSON
+       objects, matching the report generator schemas):
+       - evidence/baseline.json: {"schema":"baseline-objective/v1",
+         "objective_vector": {"false_green_count": 19,
+         "semantic_mismatch_count": null, "unreproducible_gate_count": 1,
+         "surviving_non_equivalent_mutants": null,
+         "stale_or_contradictory_claims": 12, "sibling_repo_dependencies": 2,
+         "human_rescue_events": 19, "utility_deficit": null,
+         "median_sends_to_success": null, "core_lines_of_code": 14886}}.
+       - evidence/mutation_registry.json: {"schema":"mutation-registry/v1",
+         "measured": false, "entries": []} (overall mutation enumeration is
+         not yet complete, so unmeasured null is honest).
+       - evidence/utility_corpus.json: {"schema":"utility-corpus/v1",
+         "measured": false, "shapes": {}, "fault_classes": {}}.
+       - evidence/semantic_closure.json: {"schema":"semantic-closure/v1",
+         "measured": false, "mismatches": []}.
+       - evidence/rescue_ledger.json: {"schema":"rescue-ledger/v1",
+         "current_pass": [], "historical": [19 objects each with a short
+         "note" string describing the 18 historical salvage copy-in sessions
+         and 1 bootstrap repair disclosed in TWO_REPO_OBJECTIVE_LEDGER.md /
+         TWO_REPO_CURRENT_FAILURE_REPORT.md]}. Keep current_pass empty (no
+         rescue events in the current pass).
+
+    D. Add tests/test_objective_evidence_generator.py (additive, no network,
+       no real Lean, no commit) covering: build_gate_evidence with injected
+       runner records passed true/false honestly and uses shell-free argv;
+       build_claims_audit marks tampered/missing tether.yaml stale true and
+       clean temp pin files stale false; discover_sessions filters non-current/
+       failed/wrong-model/non-approve sessions and derives checkpoint heads;
+       generate_objective_evidence writes all seven artifacts + manifest with
+       live heads/hashes and drives two_repo_report to a report on a synthetic
+       two-repo git fixture with a synthetic valid committed session (you may
+       adapt fixture construction ideas from tests/test_two_repo_report.py).
+       Keep tests deterministic and fast (fake runner/gate_runner).
+
+constraints:
+  - "Only modify scripts/generate_objective_evidence.py (new), scripts/two_repo_report.py, tests/test_objective_evidence_generator.py (new), tests/test_two_repo_report.py, and the new evidence/*.json seed files."
+  - "Do not commit; do not add expected_objective or objective values to the runtime manifest; do not weaken tests/validation; never shell=True; fail closed."
+  - "Do not touch .tether/, .git/, or any product source outside the allowed paths."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "scripts/generate_objective_evidence.py"
+  - "scripts/two_repo_report.py"
+  - "tests/test_objective_evidence_generator.py"
+  - "tests/test_two_repo_report.py"
+  - "evidence/baseline.json"
+  - "evidence/mutation_registry.json"
+  - "evidence/utility_corpus.json"
+  - "evidence/semantic_closure.json"
+  - "evidence/rescue_ledger.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_objective_evidence_generator.py tests/test_two_repo_report.py tests/test_two_repo_holdout_faults.py -q -p no:cacheprovider"
+    - "ruff check scripts/generate_objective_evidence.py scripts/two_repo_report.py tests/test_objective_evidence_generator.py tests/test_two_repo_report.py"
+    - "mypy src/tether"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_objective_evidence_generator.py tests/test_two_repo_report.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1200
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
