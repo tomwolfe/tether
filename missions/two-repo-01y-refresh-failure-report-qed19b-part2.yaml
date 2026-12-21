@@ -1,0 +1,134 @@
+mission:
+  name: two-repo-01y-refresh-failure-report-qed19b-part2
+  goal: |
+    Refresh TWO_REPO_CURRENT_FAILURE_REPORT.md and
+    TWO_REPO_CURRENT_MISSIONS.json after genuine QED missions
+    qed-19b-parse-primary-survivors, qed-19b-equivalences-and-two-swaps, and
+    qed-19b-module-demo-and-status-survivors. Keep status NOT CLOSED and all
+    residual gaps honest; no overall closure claim; no commits.
+
+    Facts:
+    1. TWO_REPO_CURRENT_MISSIONS.json: append these names to current_missions
+       preserving existing entries/fields:
+       "qed-19b-parse-primary-survivors",
+       "qed-19b-equivalences-and-two-swaps",
+       "qed-19b-module-demo-and-status-survivors".
+    2. TWO_REPO_CURRENT_FAILURE_REPORT.md:
+       - Live state measured before this report commit: Tether HEAD
+         91524570722883bf902f0c041220520fcbe8c3d4 (clean); QED HEAD
+         4196b1d077f1c2f91830281e2d80a93a07e300d4 (clean).
+       - Objective vector after values: update median explanatory count
+         consistently EVERYWHERE to 2.0 over 39 genuine successful current
+         missions excluding salvage (33 sends of 2, 6 sends of 3), replacing
+         the prior 36-mission/30-twos wording. Other after values unchanged:
+         false_green 0 current/19 historical, semantic null,
+         unreproducible_gate_count 0, surviving_non_equivalent_mutants null
+         (overall; parser still open), stale 0, sibling 0, rescue 0 pass/19
+         historical, utility null, core LOC 15649. Keep NOT CLOSED.
+       - Add session table rows (opencode-go/deepseek-v4.1-flash, approve,
+         2 sends):
+         qed-19b-parse-primary-survivors | eeecb7529e26 | QED | success |
+         approve | 2 | 6831ef8;
+         qed-19b-equivalences-and-two-swaps | f158cda18493 | QED | success |
+         approve | 2 | 11cf711;
+         qed-19b-module-demo-and-status-survivors | 94a6455f0cf2 | QED |
+         success | approve | 2 | 4196b1d.
+       - Preserved failed sessions: append 7260cf3bfb80 (qed-19b-module-demo
+         first attempt: review rejected statement_kind assertion not reaching
+         line 1506; rolled back clean).
+       - Completed work bullets:
+         qed-19b-parse-primary-survivors added parse_primary behavioral tests
+         (default pos, negative-number tokens, qualified app dot, negated
+         primary branch) and appended 8 exact commutative pos+1 swap
+         equivalences to parser_equivalents.json.
+         qed-19b-equivalences-and-two-swaps appended 15 exact no-op
+         break_return equivalences and 8 exact commutative swap/set
+         equivalences, and added tests killing _expand_frac_braces concat
+         reordering and _strict_parse_expression_text slice-bound swap.
+         qed-19b-module-demo-and-status-survivors added alias identity/behavior
+         tests, parser.py __main__ demo subprocess output test, and a scoped
+         parse_equation monkeypatch test reaching statement_kind line 1506;
+         appended 2 exact no-op break_return entries (registry now 34 exact
+         entries). Clean-room QED suites passed for all.
+         Re-measurement at live QED HEAD with suite order
+         [test_parser_termination.py, test_semantic_closure.py,
+         test_parser_mutation.py]: parser.py operator-v2 full enumeration 1579
+         mutants, 1484 killed, 95 survivors, 0 timeout, kill rate 0.9398;
+         30 survivor rows are covered by exact parser_equivalents.json keys
+         and 65 non-equivalent survivors remain unresolved; parser remains NOT
+         CLOSED.
+       - Update Mutation kill-rates section parser numbers to 1579 enumerated,
+         1484 killed, 95 survivors, 0 timeout, kill rate 0.9398, noting 30
+         survivor rows covered by exact registry and 65 open. Keep axiom_audit
+         and claim_binding closed statuses; all other modules unmeasured null.
+       - Update Phase 3/4 residual gap paragraphs: parser survivors now 95 with
+         30 exact-equivalent covered and 65 open; list remaining clusters
+         (normalize_implicit_multiplication_expression 8, _collect_vars 5,
+         find_division_variables 5, _unsupported_latex_macro 5,
+         parse_statement_strict 4, is_discrete_step_conservation 4,
+         _strict_parse_expression_text 3, _split_pair 3, _extract 3,
+         parse_equation 2, normalize_implicit_multiplication 2, has_dt 2,
+         is_linear 2, has_rational_structure 2 and singletons); all other
+         modules still unmeasured.
+       - Update "Next smallest mission" to qed-19b parser survivor closure part
+         3: start with normalize_implicit_multiplication_expression cluster
+         (8 statement_deletion/string/flip_bool survivors) and recursive AST
+         traversal clusters (_collect_vars 5 + find_division_variables 5),
+         then _unsupported_latex_macro/parse_statement_strict/conservation
+         clusters; behavioral tests and exact equivalences only. Keep Phase
+         2/5/6/7 gaps honest.
+       - Keep line "No product edits were made outside missions this pass."
+
+constraints:
+  - "Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md and TWO_REPO_CURRENT_MISSIONS.json."
+  - "Do not commit; preserve NOT CLOSED, historical quarantine, and all residual gaps honestly."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "TWO_REPO_CURRENT_FAILURE_REPORT.md"
+  - "TWO_REPO_CURRENT_MISSIONS.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json; d=json.load(open('TWO_REPO_CURRENT_MISSIONS.json')); names={'qed-19b-parse-primary-survivors','qed-19b-equivalences-and-two-swaps','qed-19b-module-demo-and-status-survivors'}; assert names.issubset(set(d['current_missions'])); print('MISSIONS OK')\""
+    - "python3 -c \"t=open('TWO_REPO_CURRENT_FAILURE_REPORT.md').read(); assert 'NOT CLOSED' in t; assert '9152457' in t and '4196b1d' in t; assert 'eeecb7529e26' in t and 'f158cda18493' in t and '94a6455f0cf2' in t; assert '95 survivors' in t and '39 genuine' in t; print('REPORT OK')\""
+    - "python3 -m pytest tests/test_docs.py tests/test_two_repo_report.py -q -p no:cacheprovider"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_two_repo_report.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1200
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
