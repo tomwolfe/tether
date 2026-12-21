@@ -41,7 +41,8 @@
     "qed-19b-expand-latex-macros-survivors",
     "qed-19b-parse-primary-survivors",
     "qed-19b-equivalences-and-two-swaps",
-    "qed-19b-module-demo-and-status-survivors"
+    "qed-19b-module-demo-and-status-survivors",
+    "qed-19b-normalize-and-traversal-survivors"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
