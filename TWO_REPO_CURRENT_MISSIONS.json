@@ -21,7 +21,9 @@
     "two-repo-04b-remove-sibling-refs-tether",
     "two-repo-04c-remove-sibling-refs-qed",
     "two-repo-04a-pure-core-extraction",
-    "qed-17a-claim-binding-tests"
+    "qed-17a-claim-binding-tests",
+    "qed-17c-claim-binding-residual-closure",
+    "qed-17d-claim-binding-registry-complete"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
