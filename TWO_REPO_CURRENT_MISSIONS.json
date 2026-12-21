@@ -23,7 +23,10 @@
     "two-repo-04a-pure-core-extraction",
     "qed-17a-claim-binding-tests",
     "qed-17c-claim-binding-residual-closure",
-    "qed-17d-claim-binding-registry-complete"
+    "qed-17d-claim-binding-registry-complete",
+    "qed-18a-axiom-audit-survivor-tests",
+    "qed-18b-axiom-audit-residual-closure",
+    "qed-18c-axiom-audit-registry-complete"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
