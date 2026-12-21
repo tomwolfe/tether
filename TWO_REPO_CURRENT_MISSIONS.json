@@ -26,7 +26,8 @@
     "qed-17d-claim-binding-registry-complete",
     "qed-18a-axiom-audit-survivor-tests",
     "qed-18b-axiom-audit-residual-closure",
-    "qed-18c-axiom-audit-registry-complete"
+    "qed-18c-axiom-audit-registry-complete",
+    "qed-19a-parser-docstring-tests"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
