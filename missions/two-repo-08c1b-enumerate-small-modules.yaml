@@ -1,0 +1,86 @@
+mission:
+  name: two-repo-08c1b-enumerate-small-modules
+  goal: |
+    Phase C: full operator-v2 enumeration measurement (small-module batch). Do not commit.
+    
+    Run these exact driver commands from the tether repo root, each writing generated mutation-measurement/v1 reports into evidence/mutation_reports:
+        - `python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/__init__.py --target src/tether/_oscillation_fixture.py --target src/tether/context_files.py --target src/tether/smoke.py --suite tests/test_docs.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+        - `python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/__main__.py --suite tests/test_cli_session_lookup.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+        - `python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/adapters/__init__.py --target src/tether/adapters/base.py --target src/tether/adapters/experimental.py --target src/tether/adapters/mock.py --suite tests/test_adapters_cli.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+        - `python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/config.py --suite tests/test_core.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+        - `python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/reliability.py --suite tests/test_transient.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+        - `python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/untracked_helper.py --suite tests/test_untracked_helper.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+        - `python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/models.py --suite tests/test_budgets.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+        - `python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/review_policy.py --suite tests/test_review_policy.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+        - `python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/audit.py --suite tests/test_redaction_lists.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+        - `python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/describe.py --suite tests/test_adapters_describe.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+        - `python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/manifest.py --suite tests/test_manifest_closure.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+    
+    Expected report files (17): tether_src_tether___init___py.json, tether_src_tether__oscillation_fixture_py.json, tether_src_tether_context_files_py.json, tether_src_tether_smoke_py.json, tether_src_tether___main___py.json, tether_src_tether_adapters___init___py.json, tether_src_tether_adapters_base_py.json, tether_src_tether_adapters_experimental_py.json, tether_src_tether_adapters_mock_py.json, tether_src_tether_config_py.json, tether_src_tether_reliability_py.json, tether_src_tether_untracked_helper_py.json, tether_src_tether_models_py.json, tether_src_tether_review_policy_py.json, tether_src_tether_audit_py.json, tether_src_tether_describe_py.json, tether_src_tether_manifest_py.json.
+    Do not hand-edit report contents; the driver generates them.
+
+constraints:
+  - "Only generate report files under evidence/mutation_reports listed in expected files; do not modify source or tests; do not commit."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "evidence/mutation_reports/tether_src_tether___init___py.json"
+  - "evidence/mutation_reports/tether_src_tether__oscillation_fixture_py.json"
+  - "evidence/mutation_reports/tether_src_tether_context_files_py.json"
+  - "evidence/mutation_reports/tether_src_tether_smoke_py.json"
+  - "evidence/mutation_reports/tether_src_tether___main___py.json"
+  - "evidence/mutation_reports/tether_src_tether_adapters___init___py.json"
+  - "evidence/mutation_reports/tether_src_tether_adapters_base_py.json"
+  - "evidence/mutation_reports/tether_src_tether_adapters_experimental_py.json"
+  - "evidence/mutation_reports/tether_src_tether_adapters_mock_py.json"
+  - "evidence/mutation_reports/tether_src_tether_config_py.json"
+  - "evidence/mutation_reports/tether_src_tether_reliability_py.json"
+  - "evidence/mutation_reports/tether_src_tether_untracked_helper_py.json"
+  - "evidence/mutation_reports/tether_src_tether_models_py.json"
+  - "evidence/mutation_reports/tether_src_tether_review_policy_py.json"
+  - "evidence/mutation_reports/tether_src_tether_audit_py.json"
+  - "evidence/mutation_reports/tether_src_tether_describe_py.json"
+  - "evidence/mutation_reports/tether_src_tether_manifest_py.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import base64;exec(base64.b64decode('CmltcG9ydCBqc29uLGhhc2hsaWIsc3VicHJvY2VzcyxnbG9iLG9zCm5hbWVzPVsndGV0aGVyX3NyY190ZXRoZXJfX19pbml0X19fcHkuanNvbicsICd0ZXRoZXJfc3JjX3RldGhlcl9fb3NjaWxsYXRpb25fZml4dHVyZV9weS5qc29uJywgJ3RldGhlcl9zcmNfdGV0aGVyX2NvbnRleHRfZmlsZXNfcHkuanNvbicsICd0ZXRoZXJfc3JjX3RldGhlcl9zbW9rZV9weS5qc29uJywgJ3RldGhlcl9zcmNfdGV0aGVyX19fbWFpbl9fX3B5Lmpzb24nLCAndGV0aGVyX3NyY190ZXRoZXJfYWRhcHRlcnNfX19pbml0X19fcHkuanNvbicsICd0ZXRoZXJfc3JjX3RldGhlcl9hZGFwdGVyc19iYXNlX3B5Lmpzb24nLCAndGV0aGVyX3NyY190ZXRoZXJfYWRhcHRlcnNfZXhwZXJpbWVudGFsX3B5Lmpzb24nLCAndGV0aGVyX3NyY190ZXRoZXJfYWRhcHRlcnNfbW9ja19weS5qc29uJywgJ3RldGhlcl9zcmNfdGV0aGVyX2NvbmZpZ19weS5qc29uJywgJ3RldGhlcl9zcmNfdGV0aGVyX3JlbGlhYmlsaXR5X3B5Lmpzb24nLCAndGV0aGVyX3NyY190ZXRoZXJfdW50cmFja2VkX2hlbHBlcl9weS5qc29uJywgJ3RldGhlcl9zcmNfdGV0aGVyX21vZGVsc19weS5qc29uJywgJ3RldGhlcl9zcmNfdGV0aGVyX3Jldmlld19wb2xpY3lfcHkuanNvbicsICd0ZXRoZXJfc3JjX3RldGhlcl9hdWRpdF9weS5qc29uJywgJ3RldGhlcl9zcmNfdGV0aGVyX2Rlc2NyaWJlX3B5Lmpzb24nLCAndGV0aGVyX3NyY190ZXRoZXJfbWFuaWZlc3RfcHkuanNvbiddCm1vZHM9WydzcmMvdGV0aGVyL19faW5pdF9fLnB5JywgJ3NyYy90ZXRoZXIvX29zY2lsbGF0aW9uX2ZpeHR1cmUucHknLCAnc3JjL3RldGhlci9jb250ZXh0X2ZpbGVzLnB5JywgJ3NyYy90ZXRoZXIvc21va2UucHknLCAnc3JjL3RldGhlci9fX21haW5fXy5weScsICdzcmMvdGV0aGVyL2FkYXB0ZXJzL19faW5pdF9fLnB5JywgJ3NyYy90ZXRoZXIvYWRhcHRlcnMvYmFzZS5weScsICdzcmMvdGV0aGVyL2FkYXB0ZXJzL2V4cGVyaW1lbnRhbC5weScsICdzcmMvdGV0aGVyL2FkYXB0ZXJzL21vY2sucHknLCAnc3JjL3RldGhlci9jb25maWcucHknLCAnc3JjL3RldGhlci9yZWxpYWJpbGl0eS5weScsICdzcmMvdGV0aGVyL3VudHJhY2tlZF9oZWxwZXIucHknLCAnc3JjL3RldGhlci9tb2RlbHMucHknLCAnc3JjL3RldGhlci9yZXZpZXdfcG9saWN5LnB5JywgJ3NyYy90ZXRoZXIvYXVkaXQucHknLCAnc3JjL3RldGhlci9kZXNjcmliZS5weScsICdzcmMvdGV0aGVyL21hbmlmZXN0LnB5J10KZmlsZXM9c29ydGVkKG9zLnBhdGguYmFzZW5hbWUocCkgZm9yIHAgaW4gZ2xvYi5nbG9iKCdldmlkZW5jZS9tdXRhdGlvbl9yZXBvcnRzLyouanNvbicpKQphc3NlcnQgc2V0KG5hbWVzKSA8PSBzZXQoZmlsZXMpLCAoc2V0KG5hbWVzKS1zZXQoZmlsZXMpKQpieW1vZD17fQpmb3IgZiBpbiBuYW1lczoKICAgIGQ9anNvbi5sb2FkKG9wZW4oJ2V2aWRlbmNlL211dGF0aW9uX3JlcG9ydHMvJytmKSkKICAgIGFzc2VydCBkWydzY2hlbWEnXT09J211dGF0aW9uLW1lYXN1cmVtZW50L3YxJyBhbmQgZFsncmVwbyddPT0ndGV0aGVyJyBhbmQgZFsncmVxdWlyZWRfbW9kZWwnXT09J29wZW5jb2RlLWdvL2RlZXBzZWVrLXY0LjEtZmxhc2gnLCBmCiAgICBhc3NlcnQgZFsnZ2VuZXJhdGVkJ109PWRbJ2tpbGxlZCddK2RbJ3N1cnZpdmVkJ10rZFsndGltZW91dCddLCBmCiAgICBkZW49ZFsna2lsbGVkJ10rZFsnc3Vydml2ZWQnXQogICAga3I9cm91bmQoZFsna2lsbGVkJ10vZGVuLDQpIGlmIGRlbiBlbHNlIDAuMAogICAgYXNzZXJ0IGRbJ2tpbGxfcmF0ZSddPT1rciwgZgogICAgYXNzZXJ0IGRbJ21vZHVsZV9zaGEyNTYnXT09aGFzaGxpYi5zaGEyNTYob3BlbihkWydtb2R1bGUnXSwncmInKS5yZWFkKCkpLmhleGRpZ2VzdCgpLCBmCiAgICBoZWFkPXN1YnByb2Nlc3MucnVuKFsnZ2l0JywncmV2LXBhcnNlJywnSEVBRCddLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlKS5zdGRvdXQuc3RyaXAoKQogICAgYXNzZXJ0IGRbJ2hlYWQnXT09aGVhZCBvciBzdWJwcm9jZXNzLnJ1bihbJ2dpdCcsJ21lcmdlLWJhc2UnLCctLWlzLWFuY2VzdG9yJyxkWydoZWFkJ10saGVhZF0pLnJldHVybmNvZGU9PTAsIGYKICAgIGJ5bW9kW2RbJ21vZHVsZSddXT1kCmFzc2VydCBzZXQoYnltb2QpPT1zZXQobW9kcyksIChzZXQoYnltb2QpXnNldChtb2RzKSkKcHJpbnQoJ1JFUE9SVFMgT0snLCBsZW4oYnltb2QpKQo='))\""
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1800
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3600
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
