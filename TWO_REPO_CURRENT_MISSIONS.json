@@ -49,7 +49,20 @@
     "qed-19b-close-parser-survivors",
     "two-repo-07a-describe-docstring-closure",
     "two-repo-07b-manifest-survivor-closure",
-    "two-repo-07c-manifest-break-return-equivalence"
+    "two-repo-07c-manifest-break-return-equivalence",
+    "two-repo-08a-ledger-v2-amendment",
+    "two-repo-08b4-evidence-live-ingestion",
+    "two-repo-08b5c-session-validation-strict",
+    "two-repo-08c-mutation-driver-and-pinning",
+    "two-repo-08c1b-enumerate-small-modules",
+    "two-repo-08c2a-enumerate-larger-modules",
+    "two-repo-08c2b-enumerate-verification-conformance-gitsafety",
+    "two-repo-08c3-enumerate-cli-orchestrator",
+    "two-repo-08c4-enumerate-qed-core",
+    "two-repo-08c5-write-live-evidence",
+    "two-repo-08d1b-delete-dead-orchestrator",
+    "two-repo-08d2-refresh-orchestrator-measurement",
+    "two-repo-08e2-refresh-failure-report-phaseD"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",

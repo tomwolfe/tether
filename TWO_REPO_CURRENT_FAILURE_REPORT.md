@@ -12,9 +12,155 @@ Historical reports (`TWO_REPO_FINAL_REPORT.*`, `GLOBAL_MINIMUM_REPORT.md`,
 `SYSTEM_STATE.json`, `TWO_REPO_EVIDENCE_MANIFEST.json`) are visibly
 quarantined as historical and are not current closure evidence.
 
+## Current pass update (Phases A-C, partial D)
+
+- **Live state:** Tether HEAD is `05bd9a93c6809fc7f7d39bc3f7032706c8c6a359`
+  (the current `git rev-parse HEAD` at mission start, before this report
+  commit); QED HEAD is `804b57eed928ea03970d8b7b74816a78cc0a95b9`; both working
+  trees are clean. Model pin remains `opencode-go/deepseek-v4.1-flash` via
+  `scripts/opencode_tty.py`.
+- **Objective vector after:**
+  - `false_green_count` 0 current (historical 19 quarantined);
+  - `semantic_mismatch_count` null (unmeasured; sealed holdout not run);
+  - `unreproducible_gate_count` 0 at prior live HEAD (final fresh-clone gate
+    not re-run after Phase C/D changes);
+  - `surviving_non_equivalent_mutants` 8788 (8775 survived + 13 timeout)
+    measured over all 32 declared core modules after the Phase D orchestrator
+    refresh, with 71 committed survivor rows covered by 70 unique exact
+    equivalence registry entries (one `claim_binding` survivor key appears
+    twice);
+  - `stale_or_contradictory_claims` 0 current;
+  - `sibling_repo_dependencies` 0;
+  - `human_rescue_events` 0 this pass (historical 19 disclosed separately);
+  - `utility_deficit` null (unmeasured);
+  - `median_sends_to_success` 2.0 over 59 genuine successful current missions
+    excluding the historical excluded list (51 sends of 2 and 8 sends of 3);
+  - `core_lines_of_code` 15655 (Tether 10737 + QED 4918), still 769 lines
+    above the 14886 core ceiling.
+- **Phase A:** ledger v2 amendment and baseline v2 LOC recount committed
+  (core 14886, tests 25707, equivalence registries 0, mission files 14582,
+  total 55175 at the Phase 0 commits).
+- **Phase B:** live objective evidence wiring committed, placeholder seed
+  artifacts removed, fail-closed live validation for
+  model/HEAD/salvage goal/allowed_paths wildcard/kill-rate/equivalence
+  registries/session contracts, deterministic fresh-clone regeneration tests;
+  generated `evidence/mutation_registry.json` now `measured: true` with empty
+  `missing_modules`, while `semantic_closure` and `utility_corpus` remain
+  honestly measured `false`.
+- **Phase C:** operator-v2 full enumeration committed under
+  `evidence/mutation_reports` for all 32 declared core modules: 13428 mutants
+  generated, 4569 killed, 8846 survived, 13 timeout, guardrail kill rate
+  0.3406. Per-module measurement table computed from the committed JSON
+  reports:
+
+  | Module | Repo | Generated | Killed | Survived | Timeout | Kill rate |
+  |---|---|---:|---:|---:|---:|---:|
+  | `agentic_pipeline.py` | QED | 2224 | 647 | 1573 | 4 | 0.2914 |
+  | `artifact_guard.py` | QED | 58 | 20 | 38 | 0 | 0.3448 |
+  | `axiom_audit.py` | QED | 347 | 337 | 10 | 0 | 0.9712 |
+  | `claim_binding.py` | QED | 164 | 148 | 9 | 7 | 0.9427 |
+  | `parser.py` | QED | 1579 | 1528 | 51 | 0 | 0.9677 |
+  | `src/tether/__init__.py` | tether | 4 | 1 | 3 | 0 | 0.2500 |
+  | `src/tether/__main__.py` | tether | 1 | 0 | 1 | 0 | 0.0000 |
+  | `src/tether/_oscillation_fixture.py` | tether | 4 | 0 | 4 | 0 | 0.0000 |
+  | `src/tether/adapters/__init__.py` | tether | 49 | 29 | 20 | 0 | 0.5918 |
+  | `src/tether/adapters/base.py` | tether | 37 | 7 | 30 | 0 | 0.1892 |
+  | `src/tether/adapters/command.py` | tether | 298 | 99 | 199 | 0 | 0.3322 |
+  | `src/tether/adapters/experimental.py` | tether | 45 | 19 | 26 | 0 | 0.4222 |
+  | `src/tether/adapters/mock.py` | tether | 80 | 37 | 43 | 0 | 0.4625 |
+  | `src/tether/audit.py` | tether | 315 | 107 | 208 | 0 | 0.3397 |
+  | `src/tether/autoprobes.py` | tether | 505 | 308 | 195 | 2 | 0.6123 |
+  | `src/tether/certify.py` | tether | 113 | 3 | 110 | 0 | 0.0265 |
+  | `src/tether/cleanroom.py` | tether | 318 | 0 | 318 | 0 | 0.0000 |
+  | `src/tether/cli.py` | tether | 1322 | 82 | 1240 | 0 | 0.0620 |
+  | `src/tether/config.py` | tether | 57 | 34 | 23 | 0 | 0.5965 |
+  | `src/tether/conformance.py` | tether | 516 | 13 | 503 | 0 | 0.0252 |
+  | `src/tether/context_files.py` | tether | 114 | 12 | 102 | 0 | 0.1053 |
+  | `src/tether/describe.py` | tether | 18 | 18 | 0 | 0 | 1.0000 |
+  | `src/tether/git_safety.py` | tether | 667 | 36 | 631 | 0 | 0.0540 |
+  | `src/tether/manifest.py` | tether | 51 | 36 | 15 | 0 | 0.7059 |
+  | `src/tether/mission.py` | tether | 484 | 100 | 384 | 0 | 0.2066 |
+  | `src/tether/models.py` | tether | 245 | 66 | 179 | 0 | 0.2694 |
+  | `src/tether/orchestrator.py` | tether | 2334 | 204 | 2130 | 0 | 0.0874 |
+  | `src/tether/reliability.py` | tether | 70 | 55 | 15 | 0 | 0.7857 |
+  | `src/tether/review_policy.py` | tether | 358 | 85 | 273 | 0 | 0.2374 |
+  | `src/tether/smoke.py` | tether | 63 | 2 | 61 | 0 | 0.0317 |
+  | `src/tether/untracked_helper.py` | tether | 6 | 2 | 4 | 0 | 0.3333 |
+  | `src/tether/verification.py` | tether | 982 | 534 | 448 | 0 | 0.5438 |
+
+  Timeout entries (13 total) by module: `claim_binding.py` 7,
+  `agentic_pipeline.py` 4, `autoprobes.py` 2. Per-operator breakdown and
+  survivor lists are stored in each report JSON.
+- **Phase D:** only deletion of the dead orchestrator ANSI re-export and
+  unreachable dry-run branch succeeded (`orchestrator.py` 2964->2963),
+  followed by orchestrator measurement refresh; `verification.py`, `cli.py`,
+  and QED `agentic_pipeline.py` subtraction not done; 769 core lines remain
+  above the ceiling (blocking gap).
+- **Successful genuine missions this pass** (all
+  `opencode-go/deepseek-v4.1-flash` via `scripts/opencode_tty.py`, review
+  approve): rows added to the mission table below for
+  `two-repo-08a-ledger-v2-amendment` (`0deccfaa5f7f`, 2 sends, `f72120c`),
+  `two-repo-08b4-evidence-live-ingestion` (`3e60675d51c9`, 2, `3e5268c`),
+  `two-repo-08b5c-session-validation-strict` (`967b0c00a310`, 2, `060c03e`),
+  `two-repo-08c-mutation-driver-and-pinning` (`89b2fd1622ed`, 2, `bcb64db`),
+  `two-repo-08c1b-enumerate-small-modules` (`5bb9d76fc17f`, 2, `9fc7547`),
+  `two-repo-08c2a-enumerate-larger-modules` (`6753680e8c1d`, 2, `c598057`),
+  `two-repo-08c2b-enumerate-verification-conformance-gitsafety`
+  (`a90a646847bc`, 2, `06ba630`),
+  `two-repo-08c3-enumerate-cli-orchestrator` (`dd3ed2128bd8`, 2, `8e6e0e5`),
+  `two-repo-08c4-enumerate-qed-core` (`0c2d7538be19`, 3, `6b280f3`),
+  `two-repo-08c5-write-live-evidence` (`fcf6b1319fd5`, 2, `f01c34d`),
+  `two-repo-08d1b-delete-dead-orchestrator` (`104a1cefeb1b`, 2, `99501d0`),
+  and `two-repo-08d2-refresh-orchestrator-measurement` (`b847bdf1587f`, 2,
+  `0d43a2b`).
+- **Preserved failed sessions this pass** (trees rolled back clean for
+  failures): `815a0f7bff69` (08b, sandbox violation: recovery edited mission
+  file after shell test syntax error); `639f534e7764` (08b2, review rejected
+  over-broad goal word check); `580c55802931` (08b3, review rejected
+  over-broad goal word check); `1bc177a7402f` (08b5, review rejected fail-open
+  guard); `19359cb58a1e` (08b5b, review rejected legacy bypass);
+  `d7505def870f` (08c1, sandbox violation: recovery edited mission file after
+  verification escape bug); `2c364b98fdf8` (08d1, review rejected
+  refactor/behavior change instead of deletion only).
+- **Cost this pass:** 19 genuine sessions, 42 total sends (25 on 12 successful
+  missions + 17 on 7 failed sessions), wall time 19695 seconds (328.2
+  minutes), 0 rescue events.
+- **Utility by shape** remains null/unmeasured for all declared shapes and
+  fault classes pending the sealed Phase F reveal; no shape has a verified
+  holdout proof yet.
+- **Exact residual gaps:** Phase D incomplete (core LOC 15655 vs 14886, 769
+  lines above ceiling; `verification.py`, `cli.py`, QED `agentic_pipeline.py`
+  untouched; orchestrator dead-code removal only 1 line); Phase E not started
+  (six real-Lean adversarial missions `nat_truncation`, `symbolic_denominator`,
+  `binder_order`, `implicit_multiplication`, `digit_suffixed_identifier`,
+  `unknown_macro_fail_closed`; gated QED proofs of Tether
+  budget/retry/objective/kill-rate invariants absent); Phase F sealed seed 1
+  reveal not requested/received; Phases G and H not started; final fresh-clone
+  gate not re-run. Overall stopping rule NOT met.
+- **Next smallest mission:** `two-repo-08d3-delete-dead-verification`, a
+  narrow deletion-only mission on `src/tether/verification.py` with no
+  additions and full tests/ruff/mypy, to continue Phase D subtraction toward
+  the 14886 core ceiling.
+- **Correctness sweep:** prior-pass module-closure claims that conflict with
+  the committed Phase C reports were updated or marked historical/superseded.
+  Current committed Phase C numbers everywhere:
+  `describe.py` 18 generated / 18 killed / 0 survived / 0 timeout (closed);
+  `manifest.py` 51/36/15/0 with 3 exact equivalence entries and 12
+  non-equivalent survivors (not closed); `parser.py` 1579/1528/51/0 with 51
+  exact equivalence entries (closed); `claim_binding.py` 164/148/9/7 with 8
+  unique exact equivalence keys covering 9 survivor rows and 7 timeouts (not
+  closed); `axiom_audit.py` 347/337/10/0 with 8 exact equivalence entries and
+  2 non-equivalent survivors (not closed). There are 70 unique exact
+  equivalence registry entries total across the four registries; 71 committed
+  survivor rows map to them because one `claim_binding` survivor key appears
+  twice. State 70 unique registry entries (71 mapped survivor rows), not 71
+  registry entries. Any prior section claiming
+  `AXIOM_AUDIT`/`MANIFEST`/`CLAIM_BINDING` is closed is from an earlier pass
+  and superseded by the current Phase C measurement numbers above.
+
 ## Live state at delivery
 
-- Tether HEAD (live state measured before this report commit): `da39c76b873131251f06a254b1b092429cbe58bd` — clean (`git status --porcelain` empty).
+- Tether HEAD (current `git rev-parse HEAD` at mission start, measured before this report commit): `05bd9a93c6809fc7f7d39bc3f7032706c8c6a359` — clean (`git status --porcelain` empty).
 - QED HEAD (live state measured before this report commit): `804b57eed928ea03970d8b7b74816a78cc0a95b9` — clean (`git status --porcelain` empty).
 - Later mission/report commits advance the tether host HEAD only; the QED HEAD above remains the referenced QED live state.
 - Both `tether/tether.yaml` and `QED/tether.yaml` configure
@@ -29,19 +175,20 @@ record, `TWO_REPO_BASELINE_RECOUNT.json`). `null` means unmeasured, never zero.
 
 | # | Component | Before (Phase 0 baseline) | After (this pass) |
 |---|-----------|---------------------------|-------------------|
-| 1 | `false_green_count` | 19 (historical, anti-gaming-invalid cited sessions) | 0 current closure claims (historical 19 disclosed separately) |
-| 2 | `semantic_mismatch_count` | null (unmeasured) | null (unmeasured: Phase 2 Lean-elaborated statement oracle binding + adversarial unit tests implemented and passing; sealed holdout generator code and seed hash commitment now exist, but the raw sealed seed was NOT revealed and no holdout corpus was generated or verified yet, so never zero) |
-| 3 | `unreproducible_gate_count` | 1 | 0 (measured from a fresh clone of only `tether/` and `QED/` with no prior `.tether` state at the live HEADs above; all five gates passed; historical manifest still fails closed) |
-| 4 | `surviving_non_equivalent_mutants` | null (unmeasured) | null (overall; QED parser/axiom_audit/claim_binding plus Tether describe.py and manifest.py are closed under operator-v2 full enumeration, but all other Tether/QED core modules remain unmeasured) |
+| 1 | `false_green_count` | 19 (historical, anti-gaming-invalid cited sessions) | 0 current (historical 19 quarantined; disclosed separately) |
+| 2 | `semantic_mismatch_count` | null (unmeasured) | null (unmeasured: sealed holdout not run; no fresh-clone or holdout corpus verification yet, so never zero) |
+| 3 | `unreproducible_gate_count` | 1 | 0 at prior live HEAD (final fresh-clone gate not re-run after Phase C/D changes; historical manifest still fails closed) |
+| 4 | `surviving_non_equivalent_mutants` | null (unmeasured) | 8788 (8775 survived + 13 timeout) measured over all 32 declared core modules after the Phase D orchestrator refresh, with 71 committed survivor rows covered by 70 unique exact equivalence registry entries (one `claim_binding` survivor key appears twice) |
 | 5 | `stale_or_contradictory_claims` | 12 | 0 |
 | 6 | `sibling_repo_dependencies` | Phase 0: 2 | 0 (no `ProjectAurelius`/`VeriTrial`/`DRIFT`/`Emergentia` tokens remain in declared Tether/QED core modules) |
 | 7 | `human_rescue_events` | 19 historical (18 salvage + 1 bootstrap) | 0 this pass; historical 19 disclosed separately |
-| 8 | `utility_deficit` | null (unmeasured) | null (unmeasured: sealed holdout generator code and seed hash commitments exist for QED semantic/utility and Tether fault matrix, but the raw sealed seeds were NOT revealed and no holdout corpus was generated or verified yet; per-shape utility floor still unmet) |
-| 9 | `median_sends_to_success` | null | 2.0 over 47 genuine successful current missions excluding salvage (`[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3]`; 40 sends of 2 and 7 sends of 3) |
-| 10 | `core_lines_of_code` | 14,886 | 15,656 (Tether 10,738 + QED 4,918) |
+| 8 | `utility_deficit` | null (unmeasured) | null (unmeasured: sealed holdout generator code and seed hash commitments exist, but the raw sealed seeds were NOT revealed and no holdout corpus was generated or verified yet; per-shape utility floor still unmet) |
+| 9 | `median_sends_to_success` | null | 2.0 over 59 genuine successful current missions excluding the historical excluded list (51 sends of 2 and 8 sends of 3) |
+| 10 | `core_lines_of_code` | 14,886 | 15,655 (Tether 10,737 + QED 4,918), still 769 lines above the 14,886 core ceiling |
 
 Current `stale_or_contradictory_claims`: 0 current stale/contradictory claims
-identified after refreshing this report with genuine missions
+identified after refreshing this report through this pass with genuine missions
+(the historical list below plus the Phase A-C/D missions appended to the table)
 two-repo-06a-review-evidence-extraction/
 two-repo-07a-describe-docstring-closure/
 two-repo-07b-manifest-survivor-closure/
@@ -92,20 +239,19 @@ Unreproducible gate detail: running
 `python3 scripts/two_repo_report.py --tether-root . --qed-root ../QED --manifest TWO_REPO_EVIDENCE_MANIFEST.json ...`
 against the quarantined historical manifest still fails closed with
 `manifest: unknown top-level field(s): 'baseline_objective', 'final_objective', 'historical_quarantined', 'quarantine_note'`
-and writes no outputs. For the current live HEADs above, the measured
-fresh-clone report was generated from a fresh clone of only `tether/` and `QED/`
-with no prior `.tether` state by running
+and writes no outputs. For the prior live HEADs, the measured fresh-clone report was generated from a
+fresh clone of only `tether/` and `QED/` with no prior `.tether` state by running
 `python3 scripts/generate_objective_evidence.py --tether-root . --qed-root ../QED --out-dir .tether/evidence --out-json .tether/evidence/REPORT.json --out-md .tether/evidence/REPORT.md`
-at those exact HEADs. All five gates passed (tether pytest, tether ruff, tether
-mypy, QED pytest, cleanroom clone/toolchain check), and the computed report JSON
-gave objective: `false_green_count` 0; `semantic_mismatch_count` null;
-`unreproducible_gate_count` 0; `surviving_non_equivalent_mutants` null;
-`stale_or_contradictory_claims` 0; `sibling_repo_dependencies` 0;
-`human_rescue_events` 0; `utility_deficit` null; `median_sends_to_success` 2.0;
-`core_lines_of_code` 15656. `unreproducible_gate_count` is now 0 for the
-current live HEADs/measured fresh-clone report, while the stopping rule is still
-NOT met because semantic, mutation, and utility components remain null and gaps
-remain. The baseline vector is unchanged (false_green 19, semantic null,
+at those prior HEADs. All five gates passed (tether pytest, tether ruff, tether
+mypy, QED pytest, cleanroom clone/toolchain check), and that prior measurement
+recorded `unreproducible_gate_count` 0, `false_green_count` 0,
+`stale_or_contradictory_claims` 0, `sibling_repo_dependencies` 0,
+`human_rescue_events` 0, `median_sends_to_success` 2.0, with
+`semantic_mismatch_count`, `surviving_non_equivalent_mutants`, and
+`utility_deficit` null. `unreproducible_gate_count` is 0 at that prior live HEAD;
+the final fresh-clone gate was not re-run after Phase C/D changes. Current core
+LOC is 15,655 (Tether 10,737 + QED 4,918), still 769 lines above the 14,886 core
+ceiling. The baseline vector is unchanged (false_green 19, semantic null,
 unreproducible 1, surviving null, stale 12, sibling 2, rescue 19, utility null,
 median null, LOC 14886).
 
@@ -163,6 +309,18 @@ All agent and review sends used `opencode-go/deepseek-v4.1-flash` via
 | two-repo-07a-describe-docstring-closure | `c9c2778d8e26` | tether | success | approve | 2 | `c63ed34` |
 | two-repo-07b-manifest-survivor-closure | `b73c9b4b09a8` | tether | success | approve | 2 | `3e973e3` |
 | two-repo-07c-manifest-break-return-equivalence | `2b8950d257b6` | tether | success | approve | 2 | `da39c76` |
+| two-repo-08a-ledger-v2-amendment | `0deccfaa5f7f` | tether | success | approve | 2 | `f72120c` |
+| two-repo-08b4-evidence-live-ingestion | `3e60675d51c9` | tether | success | approve | 2 | `3e5268c` |
+| two-repo-08b5c-session-validation-strict | `967b0c00a310` | tether | success | approve | 2 | `060c03e` |
+| two-repo-08c-mutation-driver-and-pinning | `89b2fd1622ed` | tether | success | approve | 2 | `bcb64db` |
+| two-repo-08c1b-enumerate-small-modules | `5bb9d76fc17f` | tether | success | approve | 2 | `9fc7547` |
+| two-repo-08c2a-enumerate-larger-modules | `6753680e8c1d` | tether | success | approve | 2 | `c598057` |
+| two-repo-08c2b-enumerate-verification-conformance-gitsafety | `a90a646847bc` | tether | success | approve | 2 | `06ba630` |
+| two-repo-08c3-enumerate-cli-orchestrator | `dd3ed2128bd8` | tether | success | approve | 2 | `8e6e0e5` |
+| two-repo-08c4-enumerate-qed-core | `0c2d7538be19` | tether | success | approve | 3 | `6b280f3` |
+| two-repo-08c5-write-live-evidence | `fcf6b1319fd5` | tether | success | approve | 2 | `f01c34d` |
+| two-repo-08d1b-delete-dead-orchestrator | `104a1cefeb1b` | tether | success | approve | 2 | `99501d0` |
+| two-repo-08d2-refresh-orchestrator-measurement | `b847bdf1587f` | tether | success | approve | 2 | `0d43a2b` |
 
 Evidence-preservation commits (not missions): tether `3f1f872` preserving
 genuine session evidence for `two-repo-04a-pure-core-extraction` (session
@@ -197,6 +355,14 @@ statement_kind assertion not reaching line 1506; rolled back clean);
 `def58536abba` (qed-19b-close-parser first attempt: review rejected the false
 404:21 equivalence claim because multi-digit `"12xyz"` differs; rolled back
 clean).
+Preserved failed sessions this pass (trees rolled back clean for failures):
+`815a0f7bff69` (08b, sandbox violation: recovery edited mission file after shell
+test syntax error); `639f534e7764` (08b2, review rejected over-broad goal word
+check); `580c55802931` (08b3, review rejected over-broad goal word check);
+`1bc177a7402f` (08b5, review rejected fail-open guard); `19359cb58a1e` (08b5b,
+review rejected legacy bypass); `d7505def870f` (08c1, sandbox violation:
+recovery edited mission file after verification escape bug); `2c364b98fdf8`
+(08d1, review rejected refactor/behavior change instead of deletion only).
 
 Earlier genuine QED mission `qed-16-lean-statement-oracle` was attempted three
 times and did not succeed; evidence preserved and trees rolled back clean:
@@ -212,7 +378,9 @@ committed by genuine QED missions `qed-16a` (`9cb99a0`) and `qed-16c`
 (`313cc3a`). `semantic_mismatch_count` remains null because no sealed/exhaustive
 closure measurement artifact exists.
 
-Work completed this pass:
+Work completed this pass (historical per-mission log; mutation measurements in
+entries before Phase C are historical intermediate results superseded by the
+committed Phase C reports in the Current pass update above):
 - `two-repo-01b2-report-mission-safeguards` (`181e4ff83c2a`, review approve):
   report generator now fails closed on weakened cited mission contracts
   (`forbidden_paths`, `sandbox_mode: enforce`, `git_state_guard`, `clean_room`,
@@ -316,12 +484,16 @@ Work completed this pass:
   recorded 323/347 killed, 24 survivors.
 - `qed-18b-axiom-audit-residual-closure` (`4d6e41d5ab39`, QED, review approve,
   commit `9963749`): added 385 lines of tests plus a 5-entry equivalence
-  registry; the final re-measurement recorded 339/347 killed (97.69%), 0
-  timeout, 8 survivors.
+  registry; historical intermediate re-measurement recorded 339/347 killed
+  (97.69%), 0 timeout, 8 survivors. Superseded by the committed Phase C
+  measurement: 347/337/10/0 with 8 exact equivalence entries and 2
+  non-equivalent survivors (not closed).
 - `qed-18c-axiom-audit-registry-complete` (`edfe559cf64e`, QED, review approve,
   commit `69dcf73`): completed `axiom_audit_equivalents.json` to 8 exact
   entries covering all 8 survivor unique keys (including three redundant
-  leading-quote regex entries).
+  leading-quote regex entries). The earlier-pass module-closure claim is
+  superseded by the committed Phase C measurement: 347/337/10/0 with 8 exact
+  equivalence entries and 2 non-equivalent survivors (not closed).
 - Parser operator-v2 parallel survey measurement (before qed-19a): 1579
   mutants, 1242 killed, 325 survivors, 12 timeout, kill rate 0.7926, measured
   with 8 isolated shadow workers against `test_semantic_closure.py` +
@@ -371,11 +543,11 @@ Work completed this pass:
   review approve, commit `1edde39`): added `test_claim_binding_termination.py`
   (bounded 3s subprocess termination behavior test for
   `discover_statements`/`line_of`) killing all 7 `claim_binding` timeout
-  mutants; clean-room QED suites passed. Re-measurement at live QED HEAD after
-  qed-21a: `claim_binding` operator-v2 full enumeration 164 mutants generated,
-  155 killed, 9 survivors all mapped to the 8 exact keys in
-  `claim_binding_equivalents.json`, 0 non-equivalent survivors, 0 timeout =>
-  **CLAIM_BINDING MODULE IS CLOSED** under operator-v2 full enumeration.
+  mutants; clean-room QED suites passed. The earlier-pass claim that
+  `claim_binding` was closed (from a prior intermediate run) is superseded by
+  the committed Phase C measurement: 164 generated / 148 killed / 9 survived /
+  7 timeout, with 8 unique exact equivalence keys covering 9 survivor rows and
+  7 timeouts (not closed).
 - `qed-21b-parser-timeout-termination-test` (`a92b27b125b1`, QED, review
   approve, commit `1136774`): added `test_parser_termination.py` (bounded 3s
   subprocess termination behavior test exercising implicit multiplication
@@ -465,7 +637,7 @@ Work completed this pass:
   shrank 3101->2964 (-137 lines), `review_policy.py` 171->315 (+144), net core
   LOC +7 (explicit payback: isolated pure review-evidence formatting for focused
   coverage and reduced mutable Orchestrator surface; Phase 6 must still bring
-  total under 15,649). Preserved module/class re-exports and monkeypatch targets
+  total under 14,886). Preserved module/class re-exports and monkeypatch targets
   with a thin staticmethod wrapper; added tests for identity/behavior/monkeypatch
   forwarding; clean-room full tether suite, ruff, and mypy passed.
 - `two-repo-07a-describe-docstring-closure` (`c9c2778d8e26`, tether, review
@@ -482,24 +654,26 @@ Work completed this pass:
   `constant_perturbation` (chunk size does not alter SHA-256).
 - `two-repo-07c-manifest-break-return-equivalence` (`2b8950d257b6`, tether,
   review approve, commit `da39c76`): appended exact 23:8 `break_return` no-op
-  entry (`return None` -> return None) giving 3 exact entries. Full operator-v2
-  enumeration of `src/tether/manifest.py` against targeted manifest tests
-  measured 51 mutants, 48 killed, 3 survivor rows all covered by the 3 exact
-  registry entries, 0 non-equivalent survivors, 0 timeout =>
-  **MANIFEST MODULE IS CLOSED** under operator-v2 full enumeration. Clean-room
+  entry (`return None` -> return None) giving 3 exact entries. The earlier-pass
+  claim that `manifest` was closed under operator-v2 full enumeration (based on
+  51 mutants, 48 killed, 3 survivor rows) is superseded by the committed Phase C
+  measurement: 51 generated / 36 killed / 15 survived / 0 timeout, with 3 exact
+  equivalence entries and 12 non-equivalent survivors (not closed). Clean-room
   full tether suite, ruff, mypy passed.
 
-**AXIOM_AUDIT MODULE IS CLOSED under operator-v2 full enumeration**: 347
-mutants enumerated, 339 killed, 8 individually documented technically
-equivalent entries, 0 non-equivalent survivors, 0 timeout. This module-level
-closure does not change the overall NOT CLOSED status or close any other
-module.
+Historical earlier-pass module-closure claims superseded by committed Phase C
+measurements (current numbers in the Current pass update above):
 
-**CLAIM_BINDING MODULE IS CLOSED under operator-v2 full enumeration**: 164
-mutants enumerated, 155 killed, 9 survivor rows all mapped to the 8 exact
-registry keys in `claim_binding_equivalents.json`, 0 non-equivalent survivors,
-0 timeout. This module-level closure does not change the overall NOT CLOSED
-status or close any other module.
+- `AXIOM_AUDIT MODULE IS CLOSED` was an earlier-pass claim and is superseded:
+  committed Phase C reports 347 generated / 337 killed / 10 survived / 0 timeout
+  with 8 exact equivalence entries and 2 non-equivalent survivors (not closed).
+- `CLAIM_BINDING MODULE IS CLOSED` was an earlier-pass claim and is superseded:
+  committed Phase C reports 164 generated / 148 killed / 9 survived / 7 timeout
+  with 8 unique exact equivalence keys covering 9 survivor rows and 7 timeouts
+  (not closed).
+- `MANIFEST MODULE IS CLOSED` was an earlier-pass claim and is superseded:
+  committed Phase C reports 51 generated / 36 killed / 15 survived / 0 timeout
+  with 3 exact equivalence entries and 12 non-equivalent survivors (not closed).
 
 **PARSER MODULE IS CLOSED under operator-v2 full enumeration**: 1579 mutants
 enumerated, 1528 killed, 51 survivor rows all mapped to the 51 exact per-entry
@@ -511,91 +685,43 @@ overall NOT CLOSED status or close any other module.
 enumerated, 18 killed, 0 survivors, 0 timeout. This module-level closure does
 not change the overall NOT CLOSED status or close any other module.
 
-**MANIFEST MODULE IS CLOSED under operator-v2 full enumeration**: 51 mutants
-enumerated, 48 killed, 3 survivor rows all mapped to the 3 exact per-entry
-entries in `manifest_equivalents.json`, 0 non-equivalent survivors, 0 timeout.
-This module-level closure does not change the overall NOT CLOSED status or
-close any other module.
-
 ## Mutation kill-rates and survivors
 
 Operator set v2 is implemented by 03a, 03b implements timeout-as-own-status,
 the hash-keyed mutation cache, the per-entry equivalence registry, and
 per-operator counts, and 03c implements coverage-targeted suite selection and
 isolated parallel workers. Live operator-v2 full-enumeration measurements now
-exist for `QED/axiom_audit.py`, `QED/claim_binding.py`, `QED/parser.py`,
-`Tether/describe.py`, and `Tether/manifest.py`.
-`axiom_audit.py` full enumeration measured 256/347 killed (73.78%), 0 timeout,
-91 survivors initially; after qed-18a (579 lines of tests) 323/347 killed, 24
-survivors; and after qed-18b (385 lines of tests plus a 5-entry registry) the
-final re-measurement recorded 339/347 killed (97.69%), 0 timeout, 8 survivors.
-qed-18c completed `axiom_audit_equivalents.json` to 8 exact entries covering
-all 8 survivor unique keys (including three redundant leading-quote regex
-entries), leaving 0 non-equivalent survivors. **AXIOM_AUDIT MODULE IS CLOSED
-under operator-v2 full enumeration**: 347 mutants enumerated, 339 killed, 8
-individually documented technically equivalent entries, 0 non-equivalent
-survivors, 0 timeout.
-`claim_binding.py` live operator-v2 full enumeration after qed-21a recorded 164
-mutants generated, 155 killed, 9 survivors all mapped to the 8 exact entries in
-`claim_binding_equivalents.json`, 0 non-equivalent survivors, 0 timeout;
-**CLAIM_BINDING MODULE IS CLOSED under operator-v2 full enumeration** (its 7
-former timeout mutants are now killed by the bounded 3s termination tests, not
-equivalence/non-termination suppression).
-`parser.py` live operator-v2 full enumeration at the current live QED HEAD,
-with suite order `[test_parser_termination.py, test_semantic_closure.py,
-test_parser_mutation.py]`, recorded 1579 mutants enumerated, 1528 killed, 51
-survivor rows, 0 timeout, kill rate 0.9677; all 51 survivor rows map exactly
-to 51 per-entry entries in `parser_equivalents.json` (0 non-equivalent
-survivors, 0 unused registry entries). **PARSER MODULE IS CLOSED under
-operator-v2 full enumeration.**
-`describe.py` live operator-v2 full enumeration measured 18 mutants enumerated,
-18 killed, 0 survivors, 0 timeout, kill rate 1.0. **DESCRIBE MODULE IS CLOSED
-under operator-v2 full enumeration.**
-`manifest.py` live operator-v2 full enumeration against targeted manifest tests
-recorded 51 mutants enumerated, 48 killed, 3 survivor rows, 0 timeout; all 3
-survivor rows map exactly to the 3 per-entry entries in
-`manifest_equivalents.json` (0 non-equivalent survivors). **MANIFEST MODULE IS
-CLOSED under operator-v2 full enumeration.** Remaining QED core modules
-`agentic_pipeline.py` and `artifact_guard.py` plus all other declared Tether
-core modules are still unmeasured (null). Therefore overall
-`surviving_non_equivalent_mutants` remains null, and no full operator-v2
-enumeration over all declared core modules exists yet.
-Therefore:
-- operator-v2 kill-rates by module/operator: `axiom_audit` aggregate kill rate
-  is 339/347 (97.69%) with 0 timeout, 8 documented equivalent survivors and 0
-  non-equivalent survivors (module closed under operator-v2 full enumeration);
-  `claim_binding` aggregate kill rate is 155/164 with 0 timeout, 9
-  exact-registry-covered survivors and 0 non-equivalent survivors (module
-  closed under operator-v2 full enumeration); `parser.py` aggregate kill rate
-  is 1528/1579 (0.9677) with 0 timeout, 51 survivor rows covered by 51 exact
-  `parser_equivalents.json` entries and 0 non-equivalent survivors (module
-  closed under operator-v2 full enumeration); `describe.py` aggregate kill rate
-  is 18/18 (100%) with 0 timeout, 0 survivors and 0 non-equivalent survivors
-  (module closed under operator-v2 full enumeration); `manifest.py` aggregate
-  kill rate is 48/51 with 0 timeout, 3 exact-registry-covered survivor rows and
-  0 non-equivalent survivors (module closed under operator-v2 full enumeration);
-  per-operator breakdowns and all other declared QED core modules
-  (`agentic_pipeline.py`, `artifact_guard.py`) and all other declared Tether
-  core modules are **unmeasured (null)**;
-- operator-v2 surviving mutants: **overall unmeasured (null)** because other
-  declared core modules lack full enumeration/registry artifacts;
-  `axiom_audit` has 0 non-equivalent survivors, 8 documented equivalent
-  entries, and 0 timeout; `claim_binding` has 0 non-equivalent survivors, 8
-  exact registry entries covering 9 survivor rows, and 0 timeout; `parser.py`
-  has 0 non-equivalent survivors, 51 exact `parser_equivalents.json` entries
-  covering 51 survivor rows, and 0 timeout; `describe.py` has 0 survivors and 0
-  timeout; `manifest.py` has 0 non-equivalent survivors, 3 exact
-  `manifest_equivalents.json` entries covering 3 survivor rows, and 0 timeout;
-- `survivors` equivalence registry exists as a per-entry schema (file/site/
-  operator/technical argument; wildcard rejection) and contains 8 exact
-  `claim_binding` entries, 8 exact `axiom_audit` entries,
-  `parser_equivalents.json` with 51 exact `parser.py` entries (51 survivor rows
-  covered by exact keys, 0 open, 0 unused entries), and
-  `manifest_equivalents.json` with 3 exact `manifest.py` entries (3 survivor
-  rows covered by exact keys); no equivalent entries exist for
-  `agentic_pipeline.py`, `artifact_guard.py`, or the remaining unmeasured Tether
-  core modules;
-- full enumeration over every declared core module: absent.
+exist for all 32 declared core modules under `evidence/mutation_reports`
+(Phase C), with the orchestrator report refreshed in Phase D after dead-code
+deletion (`orchestrator.py` 2964->2963; 2334 generated, 204 killed, 2130
+survived, 0 timeout, kill rate 0.0874). The committed Phase C totals are 13428
+mutants generated, 4569 killed, 8846 survived, 13 timeout, guardrail kill rate
+0.3406; the per-module table is in the Current pass update above.
+
+Current module status from the committed JSON reports and equivalence
+registries:
+- `describe.py`: 18 generated / 18 killed / 0 survived / 0 timeout (closed).
+- `manifest.py`: 51/36/15/0 with 3 exact equivalence entries covering 3 survivor
+  rows; 12 non-equivalent survivors (not closed).
+- `parser.py`: 1579/1528/51/0 with 51 exact equivalence entries covering 51
+  survivor rows (closed).
+- `claim_binding.py`: 164/148/9/7 with 8 unique exact equivalence keys covering
+  9 survivor rows and 7 timeouts (not closed).
+- `axiom_audit.py`: 347/337/10/0 with 8 exact equivalence entries covering 8
+  survivor rows; 2 non-equivalent survivors (not closed).
+- All other 27 declared core modules are measured with no module closure
+  claimed.
+
+Totals: `surviving_non_equivalent_mutants` is 8788 (8775 non-equivalent
+survived + 13 timeout), measured over all 32 declared core modules after the
+Phase D orchestrator refresh. That is 8846 survived total minus 71 committed
+survivor rows mapped to 70 unique exact equivalence registry entries (one
+`claim_binding` survivor key appears twice; 70 unique entries, 71 mapped
+survivor rows). The four registries contain 70 unique exact entries total:
+`axiom_audit` 8, `claim_binding` 8, `parser` 51, `manifest` 3. The 13 timeout
+entries are `claim_binding.py` 7, `agentic_pipeline.py` 4, `autoprobes.py` 2.
+Per-operator breakdowns and survivor lists are stored in each report JSON.
+`semantic_mismatch_count` and `utility_deficit` remain null (unmeasured).
 
 Historical 4-operator (`negate_compare`, `flip_bool`, `arithmetic`,
 `break_return`) measurements only — not closure evidence and not renewed:
@@ -607,13 +733,14 @@ Historical 4-operator (`negate_compare`, `flip_bool`, `arithmetic`,
 
 ## Utility deficit by shape/class
 
-`utility_deficit` is **null (unmeasured)**. Sealed generator code and seed
-hash commitments now exist for QED semantic/utility (`qed-20a`/`qed-20b`) and
-the Tether fault matrix (`two-repo-05a`), but the raw sealed seeds are
-intentionally unrevealed, so no holdout corpus has been materialized or
-executed, `utility_deficit` and `semantic_mismatch_count` remain null, and no
-verified holdout proof per declared QED shape exists yet; the per-shape
-utility floor is still unmet. Existing
+`utility_deficit` is **null (unmeasured)**. Utility by shape remains
+null/unmeasured for all declared shapes and fault classes pending the sealed
+Phase F reveal; no shape has a verified holdout proof yet. Sealed generator code
+and seed hash commitments now exist for QED semantic/utility
+(`qed-20a`/`qed-20b`) and the Tether fault matrix (`two-repo-05a`), but the raw
+sealed seeds are intentionally unrevealed, so no holdout corpus has been
+materialized or executed, `utility_deficit` and `semantic_mismatch_count`
+remain null, and the per-shape utility floor is still unmet. Existing
 `tests/test_two_repo_holdout_faults.py` and the historical two-seed runs are
 historical fixtures only and are not accepted as the sealed utility corpus.
 
@@ -628,134 +755,65 @@ historical fixtures only and are not accepted as the sealed utility corpus.
 
 ## Exact residual gaps
 
-- **Phase 1 (measurement integrity) incomplete**: report computation and its
-  fail-closed tests are implemented by 01d, and the runtime manifest/evidence
-  generator is implemented by 01q; fresh-clone report generation is now
-  reproducible at the current HEADs (`unreproducible_gate_count=0`), while the
-  quarantined historical manifest still fails closed. Only the two cited
-  sessions are committed as evidence and additional session evidence may be
-  added later; no other component is claimed closed.
-- **Phase 2 (QED Lean-oracle semantic closure) incomplete**: core
-  Lean-elaborated oracle binding (`#check @target` statement hash bound to
-  input AST hash, binders, positivity assumptions, generated statement, proof
-  hash, axiom report) and focused adversarial unit tests are now implemented
-  and passing by genuine QED missions `qed-16a` and `qed-16c`. Sealed
-  generator code and seed hash commitment now exist (`qed-20a`/`qed-20b`), but
-  the raw seeds are intentionally unrevealed so no holdout corpus has been
-  materialized/executed (so `semantic_mismatch_count` remains null, never
-  zero); the broader
-  `qed-16b-adversarial-semantic` real-Lean suite timed out with an empty patch
-  (`3fcd380801a0`); split remaining adversarial real-Lean cases into smaller
-  missions if needed.
-- **Phase 3 (mutation infrastructure) incomplete**: operator v2, timeout class,
-  cache, equivalence registry, per-operator counts, coverage-targeted suite
-  selection, and isolated parallel workers are now implemented by 03a/03b/03c;
-  the timeout class for `claim_binding` and `parser` is resolved (0 timeouts via
-  bounded termination tests, not equivalence/non-termination suppression).
-  QED `parser.py`, `axiom_audit.py`, and `claim_binding.py` modules are all
-  closed under operator-v2 full enumeration: `axiom_audit` (347 mutants, 339
-  killed, 8 individually documented technically equivalent entries, 0
-  non-equivalent survivors, 0 timeout); `claim_binding` (164 mutants, 155
-  killed, 9 survivor rows covered by 8 exact registry keys, 0 non-equivalent
-  survivors, 0 timeout); `parser.py` (1579 mutants, 1528 killed, 51 survivor
-  rows covered by 51 exact `parser_equivalents.json` entries, 0 unused registry
-  entries, 0 non-equivalent survivors, 0 timeout, kill rate 0.9677). Tether
-  `describe.py` and `manifest.py` are also closed under operator-v2 full
-  enumeration: `describe.py` (18 mutants, 18 killed, 0 survivors, 0 timeout);
-  `manifest.py` (51 mutants, 48 killed, 3 survivor rows covered by the 3 exact
-  `manifest_equivalents.json` entries, 0 non-equivalent survivors, 0 timeout).
-  Remaining work is priority (f) full operator-v2 enumeration
-  smallest-module-first across all other declared Tether core modules and the
-  remaining QED core modules `agentic_pipeline.py` and `artifact_guard.py`,
-  banking module closures with per-entry equivalence registries. The remaining
-  smallest-module-first enumeration order starts `adapters/mock.py` (67 lines),
-  `adapters/base.py` (75), `smoke.py` (75), `adapters/__init__.py` (85),
-  `adapters/experimental.py` (85), `config.py` (95), `context_files.py` (147),
-  `reliability.py` (156), `certify.py` (163), `review_policy.py` (315),
-  `audit.py` (288), `adapters/command.py` (492), `mission.py` (561),
-  `conformance.py` (607), `git_safety.py` (674), `autoprobes.py` (753),
-  `cli.py` (1184), `verification.py` (1204), `orchestrator.py` (2964), plus QED
-  `agentic_pipeline.py`/`artifact_guard.py`; QED `agentic_pipeline.py`
-  extraction is deferred pending ledger consideration of its fixed core-module
-  list, and further pure-core extraction from `orchestrator.py` is optional if
-  it yields payback. Also needed are module/operator kill-rate reports for those
-  modules, survivor closure/registry entries for every remaining surviving
-  mutant, and full registry/utility artifacts for the computed objective
-  (`surviving_non_equivalent_mutants` remains null because those modules are
-  still unmeasured).
-- **Component 6 `sibling_repo_dependencies` now 0**: no
+- **Phase A-C completed; Phase D partial**: Phase A ledger v2 amendment and
+  baseline v2 LOC recount committed (core 14886, tests 25707, equivalence
+  registries 0, mission files 14582, total 55175 at the Phase 0 commits).
+  Phase B live objective evidence wiring committed, placeholder seed artifacts
+  removed, fail-closed live validation for model/HEAD/salvage goal/allowed_paths
+  wildcard/kill-rate/equivalence registries/session contracts, deterministic
+  fresh-clone regeneration tests; generated `evidence/mutation_registry.json`
+  is now `measured: true` with empty `missing_modules`, while
+  `semantic_closure` and `utility_corpus` remain honestly measured `false`.
+  Phase C operator-v2 full enumeration committed under
+  `evidence/mutation_reports` for all 32 declared core modules: 13428 mutants
+  generated, 4569 killed, 8846 survived, 13 timeout, guardrail kill rate
+  0.3406.
+- **Phase D incomplete (blocking gap)**: only deletion of the dead orchestrator
+  ANSI re-export and unreachable dry-run branch succeeded (`orchestrator.py`
+  2964->2963), followed by orchestrator measurement refresh;
+  `verification.py`, `cli.py`, and QED `agentic_pipeline.py` subtraction not
+  done; core LOC is 15655 (Tether 10737 + QED 4918), still 769 lines above the
+  14886 core ceiling.
+- **Mutation residual**: `surviving_non_equivalent_mutants` 8788 (8775
+  survived + 13 timeout) measured over all 32 declared core modules after the
+  Phase D orchestrator refresh. Committed Phase C reports: `describe.py`
+  18/18/0/0 (closed); `manifest.py` 51/36/15/0 with 3 exact equivalence entries
+  and 12 non-equivalent survivors (not closed); `parser.py` 1579/1528/51/0
+  with 51 exact equivalence entries (closed); `claim_binding.py` 164/148/9/7
+  with 8 unique exact equivalence keys covering 9 survivor rows and 7 timeouts
+  (not closed); `axiom_audit.py` 347/337/10/0 with 8 exact equivalence entries
+  and 2 non-equivalent survivors (not closed). There are 70 unique exact
+  equivalence registry entries total across the four registries; 71 committed
+  survivor rows map to them because one `claim_binding` survivor key appears
+  twice. Timeout entries: `claim_binding.py` 7, `agentic_pipeline.py` 4,
+  `autoprobes.py` 2. Per-operator breakdowns and survivor lists are stored in
+  each report JSON.
+- **Phase E not started**: six real-Lean adversarial missions `nat_truncation`,
+  `symbolic_denominator`, `binder_order`, `implicit_multiplication`,
+  `digit_suffixed_identifier`, `unknown_macro_fail_closed`; gated QED proofs of
+  Tether budget/retry/objective/kill-rate invariants absent.
+- **Phase F not started**: sealed seed 1 reveal not requested/received;
+  `semantic_mismatch_count` and `utility_deficit` remain null (unmeasured);
+  utility by shape remains null/unmeasured for all declared shapes and fault
+  classes; no shape has a verified holdout proof yet.
+- **Phases G and H not started**; final fresh-clone gate not re-run after
+  Phase C/D changes (`unreproducible_gate_count` 0 at prior live HEAD only).
+- **Component 6 `sibling_repo_dependencies` 0**: no
   `ProjectAurelius`/`VeriTrial`/`DRIFT`/`Emergentia` tokens remain in declared
-  Tether/QED core modules after genuine missions 04b and 04c.
-- **Phase 4 (pure-core extraction + survivor closure) not done**: pure-core
-  extraction started with 04a (orchestrator mutable surface reduced) and
-  `review_evidence` extraction is done in 06a (further pure-core extraction
-  from `orchestrator.py` is optional if it yields payback; QED
-  `agentic_pipeline.py` extraction remains deferred pending ledger
-  consideration of its fixed core-module list); core LOC total 15,656 must be
-  reduced in Phase 6 subtraction (below 15,649). QED `axiom_audit`,
-  `claim_binding`, and `parser.py` modules are all closed under operator-v2
-  full enumeration: `axiom_audit` (347 mutants enumerated, 339 killed, 8
-  individually documented technically equivalent entries, 0 non-equivalent
-  survivors, 0 timeout); `claim_binding` (164 mutants enumerated, 155 killed,
-  9 survivor rows covered by 8 exact registry keys, 0 non-equivalent survivors,
-  0 timeout); `parser.py` (1579 mutants enumerated, 1528 killed, 51 survivor
-  rows covered by 51 exact `parser_equivalents.json` entries, 0 unused registry
-  entries, 0 non-equivalent survivors, 0 timeout). Tether `describe.py` (18
-  mutants enumerated, 18 killed, 0 survivors, 0 timeout) and `manifest.py` (51
-  mutants enumerated, 48 killed, 3 survivor rows covered by the 3 exact
-  `manifest_equivalents.json` entries, 0 non-equivalent survivors, 0 timeout)
-  are also closed under operator-v2 full enumeration. The timeout class for
-  both `claim_binding` and `parser` is resolved (0 timeouts via bounded
-  termination tests, not equivalence/non-termination suppression). Start
-  priority (f) full operator-v2 enumeration smallest-module-first across all
-  other declared Tether core modules and the remaining QED core modules
-  `agentic_pipeline.py` and `artifact_guard.py`, banking module closures with
-  per-entry equivalence registries; the remaining smallest-module-first
-  enumeration order starts `adapters/mock.py` (67 lines), `adapters/base.py`
-  (75), `smoke.py` (75), `adapters/__init__.py` (85),
-  `adapters/experimental.py` (85), `config.py` (95), `context_files.py` (147),
-  `reliability.py` (156), `certify.py` (163), `review_policy.py` (315),
-  `audit.py` (288), `adapters/command.py` (492), `mission.py` (561),
-  `conformance.py` (607), `git_safety.py` (674), `autoprobes.py` (753),
-  `cli.py` (1184), `verification.py` (1204), `orchestrator.py` (2964), plus QED
-  `agentic_pipeline.py`/`artifact_guard.py`; QED `agentic_pipeline.py`
-  extraction remains deferred pending ledger consideration. QED
-  `agentic_pipeline.py`, QED `artifact_guard.py`, and all other declared Tether
-  core modules remain unmeasured under operator-v2 full enumeration. Phase 3
-  evidence artifacts, Phase 5 utility holdout, Phase 6 subtraction (core LOC
-  15,656; must fall below 15,649), and Phase 7 saturation/final gate remain
-  undone.
-- **Phase 5 (utility holdout) not done**: sealed generator code and seed hash
-  commitments now exist for QED semantic/utility (`qed-20a`/`qed-20b`) and the
-  Tether fault matrix (`two-repo-05a`), but the raw seeds are intentionally
-  unrevealed, so no holdout corpus has been materialized/executed,
-  `utility_deficit` and `semantic_mismatch_count` remain null, and no verified
-  holdout proof per declared QED shape exists yet (per-shape utility floor
-  still unmet); no gated Tether arithmetic invariant with axiom audit. Next
-  phases (Phase 6 subtraction and Phase 7 saturation/final gate) are unchanged.
-- **Phase 6 (subtraction) not done**: no deletion/simplification attempts;
-  core LOC is 15,656 (Tether 10,738 + QED 4,918), so subtraction is needed,
-  not reduced; core LOC must not grow in phase 6, and Phase 6 subtraction must
-  reduce total core LOC below 15,649.
-- **Phase 7 (saturation + final gate) not done**: no fresh seeded saturation
-  passes with independent generators; fresh-clone report generation succeeds at
-  the current HEADs, but no fresh-clone final two-repo saturation/final gate
-  measurement exists and the stopping rule remains unmet.
-- **Stopping rule**: conditions 1–4 all unmet; closure is not claimed and no
+  Tether/QED core modules.
+- **Stopping rule NOT met**: conditions 1-4 unmet; closure is not claimed and no
   closure review is requested.
 
 ## Next smallest mission
 
-Priority (f) smallest-module-first operator-v2 enumeration: next mission
-`two-repo-07d-enumerate-mock` is full operator-v2 enumeration of Tether
-`src/tether/adapters/mock.py` (67 lines) against targeted tests with isolated
-parallel workers and timeout class; record kill rates by module/operator, kill
-non-equivalent survivors and add exact per-entry equivalences only for true
-equivalents; then `adapters/base.py` etc.
-All Phase 2/5/6/7 residual gaps remain open:
-Phase 2 semantic closure, Phase 5 utility holdout,
-Phase 6 subtraction (core LOC 15,656; must fall below 15,649), and Phase 7
-saturation/final gate remain undone, and the stopping rule is NOT met.
+`two-repo-08d3-delete-dead-verification`: a narrow deletion-only mission on
+`src/tether/verification.py` with no additions and full tests/ruff/mypy, to
+continue Phase D subtraction toward the 14886 core ceiling.
+Phase D is incomplete (core LOC 15655 vs 14886, 769 lines above ceiling;
+`verification.py`, `cli.py`, and QED `agentic_pipeline.py` untouched;
+orchestrator dead-code removal only 1 line); Phase E not started; Phase F
+sealed seed 1 reveal not requested/received; Phases G and H not started; final
+fresh-clone gate not re-run. Overall stopping rule NOT met.
 
 Objectives remain far from closure: remaining gaps above remain open, no
 overall closure is claimed, and the bounded stopping rule is NOT met.
