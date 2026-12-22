@@ -300,3 +300,11 @@ def test_unknown_name_from_a_config_adapters_block_is_still_unknown(
 def test_describe_adapter_raises_for_a_name_only_the_config_knows():
     with pytest.raises(ValueError):
         describe_adapter("ghost-adapter", {"ghost-adapter": {"marker": "x"}})
+
+
+def test_describe_docstrings_are_present():
+    import tether.describe as describe_mod
+    assert describe_mod.__doc__ and describe_mod.__doc__.strip()
+    assert describe_mod.describe_adapter.__doc__ and (
+        describe_mod.describe_adapter.__doc__.strip()
+    )
