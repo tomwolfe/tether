@@ -1,0 +1,68 @@
+mission:
+  name: two-repo-08g1c-orchestrator-survivor-measurement
+  goal: |
+    Phase G survivor closure batch 1b: measurement only for
+    src/tether/orchestrator.py after the committed behavioral tests in
+    tests/test_orchestrator_survivor_closure.py. Do not commit and do not
+    modify source or tests.
+
+    Run exactly these two commands from the tether repo root:
+    1. python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/orchestrator.py --suite tests/test_budgets.py::test_cumulative_usage_accumulates_across_sends --suite tests/test_budgets.py::test_max_sends_blocks_first_recovery_send --suite tests/test_budgets.py::test_configured_but_unreported_metric_never_fires --suite tests/test_orchestrator_survivor_closure.py --workers 15 --timeout-seconds 180 --out-dir evidence/mutation_reports
+    2. python3 scripts/generate_objective_evidence.py --tether-root . --qed-root ../QED --write-evidence-artifacts
+
+    Do not hand-edit generated JSON artifacts.
+
+constraints:
+  - "Only regenerate evidence/mutation_reports/tether_src_tether_orchestrator_py.json, evidence/mutation_registry.json, evidence/semantic_closure.json, evidence/utility_corpus.json; do not modify source or tests; do not commit."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "evidence/mutation_reports/tether_src_tether_orchestrator_py.json"
+  - "evidence/mutation_registry.json"
+  - "evidence/semantic_closure.json"
+  - "evidence/utility_corpus.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  clean_room_copy:
+    - "../QED"
+  commands:
+    - "python3 -c \"import json,hashlib; d=json.load(open('evidence/mutation_reports/tether_src_tether_orchestrator_py.json')); assert d['generated']==d['killed']+d['survived']+d['timeout']; assert d['killed']>1000; assert d['timeout']==0; assert d['module_sha256']==hashlib.sha256(open('src/tether/orchestrator.py','rb').read()).hexdigest(); m=json.load(open('evidence/mutation_registry.json')); assert m['measured'] is True and m['coverage']['missing_modules']==[] and len(m['coverage']['measured_modules'])==32; print('ORCHESTRATOR MEASUREMENT OK', d['killed'], d['survived'], d['kill_rate'])\""
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_orchestrator_survivor_closure.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1800
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 7200
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "4200"
+    timeout_seconds: 4200
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "4200"
+    timeout_seconds: 4200
