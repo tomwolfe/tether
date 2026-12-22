@@ -1,0 +1,162 @@
+mission:
+  name: two-repo-08e4-refresh-failure-report-phaseE
+  goal: |
+    Refresh TWO_REPO_CURRENT_FAILURE_REPORT.md and
+    TWO_REPO_CURRENT_MISSIONS.json after Phase D subtraction and completed
+    Phase E. Do not commit.
+
+    Update TWO_REPO_CURRENT_MISSIONS.json: append these successful mission
+    names to current_missions preserving all existing entries/fields:
+      "two-repo-08d3b-delete-duplicate-verification",
+      "two-repo-08d4-refresh-verification-measurement",
+      "qed-22a-adversarial-nat-truncation",
+      "qed-22b2-adversarial-symbolic-denominator",
+      "qed-22c-adversarial-binder-order",
+      "qed-22d-adversarial-implicit-multiplication",
+      "qed-22e-adversarial-digit-suffixed-identifier",
+      "qed-22f-adversarial-unknown-macro-fail-closed",
+      "qed-22g-tether-invariants-proofs",
+      "two-repo-08e3b-qed-proves-tether-invariants",
+      "two-repo-08e4-refresh-failure-report-phaseE".
+
+    Update TWO_REPO_CURRENT_FAILURE_REPORT.md. Keep the NOT CLOSED banner,
+    historical quarantine, and historical rescue disclosure sections intact.
+    Sweep the entire report so current-value text uses ONLY these updated
+    facts (mark older conflicting numbers clearly as superseded history):
+    - Live state: Tether HEAD is the current `git rev-parse HEAD` at mission
+      start (obtain it with git rev-parse HEAD and include the full 40-hex
+      value); QED HEAD is the current `git -C ../QED rev-parse HEAD` at mission
+      start (obtain and include full 40-hex value); both working trees clean;
+      model pin opencode-go/deepseek-v4.1-flash via scripts/opencode_tty.py.
+    - Objective vector after: false_green 0 current (historical 19
+      quarantined); semantic_mismatch_count null (Phase F sealed holdout not
+      run); unreproducible_gate_count 0 at prior live HEAD (final fresh-clone
+      gate still not re-run); surviving_non_equivalent_mutants 8765 (8752
+      survived + 13 timeout) over all 32 declared core modules, with 71
+      survivor rows mapped to 70 unique exact equivalence registry entries;
+      stale_or_contradictory_claims 0 current; sibling_repo_dependencies 0;
+      human_rescue_events 0 this pass (historical 19 disclosed separately);
+      utility_deficit null; median_sends_to_success 2.0 over 69 genuine
+      successful current missions excluding historical excluded entries (61
+      sends of 2 and 8 sends of 3); core_lines_of_code 15613 (Tether 10695 +
+      QED 4918), exactly 727 lines above the 14886 ceiling.
+    - Phase C refreshed totals after D4: 13387 generated, 4551 killed, 8823
+      survived, 13 timeout, guardrail kill rate 0.3403; update the
+      per-module table entry for src/tether/verification.py to 941 generated /
+      516 killed / 425 survived / 0 timeout / 0.5484 and state totals above.
+    - Phase D: orchestrator deletion -1 line (2964->2963) and verification
+      duplicate-path consolidation -42 lines (1204->1162) with cache semantics
+      preserved; cli.py and QED agentic_pipeline.py subtraction not done.
+      Record that Phase D ends under the ledger's blocking-gap clause by
+      adding an explicit "Phase D blocking-gap itemization" section that
+      inventories every declared core module's current line count (Tether
+      src/tether/**/*.py plus QED parser.py, agentic_pipeline.py,
+      axiom_audit.py, claim_binding.py, artifact_guard.py) summing to 15,613
+      and marks the 727-line excess over 14,886 as the blocking gap.
+    - Phase E COMPLETE for its declared scope: six small real-Lean adversarial
+      missions added QED test_adversarial_nat_truncation.py,
+      test_adversarial_symbolic_denominator.py, test_adversarial_binder_order.py,
+      test_adversarial_implicit_multiplication.py,
+      test_adversarial_digit_suffixed_identifier.py, and
+      test_adversarial_unknown_macro_fail_closed.py, each binding input AST
+      hash, elaborated statement hash, binders, positivity assumptions when
+      applicable, proof hash, and clean axiom report; QED TetherInvariants.lean
+      with tether_budget_accounting, tether_retry_bounds,
+      tether_objective_vector_computation, tether_kill_rate_arithmetic,
+      audited by test_tether_invariants.py; and Tether
+      tests/test_qed_tether_invariants.py runs the QED audit as Tether pytest
+      and clean-room verification commands. State semantic_mismatch_count and
+      utility_deficit remain null until Phase F holdout.
+    - Add mission table rows for these new successful genuine missions
+      (required model opencode-go/deepseek-v4.1-flash via
+      scripts/opencode_tty.py, review approve, 2 sends each):
+      two-repo-08d3b-delete-duplicate-verification | 79077e20e899 | tether |
+      success | approve | 2 | 9310fb8;
+      two-repo-08d4-refresh-verification-measurement | 69da61556919 | tether |
+      success | approve | 2 | c12cb28;
+      qed-22a-adversarial-nat-truncation | ff2690b1494e | QED | success |
+      approve | 2 | c752885;
+      qed-22b2-adversarial-symbolic-denominator | 93aa63671607 | QED | success
+      | approve | 2 | 9ef92df;
+      qed-22c-adversarial-binder-order | 1ce9e5058038 | QED | success |
+      approve | 2 | 2617d4e;
+      qed-22d-adversarial-implicit-multiplication | f045a71aa5d2 | QED |
+      success | approve | 2 | 97bb831;
+      qed-22e-adversarial-digit-suffixed-identifier | 7cd00faad71f | QED |
+      success | approve | 2 | 8657391;
+      qed-22f-adversarial-unknown-macro-fail-closed | f0af4049fc48 | QED |
+      success | approve | 2 | 9606b07;
+      qed-22g-tether-invariants-proofs | 9ec79a05d33b | QED | success |
+      approve | 2 | df3cc03;
+      two-repo-08e3b-qed-proves-tether-invariants | 111900392779 | tether |
+      success | approve | 2 | (current commit derived from git log for this
+      mission).
+      Add preserved failed sessions for this continuation:
+      e6eda7313c89 (two-repo-08d3, review rejected cache-semantics change);
+      2e1680e66947 (qed-22b, verification failed after a host workspace
+      fallback and long recovery); fdf72109e842 (two-repo-08e3, verification
+      command ran pytest from the wrong working directory).
+    - Cost for this pass so far: 34 genuine sessions (23 success, 11 failed),
+      74 total sends, wall time 27,597 seconds (459.9 minutes), 0 current-pass
+      rescue events; historical 19 disclosed separately.
+    - Phase F status: STOP POINT 1 reached; raw seed 1 has NOT been requested,
+      revealed, or searched for; no sealed holdout corpus has been run, so
+      semantic_mismatch_count and utility_deficit remain null and the per-shape
+      utility floor is unmet. Note next action is operator reveal of raw seed
+      1 out-of-band as a seed file outside both repositories.
+    - Residual gaps: Phase D 727-line ceiling blocking gap; Phase F/G/H not
+      executed; final fresh-clone gate not re-run; overall stopping rule NOT
+      met and no closure claim.
+
+constraints:
+  - "Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md and TWO_REPO_CURRENT_MISSIONS.json; do not commit; keep NOT CLOSED; preserve historical quarantine and rescue disclosure sections."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "TWO_REPO_CURRENT_FAILURE_REPORT.md"
+  - "TWO_REPO_CURRENT_MISSIONS.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  clean_room_copy:
+    - "../QED"
+  commands:
+    - "python3 -c \"import json,subprocess; d=json.load(open('TWO_REPO_CURRENT_MISSIONS.json')); names={'two-repo-08d3b-delete-duplicate-verification','two-repo-08d4-refresh-verification-measurement','qed-22a-adversarial-nat-truncation','qed-22b2-adversarial-symbolic-denominator','qed-22c-adversarial-binder-order','qed-22d-adversarial-implicit-multiplication','qed-22e-adversarial-digit-suffixed-identifier','qed-22f-adversarial-unknown-macro-fail-closed','qed-22g-tether-invariants-proofs','two-repo-08e3b-qed-proves-tether-invariants','two-repo-08e4-refresh-failure-report-phaseE'}; assert names.issubset(set(d['current_missions'])); t=open('TWO_REPO_CURRENT_FAILURE_REPORT.md').read(); th=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(); qh=subprocess.check_output(['git','-C','../QED','rev-parse','HEAD'],text=True).strip(); assert 'NOT CLOSED' in t; assert th in t and qh in t; assert '15,613' in t or '15613' in t; assert '727' in t; assert '8765' in t or '8,765' in t; assert '69 genuine' in t; assert '13387' in t or '13,387' in t; assert 'qed-22g-tether-invariants-proofs' in t and 'two-repo-08e3b-qed-proves-tether-invariants' in t; assert 'tether_budget_accounting' in t; assert 'seed 1' in t; assert '79077e20e899' in t and '9ec79a05d33b' in t and '111900392779' in t; assert 'e6eda7313c89' in t and '2e1680e66947' in t and 'fdf72109e842' in t; print('REPORT REFRESH OK')\""
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_docs.py tests/test_qed_tether_invariants.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1800
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3600
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
