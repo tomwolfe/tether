@@ -42,7 +42,10 @@
     "qed-19b-parse-primary-survivors",
     "qed-19b-equivalences-and-two-swaps",
     "qed-19b-module-demo-and-status-survivors",
-    "qed-19b-normalize-and-traversal-survivors"
+    "qed-19b-normalize-and-traversal-survivors",
+    "qed-19b-helpers-part4-survivors",
+    "qed-19b-final-parser-survivors",
+    "qed-19b-close-parser-survivors"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
