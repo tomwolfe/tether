@@ -111,6 +111,30 @@ def test_orchestrator_reexports_extracted_objects():
         "_OscillationDetector",
         "_budget_breach",
         "_budget_message",
+        "_review_evidence",
     )
     for name in names:
         assert getattr(orchestrator, name) is getattr(review_policy, name)
+
+
+def test_review_evidence_wrapper_reexports_and_patch_target(monkeypatch):
+    from tether.models import MutationSummary, VerificationResult
+    from tether.orchestrator import Orchestrator
+
+    assert orchestrator._review_evidence is review_policy._review_evidence
+    vr = [VerificationResult(command="gate", exit_code=0, passed=True,
+                             stdout="ALL TOLERANCES MET", stderr="")]
+    ms = MutationSummary(total=2, killed=2, survived=0, kill_rate=1.0)
+    changed = ["a.py"]
+    expected = review_policy._review_evidence(vr, ms, changed)
+    assert Orchestrator._review_evidence(vr, ms, changed) == expected
+    assert Orchestrator._review_evidence([], None, []) == \
+        review_policy._review_evidence([], None, [])
+
+    original = orchestrator._review_evidence
+    monkeypatch.setattr(
+        orchestrator, "_review_evidence",
+        lambda verification_results, mutation_summary, changed: "patched")
+    assert Orchestrator._review_evidence(vr, ms, changed) == "patched"
+    monkeypatch.setattr(orchestrator, "_review_evidence", original)
+    assert Orchestrator._review_evidence(vr, ms, changed) == expected
