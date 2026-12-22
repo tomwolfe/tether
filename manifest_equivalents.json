@@ -12,6 +12,12 @@
       "site": "20:45",
       "operator": "constant_perturbation",
       "equivalence_argument": "In `_sha256_file`, changing the chunk read size `f.read(65536)` to a perturbed positive constant such as 65537 does not change the SHA-256 digest. The iter(lambda: f.read(n), b'') loop concatenates consecutive reads with any positive chunk size n into the same complete byte stream and feeds each chunk to digest.update; SHA-256 over the concatenation is identical, so `_sha256_file` output and all snapshot fingerprints are identical for every readable file."
+    },
+    {
+      "file": "src/tether/manifest.py",
+      "site": "23:8",
+      "operator": "break_return",
+      "equivalence_argument": "the break_return operator replaces the return value expression with literal None, but this statement is already `return None` in _sha256_file's OSError handler, so the mutant is AST-identical and behaviorally identical for every input (no-op)."
     }
   ]
 }
