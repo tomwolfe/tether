@@ -1,0 +1,69 @@
+mission:
+  name: two-repo-08c5-write-live-evidence
+  goal: |
+    Phase C closure of measurement artifacts: run from the tether repo root
+    the command
+      python3 scripts/generate_objective_evidence.py --tether-root . --qed-root ../QED --write-evidence-artifacts
+    which validates all live mutation reports, equivalence registries, and
+    HEADs and generates the three evidence artifacts evidence/mutation_registry.json,
+    evidence/semantic_closure.json, and evidence/utility_corpus.json. Do not
+    hand-edit any artifact and do not commit.
+
+    The generated mutation_registry must have measured true with empty
+    missing_modules, and every mutation-report survivor maps to either
+    survived/timeout or an exact equivalence entry from the registries.
+    semantic_closure remains honestly measured false until the sealed holdout
+    is run in a later phase; utility_corpus remains honestly measured false
+    with empty maps.
+
+constraints:
+  - "Only generate/update evidence/mutation_registry.json, evidence/semantic_closure.json, evidence/utility_corpus.json by running the generator command; do not edit source or tests; do not commit."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "evidence/mutation_registry.json"
+  - "evidence/semantic_closure.json"
+  - "evidence/utility_corpus.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json; d=json.load(open('evidence/mutation_registry.json')); assert d['schema']=='mutation-registry/v1' and d['measured'] is True; assert d['coverage']['missing_modules']==[]; assert len(d['coverage']['measured_modules'])==32; st={}; [st.__setitem__(e['status'], st.get(e['status'],0)+1) for e in d['entries']]; assert st.get('equivalent',0)>=70 and st.get('survived',0)>0; assert all(e.get('equivalence_argument') for e in d['entries'] if e['status']=='equivalent'); s=json.load(open('evidence/semantic_closure.json')); assert s['measured'] is False and s['mismatches']==[]; u=json.load(open('evidence/utility_corpus.json')); assert u['measured'] is False and u['shapes']=={} and u['fault_classes']=={}; print('LIVE EVIDENCE OK', st)\""
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_objective_evidence_generator.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1800
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3600
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
