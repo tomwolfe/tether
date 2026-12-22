@@ -1,0 +1,66 @@
+mission:
+  name: two-repo-07c-manifest-break-return-equivalence
+  goal: |
+    Priority (f) manifest.py mutation closure: append one exact no-op
+    break_return equivalence entry to manifest_equivalents.json. Do not
+    commit.
+
+    Preserve existing 2 entries (13:18 swap_operands, 20:45
+    constant_perturbation) and append exactly one entry:
+      file "src/tether/manifest.py", site "23:8", operator "break_return",
+      equivalence_argument: the break_return operator replaces the return
+      value expression with literal None, but this statement is already
+      `return None` in _sha256_file's OSError handler, so the mutant is
+      AST-identical and behaviorally identical for every input (no-op).
+    No other edits; no wildcards; no weakened tests.
+
+constraints:
+  - "Only modify manifest_equivalents.json; do not commit; preserve existing entries; exact per-entry equivalence only."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "manifest_equivalents.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json,pathlib; d=json.loads(pathlib.Path('manifest_equivalents.json').read_text()); assert d.get('schema')=='equivalent-mutant-registry/v1'; e=d['entries']; assert len(e)==3, len(e); keys={(x['file'],x['site'],x['operator']) for x in e}; assert ('src/tether/manifest.py','23:8','break_return') in keys; assert ('src/tether/manifest.py','13:18','swap_operands') in keys; assert ('src/tether/manifest.py','20:45','constant_perturbation') in keys; assert all(isinstance(x.get('equivalence_argument'),str) and x['equivalence_argument'].strip() for x in e); assert len(keys)==len(e); print('REGISTRY OK',len(e))\""
+    - "python3 -m pytest tests/test_manifest_closure.py tests/test_safety.py -q -p no:cacheprovider"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_manifest_closure.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1200
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
