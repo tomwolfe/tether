@@ -1,0 +1,89 @@
+mission:
+  name: two-repo-08g1-orchestrator-survivor-closure
+  goal: |
+    Phase G survivor closure batch 1 for the highest-risk module
+    src/tether/orchestrator.py. Do not commit and do not modify product
+    source.
+
+    Read evidence/mutation_reports/tether_src_tether_orchestrator_py.json
+    (current 2334 generated / 204 killed / 2130 survivors / 0 timeout).
+    Add tests/test_orchestrator_survivor_closure.py with genuine behavioral
+    tests that exercise orchestrator public behavior and kill non-equivalent
+    surviving mutants: report/verification/review/recovery/budget/workspace/
+    git-state/auto-probe paths as reachable with fakes/tmp_path. Do NOT write
+    tests that read source text or AST, inspect implementation line numbers,
+    or rely on mutant metadata; tests must assert observable behavior.
+    Do not weaken or modify existing tests.
+
+    After adding tests, re-enumerate orchestrator.py using the existing
+    three suites plus the new test file, in this order:
+      python3 tools/enumerate_mutations.py --repo-root . --repo-label tether \
+        --target src/tether/orchestrator.py \
+        --suite tests/test_budgets.py::test_cumulative_usage_accumulates_across_sends \
+        --suite tests/test_budgets.py::test_max_sends_blocks_first_recovery_send \
+        --suite tests/test_budgets.py::test_configured_but_unreported_metric_never_fires \
+        --suite tests/test_orchestrator_survivor_closure.py \
+        --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports
+    Then regenerate live evidence artifacts:
+      python3 scripts/generate_objective_evidence.py --tether-root . --qed-root ../QED --write-evidence-artifacts
+    The new report must show more killed mutants than 204 and no timeout
+    increase; do not hand-edit generated JSON artifacts. Keep the new test
+    file deterministic and fast enough for the 30s per-mutant bound.
+
+constraints:
+  - "Only create tests/test_orchestrator_survivor_closure.py and regenerate evidence/mutation_reports/tether_src_tether_orchestrator_py.json, evidence/mutation_registry.json, evidence/semantic_closure.json, evidence/utility_corpus.json; do not modify product source or existing tests; do not commit."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "tests/test_orchestrator_survivor_closure.py"
+  - "evidence/mutation_reports/tether_src_tether_orchestrator_py.json"
+  - "evidence/mutation_registry.json"
+  - "evidence/semantic_closure.json"
+  - "evidence/utility_corpus.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  clean_room_copy:
+    - "../QED"
+  commands:
+    - "python3 -c \"import json,hashlib; d=json.load(open('evidence/mutation_reports/tether_src_tether_orchestrator_py.json')); assert d['generated']==d['killed']+d['survived']+d['timeout']; assert d['killed']>204; assert d['timeout']<=0; assert d['module_sha256']==hashlib.sha256(open('src/tether/orchestrator.py','rb').read()).hexdigest(); m=json.load(open('evidence/mutation_registry.json')); assert m['measured'] is True and m['coverage']['missing_modules']==[] and len(m['coverage']['measured_modules'])==32; print('ORCHESTRATOR REPORT OK', d['killed'], d['survived'])\""
+    - "python3 -m pytest tests/test_orchestrator_survivor_closure.py -q -p no:cacheprovider"
+    - "ruff check src tests"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_orchestrator_survivor_closure.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1800
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3600
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
