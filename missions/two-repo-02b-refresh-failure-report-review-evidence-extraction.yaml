@@ -1,0 +1,115 @@
+mission:
+  name: two-repo-02b-refresh-failure-report-review-evidence-extraction
+  goal: |
+    Refresh TWO_REPO_CURRENT_FAILURE_REPORT.md and
+    TWO_REPO_CURRENT_MISSIONS.json after genuine Tether mission
+    two-repo-06a-review-evidence-extraction. Keep status NOT CLOSED and all
+    residual gaps honest; no overall closure claim; no commits.
+
+    Facts:
+    1. TWO_REPO_CURRENT_MISSIONS.json: append
+       "two-repo-06a-review-evidence-extraction" to current_missions preserving
+       existing entries/fields.
+    2. TWO_REPO_CURRENT_FAILURE_REPORT.md:
+       - Live state measured before this report commit: Tether HEAD
+         ca28ccc395461cbf1179486f04e24e2a7f0644b1 (clean); QED HEAD
+         804b57eed928ea03970d8b7b74816a78cc0a95b9 (clean).
+       - Objective vector after values: update core_lines_of_code from 15,649
+         to 15,656 (increase of 7 from extraction wrapper/re-export; explicit
+         extraction payback: removed ~137 lines of mutable Orchestrator
+         surface; Phase 6 subtraction must reduce total core LOC below
+         15,649). Update median explanatory count consistently EVERYWHERE to
+         2.0 over 44 genuine successful current missions excluding salvage
+         (37 sends of 2, 7 sends of 3), replacing prior 43-mission/36-twos
+         wording. Other after values unchanged: false_green 0 current/19
+         historical, semantic null, unreproducible_gate_count 0,
+         surviving_non_equivalent_mutants null (overall; three QED modules
+         closed, others unmeasured), stale 0, sibling 0, rescue 0 pass/19
+         historical, utility null. Keep NOT CLOSED.
+       - Add session table row (opencode-go/deepseek-v4.1-flash, approve,
+         2 sends):
+         two-repo-06a-review-evidence-extraction | d2ac3cbf3dbd | tether |
+         success | approve | 2 | ca28ccc.
+       - Completed work bullet: two-repo-06a-review-evidence-extraction moved
+         the pure static helper Orchestrator._review_evidence (~141 lines)
+         from src/tether/orchestrator.py into a top-level function in
+         src/tether/review_policy.py with no behavior change; orchestrator.py
+         shrank 3101->2964 (-137 lines), review_policy.py 171->315 (+144),
+         net core LOC +7 (explicit payback: isolated pure review-evidence
+         formatting for focused coverage and reduced mutable Orchestrator
+         surface; Phase 6 must still bring total under 15,649). Preserved
+         module/class re-exports and monkeypatch targets with a thin
+         staticmethod wrapper; added tests for identity/behavior/monkeypatch
+         forwarding; clean-room full tether suite, ruff, and mypy passed.
+       - Update Phase 4 residual gap: review_evidence extraction done; further
+         pure-core extraction from orchestrator.py optional if it yields
+         payback; QED agentic_pipeline.py extraction remains deferred pending
+         ledger consideration of its fixed core-module list; start priority
+         (f) full operator-v2 enumeration smallest-module-first across all
+         declared Tether core modules and the remaining QED core modules
+         agentic_pipeline.py and artifact_guard.py, banking module closures
+         with per-entry equivalence registries.
+       - Update "Next smallest mission" to priority (f) smallest-module-first
+         operator-v2 enumeration: start with Tether src/tether/describe.py
+         (48 lines) against its targeted tests, run full operator-v2
+         enumeration with isolated parallel workers and timeout class,
+         record kill rates by module/operator, kill non-equivalent survivors
+         and document exact per-entry equivalences only for true equivalents;
+         then next smallest modules (manifest.py, adapters/mock.py,
+         adapters/base.py, smoke.py, adapters/__init__.py, etc.), then the
+         remaining QED core modules. Keep Phase 2/5/6/7 gaps honest.
+       - Keep line "No product edits were made outside missions this pass."
+
+constraints:
+  - "Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md and TWO_REPO_CURRENT_MISSIONS.json."
+  - "Do not commit; preserve NOT CLOSED, historical quarantine, and all residual gaps honestly."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "TWO_REPO_CURRENT_FAILURE_REPORT.md"
+  - "TWO_REPO_CURRENT_MISSIONS.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json; d=json.load(open('TWO_REPO_CURRENT_MISSIONS.json')); assert 'two-repo-06a-review-evidence-extraction' in d['current_missions']; print('MISSIONS OK')\""
+    - "python3 -c \"t=open('TWO_REPO_CURRENT_FAILURE_REPORT.md').read(); assert 'NOT CLOSED' in t; assert 'ca28ccc' in t and '804b57e' in t; assert 'd2ac3cbf3dbd' in t; assert '15,656' in t and '44 genuine' in t; print('REPORT OK')\""
+    - "python3 -m pytest tests/test_docs.py tests/test_two_repo_report.py -q -p no:cacheprovider"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_two_repo_report.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1200
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
