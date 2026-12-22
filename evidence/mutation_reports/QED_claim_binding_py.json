@@ -1,0 +1,154 @@
+{
+  "schema": "mutation-measurement/v1",
+  "repo": "QED",
+  "module": "claim_binding.py",
+  "head": "804b57eed928ea03970d8b7b74816a78cc0a95b9",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "module_sha256": "2d72daa7504c5eddcb130ef502b3f70ddcb4e3b1af52cfee2c0b6623f8940bb7",
+  "generated": 164,
+  "killed": 148,
+  "survived": 9,
+  "timeout": 7,
+  "kill_rate": 0.9427,
+  "survivors": [
+    {
+      "site": "36:18",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "site": "86:19",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "site": "92:14",
+      "operator": "boundary_shift",
+      "status": "timeout"
+    },
+    {
+      "site": "93:18",
+      "operator": "swap_operands",
+      "status": "timeout"
+    },
+    {
+      "site": "93:19",
+      "operator": "arithmetic",
+      "status": "timeout"
+    },
+    {
+      "site": "93:19",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "site": "93:19",
+      "operator": "arithmetic",
+      "status": "timeout"
+    },
+    {
+      "site": "93:19",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "site": "93:29",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "site": "93:35",
+      "operator": "constant_perturbation",
+      "status": "timeout"
+    },
+    {
+      "site": "95:16",
+      "operator": "statement_deletion",
+      "status": "timeout"
+    },
+    {
+      "site": "97:21",
+      "operator": "arithmetic",
+      "status": "timeout"
+    },
+    {
+      "site": "104:36",
+      "operator": "boundary_shift",
+      "status": "survived"
+    },
+    {
+      "site": "125:24",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "site": "169:11",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "site": "171:26",
+      "operator": "swap_operands",
+      "status": "survived"
+    }
+  ],
+  "per_operator": {
+    "statement_deletion": {
+      "killed": 53,
+      "survived": 0,
+      "timeout": 1
+    },
+    "string_literal": {
+      "killed": 43,
+      "survived": 0,
+      "timeout": 0
+    },
+    "arithmetic": {
+      "killed": 6,
+      "survived": 0,
+      "timeout": 3
+    },
+    "swap_operands": {
+      "killed": 4,
+      "survived": 5,
+      "timeout": 1
+    },
+    "constant_perturbation": {
+      "killed": 9,
+      "survived": 2,
+      "timeout": 1
+    },
+    "break_return": {
+      "killed": 9,
+      "survived": 0,
+      "timeout": 0
+    },
+    "negate_compare": {
+      "killed": 10,
+      "survived": 0,
+      "timeout": 0
+    },
+    "boundary_shift": {
+      "killed": 2,
+      "survived": 1,
+      "timeout": 1
+    },
+    "slice_index": {
+      "killed": 6,
+      "survived": 0,
+      "timeout": 0
+    },
+    "flip_bool": {
+      "killed": 6,
+      "survived": 1,
+      "timeout": 0
+    }
+  },
+  "suites": [
+    "test_axiom_audit.py",
+    "test_claim_binding_termination.py"
+  ],
+  "workers": 15,
+  "timeout_seconds": 30,
+  "line_count": 186
+}

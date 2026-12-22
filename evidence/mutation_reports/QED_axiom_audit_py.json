@@ -1,0 +1,123 @@
+{
+  "schema": "mutation-measurement/v1",
+  "repo": "QED",
+  "module": "axiom_audit.py",
+  "head": "804b57eed928ea03970d8b7b74816a78cc0a95b9",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "module_sha256": "931166c40ff35239128315f5a10f3da2c7911b45ec76a0ddb65ca17a120ed911",
+  "generated": 347,
+  "killed": 337,
+  "survived": 10,
+  "timeout": 0,
+  "kill_rate": 0.9712,
+  "survivors": [
+    {
+      "site": "80:8",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "site": "80:8",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "site": "86:22",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "site": "86:22",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "site": "145:8",
+      "operator": "break_return",
+      "status": "survived"
+    },
+    {
+      "site": "147:8",
+      "operator": "break_return",
+      "status": "survived"
+    },
+    {
+      "site": "262:21",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "site": "274:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "site": "278:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "site": "282:8",
+      "operator": "exception_handler",
+      "status": "survived"
+    }
+  ],
+  "per_operator": {
+    "statement_deletion": {
+      "killed": 101,
+      "survived": 0,
+      "timeout": 0
+    },
+    "string_literal": {
+      "killed": 135,
+      "survived": 4,
+      "timeout": 0
+    },
+    "arithmetic": {
+      "killed": 23,
+      "survived": 0,
+      "timeout": 0
+    },
+    "swap_operands": {
+      "killed": 20,
+      "survived": 3,
+      "timeout": 0
+    },
+    "break_return": {
+      "killed": 17,
+      "survived": 2,
+      "timeout": 0
+    },
+    "constant_perturbation": {
+      "killed": 16,
+      "survived": 0,
+      "timeout": 0
+    },
+    "flip_bool": {
+      "killed": 14,
+      "survived": 0,
+      "timeout": 0
+    },
+    "exception_handler": {
+      "killed": 4,
+      "survived": 1,
+      "timeout": 0
+    },
+    "negate_compare": {
+      "killed": 6,
+      "survived": 0,
+      "timeout": 0
+    },
+    "slice_index": {
+      "killed": 1,
+      "survived": 0,
+      "timeout": 0
+    }
+  },
+  "suites": [
+    "test_axiom_audit.py"
+  ],
+  "workers": 15,
+  "timeout_seconds": 30,
+  "line_count": 368
+}
