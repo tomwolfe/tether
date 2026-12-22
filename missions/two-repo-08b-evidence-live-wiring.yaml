@@ -1,0 +1,141 @@
+mission:
+  name: two-repo-08b-evidence-live-wiring
+  goal: |
+    Phase B: wire scripts/generate_objective_evidence.py to ingest LIVE
+    artifacts and fail closed on disagreement. Do not commit.
+
+    Required changes to scripts/generate_objective_evidence.py:
+    1. Stop copying hand-written seed files for mutation_registry,
+       semantic_closure, and utility_corpus. Remove those three files from
+       evidence/ (they are placeholder "measured": false empty artifacts and
+       are a defect). Only baseline.json and rescue_ledger.json remain
+       historical seed inputs (baseline and rescue ledger cannot be invented
+       from live state).
+    2. Add live equivalence-registry loading over BOTH repos: scan top-level
+       *_equivalents.json files in tether_root and qed_root. Validate schema
+       "equivalent-mutant-registry/v1", entries list of objects with nonempty
+       file, site, operator, equivalence_argument. Reject (raise EvidenceError)
+       any wildcard/glob character (* or ?) in file, site, or operator,
+       duplicate (repo, file, site, operator), or blank argument.
+    3. Add live mutation-measurement ingestion from
+       tether_root/evidence/mutation_reports/*.json (directory optional).
+       Each report must be a JSON object with: schema
+       "mutation-measurement/v1"; repo "tether" or "QED"; module a nonempty
+       relative .py path that exists in that repo; head a 40-hex commit equal
+       to the live HEAD of that repo (stale HEAD -> EvidenceError);
+       required_model equal to REQUIRED_MODEL (wrong model -> EvidenceError);
+       nonnegative integer generated, killed, survived, timeout with
+       generated == killed + survived + timeout; numeric kill_rate equal to
+       round(killed/(killed+survived), 4) when the denominator is nonzero,
+       else 0.0 (kill-rate mismatch -> EvidenceError); survivors a list of
+       objects each with nonempty string site and operator and status in
+       {"survived","timeout"}.
+       Build the generated mutation-registry artifact (schema
+       "mutation-registry/v1", fields measured: bool, entries: list, coverage:
+       object). For every survivor row, look up the exact matching
+       (repo, file, site, operator) entry in the equivalence registries: if
+       matched emit status "equivalent" with the registry
+       equivalence_argument; otherwise emit status "survived" or "timeout"
+       from the row. Every equivalence-registry entry must be used by at
+       least one report survivor row, otherwise raise EvidenceError
+       "unused equivalence entry" (unused registry entries fail closed).
+       measured is true only when every declared core module has a
+       measurement report: all src/tether/**/*.py for tether, and all modules
+       listed in QED/CORE_SCOPE.json "core_modules" for QED. Include coverage
+       {declared_modules: sorted list, measured_modules: sorted list,
+       missing_modules: sorted list}.
+    4. Generate semantic_closure artifact (schema "semantic-closure/v1",
+       measured bool, mismatches list) and utility_corpus artifact (schema
+       "utility-corpus/v1", measured bool, shapes object, fault_classes
+       object) from an optional live file evidence/holdout_results.json if
+       present; validate it if present (schema "holdout-results/v1",
+       required_model pinned, tether_head/qed_head matching live heads,
+       mismatches list, shapes/fault_classes maps with total/verified ints).
+       If absent, emit measured false with mismatches [] and shapes/fault_classes
+       {}. Stale head or wrong model or malformed results -> EvidenceError.
+    5. discover_sessions must FAIL CLOSED for sessions whose mission is in
+       current_missions: if a session report has status success but model or
+       required_model != REQUIRED_MODEL, raise EvidenceError; if the mission
+       document allowed_paths is missing/empty or contains the literal '**'
+       or any wildcard outside the exact cache allowlist
+       ('.ruff_cache/**', '.pytest_cache/**', '.mypy_cache/**',
+       '**/__pycache__/**'), raise EvidenceError; if mission name or goal
+       carries salvage/copy-in markers (external absolute paths such as
+       /private/var or /tmp, shell 'cp ' command, or the words salvage/copy-in
+       in the mission name), raise EvidenceError. Preserve legitimate
+       current-mission sessions.
+    6. Add CLI flag --write-evidence-artifacts: validates live inputs, writes
+       generated evidence/mutation_registry.json, evidence/semantic_closure.json,
+       and evidence/utility_corpus.json under tether_root, and exits non-zero
+       on any fail-closed error. Normal generate_objective_evidence must use
+       the same live builders so fresh-clone regeneration reproduces the same
+       objective vector deterministically.
+    7. Keep all gate execution shell-free and fail-closed behavior intact.
+
+    Tests: update tests/test_objective_evidence_generator.py for the new
+    schema/inputs, and add tests/test_evidence_live_wiring.py covering:
+    valid measurement reports produce measured true entries and exact
+    equivalence mapping; stale HEAD fails; wrong model fails; kill_rate
+    mismatch fails; unused equivalence entry fails; wildcard equivalence
+    entry fails; malformed equivalence registry fails; session with
+    allowed_paths ['**'] fails; salvage goal fails; deterministic fresh-clone
+    regeneration of the objective vector with identical inputs (fixtures).
+    Delete the placeholder evidence/mutation_registry.json,
+    evidence/semantic_closure.json, evidence/utility_corpus.json files.
+
+constraints:
+  - "Only modify scripts/generate_objective_evidence.py, tests/test_objective_evidence_generator.py, tests/test_evidence_live_wiring.py, and delete the three placeholder evidence files evidence/mutation_registry.json evidence/semantic_closure.json evidence/utility_corpus.json."
+  - "Do not commit; do not weaken any validation or test."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "scripts/generate_objective_evidence.py"
+  - "tests/test_objective_evidence_generator.py"
+  - "tests/test_evidence_live_wiring.py"
+  - "evidence/mutation_registry.json"
+  - "evidence/semantic_closure.json"
+  - "evidence/utility_corpus.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "test ! -e evidence/mutation_registry.json && test ! -e evidence/semantic_closure.json && test ! -e evidence/utility_corpus.json"
+    - "python3 -m pytest tests/test_objective_evidence_generator.py tests/test_evidence_live_wiring.py tests/test_two_repo_report.py -q -p no:cacheprovider"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_evidence_live_wiring.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1200
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3000
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
+    timeout_seconds: 1200
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
+    timeout_seconds: 1200
