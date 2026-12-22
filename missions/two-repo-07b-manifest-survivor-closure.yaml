@@ -1,0 +1,114 @@
+mission:
+  name: two-repo-07b-manifest-survivor-closure
+  goal: |
+    Priority (f) smallest-module-first operator-v2 mutation closure for Tether
+    core module src/tether/manifest.py (59 lines). Full operator-v2
+    enumeration against the manifest safety tests measured 51 mutants:
+    32 killed, 19 survivors, 0 timeout. Add behavioral tests + one generic
+    docstring-presence test killing 17 survivors and document exact
+    per-entry equivalences for 2 true equivalents. Do not commit.
+
+    A. Create manifest_equivalents.json at tether root with schema
+    "equivalent-mutant-registry/v1" and exactly two entries (file
+    "src/tether/manifest.py", exact site/operator, technical argument, no
+    wildcards):
+      1) site "13:18", operator "swap_operands": in
+         `HASH_SIZE_LIMIT = 1024 * 1024`, swapping multiplication operands to
+         1024 * 1024 (same constant order commutative multiplication) yields
+         the identical integer threshold 1048576 for every use; exact
+         equivalence.
+      2) site "20:45", operator "constant_perturbation": changing the chunk
+         read size `f.read(65536)` to 65537 (or perturbed constant) does not
+         change the SHA-256 digest computed by the incremental hasher; any
+         positive chunk size feeds the same byte stream to digest.update, so
+         `_sha256_file` output and snapshot fingerprints are identical for
+         every readable file. (State exact argument; no wildcard.)
+
+    B. Create tests/test_manifest_closure.py with deterministic stdlib tests
+    (no network/Lean):
+    1) Generic docstring-presence test (one generic test for this module):
+       import tether.manifest as m;
+       assert m.__doc__ and m.__doc__.strip();
+       assert m.snapshot_manifest.__doc__ and
+           m.snapshot_manifest.__doc__.strip()
+       (do not assert exact docstring text).
+    2) Excluded-directory test killing all MANIFEST_EXCLUDED_DIRS
+       string_literals: in tmp_path create a file under each excluded dir
+       name from {".tether", ".git", "__pycache__", "node_modules", ".venv",
+       ".hg", ".svn", ".mypy_cache", ".pytest_cache"} plus a visible
+       "keep.txt"; snapshot_manifest(tmp_path) must include "keep.txt" and
+       must not include any key starting with any excluded dir name (check
+       each excluded dir explicitly).
+    3) Exact size-limit boundary test killing constant_perturbation at
+       13:18/13:25 and boundary_shift at 42:15: create a file of EXACTLY
+       1024*1024 bytes (write bytes efficiently) and a small file; snapshot
+       must record large file fingerprint as int (mtime_ns fallback, NOT
+       sha256 str) and small file fingerprint as 64-char str; file of size
+       1024*1024 - 1 must be hashed (str). This distinguishes < vs <= and
+       both 1024 constants.
+    4) _sha256_file unreadable path kills exception_handler at 22:4: assert
+       tether.manifest._sha256_file(tmp_path / "missing.bin") is None.
+    5) Broken symlink in snapshot kills exception_handler at 40:12: create
+       tmp_path/"broken" symlink pointing to tmp_path/"does-not-exist";
+       snapshot_manifest(tmp_path) must not raise and must omit "broken"
+       (original continues on stat OSError; pass-body mutant raises
+       UnboundLocalError or includes bad entry).
+    6) Keep one basic large-content digest sanity check (e.g. 200KB file
+       matches hashlib.sha256 expected) so _sha256_file is exercised beyond
+       small files.
+    Do not weaken existing tests; do not modify src/tether/manifest.py.
+
+constraints:
+  - "Only create manifest_equivalents.json and tests/test_manifest_closure.py."
+  - "Do not commit; do not modify src/tether/manifest.py; exact per-entry equivalences only; no wildcards; no weakened tests."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "manifest_equivalents.json"
+  - "tests/test_manifest_closure.py"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_manifest_closure.py tests/test_safety.py -q -p no:cacheprovider"
+    - "ruff check tests/test_manifest_closure.py"
+    - "mypy src/tether"
+    - "python3 -c \"import json,pathlib; d=json.loads(pathlib.Path('manifest_equivalents.json').read_text()); assert d.get('schema')=='equivalent-mutant-registry/v1'; e=d['entries']; assert len(e)==2; keys={(x['file'],x['site'],x['operator']) for x in e}; assert ('src/tether/manifest.py','13:18','swap_operands') in keys and ('src/tether/manifest.py','20:45','constant_perturbation') in keys; assert all(isinstance(x.get('equivalence_argument'),str) and x['equivalence_argument'].strip() for x in e); assert len(keys)==len(e); assert all('*' not in x['site'] and '?' not in x['site'] for x in e); print('REGISTRY OK',len(e))\""
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_manifest_closure.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1200
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 900
