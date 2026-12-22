@@ -1,0 +1,982 @@
+"""Live wiring tests for scripts/generate_objective_evidence.py."""
+from __future__ import annotations
+
+import importlib.util
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+TETHER_ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = TETHER_ROOT / "scripts" / "generate_objective_evidence.py"
+REPORT_SCRIPT = TETHER_ROOT / "scripts" / "two_repo_report.py"
+EVIDENCE_SEED_DIR = TETHER_ROOT / "evidence"
+REQUIRED_MODEL = "opencode-go/deepseek-v4.1-flash"
+WRONG_MODEL = "opencode-go/not-the-required-model"
+
+
+def _load_generator():
+    spec = importlib.util.spec_from_file_location(
+        "generate_objective_evidence_live_under_test", SCRIPT
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+GEN = _load_generator()
+
+
+def _write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+    )
+
+
+def _pin_yaml(model: str = REQUIRED_MODEL) -> str:
+    command = [
+        "python3",
+        "scripts/opencode_tty.py",
+        model,
+        "{prompt}",
+    ]
+    return (
+        "adapters:\n"
+        "  opencode:\n"
+        f"    command: {json.dumps(command)}\n"
+        "    env:\n"
+        f"      OPENCODE_MODEL: {model}\n"
+    )
+
+
+def _git(repo: Path, *args: str) -> str:
+    proc = subprocess.run(
+        ["git", "-C", str(repo), *args],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert proc.returncode == 0, (
+        f"git {' '.join(args)} failed in {repo}: {proc.stderr}\n"
+        f"{proc.stdout}"
+    )
+    return proc.stdout.strip()
+
+
+def _init_git_repo(repo: Path, files: dict[str, str]) -> str:
+    repo.mkdir(parents=True, exist_ok=True)
+    for rel, content in files.items():
+        target = repo / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "tether-live-test@example.invalid")
+    _git(repo, "config", "user.name", "Tether Live Test")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "initial")
+    return _git(repo, "rev-parse", "HEAD")
+
+
+def _base_tether_files() -> dict[str, str]:
+    return {
+        ".gitignore": (
+            ".tether/\n"
+            "evidence/mutation_reports/\n"
+            "evidence/holdout_results.json\n"
+        ),
+        "tether.yaml": _pin_yaml(),
+        "TWO_REPO_CURRENT_MISSIONS.json": json.dumps(
+            {
+                "required_model": REQUIRED_MODEL,
+                "current_missions": ["mission-a"],
+            },
+            indent=2,
+        ) + "\n",
+        "scripts/two_repo_report.py": REPORT_SCRIPT.read_text(
+            encoding="utf-8"
+        ),
+        "src/tether/core.py": "VALUE = 1\n",
+        "evidence/baseline.json": (
+            EVIDENCE_SEED_DIR / "baseline.json"
+        ).read_text(encoding="utf-8"),
+        "evidence/rescue_ledger.json": (
+            EVIDENCE_SEED_DIR / "rescue_ledger.json"
+        ).read_text(encoding="utf-8"),
+    }
+
+
+def _base_qed_files() -> dict[str, str]:
+    return {
+        ".gitignore": ".tether/\n",
+        "tether.yaml": _pin_yaml(),
+        "parser.py": "VALUE = 1\n",
+        "CORE_SCOPE.json": json.dumps(
+            {"core_modules": ["parser.py"]}
+        ) + "\n",
+    }
+
+
+def _setup_repos(
+    tmp_path: Path,
+    *,
+    extra_tether: dict[str, str] | None = None,
+    extra_qed: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    tether_root = tmp_path / "tether"
+    qed_root = tmp_path / "QED"
+    tether_files = _base_tether_files()
+    if extra_tether:
+        tether_files.update(extra_tether)
+    qed_files = _base_qed_files()
+    if extra_qed:
+        qed_files.update(extra_qed)
+    tether_head = _init_git_repo(tether_root, tether_files)
+    qed_head = _init_git_repo(qed_root, qed_files)
+    return {
+        "tether_root": tether_root,
+        "qed_root": qed_root,
+        "tether_head": tether_head,
+        "qed_head": qed_head,
+    }
+
+
+def _equivalence_registry(entries: list[dict[str, Any]]) -> dict[str, Any]:
+    return {
+        "schema": "equivalent-mutant-registry/v1",
+        "entries": entries,
+    }
+
+
+def _equivalence_entry(
+    file_name: str = "src/tether/core.py",
+    site: str = "1:2",
+    operator: str = "break_return",
+    argument: str = "identical no-op",
+) -> dict[str, Any]:
+    return {
+        "file": file_name,
+        "site": site,
+        "operator": operator,
+        "equivalence_argument": argument,
+    }
+
+
+def _mutation_report(
+    repo: str,
+    module: str,
+    head: str,
+    *,
+    required_model: str = REQUIRED_MODEL,
+    generated: int = 1,
+    killed: int = 1,
+    survived: int = 0,
+    timeout: int = 0,
+    kill_rate: Any = None,
+    survivors: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    if kill_rate is None:
+        denominator = killed + survived
+        kill_rate = (
+            round(killed / denominator, 4) if denominator else 0.0
+        )
+    return {
+        "schema": "mutation-measurement/v1",
+        "repo": repo,
+        "module": module,
+        "head": head,
+        "required_model": required_model,
+        "generated": generated,
+        "killed": killed,
+        "survived": survived,
+        "timeout": timeout,
+        "kill_rate": kill_rate,
+        "survivors": list(survivors or []),
+    }
+
+
+def _write_report(tether_root: Path, name: str, payload: Any) -> None:
+    _write_json(
+        tether_root / "evidence" / "mutation_reports" / name, payload
+    )
+
+
+def _write_session(
+    root: Path,
+    mission: str,
+    session_id: str,
+    head: str,
+) -> Path:
+    session_dir = (
+        root / ".tether" / "sessions" / f"20261220-000000-{mission}-{session_id}"
+    )
+    command = [
+        "python3",
+        "scripts/opencode_tty.py",
+        REQUIRED_MODEL,
+        "{prompt}",
+    ]
+    mission_doc: dict[str, Any] = {
+        "name": mission,
+        "goal": "produce compliant narrow evidence change",
+        "allowed_paths": ["src/tether/core.py"],
+        "forbidden_paths": [".git/**", ".tether/**"],
+        "sandbox_mode": "enforce",
+        "git_state_guard": True,
+        "required_model": REQUIRED_MODEL,
+        "review": {
+            "enabled": True,
+            "required": True,
+            "retry_on_rejection": False,
+        },
+        "adapters": {
+            "opencode": {
+                "command": list(command),
+                "env": {
+                    "OPENCODE_MODEL": REQUIRED_MODEL,
+                    "OPENCODE_TTY_TIMEOUT": "900",
+                },
+            },
+            "command": {
+                "command": list(command),
+                "env": {
+                    "OPENCODE_MODEL": REQUIRED_MODEL,
+                    "OPENCODE_TTY_TIMEOUT": 900,
+                },
+            },
+        },
+        "verification": {
+            "commands": ["pytest -q"],
+            "timeout_seconds": 600,
+            "clean_room": True,
+            "mutation": None,
+        },
+    }
+    report: dict[str, Any] = {
+        "session_id": session_id,
+        "mission_name": mission,
+        "status": "success",
+        "model": REQUIRED_MODEL,
+        "required_model": REQUIRED_MODEL,
+        "review": {
+            "enabled": True,
+            "adapter": "command",
+            "verdict": "approve",
+            "reason": "independent evidence verified",
+        },
+        "verification_results": [
+            {"command": "pytest -q", "passed": True, "exit_code": 0}
+        ],
+        "sandbox_violations": [],
+        "cumulative_usage": {"send_count": 2},
+        "changed_files": [],
+        "checkpoint_info": {
+            "created": True,
+            "is_git_repo": True,
+            "original_head": head,
+            "ref": f"refs/tether/checkpoint/{session_id}",
+            "dirty": False,
+            "warning": None,
+        },
+    }
+    resolved_adapter = {
+        "adapter": "opencode",
+        "model": REQUIRED_MODEL,
+        "required_model": REQUIRED_MODEL,
+        "command": list(command),
+    }
+    _write_json(session_dir / "report.json", report)
+    _write_json(session_dir / "mission.json", mission_doc)
+    _write_json(session_dir / "resolved-adapter.json", resolved_adapter)
+    return session_dir
+
+
+def _write_valid_live_inputs(
+    fixture: dict[str, Any],
+    *,
+    equivalence_entry: dict[str, Any] | None = None,
+) -> None:
+    tether_root = fixture["tether_root"]
+    qed_root = fixture["qed_root"]
+    if equivalence_entry is not None:
+        _write_json(
+            tether_root / "manifest_equivalents.json",
+            _equivalence_registry([equivalence_entry]),
+        )
+    _write_report(
+        tether_root,
+        "tether.json",
+        _mutation_report(
+            "tether",
+            "src/tether/core.py",
+            fixture["tether_head"],
+            generated=3,
+            killed=0,
+            survived=2,
+            timeout=1,
+            survivors=[
+                {
+                    "site": "1:2",
+                    "operator": "break_return",
+                    "status": "survived",
+                },
+                {
+                    "site": "3:4",
+                    "operator": "swap_operands",
+                    "status": "survived",
+                },
+                {
+                    "site": "5:6",
+                    "operator": "constant_perturbation",
+                    "status": "timeout",
+                },
+            ],
+        ),
+    )
+    _write_report(
+        tether_root,
+        "qed.json",
+        _mutation_report(
+            "QED",
+            "parser.py",
+            fixture["qed_head"],
+            generated=1,
+            killed=1,
+            survived=0,
+            timeout=0,
+        ),
+    )
+    assert (tether_root / "src" / "tether" / "core.py").is_file()
+    assert (qed_root / "parser.py").is_file()
+
+
+def test_valid_measurement_reports_produce_measured_entries_and_mapping(
+    tmp_path: Path,
+):
+    fixture = _setup_repos(tmp_path)
+    _write_valid_live_inputs(
+        fixture,
+        equivalence_entry=_equivalence_entry(
+            argument="identical no-op mutation"
+        ),
+    )
+    artifacts = GEN.build_live_evidence_artifacts(
+        fixture["tether_root"],
+        fixture["qed_root"],
+        {
+            "tether": fixture["tether_head"],
+            "QED": fixture["qed_head"],
+        },
+    )
+    assert artifacts["mutation_registry"] == {
+        "schema": "mutation-registry/v1",
+        "measured": True,
+        "entries": [
+            {
+                "file": "src/tether/core.py",
+                "site": "1:2",
+                "operator": "break_return",
+                "status": "equivalent",
+                "equivalence_argument": "identical no-op mutation",
+            },
+            {
+                "file": "src/tether/core.py",
+                "site": "3:4",
+                "operator": "swap_operands",
+                "status": "survived",
+            },
+            {
+                "file": "src/tether/core.py",
+                "site": "5:6",
+                "operator": "constant_perturbation",
+                "status": "timeout",
+            },
+        ],
+        "coverage": {
+            "declared_modules": ["parser.py", "src/tether/core.py"],
+            "measured_modules": ["parser.py", "src/tether/core.py"],
+            "missing_modules": [],
+        },
+    }
+    assert artifacts["semantic_closure"] == {
+        "schema": "semantic-closure/v1",
+        "measured": False,
+        "mismatches": [],
+    }
+    assert artifacts["utility_corpus"] == {
+        "schema": "utility-corpus/v1",
+        "measured": False,
+        "shapes": {},
+        "fault_classes": {},
+    }
+
+
+def test_holdout_results_produce_measured_semantic_and_utility_artifacts(
+    tmp_path: Path,
+):
+    fixture = _setup_repos(tmp_path)
+    _write_valid_live_inputs(
+        fixture,
+        equivalence_entry=_equivalence_entry(),
+    )
+    _write_json(
+        fixture["tether_root"] / "evidence" / "holdout_results.json",
+        {
+            "schema": "holdout-results/v1",
+            "required_model": REQUIRED_MODEL,
+            "tether_head": fixture["tether_head"],
+            "qed_head": fixture["qed_head"],
+            "mismatches": [{"shape": "shape-a"}],
+            "shapes": {
+                "shape-a": {"total": 4, "verified": 3},
+            },
+            "fault_classes": {
+                "fault-a": {"total": 2, "verified": 2},
+            },
+        },
+    )
+    artifacts = GEN.build_live_evidence_artifacts(
+        fixture["tether_root"],
+        fixture["qed_root"],
+        {
+            "tether": fixture["tether_head"],
+            "QED": fixture["qed_head"],
+        },
+    )
+    assert artifacts["semantic_closure"] == {
+        "schema": "semantic-closure/v1",
+        "measured": True,
+        "mismatches": [{"shape": "shape-a"}],
+    }
+    assert artifacts["utility_corpus"] == {
+        "schema": "utility-corpus/v1",
+        "measured": True,
+        "shapes": {"shape-a": {"total": 4, "verified": 3}},
+        "fault_classes": {"fault-a": {"total": 2, "verified": 2}},
+    }
+
+
+def test_stale_report_head_fails_closed(tmp_path: Path):
+    fixture = _setup_repos(tmp_path)
+    _write_json(
+        fixture["tether_root"] / "manifest_equivalents.json",
+        _equivalence_registry([_equivalence_entry()]),
+    )
+    _write_report(
+        fixture["tether_root"],
+        "tether.json",
+        _mutation_report(
+            "tether",
+            "src/tether/core.py",
+            "0" * 40,
+            generated=1,
+            killed=0,
+            survived=1,
+            survivors=[
+                {
+                    "site": "1:2",
+                    "operator": "break_return",
+                    "status": "survived",
+                }
+            ],
+        ),
+    )
+    with pytest.raises(GEN.EvidenceError, match="stale HEAD"):
+        GEN.build_live_evidence_artifacts(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            {
+                "tether": fixture["tether_head"],
+                "QED": fixture["qed_head"],
+            },
+        )
+
+
+def test_holdout_stale_head_fails_closed(tmp_path: Path):
+    fixture = _setup_repos(tmp_path)
+    _write_valid_live_inputs(
+        fixture,
+        equivalence_entry=_equivalence_entry(),
+    )
+    _write_json(
+        fixture["tether_root"] / "evidence" / "holdout_results.json",
+        {
+            "schema": "holdout-results/v1",
+            "required_model": REQUIRED_MODEL,
+            "tether_head": "0" * 40,
+            "qed_head": fixture["qed_head"],
+            "mismatches": [],
+            "shapes": {"shape-a": {"total": 1, "verified": 1}},
+            "fault_classes": {"fault-a": {"total": 1, "verified": 1}},
+        },
+    )
+    with pytest.raises(GEN.EvidenceError, match="stale HEAD"):
+        GEN.build_live_evidence_artifacts(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            {
+                "tether": fixture["tether_head"],
+                "QED": fixture["qed_head"],
+            },
+        )
+
+
+def test_wrong_model_in_report_fails_closed(tmp_path: Path):
+    fixture = _setup_repos(tmp_path)
+    _write_json(
+        fixture["tether_root"] / "manifest_equivalents.json",
+        _equivalence_registry([_equivalence_entry()]),
+    )
+    _write_report(
+        fixture["tether_root"],
+        "tether.json",
+        _mutation_report(
+            "tether",
+            "src/tether/core.py",
+            fixture["tether_head"],
+            required_model=WRONG_MODEL,
+            generated=1,
+            killed=0,
+            survived=1,
+            survivors=[
+                {
+                    "site": "1:2",
+                    "operator": "break_return",
+                    "status": "survived",
+                }
+            ],
+        ),
+    )
+    with pytest.raises(GEN.EvidenceError, match="required_model"):
+        GEN.build_live_evidence_artifacts(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            {
+                "tether": fixture["tether_head"],
+                "QED": fixture["qed_head"],
+            },
+        )
+
+
+def test_wrong_model_in_holdout_results_fails_closed(tmp_path: Path):
+    fixture = _setup_repos(tmp_path)
+    _write_valid_live_inputs(
+        fixture,
+        equivalence_entry=_equivalence_entry(),
+    )
+    _write_json(
+        fixture["tether_root"] / "evidence" / "holdout_results.json",
+        {
+            "schema": "holdout-results/v1",
+            "required_model": WRONG_MODEL,
+            "tether_head": fixture["tether_head"],
+            "qed_head": fixture["qed_head"],
+            "mismatches": [],
+            "shapes": {"shape-a": {"total": 1, "verified": 1}},
+            "fault_classes": {"fault-a": {"total": 1, "verified": 1}},
+        },
+    )
+    with pytest.raises(GEN.EvidenceError, match="required_model"):
+        GEN.build_live_evidence_artifacts(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            {
+                "tether": fixture["tether_head"],
+                "QED": fixture["qed_head"],
+            },
+        )
+
+
+def test_kill_rate_mismatch_fails_closed(tmp_path: Path):
+    fixture = _setup_repos(tmp_path)
+    _write_json(
+        fixture["tether_root"] / "manifest_equivalents.json",
+        _equivalence_registry([_equivalence_entry()]),
+    )
+    _write_report(
+        fixture["tether_root"],
+        "tether.json",
+        _mutation_report(
+            "tether",
+            "src/tether/core.py",
+            fixture["tether_head"],
+            generated=1,
+            killed=0,
+            survived=1,
+            timeout=0,
+            kill_rate=0.75,
+            survivors=[
+                {
+                    "site": "1:2",
+                    "operator": "break_return",
+                    "status": "survived",
+                }
+            ],
+        ),
+    )
+    with pytest.raises(GEN.EvidenceError, match="kill_rate mismatch"):
+        GEN.build_live_evidence_artifacts(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            {
+                "tether": fixture["tether_head"],
+                "QED": fixture["qed_head"],
+            },
+        )
+
+
+def test_unused_equivalence_entry_fails_closed(tmp_path: Path):
+    fixture = _setup_repos(tmp_path)
+    _write_valid_live_inputs(
+        fixture,
+        equivalence_entry=_equivalence_entry(site="99:99"),
+    )
+    with pytest.raises(GEN.EvidenceError, match="unused equivalence entry"):
+        GEN.build_live_evidence_artifacts(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            {
+                "tether": fixture["tether_head"],
+                "QED": fixture["qed_head"],
+            },
+        )
+
+
+@pytest.mark.parametrize(
+    ("field_name", "bad_value"),
+    [
+        ("file", "src/tether/*.py"),
+        ("site", "1:?"),
+        ("operator", "break_*"),
+    ],
+)
+def test_wildcard_equivalence_entry_fails_closed(
+    tmp_path: Path, field_name: str, bad_value: str
+):
+    fixture = _setup_repos(tmp_path)
+    entry = _equivalence_entry()
+    entry[field_name] = bad_value
+    _write_json(
+        fixture["tether_root"] / "manifest_equivalents.json",
+        _equivalence_registry([entry]),
+    )
+    with pytest.raises(GEN.EvidenceError, match="wildcard"):
+        GEN.build_live_evidence_artifacts(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            {
+                "tether": fixture["tether_head"],
+                "QED": fixture["qed_head"],
+            },
+        )
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"schema": "wrong-schema/v1", "entries": []},
+        {"schema": "equivalent-mutant-registry/v1", "entries": {}},
+        {
+            "schema": "equivalent-mutant-registry/v1",
+            "entries": [
+                {
+                    "file": "src/tether/core.py",
+                    "site": "1:2",
+                    "operator": "break_return",
+                    "equivalence_argument": "   ",
+                }
+            ],
+        },
+        {
+            "schema": "equivalent-mutant-registry/v1",
+            "entries": [
+                _equivalence_entry(),
+                _equivalence_entry(argument="duplicate argument"),
+            ],
+        },
+    ],
+)
+def test_malformed_equivalence_registry_fails_closed(
+    tmp_path: Path, payload: dict[str, Any]
+):
+    fixture = _setup_repos(tmp_path)
+    _write_json(
+        fixture["tether_root"] / "manifest_equivalents.json", payload
+    )
+    with pytest.raises(GEN.EvidenceError):
+        GEN.build_live_evidence_artifacts(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            {
+                "tether": fixture["tether_head"],
+                "QED": fixture["qed_head"],
+            },
+        )
+
+
+def test_malformed_equivalence_registry_json_fails_closed(tmp_path: Path):
+    fixture = _setup_repos(tmp_path)
+    (fixture["tether_root"] / "manifest_equivalents.json").write_text(
+        "{not-json\n", encoding="utf-8"
+    )
+    with pytest.raises(GEN.EvidenceError, match="malformed JSON"):
+        GEN.build_live_evidence_artifacts(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            {
+                "tether": fixture["tether_head"],
+                "QED": fixture["qed_head"],
+            },
+        )
+
+
+def test_qed_equivalence_registry_is_loaded_and_matched(tmp_path: Path):
+    fixture = _setup_repos(tmp_path)
+    _write_json(
+        fixture["qed_root"] / "parser_equivalents.json",
+        _equivalence_registry([
+            _equivalence_entry(
+                file_name="parser.py",
+                site="10:4",
+                operator="constant_perturbation",
+                argument="same parsed AST",
+            )
+        ]),
+    )
+    _write_report(
+        fixture["tether_root"],
+        "tether.json",
+        _mutation_report(
+            "tether",
+            "src/tether/core.py",
+            fixture["tether_head"],
+        ),
+    )
+    _write_report(
+        fixture["tether_root"],
+        "qed.json",
+        _mutation_report(
+            "QED",
+            "parser.py",
+            fixture["qed_head"],
+            generated=1,
+            killed=0,
+            survived=1,
+            survivors=[
+                {
+                    "site": "10:4",
+                    "operator": "constant_perturbation",
+                    "status": "survived",
+                }
+            ],
+        ),
+    )
+    artifacts = GEN.build_live_evidence_artifacts(
+        fixture["tether_root"],
+        fixture["qed_root"],
+        {
+            "tether": fixture["tether_head"],
+            "QED": fixture["qed_head"],
+        },
+    )
+    assert artifacts["mutation_registry"]["measured"] is True
+    assert artifacts["mutation_registry"]["entries"] == [
+        {
+            "file": "parser.py",
+            "site": "10:4",
+            "operator": "constant_perturbation",
+            "status": "equivalent",
+            "equivalence_argument": "same parsed AST",
+        }
+    ]
+
+
+def test_write_evidence_artifacts_cli_writes_generated_files(
+    tmp_path: Path,
+):
+    fixture = _setup_repos(tmp_path)
+    _write_valid_live_inputs(
+        fixture,
+        equivalence_entry=_equivalence_entry(),
+    )
+    rc = GEN.main([
+        "--write-evidence-artifacts",
+        "--tether-root",
+        str(fixture["tether_root"]),
+        "--qed-root",
+        str(fixture["qed_root"]),
+    ])
+    assert rc == 0
+    evidence_dir = fixture["tether_root"] / "evidence"
+    written = {
+        name: json.loads(
+            (evidence_dir / f"{name}.json").read_text(encoding="utf-8")
+        )
+        for name in GEN.LIVE_ARTIFACT_NAMES
+    }
+    assert written == GEN.build_live_evidence_artifacts(
+        fixture["tether_root"],
+        fixture["qed_root"],
+        {
+            "tether": fixture["tether_head"],
+            "QED": fixture["qed_head"],
+        },
+    )
+
+
+def test_write_evidence_artifacts_cli_fails_nonzero_without_writing(
+    tmp_path: Path,
+):
+    fixture = _setup_repos(tmp_path)
+    _write_valid_live_inputs(
+        fixture,
+        equivalence_entry=_equivalence_entry(site="99:99"),
+    )
+    rc = GEN.main([
+        "--write-evidence-artifacts",
+        "--tether-root",
+        str(fixture["tether_root"]),
+        "--qed-root",
+        str(fixture["qed_root"]),
+    ])
+    assert rc != 0
+    evidence_dir = fixture["tether_root"] / "evidence"
+    for name in GEN.LIVE_ARTIFACT_NAMES:
+        assert not (evidence_dir / f"{name}.json").exists()
+
+
+def test_fresh_clone_regeneration_is_deterministic(tmp_path: Path):
+    tether_equivalents = json.dumps(
+        _equivalence_registry([
+            _equivalence_entry(argument="identical no-op")
+        ]),
+        indent=2,
+    ) + "\n"
+    fixture = _setup_repos(
+        tmp_path / "source",
+        extra_tether={
+            "manifest_equivalents.json": tether_equivalents,
+        },
+    )
+    tether_report = _mutation_report(
+        "tether",
+        "src/tether/core.py",
+        fixture["tether_head"],
+        generated=2,
+        killed=0,
+        survived=1,
+        timeout=1,
+        survivors=[
+            {
+                "site": "1:2",
+                "operator": "break_return",
+                "status": "survived",
+            },
+            {
+                "site": "7:8",
+                "operator": "swap_operands",
+                "status": "timeout",
+            },
+        ],
+    )
+    qed_report = _mutation_report(
+        "QED",
+        "parser.py",
+        fixture["qed_head"],
+    )
+    holdout_results = {
+        "schema": "holdout-results/v1",
+        "required_model": REQUIRED_MODEL,
+        "tether_head": fixture["tether_head"],
+        "qed_head": fixture["qed_head"],
+        "mismatches": [{"detail": "mismatch-a"}],
+        "shapes": {"shape-a": {"total": 4, "verified": 3}},
+        "fault_classes": {"fault-a": {"total": 2, "verified": 1}},
+    }
+
+    def prepare_clone(name: str) -> tuple[Path, Path]:
+        clone_parent = tmp_path / name
+        clone_parent.mkdir()
+        tether_clone = clone_parent / "tether"
+        qed_clone = clone_parent / "QED"
+        for src, dest in (
+            (fixture["tether_root"], tether_clone),
+            (fixture["qed_root"], qed_clone),
+        ):
+            proc = subprocess.run(
+                ["git", "clone", "-q", "--no-hardlinks", str(src), str(dest)],
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            assert proc.returncode == 0, proc.stderr
+        _write_report(tether_clone, "tether.json", tether_report)
+        _write_report(tether_clone, "qed.json", qed_report)
+        _write_json(
+            tether_clone / "evidence" / "holdout_results.json",
+            holdout_results,
+        )
+        _write_session(
+            tether_clone,
+            "mission-a",
+            "aaaa11112222",
+            fixture["tether_head"],
+        )
+        assert _git(tether_clone, "rev-parse", "HEAD") == fixture["tether_head"]
+        assert _git(qed_clone, "rev-parse", "HEAD") == fixture["qed_head"]
+        assert _git(tether_clone, "status", "--porcelain") == ""
+        return tether_clone, qed_clone
+
+    def fake_gate_runner(argv: list[str], cwd: Path) -> Any:
+        return subprocess.CompletedProcess(
+            argv, 0, stdout="ok", stderr=""
+        )
+
+    def run_generation(name: str) -> tuple[dict[str, Any], dict[str, bytes]]:
+        tether_clone, qed_clone = prepare_clone(name)
+        out_dir = tether_clone / ".tether" / "evidence"
+        out_json = out_dir / "REPORT.json"
+        out_md = out_dir / "REPORT.md"
+        manifest_path = out_dir / "EVIDENCE_MANIFEST.json"
+        manifest = GEN.generate_objective_evidence(
+            tether_clone,
+            qed_clone,
+            out_dir,
+            manifest_path,
+            out_json,
+            out_md,
+            runner=GEN.run_command,
+            gate_runner=fake_gate_runner,
+        )
+        assert manifest["tether_head"] == fixture["tether_head"]
+        assert manifest["qed_head"] == fixture["qed_head"]
+        report = json.loads(out_json.read_text(encoding="utf-8"))
+        artifact_bytes = {
+            name: (out_dir / f"{name}.json").read_bytes()
+            for name in GEN.OBJECTIVE_ARTIFACTS
+        }
+        return report, artifact_bytes
+
+    report_a, artifacts_a = run_generation("clone-a")
+    report_b, artifacts_b = run_generation("clone-b")
+    assert report_a["objective"] == report_b["objective"]
+    for name in (
+        "baseline",
+        "rescue_ledger",
+        "mutation_registry",
+        "semantic_closure",
+        "utility_corpus",
+        "claims_audit",
+    ):
+        assert artifacts_a[name] == artifacts_b[name]
+    objective = report_a["objective"]
+    assert objective["semantic_mismatch_count"] == 1
+    assert objective["surviving_non_equivalent_mutants"] == 1
+    assert objective["stale_or_contradictory_claims"] == 0
+    assert objective["sibling_repo_dependencies"] == 0
+    assert objective["utility_deficit"] is not None

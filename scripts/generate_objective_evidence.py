@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import inspect
 import json
+import math
 import re
 import shlex
 import subprocess
@@ -30,11 +31,19 @@ REQUIRED_MODEL = "opencode-go/deepseek-v4.1-flash"
 HEX40 = re.compile(r"^[0-9a-fA-F]{40}$")
 SEED_ARTIFACTS = (
     "baseline",
-    "mutation_registry",
-    "utility_corpus",
     "rescue_ledger",
-    "semantic_closure",
 )
+LIVE_ARTIFACT_NAMES = (
+    "mutation_registry",
+    "semantic_closure",
+    "utility_corpus",
+)
+EQUIVALENCE_REGISTRY_SCHEMA = "equivalent-mutant-registry/v1"
+MUTATION_MEASUREMENT_SCHEMA = "mutation-measurement/v1"
+MUTATION_REGISTRY_SCHEMA = "mutation-registry/v1"
+SEMANTIC_CLOSURE_SCHEMA = "semantic-closure/v1"
+UTILITY_CORPUS_SCHEMA = "utility-corpus/v1"
+HOLDOUT_RESULTS_SCHEMA = "holdout-results/v1"
 OBJECTIVE_ARTIFACTS = (
     "baseline",
     "mutation_registry",
@@ -392,6 +401,581 @@ def _load_json_object(path: Path) -> dict[str, Any] | None:
     return payload if isinstance(payload, dict) else None
 
 
+def _load_live_json_object(path: Path, label: str) -> dict[str, Any]:
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise EvidenceError(
+            f"{label}: cannot read {path}: {exc}"
+        ) from exc
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise EvidenceError(
+            f"{label}: invalid UTF-8 in {path}: {exc}"
+        ) from exc
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise EvidenceError(
+            f"{label}: malformed JSON in {path}: {exc}"
+        ) from exc
+    if not isinstance(payload, dict):
+        raise EvidenceError(
+            f"{label}: expected a JSON object in {path}"
+        )
+    return payload
+
+
+def _require_nonnegative_int(
+    payload: dict[str, Any], field_name: str, label: str
+) -> int:
+    value = payload.get(field_name)
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise EvidenceError(
+            f"{label}: field '{field_name}' expected nonnegative integer, "
+            f"got {value!r}"
+        )
+    return value
+
+
+def load_equivalence_registries(
+    tether_root: Path, qed_root: Path
+) -> dict[tuple[str, str, str, str], str]:
+    """Load and validate top-level equivalence registries from both repos."""
+    registries: dict[tuple[str, str, str, str], str] = {}
+    for repo_label, root in (
+        ("tether", Path(tether_root)),
+        ("QED", Path(qed_root)),
+    ):
+        if not root.is_dir():
+            raise EvidenceError(
+                f"equivalence registry: repo root is not a directory: {root}"
+            )
+        try:
+            paths = sorted(
+                (
+                    path
+                    for path in root.glob("*_equivalents.json")
+                    if path.is_file()
+                ),
+                key=lambda path: path.name,
+            )
+        except OSError as exc:
+            raise EvidenceError(
+                f"equivalence registry: cannot scan {root}: {exc}"
+            ) from exc
+        for path in paths:
+            label = f"equivalence registry {repo_label}/{path.name}"
+            payload = _load_live_json_object(path, label)
+            if payload.get("schema") != EQUIVALENCE_REGISTRY_SCHEMA:
+                raise EvidenceError(
+                    f"{label}: field 'schema' expected "
+                    f"{EQUIVALENCE_REGISTRY_SCHEMA!r}, got "
+                    f"{payload.get('schema')!r}"
+                )
+            entries = payload.get("entries")
+            if not isinstance(entries, list):
+                raise EvidenceError(
+                    f"{label}: field 'entries' expected list, got {entries!r}"
+                )
+            for index, entry in enumerate(entries):
+                base = f"{label}: field 'entries[{index}]'"
+                if not isinstance(entry, dict):
+                    raise EvidenceError(f"{base} must be an object")
+                values: list[str] = []
+                for key in ("file", "site", "operator"):
+                    value = entry.get(key)
+                    if not isinstance(value, str) or not value.strip():
+                        raise EvidenceError(
+                            f"{base}.{key} expected nonempty string, "
+                            f"got {value!r}"
+                        )
+                    if "*" in value or "?" in value:
+                        raise EvidenceError(
+                            f"{base}.{key} contains wildcard characters, "
+                            f"which are rejected: {value!r}"
+                        )
+                    values.append(value)
+                argument = entry.get("equivalence_argument")
+                if not isinstance(argument, str) or not argument.strip():
+                    raise EvidenceError(
+                        f"{base}.equivalence_argument expected nonempty "
+                        f"equivalence argument, got {argument!r}"
+                    )
+                file_value, site_value, operator_value = values
+                key = (repo_label, file_value, site_value, operator_value)
+                if key in registries:
+                    raise EvidenceError(
+                        f"{base}: duplicate equivalence entry for "
+                        f"repo={repo_label!r}, file={file_value!r}, "
+                        f"site={site_value!r}, operator={operator_value!r}"
+                    )
+                registries[key] = argument
+    return registries
+
+
+def _validate_report_module(root: Path, module: Any, label: str) -> str:
+    if (
+        not isinstance(module, str)
+        or not module.strip()
+        or module != module.strip()
+        or "\x00" in module
+        or "\\" in module
+        or module.startswith("/")
+    ):
+        raise EvidenceError(
+            f"{label}: field 'module' expected nonempty relative .py path, "
+            f"got {module!r}"
+        )
+    parts = module.split("/")
+    if (
+        any(part in ("", ".", "..") for part in parts)
+        or not module.endswith(".py")
+    ):
+        raise EvidenceError(
+            f"{label}: field 'module' expected nonempty relative .py path, "
+            f"got {module!r}"
+        )
+    root_resolved = root.resolve()
+    try:
+        resolved = (root / module).resolve()
+    except OSError as exc:
+        raise EvidenceError(
+            f"{label}: field 'module' cannot resolve {module!r}: {exc}"
+        ) from exc
+    if root_resolved not in resolved.parents:
+        raise EvidenceError(
+            f"{label}: field 'module' resolves outside repo root: "
+            f"{module!r}"
+        )
+    if not resolved.is_file():
+        raise EvidenceError(
+            f"{label}: field 'module' file does not exist in repo: "
+            f"{module!r}"
+        )
+    return module
+
+
+def _declared_tether_modules(tether_root: Path) -> list[str]:
+    source_root = tether_root / "src" / "tether"
+    if not source_root.is_dir():
+        return []
+    try:
+        files = sorted(
+            path
+            for path in source_root.rglob("*.py")
+            if path.is_file()
+        )
+    except OSError as exc:
+        raise EvidenceError(
+            f"tether core module scan failed under {source_root}: {exc}"
+        ) from exc
+    resolved_root = tether_root.resolve()
+    modules: list[str] = []
+    for path in files:
+        try:
+            modules.append(path.resolve().relative_to(resolved_root).as_posix())
+        except (OSError, ValueError) as exc:
+            raise EvidenceError(
+                f"tether core module {path}: cannot resolve inside "
+                f"{resolved_root}: {exc}"
+            ) from exc
+    return modules
+
+
+def _declared_qed_modules(qed_root: Path) -> list[str]:
+    scope_path = qed_root / "CORE_SCOPE.json"
+    label = f"CORE_SCOPE.json ({scope_path})"
+    payload = _load_live_json_object(scope_path, label)
+    modules = payload.get("core_modules")
+    if not isinstance(modules, list) or not modules:
+        raise EvidenceError(
+            f"{label}: field 'core_modules' expected nonempty list, "
+            f"got {modules!r}"
+        )
+    declared: list[str] = []
+    for index, module in enumerate(modules):
+        base = f"{label}: field 'core_modules[{index}]'"
+        if (
+            not isinstance(module, str)
+            or not module.strip()
+            or module != module.strip()
+            or "\x00" in module
+            or "\\" in module
+            or module.startswith("/")
+            or any(
+                part in ("", ".", "..") for part in module.split("/")
+            )
+        ):
+            raise EvidenceError(
+                f"{base} expected nonempty relative module path, "
+                f"got {module!r}"
+            )
+        declared.append(module)
+    return declared
+
+
+def build_mutation_registry(
+    tether_root: Path,
+    qed_root: Path,
+    live_heads: dict[str, str],
+    equivalence_registries: dict[tuple[str, str, str, str], str] | None = None,
+) -> dict[str, Any]:
+    """Ingest live mutation measurement reports into the registry artifact."""
+    tether_root = Path(tether_root).resolve()
+    qed_root = Path(qed_root).resolve()
+    if equivalence_registries is None:
+        equivalence_registries = load_equivalence_registries(
+            tether_root, qed_root
+        )
+    repo_roots = {"tether": tether_root, "QED": qed_root}
+    resolved_live_heads: dict[str, str] = {}
+    for repo_label in ("tether", "QED"):
+        head = live_heads.get(repo_label)
+        if not isinstance(head, str) or not HEX40.match(head):
+            raise EvidenceError(
+                f"live HEAD for repo {repo_label} expected 40-hex commit, "
+                f"got {head!r}"
+            )
+        resolved_live_heads[repo_label] = head
+
+    reports_dir = tether_root / "evidence" / "mutation_reports"
+    report_paths: list[Path] = []
+    if reports_dir.exists() or reports_dir.is_symlink():
+        if not reports_dir.is_dir():
+            raise EvidenceError(
+                f"mutation reports path is not a directory: {reports_dir}"
+            )
+        try:
+            report_paths = sorted(
+                (
+                    path
+                    for path in reports_dir.glob("*.json")
+                    if path.is_file()
+                ),
+                key=lambda path: path.name,
+            )
+        except OSError as exc:
+            raise EvidenceError(
+                f"cannot scan mutation reports directory {reports_dir}: "
+                f"{exc}"
+            ) from exc
+
+    entries: list[dict[str, Any]] = []
+    measured_modules: set[str] = set()
+    used_equivalence: set[tuple[str, str, str, str]] = set()
+    for report_path in report_paths:
+        label = f"mutation report {report_path.name}"
+        payload = _load_live_json_object(report_path, label)
+        if payload.get("schema") != MUTATION_MEASUREMENT_SCHEMA:
+            raise EvidenceError(
+                f"{label}: field 'schema' expected "
+                f"{MUTATION_MEASUREMENT_SCHEMA!r}, got "
+                f"{payload.get('schema')!r}"
+            )
+        repo_label = payload.get("repo")
+        if repo_label not in repo_roots:
+            raise EvidenceError(
+                f"{label}: field 'repo' expected 'tether' or 'QED', "
+                f"got {repo_label!r}"
+            )
+        repo_root = repo_roots[repo_label]
+        module = _validate_report_module(
+            repo_root, payload.get("module"), label
+        )
+        head = payload.get("head")
+        if not isinstance(head, str) or not HEX40.match(head):
+            raise EvidenceError(
+                f"{label}: field 'head' expected 40-hex commit, got {head!r}"
+            )
+        live_head = resolved_live_heads[repo_label]
+        if head.lower() != live_head.lower():
+            raise EvidenceError(
+                f"{label}: stale HEAD for repo {repo_label}: report head "
+                f"{head} does not match live HEAD {live_head}"
+            )
+        required_model = payload.get("required_model")
+        if required_model != REQUIRED_MODEL:
+            raise EvidenceError(
+                f"{label}: field 'required_model' expected "
+                f"{REQUIRED_MODEL!r}, got {required_model!r}"
+            )
+        generated = _require_nonnegative_int(payload, "generated", label)
+        killed = _require_nonnegative_int(payload, "killed", label)
+        survived = _require_nonnegative_int(payload, "survived", label)
+        timeout = _require_nonnegative_int(payload, "timeout", label)
+        if generated != killed + survived + timeout:
+            raise EvidenceError(
+                f"{label}: generated {generated} does not equal "
+                f"killed+survived+timeout = "
+                f"{killed + survived + timeout}"
+            )
+        denominator = killed + survived
+        expected_kill_rate = (
+            round(killed / denominator, 4) if denominator else 0.0
+        )
+        kill_rate = payload.get("kill_rate")
+        if (
+            isinstance(kill_rate, bool)
+            or not isinstance(kill_rate, (int, float))
+            or not math.isfinite(float(kill_rate))
+        ):
+            raise EvidenceError(
+                f"{label}: field 'kill_rate' expected numeric, "
+                f"got {kill_rate!r}"
+            )
+        if kill_rate != expected_kill_rate:
+            raise EvidenceError(
+                f"{label}: kill_rate mismatch: report {kill_rate!r} != "
+                f"computed {expected_kill_rate!r}"
+            )
+        survivors = payload.get("survivors")
+        if not isinstance(survivors, list):
+            raise EvidenceError(
+                f"{label}: field 'survivors' expected list, "
+                f"got {survivors!r}"
+            )
+        for index, row in enumerate(survivors):
+            base = f"{label}: field 'survivors[{index}]'"
+            if not isinstance(row, dict):
+                raise EvidenceError(f"{base} must be an object")
+            site = row.get("site")
+            if not isinstance(site, str) or not site.strip():
+                raise EvidenceError(
+                    f"{base}.site expected nonempty string, got {site!r}"
+                )
+            operator = row.get("operator")
+            if not isinstance(operator, str) or not operator.strip():
+                raise EvidenceError(
+                    f"{base}.operator expected nonempty string, "
+                    f"got {operator!r}"
+                )
+            status = row.get("status")
+            if status not in {"survived", "timeout"}:
+                raise EvidenceError(
+                    f"{base}.status expected 'survived' or 'timeout', "
+                    f"got {status!r}"
+                )
+            key = (repo_label, module, site, operator)
+            entry: dict[str, Any] = {
+                "file": module,
+                "site": site,
+                "operator": operator,
+            }
+            if key in equivalence_registries:
+                used_equivalence.add(key)
+                entry["status"] = "equivalent"
+                entry["equivalence_argument"] = equivalence_registries[key]
+            else:
+                entry["status"] = status
+            entries.append(entry)
+        measured_modules.add(module)
+
+    for key in equivalence_registries:
+        if key not in used_equivalence:
+            repo_label, file_name, site, operator = key
+            raise EvidenceError(
+                f"unused equivalence entry: repo={repo_label!r}, "
+                f"file={file_name!r}, site={site!r}, operator={operator!r}"
+            )
+
+    declared_modules = sorted(
+        set(_declared_tether_modules(tether_root))
+        | set(_declared_qed_modules(qed_root))
+    )
+    measured_list = sorted(measured_modules)
+    missing_modules = sorted(
+        set(declared_modules) - set(measured_list)
+    )
+    measured = bool(declared_modules) and not missing_modules
+    return {
+        "schema": MUTATION_REGISTRY_SCHEMA,
+        "measured": measured,
+        "entries": entries,
+        "coverage": {
+            "declared_modules": declared_modules,
+            "measured_modules": measured_list,
+            "missing_modules": missing_modules,
+        },
+    }
+
+
+def _validate_live_utility_map(
+    raw: Any, field_name: str, label: str
+) -> dict[str, dict[str, int]]:
+    if not isinstance(raw, dict) or not raw:
+        raise EvidenceError(
+            f"{label}: field '{field_name}' expected nonempty object, "
+            f"got {raw!r}"
+        )
+    parsed: dict[str, dict[str, int]] = {}
+    for name, entry in raw.items():
+        if not isinstance(name, str) or not name.strip():
+            raise EvidenceError(
+                f"{label}: field '{field_name}' contains invalid name "
+                f"{name!r}"
+            )
+        if not isinstance(entry, dict):
+            raise EvidenceError(
+                f"{label}: field '{field_name}.{name}' expected object "
+                "with total and verified"
+            )
+        total = entry.get("total")
+        verified = entry.get("verified")
+        if (
+            isinstance(total, bool)
+            or not isinstance(total, int)
+            or total < 1
+        ):
+            raise EvidenceError(
+                f"{label}: field '{field_name}.{name}.total' expected "
+                f"integer >= 1, got {total!r}"
+            )
+        if (
+            isinstance(verified, bool)
+            or not isinstance(verified, int)
+            or verified < 0
+            or verified > total
+        ):
+            raise EvidenceError(
+                f"{label}: field '{field_name}.{name}.verified' expected "
+                f"integer in [0, {total}], got {verified!r}"
+            )
+        parsed[name] = {"total": total, "verified": verified}
+    return parsed
+
+
+def build_holdout_artifacts(
+    tether_root: Path, live_heads: dict[str, str]
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Build semantic-closure and utility-corpus artifacts from live holdout."""
+    tether_root = Path(tether_root).resolve()
+    path = tether_root / "evidence" / "holdout_results.json"
+    if not (path.exists() or path.is_symlink()):
+        return (
+            {
+                "schema": SEMANTIC_CLOSURE_SCHEMA,
+                "measured": False,
+                "mismatches": [],
+            },
+            {
+                "schema": UTILITY_CORPUS_SCHEMA,
+                "measured": False,
+                "shapes": {},
+                "fault_classes": {},
+            },
+        )
+    label = f"holdout results ({path})"
+    payload = _load_live_json_object(path, label)
+    if payload.get("schema") != HOLDOUT_RESULTS_SCHEMA:
+        raise EvidenceError(
+            f"{label}: field 'schema' expected "
+            f"{HOLDOUT_RESULTS_SCHEMA!r}, got {payload.get('schema')!r}"
+        )
+    required_model = payload.get("required_model")
+    if required_model != REQUIRED_MODEL:
+        raise EvidenceError(
+            f"{label}: field 'required_model' expected "
+            f"{REQUIRED_MODEL!r}, got {required_model!r}"
+        )
+    for field_name, repo_label in (
+        ("tether_head", "tether"),
+        ("qed_head", "QED"),
+    ):
+        value = payload.get(field_name)
+        if not isinstance(value, str) or not HEX40.match(value):
+            raise EvidenceError(
+                f"{label}: field '{field_name}' expected 40-hex commit, "
+                f"got {value!r}"
+            )
+        live_head = live_heads.get(repo_label)
+        if not isinstance(live_head, str) or not HEX40.match(live_head):
+            raise EvidenceError(
+                f"live HEAD for repo {repo_label} expected 40-hex commit, "
+                f"got {live_head!r}"
+            )
+        if value.lower() != live_head.lower():
+            raise EvidenceError(
+                f"{label}: stale HEAD for repo {repo_label}: "
+                f"{field_name} {value} does not match live HEAD "
+                f"{live_head}"
+            )
+    mismatches = payload.get("mismatches")
+    if not isinstance(mismatches, list):
+        raise EvidenceError(
+            f"{label}: field 'mismatches' expected list, "
+            f"got {mismatches!r}"
+        )
+    shapes = _validate_live_utility_map(
+        payload.get("shapes"), "shapes", label
+    )
+    fault_classes = _validate_live_utility_map(
+        payload.get("fault_classes"), "fault_classes", label
+    )
+    return (
+        {
+            "schema": SEMANTIC_CLOSURE_SCHEMA,
+            "measured": True,
+            "mismatches": list(mismatches),
+        },
+        {
+            "schema": UTILITY_CORPUS_SCHEMA,
+            "measured": True,
+            "shapes": shapes,
+            "fault_classes": fault_classes,
+        },
+    )
+
+
+def build_live_evidence_artifacts(
+    tether_root: Path,
+    qed_root: Path,
+    live_heads: dict[str, str],
+) -> dict[str, dict[str, Any]]:
+    """Build all live objective artifacts from current repo evidence."""
+    tether_root = Path(tether_root).resolve()
+    qed_root = Path(qed_root).resolve()
+    equivalence_registries = load_equivalence_registries(
+        tether_root, qed_root
+    )
+    mutation_registry = build_mutation_registry(
+        tether_root, qed_root, live_heads, equivalence_registries
+    )
+    semantic_closure, utility_corpus = build_holdout_artifacts(
+        tether_root, live_heads
+    )
+    return {
+        "mutation_registry": mutation_registry,
+        "semantic_closure": semantic_closure,
+        "utility_corpus": utility_corpus,
+    }
+
+
+def write_live_evidence_artifacts(
+    tether_root: Path,
+    qed_root: Path,
+    *,
+    runner: CommandRunner = run_command,
+) -> dict[str, dict[str, Any]]:
+    """Validate live inputs and write the three generated evidence artifacts."""
+    tether_root = Path(tether_root).resolve()
+    qed_root = Path(qed_root).resolve()
+    live_heads = {
+        "tether": _resolve_head(tether_root, runner),
+        "QED": _resolve_head(qed_root, runner),
+    }
+    artifacts = build_live_evidence_artifacts(
+        tether_root, qed_root, live_heads
+    )
+    evidence_dir = tether_root / "evidence"
+    for name in LIVE_ARTIFACT_NAMES:
+        _write_bytes(
+            evidence_dir / f"{name}.json", _json_bytes(artifacts[name])
+        )
+    return artifacts
+
+
 def _path_safe_session_id(session_id: Any) -> bool:
     return (
         isinstance(session_id, str)
@@ -605,6 +1189,11 @@ def generate_objective_evidence(
         name: _read_seed_artifact(tether_root, name)
         for name in SEED_ARTIFACTS
     }
+    live_artifacts = build_live_evidence_artifacts(
+        tether_root,
+        qed_root,
+        {"tether": tether_head, "QED": qed_head},
+    )
     gate_evidence = build_gate_evidence(
         tether_root, qed_root, runner=gate_runner
     )
@@ -619,6 +1208,10 @@ def generate_objective_evidence(
     )
 
     artifact_bytes: dict[str, bytes] = dict(seed_bytes)
+    artifact_bytes.update({
+        name: _json_bytes(payload)
+        for name, payload in live_artifacts.items()
+    })
     artifact_bytes.update({
         "gate_evidence": _json_bytes(gate_evidence),
         "claims_audit": _json_bytes(claims_audit),
@@ -685,11 +1278,36 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--out-json", default=None)
     parser.add_argument("--out-md", default=None)
     parser.add_argument("--manifest", default=None)
+    parser.add_argument(
+        "--write-evidence-artifacts",
+        action="store_true",
+        help=(
+            "validate live inputs and write generated "
+            "evidence/mutation_registry.json, evidence/semantic_closure.json, "
+            "and evidence/utility_corpus.json under --tether-root"
+        ),
+    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.write_evidence_artifacts:
+        try:
+            write_live_evidence_artifacts(
+                Path(args.tether_root), Path(args.qed_root)
+            )
+        except EvidenceError as exc:
+            print(f"OBJECTIVE EVIDENCE FAILED: {exc}", file=sys.stderr)
+            return 1
+        except Exception as exc:  # noqa: BLE001 - fail closed
+            print(
+                f"OBJECTIVE EVIDENCE FAILED: unexpected error: {exc}",
+                file=sys.stderr,
+            )
+            return 1
+        print("OBJECTIVE EVIDENCE OK")
+        return 0
     out_dir = Path(args.out_dir)
     out_json = Path(args.out_json) if args.out_json else out_dir / "REPORT.json"
     out_md = Path(args.out_md) if args.out_md else out_dir / "REPORT.md"

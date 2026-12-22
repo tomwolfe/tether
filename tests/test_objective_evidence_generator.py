@@ -892,8 +892,41 @@ def test_generate_objective_evidence_writes_artifacts_manifest_and_report(
     assert all(isinstance(argv, list) for argv, _ in gate_calls)
     for name in GEN.OBJECTIVE_ARTIFACTS:
         assert (out_dir / f"{name}.json").is_file()
+    assert GEN.SEED_ARTIFACTS == ("baseline", "rescue_ledger")
+    assert set(fixture["seed_bytes"]) == {"baseline", "rescue_ledger"}
     for name, expected in fixture["seed_bytes"].items():
         assert (out_dir / f"{name}.json").read_bytes() == expected
+
+    mutation_payload = json.loads(
+        (out_dir / "mutation_registry.json").read_text(encoding="utf-8")
+    )
+    assert mutation_payload == {
+        "schema": "mutation-registry/v1",
+        "measured": False,
+        "entries": [],
+        "coverage": {
+            "declared_modules": ["parser.py"],
+            "measured_modules": [],
+            "missing_modules": ["parser.py"],
+        },
+    }
+    semantic_payload = json.loads(
+        (out_dir / "semantic_closure.json").read_text(encoding="utf-8")
+    )
+    assert semantic_payload == {
+        "schema": "semantic-closure/v1",
+        "measured": False,
+        "mismatches": [],
+    }
+    utility_payload = json.loads(
+        (out_dir / "utility_corpus.json").read_text(encoding="utf-8")
+    )
+    assert utility_payload == {
+        "schema": "utility-corpus/v1",
+        "measured": False,
+        "shapes": {},
+        "fault_classes": {},
+    }
 
     gate_payload = json.loads(
         (out_dir / "gate_evidence.json").read_text(encoding="utf-8")
