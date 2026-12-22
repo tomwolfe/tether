@@ -1,0 +1,17 @@
+{
+  "schema": "equivalent-mutant-registry/v1",
+  "entries": [
+    {
+      "file": "src/tether/manifest.py",
+      "site": "13:18",
+      "operator": "swap_operands",
+      "equivalence_argument": "In `HASH_SIZE_LIMIT = 1024 * 1024`, swapping the multiplication operands only reorders two equal constant integers (`1024 * 1024` vs `1024 * 1024`). Integer multiplication is commutative, so both sides evaluate to the identical integer threshold 1048576 for every use in the module, leaving the strict `<` comparison in snapshot_manifest unchanged for all file sizes."
+    },
+    {
+      "file": "src/tether/manifest.py",
+      "site": "20:45",
+      "operator": "constant_perturbation",
+      "equivalence_argument": "In `_sha256_file`, changing the chunk read size `f.read(65536)` to a perturbed positive constant such as 65537 does not change the SHA-256 digest. The iter(lambda: f.read(n), b'') loop concatenates consecutive reads with any positive chunk size n into the same complete byte stream and feeds each chunk to digest.update; SHA-256 over the concatenation is identical, so `_sha256_file` output and all snapshot fingerprints are identical for every readable file."
+    }
+  ]
+}
