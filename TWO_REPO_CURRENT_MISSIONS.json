@@ -38,6 +38,7 @@
     "qed-21a-claim-binding-timeout-termination-test",
     "qed-21b-parser-timeout-termination-test",
     "qed-19b-parse-survivors",
+    "two-repo-06a-review-evidence-extraction",
     "qed-19b-expand-latex-macros-survivors",
     "qed-19b-parse-primary-survivors",
     "qed-19b-equivalences-and-two-swaps",
