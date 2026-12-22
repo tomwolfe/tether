@@ -1,0 +1,102 @@
+mission:
+  name: two-repo-08a-ledger-v2-amendment
+  goal: |
+    Phase A: amend TWO_REPO_OBJECTIVE_LEDGER.md to Ledger v2 (strengthening
+    only; do not weaken any existing bar, operator set, shape list, or
+    stopping condition) and recount the Phase 0 baseline under v2 in
+    evidence/baseline.json. Do not commit.
+
+    Required ledger changes:
+    1. Add an explicit hard-constraint/priority section stating that
+       false_green, semantic_mismatch, unreproducible_gate, stale_claims,
+       sibling_dependencies, and human_rescues are hard constraints at zero.
+       The utility floor is a gate that MUST pass before exhaustive survivor
+       closure begins. Then minimize surviving mutants, then total cost, then
+       LOC.
+    2. Amend the LOC accounting rule: LOC accounting includes core modules,
+       tests, equivalence registries, and mission files. Core LOC must end at
+       or below 14,886 with no exceptions and no utility justifications.
+       Delete the below-15,649 threshold (replace every occurrence of the
+       old below-15,649 bar with the 14,886 core ceiling and keep historical
+       wording visibly labelled if retained).
+    3. Cost is total sends + wall time + rescues per objective improvement.
+       Median sends is reported, never optimized.
+    4. Mutants are killed by behavioral tests only. Docstring-presence tests
+       count only where the docstring is itself the contract.
+    Keep the bounded-universe language, quarantine language, all existing
+    operators, statement shapes, stopping conditions, and all other sections
+    intact.
+
+    Required baseline recount in evidence/baseline.json:
+    - Keep schema "baseline-objective/v1" and the existing objective_vector
+      values unchanged (including core_lines_of_code 14886 and all nulls).
+    - Add "accounting_version": "v2".
+    - Add "loc_accounting_v2": an object with exact integer line counts
+      computed from the Phase 0 baseline commits via git show/git ls-tree
+      (tether 3014dc766c8706cda074d3ec540b03b54d7d7c29, QED
+      581dc363ecdca24392f7eb314de16cd246e3e64f):
+      keys "core_modules", "tests", "equivalence_registries",
+      "mission_files", "total", plus "tether_head" and "qed_head" strings.
+      core_modules counts all Tether src/tether/**/*.py plus QED declared
+      core modules present at that commit; tests counts tether tests/**/*.py
+      plus QED test_*.py and run_tests.py/conftest.py present at that commit;
+      equivalence_registries counts *equivalents.json files present;
+      mission_files counts missions/*.yaml files present. total must equal
+      the sum of the four categories. Do not invent values; compute them
+      from the git objects.
+    - Add "recount_note" explaining the numbers were recounted from the
+      Phase 0 commits under Ledger v2 accounting.
+
+constraints:
+  - "Only modify TWO_REPO_OBJECTIVE_LEDGER.md and evidence/baseline.json."
+  - "Strengthening only: do not weaken any existing bar, operator, shape, or stopping condition."
+  - "Do not commit; do not modify product source or tests."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "TWO_REPO_OBJECTIVE_LEDGER.md"
+  - "evidence/baseline.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json; d=json.load(open('evidence/baseline.json')); assert d['schema']=='baseline-objective/v1'; assert d['objective_vector']['core_lines_of_code']==14886; assert d['objective_vector']['semantic_mismatch_count'] is None; assert d['accounting_version']=='v2'; a=d['loc_accounting_v2']; ks=['core_modules','tests','equivalence_registries','mission_files']; assert all(isinstance(a[k],int) and a[k]>=0 for k in ks); assert a['total']==sum(a[k] for k in ks); assert a['core_modules']==14886, a; assert a['tests']>0 and a['mission_files']>0; assert a['tether_head']=='3014dc766c8706cda074d3ec540b03b54d7d7c29'; assert a['qed_head']=='581dc363ecdca24392f7eb314de16cd246e3e64f'; print('BASELINE V2 OK',a)\""
+    - "python3 -c \"t=open('TWO_REPO_OBJECTIVE_LEDGER.md').read(); assert 'hard constraints at zero' in t; assert '14,886' in t; assert 'below 15,649' not in t and 'below-15,649' not in t; assert 'utility floor' in t and 'before' in t; assert 'total sends + wall time + rescues' in t or 'total sends' in t; assert 'behavioral tests only' in t; assert 'docstring' in t and 'contract' in t; assert 'equivalence registries' in t and 'mission files' in t; print('LEDGER V2 OK')\""
+    - "python3 -m pytest tests/test_objective_evidence_generator.py tests/test_two_repo_report.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_objective_evidence_generator.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1200
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3000
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
+    timeout_seconds: 1200
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
+    timeout_seconds: 1200
