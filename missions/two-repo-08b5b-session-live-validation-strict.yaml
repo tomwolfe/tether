@@ -1,0 +1,104 @@
+mission:
+  name: two-repo-08b5b-session-live-validation-strict
+  goal: |
+    Phase B (part 2): make discover_sessions in
+    scripts/generate_objective_evidence.py fail closed on invalid cited
+    session evidence. Do not commit.
+
+    In discover_sessions, for every session directory whose mission_name is
+    in current_missions and whose report status is "success", enforce BEFORE
+    filtering or skipping:
+    1. Wrong model: if report model or report required_model differs from
+       REQUIRED_MODEL, or mission_doc required_model differs from
+       REQUIRED_MODEL, raise EvidenceError.
+    2. Model pin: report model and required_model must equal REQUIRED_MODEL.
+    3. Mission name: reject if mission_doc name or report mission_name
+       contains the forbidden transfer-marker token matched by the same
+       regex the report script uses for mission names (salvage- substring or
+       the word-boundary marker in scripts/two_repo_report.py).
+    4. Goal markers: reject if mission_doc goal is missing/blank, contains the
+       run-only transfer sentence pattern, contains an external pre-built
+       absolute path token matching the same external-path regex used by
+       scripts/two_repo_report.py (_EXTERNAL_PATH_TOKEN_RE), or contains a
+       shell file-transfer command token matching _CP_COMMAND_TOKEN_RE.
+       IMPORTANT: do NOT reject the bare word "salvage" or the historical
+       transfer phrase in a goal by themselves. A legitimate current-mission
+       goal that mentions historical rescue notes or that phrase in prose
+       must be accepted. Only the explicit patterns in this item are rejected.
+    5. allowed_paths: require mission_doc allowed_paths to be a nonempty list
+       of nonempty relative strings. Reject any absolute path, any path with
+       traversal segments, and any wildcard entry ('*' or '?') EXCEPT the
+       exact cache allowlist ['.ruff_cache/**', '.pytest_cache/**',
+       '.mypy_cache/**', '**/__pycache__/**']. In particular reject the
+       literal entry '**' and reject ['**']. Raise EvidenceError.
+
+    Strictness: validation MUST run for every session whose mission_name is
+    in current_missions and whose report status is "success", REGARDLESS of
+    whether resolved-adapter.json exists or whether mission.json contains a
+    complete live contract. If mission_doc is missing required fields (goal,
+    allowed_paths, required_model, name) or has malformed values, raise
+    EvidenceError; never silently skip or fall back to skipping the session.
+    Do not add any guard that makes validation conditional on presence of a
+    live contract or adapter artifact.
+
+    Tests: append tests to tests/test_evidence_live_wiring.py covering:
+    wrong model success session fails closed; mission_doc required_model
+    mismatch fails closed; missing goal or missing allowed_paths fails closed
+    even without resolved-adapter.json; allowed_paths ['**'] fails closed;
+    general wildcard allowed path fails closed; legitimate cache wildcard
+    paths pass; mission name with the forbidden marker fails closed; goal with
+    external pre-built path fails closed; goal with shell transfer command
+    fails closed; legitimate goal prose mentioning the historical transfer
+    phrase passes. Keep all existing tests passing.
+
+constraints:
+  - "Only modify scripts/generate_objective_evidence.py and tests/test_evidence_live_wiring.py."
+  - "Do not commit; do not weaken existing validation."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "scripts/generate_objective_evidence.py"
+  - "tests/test_evidence_live_wiring.py"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_evidence_live_wiring.py tests/test_objective_evidence_generator.py -q -p no:cacheprovider"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_evidence_live_wiring.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1200
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3000
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
+    timeout_seconds: 1200
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
+    timeout_seconds: 1200
