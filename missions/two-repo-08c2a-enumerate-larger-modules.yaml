@@ -1,0 +1,66 @@
+mission:
+  name: two-repo-08c2a-enumerate-larger-modules
+  goal: |
+    Phase C: operator-v2 enumeration measurement batch (two-repo-08c2a-enumerate-larger-modules). Do not commit.
+    
+    Run these exact driver commands from the tether repo root writing generated mutation-measurement/v1 reports into evidence/mutation_reports:
+        - `python3 tools/enumerate_mutations.py --repo-root  . --repo-label tether --target src/tether/adapters/command.py --target src/tether/certify.py --suite tests/test_adapters_cli.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+        - `python3 tools/enumerate_mutations.py --repo-root  . --repo-label tether --target src/tether/autoprobes.py --suite tests/test_autoprobes.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+        - `python3 tools/enumerate_mutations.py --repo-root  . --repo-label tether --target src/tether/mission.py --suite tests/test_budgets.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+        - `python3 tools/enumerate_mutations.py --repo-root  . --repo-label tether --target src/tether/cleanroom.py --suite tests/test_two_repo_cleanroom_gate.py --workers 15 --timeout-seconds 30 --out-dir evidence/mutation_reports`
+    
+    Expected reports (5): tether_src_tether_adapters_command_py.json, tether_src_tether_certify_py.json, tether_src_tether_autoprobes_py.json, tether_src_tether_mission_py.json, tether_src_tether_cleanroom_py.json. Do not hand-edit report contents.
+
+constraints:
+  - "Only generate the listed report files under evidence/mutation_reports; do not modify source or tests; do not commit."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "evidence/mutation_reports/tether_src_tether_adapters_command_py.json"
+  - "evidence/mutation_reports/tether_src_tether_certify_py.json"
+  - "evidence/mutation_reports/tether_src_tether_autoprobes_py.json"
+  - "evidence/mutation_reports/tether_src_tether_mission_py.json"
+  - "evidence/mutation_reports/tether_src_tether_cleanroom_py.json"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import base64;exec(base64.b64decode('CmltcG9ydCBqc29uLGhhc2hsaWIsc3VicHJvY2VzcyxnbG9iLG9zCm5hbWVzPVsndGV0aGVyX3NyY190ZXRoZXJfYWRhcHRlcnNfY29tbWFuZF9weS5qc29uJywgJ3RldGhlcl9zcmNfdGV0aGVyX2NlcnRpZnlfcHkuanNvbicsICd0ZXRoZXJfc3JjX3RldGhlcl9hdXRvcHJvYmVzX3B5Lmpzb24nLCAndGV0aGVyX3NyY190ZXRoZXJfbWlzc2lvbl9weS5qc29uJywgJ3RldGhlcl9zcmNfdGV0aGVyX2NsZWFucm9vbV9weS5qc29uJ10KbW9kcz1bJ3NyYy90ZXRoZXIvYWRhcHRlcnMvY29tbWFuZC5weScsICdzcmMvdGV0aGVyL2NlcnRpZnkucHknLCAnc3JjL3RldGhlci9hdXRvcHJvYmVzLnB5JywgJ3NyYy90ZXRoZXIvbWlzc2lvbi5weScsICdzcmMvdGV0aGVyL2NsZWFucm9vbS5weSddCnJlcG89J3RldGhlcicKcm9vdD0nLicKZmlsZXM9c29ydGVkKG9zLnBhdGguYmFzZW5hbWUocCkgZm9yIHAgaW4gZ2xvYi5nbG9iKCdldmlkZW5jZS9tdXRhdGlvbl9yZXBvcnRzLyouanNvbicpKQphc3NlcnQgc2V0KG5hbWVzKSA8PSBzZXQoZmlsZXMpLCAoc2V0KG5hbWVzKS1zZXQoZmlsZXMpKQpieW1vZD17fQpoZWFkPXN1YnByb2Nlc3MucnVuKFsnZ2l0JywnLUMnLHJvb3QsJ3Jldi1wYXJzZScsJ0hFQUQnXSxjYXB0dXJlX291dHB1dD1UcnVlLHRleHQ9VHJ1ZSkuc3Rkb3V0LnN0cmlwKCkKZm9yIGYgaW4gbmFtZXM6CiAgICBkPWpzb24ubG9hZChvcGVuKCdldmlkZW5jZS9tdXRhdGlvbl9yZXBvcnRzLycrZikpCiAgICBhc3NlcnQgZFsnc2NoZW1hJ109PSdtdXRhdGlvbi1tZWFzdXJlbWVudC92MScgYW5kIGRbJ3JlcG8nXT09cmVwbyBhbmQgZFsncmVxdWlyZWRfbW9kZWwnXT09J29wZW5jb2RlLWdvL2RlZXBzZWVrLXY0LjEtZmxhc2gnLCBmCiAgICBhc3NlcnQgZFsnZ2VuZXJhdGVkJ109PWRbJ2tpbGxlZCddK2RbJ3N1cnZpdmVkJ10rZFsndGltZW91dCddLCBmCiAgICBkZW49ZFsna2lsbGVkJ10rZFsnc3Vydml2ZWQnXQogICAga3I9cm91bmQoZFsna2lsbGVkJ10vZGVuLDQpIGlmIGRlbiBlbHNlIDAuMAogICAgYXNzZXJ0IGRbJ2tpbGxfcmF0ZSddPT1rciwgZgogICAgYXNzZXJ0IGRbJ21vZHVsZV9zaGEyNTYnXT09aGFzaGxpYi5zaGEyNTYob3Blbihvcy5wYXRoLmpvaW4ocm9vdCxkWydtb2R1bGUnXSksJ3JiJykucmVhZCgpKS5oZXhkaWdlc3QoKSwgZgogICAgYXNzZXJ0IGRbJ2hlYWQnXT09aGVhZCBvciBzdWJwcm9jZXNzLnJ1bihbJ2dpdCcsJy1DJyxyb290LCdtZXJnZS1iYXNlJywnLS1pcy1hbmNlc3RvcicsZFsnaGVhZCddLGhlYWRdKS5yZXR1cm5jb2RlPT0wLCBmCiAgICBieW1vZFtkWydtb2R1bGUnXV09ZAphc3NlcnQgc2V0KGJ5bW9kKT09c2V0KG1vZHMpLCAoc2V0KGJ5bW9kKV5zZXQobW9kcykpCnByaW50KCdSRVBPUlRTIE9LJywgbGVuKGJ5bW9kKSkK'))\""
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1800
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3600
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
