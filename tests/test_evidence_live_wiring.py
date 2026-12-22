@@ -1,6 +1,7 @@
 """Live wiring tests for scripts/generate_objective_evidence.py."""
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -80,6 +81,15 @@ def _init_git_repo(repo: Path, files: dict[str, str]) -> str:
     _git(repo, "config", "user.name", "Tether Live Test")
     _git(repo, "add", "-A")
     _git(repo, "commit", "-q", "-m", "initial")
+    return _git(repo, "rev-parse", "HEAD")
+
+
+def _commit_file(repo: Path, rel: str, content: str, message: str) -> str:
+    target = repo / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(content, encoding="utf-8")
+    _git(repo, "add", rel)
+    _git(repo, "commit", "-q", "-m", message)
     return _git(repo, "rev-parse", "HEAD")
 
 
@@ -167,11 +177,16 @@ def _equivalence_entry(
     }
 
 
+def _sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def _mutation_report(
     repo: str,
     module: str,
     head: str,
     *,
+    module_sha256: str,
     required_model: str = REQUIRED_MODEL,
     generated: int = 1,
     killed: int = 1,
@@ -191,6 +206,7 @@ def _mutation_report(
         "module": module,
         "head": head,
         "required_model": required_model,
+        "module_sha256": module_sha256,
         "generated": generated,
         "killed": killed,
         "survived": survived,
@@ -315,6 +331,9 @@ def _write_valid_live_inputs(
             "tether",
             "src/tether/core.py",
             fixture["tether_head"],
+            module_sha256=_sha256_file(
+                tether_root / "src" / "tether" / "core.py"
+            ),
             generated=3,
             killed=0,
             survived=2,
@@ -345,6 +364,7 @@ def _write_valid_live_inputs(
             "QED",
             "parser.py",
             fixture["qed_head"],
+            module_sha256=_sha256_file(qed_root / "parser.py"),
             generated=1,
             killed=1,
             survived=0,
@@ -474,6 +494,9 @@ def test_stale_report_head_fails_closed(tmp_path: Path):
             "tether",
             "src/tether/core.py",
             "0" * 40,
+            module_sha256=_sha256_file(
+                fixture["tether_root"] / "src" / "tether" / "core.py"
+            ),
             generated=1,
             killed=0,
             survived=1,
@@ -487,6 +510,142 @@ def test_stale_report_head_fails_closed(tmp_path: Path):
         ),
     )
     with pytest.raises(GEN.EvidenceError, match="stale HEAD"):
+        GEN.build_live_evidence_artifacts(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            {
+                "tether": fixture["tether_head"],
+                "QED": fixture["qed_head"],
+            },
+        )
+
+
+def test_non_ancestor_report_head_fails_closed(tmp_path: Path):
+    fixture = _setup_repos(tmp_path)
+    tether_root = fixture["tether_root"]
+    side_head = _commit_file(
+        tether_root, "side.txt", "side\n", "side commit"
+    )
+    _git(tether_root, "reset", "--hard", fixture["tether_head"])
+    assert _git(tether_root, "rev-parse", "HEAD") == fixture["tether_head"]
+    _write_report(
+        tether_root,
+        "tether.json",
+        _mutation_report(
+            "tether",
+            "src/tether/core.py",
+            side_head,
+            module_sha256=_sha256_file(
+                tether_root / "src" / "tether" / "core.py"
+            ),
+        ),
+    )
+    with pytest.raises(GEN.EvidenceError, match="stale HEAD"):
+        GEN.build_live_evidence_artifacts(
+            tether_root,
+            fixture["qed_root"],
+            {
+                "tether": fixture["tether_head"],
+                "QED": fixture["qed_head"],
+            },
+        )
+
+
+def test_ancestor_report_head_with_unchanged_module_passes(tmp_path: Path):
+    fixture = _setup_repos(tmp_path)
+    tether_root = fixture["tether_root"]
+    qed_root = fixture["qed_root"]
+    live_head = _commit_file(
+        tether_root, "NOTE.md", "later commit\n", "advance live head"
+    )
+    assert live_head != fixture["tether_head"]
+    _write_report(
+        tether_root,
+        "tether.json",
+        _mutation_report(
+            "tether",
+            "src/tether/core.py",
+            fixture["tether_head"],
+            module_sha256=_sha256_file(
+                tether_root / "src" / "tether" / "core.py"
+            ),
+        ),
+    )
+    _write_report(
+        tether_root,
+        "qed.json",
+        _mutation_report(
+            "QED",
+            "parser.py",
+            fixture["qed_head"],
+            module_sha256=_sha256_file(qed_root / "parser.py"),
+        ),
+    )
+    artifacts = GEN.build_live_evidence_artifacts(
+        tether_root,
+        qed_root,
+        {"tether": live_head, "QED": fixture["qed_head"]},
+    )
+    assert artifacts["mutation_registry"]["measured"] is True
+    assert artifacts["mutation_registry"]["coverage"]["measured_modules"] == [
+        "parser.py",
+        "src/tether/core.py",
+    ]
+
+
+def test_ancestor_report_head_with_changed_module_fails_closed(
+    tmp_path: Path,
+):
+    fixture = _setup_repos(tmp_path)
+    tether_root = fixture["tether_root"]
+    live_head = _commit_file(
+        tether_root,
+        "src/tether/core.py",
+        "VALUE = 2\n",
+        "change module bytes",
+    )
+    _write_report(
+        tether_root,
+        "tether.json",
+        _mutation_report(
+            "tether",
+            "src/tether/core.py",
+            fixture["tether_head"],
+            module_sha256=_sha256_file(
+                tether_root / "src" / "tether" / "core.py"
+            ),
+        ),
+    )
+    with pytest.raises(GEN.EvidenceError, match="stale HEAD"):
+        GEN.build_live_evidence_artifacts(
+            tether_root,
+            fixture["qed_root"],
+            {"tether": live_head, "QED": fixture["qed_head"]},
+        )
+
+
+@pytest.mark.parametrize(
+    "module_sha256",
+    [None, "not-a-sha", "0" * 64],
+)
+def test_missing_or_mismatched_module_sha256_fails_closed(
+    tmp_path: Path, module_sha256: Any
+):
+    fixture = _setup_repos(tmp_path)
+    payload = _mutation_report(
+        "tether",
+        "src/tether/core.py",
+        fixture["tether_head"],
+        module_sha256=_sha256_file(
+            fixture["tether_root"] / "src" / "tether" / "core.py"
+        ),
+    )
+    if module_sha256 is None:
+        payload.pop("module_sha256")
+    else:
+        payload["module_sha256"] = module_sha256
+    _write_report(fixture["tether_root"], "tether.json", payload)
+    with pytest.raises(GEN.EvidenceError, match="module_sha256"):
         GEN.build_live_evidence_artifacts(
             fixture["tether_root"],
             fixture["qed_root"],
@@ -539,6 +698,9 @@ def test_wrong_model_in_report_fails_closed(tmp_path: Path):
             "tether",
             "src/tether/core.py",
             fixture["tether_head"],
+            module_sha256=_sha256_file(
+                fixture["tether_root"] / "src" / "tether" / "core.py"
+            ),
             required_model=WRONG_MODEL,
             generated=1,
             killed=0,
@@ -605,6 +767,9 @@ def test_kill_rate_mismatch_fails_closed(tmp_path: Path):
             "tether",
             "src/tether/core.py",
             fixture["tether_head"],
+            module_sha256=_sha256_file(
+                fixture["tether_root"] / "src" / "tether" / "core.py"
+            ),
             generated=1,
             killed=0,
             survived=1,
@@ -755,6 +920,9 @@ def test_qed_equivalence_registry_is_loaded_and_matched(tmp_path: Path):
             "tether",
             "src/tether/core.py",
             fixture["tether_head"],
+            module_sha256=_sha256_file(
+                fixture["tether_root"] / "src" / "tether" / "core.py"
+            ),
         ),
     )
     _write_report(
@@ -764,6 +932,9 @@ def test_qed_equivalence_registry_is_loaded_and_matched(tmp_path: Path):
             "QED",
             "parser.py",
             fixture["qed_head"],
+            module_sha256=_sha256_file(
+                fixture["qed_root"] / "parser.py"
+            ),
             generated=1,
             killed=0,
             survived=1,
@@ -867,6 +1038,9 @@ def test_fresh_clone_regeneration_is_deterministic(tmp_path: Path):
         "tether",
         "src/tether/core.py",
         fixture["tether_head"],
+        module_sha256=_sha256_file(
+            fixture["tether_root"] / "src" / "tether" / "core.py"
+        ),
         generated=2,
         killed=0,
         survived=1,
@@ -888,6 +1062,7 @@ def test_fresh_clone_regeneration_is_deterministic(tmp_path: Path):
         "QED",
         "parser.py",
         fixture["qed_head"],
+        module_sha256=_sha256_file(fixture["qed_root"] / "parser.py"),
     )
     holdout_results = {
         "schema": "holdout-results/v1",

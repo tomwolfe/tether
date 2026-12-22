@@ -1,0 +1,479 @@
+#!/usr/bin/env python3
+"""Enumerate operator-v2 mutants for explicit repo-relative targets.
+
+Runs each target against a temporary git clone of the repository at its live
+HEAD so untracked heavy directories (for example ``.venv``) are never copied.
+Each mutant is executed by an isolated parallel worker invoking the requested
+pytest suites with a per-mutant timeout class, and the results are written as
+deterministic ``mutation-measurement/v1`` JSON reports.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any, Callable, Sequence
+
+TOOLS_DIR = Path(__file__).resolve().parent
+TETHER_ROOT = TOOLS_DIR.parent
+TETHER_SRC = TETHER_ROOT / "src"
+if str(TETHER_SRC) not in sys.path:
+    sys.path.insert(0, str(TETHER_SRC))
+
+from tether.models import (  # noqa: E402
+    MutantResult,
+    MutationSpec,
+    MutationSummary,
+)
+from tether import verification  # noqa: E402
+
+REQUIRED_MODEL = "opencode-go/deepseek-v4.1-flash"
+MEASUREMENT_SCHEMA = "mutation-measurement/v1"
+_HEX40 = re.compile(r"^[0-9a-fA-F]{40}$")
+
+
+class EnumerationError(RuntimeError):
+    """A fail-closed mutation enumeration error."""
+
+
+def _run_git(
+    argv: Sequence[str], *, cwd: Path | None = None
+) -> subprocess.CompletedProcess[str]:
+    try:
+        return subprocess.run(
+            [str(part) for part in argv],
+            cwd=str(cwd) if cwd is not None else None,
+            capture_output=True,
+            text=True,
+            check=False,
+            shell=False,
+        )
+    except OSError as exc:
+        raise EnumerationError(f"cannot run git: {exc}") from exc
+
+
+def resolve_head(repo_root: Path) -> str:
+    """Resolve ``repo_root`` live HEAD as a validated 40-hex commit."""
+    proc = _run_git(["git", "-C", str(repo_root), "rev-parse", "HEAD"])
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout or "").strip()
+        raise EnumerationError(
+            f"git rev-parse HEAD failed in {repo_root}: "
+            f"{detail or f'exit {proc.returncode}'}"
+        )
+    head = (proc.stdout or "").strip()
+    if not _HEX40.match(head):
+        raise EnumerationError(
+            f"git rev-parse HEAD returned invalid HEAD {head!r}"
+        )
+    return head
+
+
+def _validate_target(repo_root: Path, target: Any) -> str:
+    if (
+        not isinstance(target, str)
+        or not target
+        or target != target.strip()
+        or "\x00" in target
+        or "\\" in target
+        or target.startswith("/")
+        or not target.endswith(".py")
+    ):
+        raise EnumerationError(
+            f"target must be a repo-relative .py path, got {target!r}"
+        )
+    parts = target.split("/")
+    if any(part in ("", ".", "..") for part in parts):
+        raise EnumerationError(
+            f"target must be a clean repo-relative .py path, got {target!r}"
+        )
+    root_resolved = repo_root.resolve()
+    try:
+        resolved = (repo_root / target).resolve()
+    except OSError as exc:
+        raise EnumerationError(
+            f"cannot resolve target {target!r}: {exc}"
+        ) from exc
+    if root_resolved not in resolved.parents:
+        raise EnumerationError(
+            f"target resolves outside repo root: {target!r}"
+        )
+    if not resolved.is_file():
+        raise EnumerationError(
+            f"target does not exist in repo: {target!r}"
+        )
+    return target
+
+
+def _validate_suites(suites: Sequence[str]) -> list[str]:
+    if not suites:
+        raise EnumerationError("at least one --suite is required")
+    validated: list[str] = []
+    for suite in suites:
+        if (
+            not isinstance(suite, str)
+            or not suite.strip()
+            or suite != suite.strip()
+            or "\x00" in suite
+        ):
+            raise EnumerationError(
+                f"suite must be a nonempty pytest path, got {suite!r}"
+            )
+        validated.append(suite)
+    return validated
+
+
+def _read_module_metadata(repo_root: Path, target: str) -> tuple[str, int]:
+    try:
+        raw = (repo_root / target).read_bytes()
+    except OSError as exc:
+        raise EnumerationError(
+            f"cannot read target {target!r}: {exc}"
+        ) from exc
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise EnumerationError(
+            f"target {target!r} is not valid UTF-8: {exc}"
+        ) from exc
+    return hashlib.sha256(raw).hexdigest(), len(text.splitlines())
+
+
+def _clone_at_head(repo_root: Path, head: str) -> tuple[Path, Path]:
+    temp_root = Path(tempfile.mkdtemp(prefix="tether-enumerate-mutations-"))
+    clone_root = temp_root / "repo"
+    try:
+        clone = _run_git([
+            "git",
+            "clone",
+            "--no-hardlinks",
+            "--quiet",
+            "--no-checkout",
+            str(repo_root),
+            str(clone_root),
+        ])
+        if clone.returncode != 0:
+            detail = (clone.stderr or clone.stdout or "").strip()
+            raise EnumerationError(
+                f"git clone failed for {repo_root}: "
+                f"{detail or f'exit {clone.returncode}'}"
+            )
+        checkout = _run_git([
+            "git",
+            "-C",
+            str(clone_root),
+            "checkout",
+            "--quiet",
+            "--detach",
+            head,
+        ])
+        if checkout.returncode != 0:
+            detail = (checkout.stderr or checkout.stdout or "").strip()
+            raise EnumerationError(
+                f"git checkout {head} failed in clone: "
+                f"{detail or f'exit {checkout.returncode}'}"
+            )
+    except BaseException:
+        shutil.rmtree(temp_root, ignore_errors=True)
+        raise
+    return temp_root, clone_root
+
+
+def make_suite_factory(
+    repo_label: str,
+    suites: Sequence[str],
+    timeout_seconds: int,
+) -> Callable[[Path], Callable[[], tuple[bool, str]]]:
+    """Build a worker suite factory for one repo/target suite run."""
+    suite_args = list(suites)
+
+    def factory(worker_root: Path) -> Callable[[], tuple[bool, str]]:
+        worker_root = Path(worker_root)
+        env = os.environ.copy()
+        if repo_label == "tether":
+            env["PYTHONPATH"] = str(worker_root / "src")
+        command = [
+            sys.executable,
+            "-m",
+            "pytest",
+            "-x",
+            "-q",
+            "-p",
+            "no:cacheprovider",
+            *suite_args,
+        ]
+
+        def run_suite() -> tuple[bool, str]:
+            proc = subprocess.run(
+                command,
+                cwd=str(worker_root),
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=timeout_seconds,
+                check=False,
+                shell=False,
+            )
+            detail = (proc.stdout or "") + (proc.stderr or "")
+            return proc.returncode == 0, detail
+
+        return run_suite
+
+    return factory
+
+
+def measure_target(
+    *,
+    clone_root: Path,
+    target: str,
+    repo_label: str,
+    suites: Sequence[str],
+    workers: int,
+    timeout_seconds: int,
+) -> tuple[MutationSummary, list[MutantResult]]:
+    """Measure one target against the clone using isolated parallel workers."""
+    factory = make_suite_factory(repo_label, suites, timeout_seconds)
+    collected: list[MutantResult] = []
+    spec = MutationSpec(
+        operators=list(verification.MUTATION_OPERATORS),
+        max_mutants=10**9,
+        parallel_workers=workers,
+    )
+    run_suite = (
+        factory(clone_root)
+        if workers == 1
+        else (lambda: (False, "parallel workers use worker_suite_factory"))
+    )
+    summary = verification.run_mutation_testing(
+        spec,
+        [target],
+        clone_root,
+        run_suite=run_suite,
+        timeout_seconds=timeout_seconds,
+        collect_results=collected,
+        parallel_workers=workers,
+        worker_suite_factory=factory,
+    )
+    return summary, collected
+
+
+def build_report(
+    *,
+    repo_label: str,
+    target: str,
+    head: str,
+    module_sha256: str,
+    line_count: int,
+    suites: Sequence[str],
+    workers: int,
+    timeout_seconds: int,
+    summary: MutationSummary,
+    results: Sequence[MutantResult],
+) -> dict[str, Any]:
+    """Validate per-mutant rows and assemble a measurement report dict."""
+    generated = len(results)
+    killed = sum(1 for row in results if row.status == "killed")
+    survived = sum(1 for row in results if row.status == "survived")
+    timeout = sum(1 for row in results if row.status == "timeout")
+    skipped = sum(1 for row in results if row.status == "skipped")
+    if skipped != 0:
+        raise EnumerationError(
+            f"{target}: refused to write report with skipped mutants "
+            f"(skipped={skipped})"
+        )
+    if generated != killed + survived + timeout:
+        raise EnumerationError(
+            f"{target}: refused to write inconsistent report: generated "
+            f"{generated} != killed+survived+timeout "
+            f"{killed + survived + timeout}"
+        )
+    denominator = killed + survived
+    kill_rate = round(killed / denominator, 4) if denominator else 0.0
+    survivors = [
+        {
+            "site": row.site,
+            "operator": row.operator,
+            "status": row.status,
+        }
+        for row in results
+        if row.status in ("survived", "timeout")
+    ]
+    return {
+        "schema": MEASUREMENT_SCHEMA,
+        "repo": repo_label,
+        "module": target,
+        "head": head,
+        "required_model": REQUIRED_MODEL,
+        "module_sha256": module_sha256,
+        "generated": generated,
+        "killed": killed,
+        "survived": survived,
+        "timeout": timeout,
+        "kill_rate": kill_rate,
+        "survivors": survivors,
+        "per_operator": {
+            operator: dict(counts)
+            for operator, counts in summary.per_operator.items()
+        },
+        "suites": list(suites),
+        "workers": workers,
+        "timeout_seconds": timeout_seconds,
+        "line_count": line_count,
+    }
+
+
+def report_path(out_dir: Path, repo_label: str, target: str) -> Path:
+    """Return the deterministic report filename for one target."""
+    safe_target = target.replace("/", "_").replace(".", "_")
+    return out_dir / f"{repo_label}_{safe_target}.json"
+
+
+def enumerate_mutations(
+    *,
+    repo_root: Path,
+    repo_label: str,
+    targets: Sequence[str],
+    suites: Sequence[str],
+    workers: int,
+    timeout_seconds: int,
+    out_dir: Path,
+) -> list[Path]:
+    """Measure all explicit targets and write deterministic JSON reports."""
+    repo_root = Path(repo_root).resolve()
+    if repo_label not in ("tether", "QED"):
+        raise EnumerationError(
+            f"repo label must be 'tether' or 'QED', got {repo_label!r}"
+        )
+    if not repo_root.is_dir():
+        raise EnumerationError(f"repo root is not a directory: {repo_root}")
+    if isinstance(workers, bool) or not isinstance(workers, int) or workers < 1:
+        raise EnumerationError(
+            f"workers must be an integer >= 1, got {workers!r}"
+        )
+    if (
+        isinstance(timeout_seconds, bool)
+        or not isinstance(timeout_seconds, int)
+        or timeout_seconds <= 0
+    ):
+        raise EnumerationError(
+            f"timeout_seconds must be an integer > 0, got {timeout_seconds!r}"
+        )
+    if not targets:
+        raise EnumerationError("at least one --target is required")
+    validated_targets = [
+        _validate_target(repo_root, target) for target in targets
+    ]
+    validated_suites = _validate_suites(suites)
+    metadata = {
+        target: _read_module_metadata(repo_root, target)
+        for target in validated_targets
+    }
+    head = resolve_head(repo_root)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    temp_root, clone_root = _clone_at_head(repo_root, head)
+    written: list[Path] = []
+    try:
+        for target in validated_targets:
+            summary, results = measure_target(
+                clone_root=clone_root,
+                target=target,
+                repo_label=repo_label,
+                suites=validated_suites,
+                workers=workers,
+                timeout_seconds=timeout_seconds,
+            )
+            module_sha256, line_count = metadata[target]
+            payload = build_report(
+                repo_label=repo_label,
+                target=target,
+                head=head,
+                module_sha256=module_sha256,
+                line_count=line_count,
+                suites=validated_suites,
+                workers=workers,
+                timeout_seconds=timeout_seconds,
+                summary=summary,
+                results=results,
+            )
+            path = report_path(out_dir, repo_label, target)
+            path.write_text(
+                json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+            )
+            written.append(path)
+            print(
+                f"{repo_label} {target}: killed={payload['killed']} "
+                f"survived={payload['survived']} "
+                f"timeout={payload['timeout']} "
+                f"kill_rate={payload['kill_rate']:.4f} -> {path}"
+            )
+    finally:
+        shutil.rmtree(temp_root, ignore_errors=True)
+    return written
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Enumerate operator-v2 mutants for explicit targets and write "
+            "deterministic mutation-measurement/v1 reports."
+        )
+    )
+    parser.add_argument(
+        "--repo-root",
+        type=Path,
+        default=TETHER_ROOT,
+        help="repository root containing the targets (default: tether repo)",
+    )
+    parser.add_argument(
+        "--repo-label",
+        choices=("tether", "QED"),
+        required=True,
+        help="repository label recorded in the report",
+    )
+    parser.add_argument(
+        "--target",
+        action="append",
+        required=True,
+        help="repo-relative .py target path; repeatable",
+    )
+    parser.add_argument(
+        "--suite",
+        action="append",
+        required=True,
+        help="pytest path passed to the per-mutant suite; repeatable",
+    )
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--timeout-seconds", type=int, default=30)
+    parser.add_argument("--out-dir", type=Path, required=True)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = _build_parser().parse_args(argv)
+    try:
+        enumerate_mutations(
+            repo_root=args.repo_root,
+            repo_label=args.repo_label,
+            targets=args.target,
+            suites=args.suite,
+            workers=args.workers,
+            timeout_seconds=args.timeout_seconds,
+            out_dir=args.out_dir,
+        )
+    except (EnumerationError, OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

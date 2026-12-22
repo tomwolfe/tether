@@ -29,6 +29,7 @@ import yaml
 
 REQUIRED_MODEL = "opencode-go/deepseek-v4.1-flash"
 HEX40 = re.compile(r"^[0-9a-fA-F]{40}$")
+HEX64 = re.compile(r"^[0-9a-fA-F]{64}$")
 SEED_ARTIFACTS = (
     "baseline",
     "rescue_ledger",
@@ -573,6 +574,57 @@ def _validate_report_module(root: Path, module: Any, label: str) -> str:
     return module
 
 
+def _git_is_ancestor(
+    repo_root: Path, ancestor: str, descendant: str
+) -> tuple[bool, str]:
+    try:
+        proc = subprocess.run(
+            [
+                "git",
+                "-C",
+                str(repo_root),
+                "merge-base",
+                "--is-ancestor",
+                ancestor,
+                descendant,
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+            shell=False,
+        )
+    except OSError as exc:
+        return False, str(exc)
+    if proc.returncode == 0:
+        return True, ""
+    detail = (proc.stderr or proc.stdout or "").strip()
+    return False, detail or f"exit {proc.returncode}"
+
+
+def _git_show_file_bytes(
+    repo_root: Path, commit: str, module: str
+) -> tuple[bytes | None, str]:
+    try:
+        proc = subprocess.run(
+            [
+                "git",
+                "-C",
+                str(repo_root),
+                "show",
+                f"{commit}:{module}",
+            ],
+            capture_output=True,
+            check=False,
+            shell=False,
+        )
+    except OSError as exc:
+        return None, str(exc)
+    if proc.returncode != 0:
+        detail = (proc.stderr or b"").decode("utf-8", errors="replace").strip()
+        return None, detail or f"exit {proc.returncode}"
+    return proc.stdout, ""
+
+
 def _declared_tether_modules(tether_root: Path) -> list[str]:
     source_root = tether_root / "src" / "tether"
     if not source_root.is_dir():
@@ -700,6 +752,31 @@ def build_mutation_registry(
         module = _validate_report_module(
             repo_root, payload.get("module"), label
         )
+        try:
+            current_module_bytes = (repo_root / module).read_bytes()
+        except OSError as exc:
+            raise EvidenceError(
+                f"{label}: cannot read module {module!r}: {exc}"
+            ) from exc
+        current_module_sha256 = hashlib.sha256(
+            current_module_bytes
+        ).hexdigest()
+        module_sha256 = payload.get("module_sha256")
+        if (
+            not isinstance(module_sha256, str)
+            or not HEX64.match(module_sha256)
+        ):
+            raise EvidenceError(
+                f"{label}: field 'module_sha256' expected 64-hex string, "
+                f"got {module_sha256!r}"
+            )
+        if module_sha256.lower() != current_module_sha256:
+            raise EvidenceError(
+                f"{label}: stale HEAD report for repo {repo_label}: "
+                f"module_sha256 mismatch for {module!r}: report "
+                f"{module_sha256!r} does not match current module sha256 "
+                f"{current_module_sha256!r}"
+            )
         head = payload.get("head")
         if not isinstance(head, str) or not HEX40.match(head):
             raise EvidenceError(
@@ -707,10 +784,34 @@ def build_mutation_registry(
             )
         live_head = resolved_live_heads[repo_label]
         if head.lower() != live_head.lower():
-            raise EvidenceError(
-                f"{label}: stale HEAD for repo {repo_label}: report head "
-                f"{head} does not match live HEAD {live_head}"
+            is_ancestor, ancestor_detail = _git_is_ancestor(
+                repo_root, head, live_head
             )
+            if not is_ancestor:
+                raise EvidenceError(
+                    f"{label}: stale HEAD for repo {repo_label}: report head "
+                    f"{head} is not an ancestor of live HEAD {live_head}"
+                    + (
+                        f" ({ancestor_detail})"
+                        if ancestor_detail
+                        else ""
+                    )
+                )
+            blob_bytes, show_detail = _git_show_file_bytes(
+                repo_root, head, module
+            )
+            if blob_bytes is None:
+                raise EvidenceError(
+                    f"{label}: stale HEAD for repo {repo_label}: cannot read "
+                    f"module {module!r} at report head {head}: {show_detail}"
+                )
+            blob_sha256 = hashlib.sha256(blob_bytes).hexdigest()
+            if blob_sha256 != module_sha256.lower():
+                raise EvidenceError(
+                    f"{label}: stale HEAD for repo {repo_label}: module "
+                    f"{module!r} bytes at report head {head} differ from "
+                    f"module_sha256 {module_sha256!r}"
+                )
         required_model = payload.get("required_model")
         if required_model != REQUIRED_MODEL:
             raise EvidenceError(
