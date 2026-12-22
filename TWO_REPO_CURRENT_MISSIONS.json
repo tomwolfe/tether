@@ -73,7 +73,10 @@
     "qed-22f-adversarial-unknown-macro-fail-closed",
     "qed-22g-tether-invariants-proofs",
     "two-repo-08e3b-qed-proves-tether-invariants",
-    "two-repo-08e4-refresh-failure-report-phaseE"
+    "two-repo-08e4-refresh-failure-report-phaseE",
+    "two-repo-08g1a-orchestrator-survivor-tests",
+    "two-repo-08g1c-orchestrator-survivor-measurement",
+    "two-repo-08g1d-refresh-failure-report-phaseG"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
