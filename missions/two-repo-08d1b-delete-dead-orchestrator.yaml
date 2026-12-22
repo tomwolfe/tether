@@ -1,0 +1,71 @@
+mission:
+  name: two-repo-08d1b-delete-dead-orchestrator
+  goal: |
+    Phase D subtraction (narrow deletion-only): remove provably dead code from
+    src/tether/orchestrator.py only. Do not commit.
+
+    Rules:
+    - Deletion only. Do not add any function, method, helper, class, import,
+      branch, comment block, or replacement logic. Net line count must
+      strictly decrease.
+    - Keep behavior identical. Do not change any output, return value, error,
+      warning, or side effect. Do not touch warnings or Python-version
+      behavior.
+    - Delete only private code that is statically unreachable or has no
+      remaining caller/reader anywhere in src/ or tests/, plus unreachable
+      branches and duplicate dead report-formatting code. Do not delete
+      public APIs, tests, gates, or behavior.
+    - If unsure whether code is dead, leave it. Prefer no change over a risky
+      deletion.
+
+constraints:
+  - "Only modify src/tether/orchestrator.py by deleting dead code; do not commit; do not modify tests; never add lines."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "src/tether/orchestrator.py"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import subprocess; n=int(subprocess.check_output(['wc','-l','src/tether/orchestrator.py']).split()[0]); assert n < 2964, n; print('LOC',n)\""
+    - "ruff check src tests"
+    - "mypy src/tether"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_core.py tests/test_review_policy.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1800
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3600
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
