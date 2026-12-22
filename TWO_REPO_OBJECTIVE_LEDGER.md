@@ -193,9 +193,22 @@ Minimize, in this exact priority order:
 8. `utility_deficit` — genuine mission failure rate plus QED holdout proof
    failure rate broken down by declared statement shape (see 4.1).
 9. `median_sends_to_success` — median agent+review sends among successful
-   current closure missions, excluding salvage sessions.
+   current closure missions, excluding salvage sessions. Median sends is
+   reported, never optimized.
 10. `core_lines_of_code` — total lines of declared Tether + QED core modules
-    listed in sections 1.1 and 1.2.
+    listed in sections 1.1 and 1.2. Core LOC must end at or below 14,886 with
+    no exceptions and no utility justifications; full LOC accounting is
+    defined in 4.7.
+
+### 3.1 Hard constraints and Ledger v2 priority
+
+`false_green`, `semantic_mismatch`, `unreproducible_gate`, `stale_claims`,
+`sibling_dependencies`, and `human_rescues` are hard constraints at zero.
+The utility floor is a gate that MUST pass before exhaustive survivor closure
+begins. Then minimize surviving mutants, then total cost, then LOC.
+
+This priority section strengthens the lexicographic vector above and does not
+relax any existing bar, operator, statement shape, or stopping condition.
 
 ## 4. Measurement rules
 
@@ -278,6 +291,25 @@ unless an explicit no-change audit, review enabled and required, and
   an objective vector supplied by a manifest as truth. Manifest claims must be
   checked against computed evidence and disagreement fails closed. This
   requirement does not relax any existing rule.
+
+### 4.7 Ledger v2 LOC accounting, cost, and mutation-kill rules
+
+- LOC accounting includes core modules, tests, equivalence registries, and
+  mission files. Exact line counts are taken from the cited Git objects:
+  core modules are Tether `src/tether/**/*.py` plus the declared QED core
+  modules in 1.2 present at the cited commit; tests are Tether
+  `tests/**/*.py` plus QED `test_*.py`, `run_tests.py`, and `conftest.py`
+  present at the cited commit; equivalence registries are
+  `*equivalents.json` files present; mission files are `missions/*.yaml`
+  files present. Core LOC must end at or below 14,886 with no exceptions and
+  no utility justifications.
+- Cost is total sends + wall time + rescues per objective improvement.
+  Median sends is reported, never optimized.
+- Mutants are killed by behavioral tests only. Docstring-presence tests count
+  only where the docstring is itself the contract. A mutation kill that relies
+  on anything other than behavioral tests does not count, except that when
+  the docstring itself is the contract the docstring-presence test is the
+  behavioral test of that contract.
 
 ## 5. Stopping rule
 

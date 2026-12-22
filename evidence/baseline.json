@@ -1,5 +1,6 @@
 {
   "schema": "baseline-objective/v1",
+  "accounting_version": "v2",
   "objective_vector": {
     "false_green_count": 19,
     "semantic_mismatch_count": null,
@@ -11,5 +12,15 @@
     "utility_deficit": null,
     "median_sends_to_success": null,
     "core_lines_of_code": 14886
-  }
+  },
+  "loc_accounting_v2": {
+    "core_modules": 14886,
+    "tests": 25707,
+    "equivalence_registries": 0,
+    "mission_files": 14582,
+    "total": 55175,
+    "tether_head": "3014dc766c8706cda074d3ec540b03b54d7d7c29",
+    "qed_head": "581dc363ecdca24392f7eb314de16cd246e3e64f"
+  },
+  "recount_note": "Exact integer line counts were recounted from the Phase 0 baseline commits (tether 3014dc766c8706cda074d3ec540b03b54d7d7c29 and QED 581dc363ecdca24392f7eb314de16cd246e3e64f) via git show/git ls-tree under Ledger v2 accounting covering core modules, tests, equivalence registries, and mission files."
 }
