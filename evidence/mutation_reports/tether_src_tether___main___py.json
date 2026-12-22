@@ -1,0 +1,33 @@
+{
+  "schema": "mutation-measurement/v1",
+  "repo": "tether",
+  "module": "src/tether/__main__.py",
+  "head": "d5bd03c0150bdb2e807024209dba24cabf6a49b3",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "module_sha256": "13bd4e262f5e4d71977b7a696e9b38ecdb1cef166cd20d9ade21def23e593d9b",
+  "generated": 1,
+  "killed": 0,
+  "survived": 1,
+  "timeout": 0,
+  "kill_rate": 0.0,
+  "survivors": [
+    {
+      "site": "3:0",
+      "operator": "statement_deletion",
+      "status": "survived"
+    }
+  ],
+  "per_operator": {
+    "statement_deletion": {
+      "killed": 0,
+      "survived": 1,
+      "timeout": 0
+    }
+  },
+  "suites": [
+    "tests/test_cli_session_lookup.py"
+  ],
+  "workers": 15,
+  "timeout_seconds": 30,
+  "line_count": 3
+}
