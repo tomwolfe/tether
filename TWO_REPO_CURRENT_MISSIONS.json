@@ -62,7 +62,18 @@
     "two-repo-08c5-write-live-evidence",
     "two-repo-08d1b-delete-dead-orchestrator",
     "two-repo-08d2-refresh-orchestrator-measurement",
-    "two-repo-08e2-refresh-failure-report-phaseD"
+    "two-repo-08e2-refresh-failure-report-phaseD",
+    "two-repo-08d3b-delete-duplicate-verification",
+    "two-repo-08d4-refresh-verification-measurement",
+    "qed-22a-adversarial-nat-truncation",
+    "qed-22b2-adversarial-symbolic-denominator",
+    "qed-22c-adversarial-binder-order",
+    "qed-22d-adversarial-implicit-multiplication",
+    "qed-22e-adversarial-digit-suffixed-identifier",
+    "qed-22f-adversarial-unknown-macro-fail-closed",
+    "qed-22g-tether-invariants-proofs",
+    "two-repo-08e3b-qed-proves-tether-invariants",
+    "two-repo-08e4-refresh-failure-report-phaseE"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
