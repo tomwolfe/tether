@@ -1,0 +1,72 @@
+mission:
+  name: two-repo-08d1-subtract-tether-core
+  goal: |
+    Phase D subtraction (Tether): reduce core LOC in src/tether/orchestrator.py,
+    src/tether/verification.py, and src/tether/cli.py by removing dead code,
+    unreachable branches, duplicate report/formatting paths, and private
+    helpers or features that no gate or test observes. Do not commit.
+
+    Constraints:
+    - Deletion/ablation only; do not create new modules and do not extract
+      pure cores (extraction without net core LOC reduction is rejected).
+    - NO behavior change: full tether pytest, ruff, and mypy must stay green
+      with existing tests unmodified.
+    - Do not delete or weaken tests, assertions, verification commands, gates,
+      or public APIs. Only remove genuinely dead/unreferenced code.
+    - If you cannot prove a deletion is behavior-preserving, leave it alone.
+    - Aim for a meaningful net reduction (hundreds of lines if genuinely dead
+      code exists; do not pad with cosmetic edits or comments).
+    - Report changed files and line counts in the mission result summary.
+
+constraints:
+  - "Only modify src/tether/orchestrator.py, src/tether/verification.py, and src/tether/cli.py; do not commit; no behavior change; do not touch tests."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "src/tether/orchestrator.py"
+  - "src/tether/verification.py"
+  - "src/tether/cli.py"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "ruff check src tests"
+    - "mypy src/tether"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_mutation.py tests/test_review_policy.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1800
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3600
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
