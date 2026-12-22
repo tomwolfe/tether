@@ -79,7 +79,7 @@ from tether.verification import (
 # Re-exported so existing imports and monkeypatch targets on this module hold.
 from tether.review_policy import (  # noqa: F401
     REVIEW_APPROVE_TOKEN, REVIEW_CHANGES_TOKEN, REVIEW_EXCERPT_BUDGET,
-    REVIEW_FULL_CONTEXT_BUDGET, REVIEW_REASON_BUDGET, _ANSI_ESCAPE_RE,
+    REVIEW_FULL_CONTEXT_BUDGET, REVIEW_REASON_BUDGET,
     _OscillationDetector, _adapter_log_fields, _budget_breach,
     _budget_message, _failure_signature, _parse_review_verdict,
     _resolved_adapter_model, _review_evidence, _verdict_lines,
@@ -2590,8 +2590,7 @@ class Orchestrator:
                                 audit, mission, checkpoint,
                                 evidence=self._review_evidence(
                                     verification_results,
-                                    mutation_summary
-                                    if not dry_run else None,
+                                    mutation_summary,
                                     changed))
                         if (review_result["verdict"] == "request_changes"
                                 and review_spec.required):
