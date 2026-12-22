@@ -2,14 +2,14 @@
   "schema": "mutation-measurement/v1",
   "repo": "tether",
   "module": "src/tether/orchestrator.py",
-  "head": "73080c1df4ac462b0826f33ca549e567047ff582",
+  "head": "78ade8053553d72be3ae3730a2d5f941f96f6408",
   "required_model": "opencode-go/deepseek-v4.1-flash",
   "module_sha256": "af8fd755f907c79d455c15bffa621c7988eb278bbeb3cac5a8897a96e6f302f1",
   "generated": 2334,
-  "killed": 204,
-  "survived": 2130,
+  "killed": 1692,
+  "survived": 642,
   "timeout": 0,
-  "kill_rate": 0.0874,
+  "kill_rate": 0.7249,
   "survivors": [
     {
       "site": "1:0",
@@ -27,18 +27,8 @@
       "status": "survived"
     },
     {
-      "site": "92:26",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
       "site": "92:50",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "98:0",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -57,78 +47,8 @@
       "status": "survived"
     },
     {
-      "site": "111:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "112:7",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "113:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "113:15",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "113:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "115:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "117:34",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "119:27",
       "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "122:4",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "123:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "123:15",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "124:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "124:14",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "124:14",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "124:48",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -137,73 +57,8 @@
       "status": "survived"
     },
     {
-      "site": "125:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "125:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "125:30",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
       "site": "125:61",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "131:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "132:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "133:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "134:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "131:21",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "132:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "133:15",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "134:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "135:15",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "140:0",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -227,11 +82,6 @@
       "status": "survived"
     },
     {
-      "site": "156:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "160:4",
       "operator": "statement_deletion",
       "status": "survived"
@@ -243,11 +93,6 @@
     },
     {
       "site": "171:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "172:8",
       "operator": "statement_deletion",
       "status": "survived"
     },
@@ -273,16 +118,6 @@
     },
     {
       "site": "188:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "198:22",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "198:27",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -322,18 +157,8 @@
       "status": "survived"
     },
     {
-      "site": "219:4",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
       "site": "220:8",
       "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "221:7",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -342,63 +167,13 @@
       "status": "survived"
     },
     {
-      "site": "223:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "224:22",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "228:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "229:8",
       "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "231:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "232:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "233:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "234:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "237:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "238:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "237:47",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "237:47",
-      "operator": "boundary_shift",
       "status": "survived"
     },
     {
@@ -417,62 +192,12 @@
       "status": "survived"
     },
     {
-      "site": "250:22",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "250:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "251:8",
       "operator": "break_return",
       "status": "survived"
     },
     {
-      "site": "253:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "253:21",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "254:4",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "255:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "255:15",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
       "site": "256:4",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "257:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "257:15",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "258:4",
       "operator": "exception_handler",
       "status": "survived"
     },
@@ -482,16 +207,6 @@
       "status": "survived"
     },
     {
-      "site": "260:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "260:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
       "site": "264:4",
       "operator": "statement_deletion",
       "status": "survived"
@@ -499,41 +214,6 @@
     {
       "site": "264:4",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "265:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "265:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "267:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "267:19",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "267:24",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "267:24",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "269:8",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -542,31 +222,6 @@
       "status": "survived"
     },
     {
-      "site": "269:24",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "269:24",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "270:4",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "271:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "271:15",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
       "site": "276:4",
       "operator": "statement_deletion",
       "status": "survived"
@@ -574,11 +229,6 @@
     {
       "site": "276:4",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "284:4",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -587,43 +237,13 @@
       "status": "survived"
     },
     {
-      "site": "287:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "287:37",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
       "site": "289:8",
       "operator": "break_return",
       "status": "survived"
     },
     {
-      "site": "290:7",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "290:7",
-      "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
       "site": "293:8",
       "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "294:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "294:23",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -633,31 +253,6 @@
     },
     {
       "site": "300:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "313:35",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "313:50",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "315:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "316:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "317:8",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -667,53 +262,13 @@
       "status": "survived"
     },
     {
-      "site": "322:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "323:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "325:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "325:23",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "329:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "330:12",
       "operator": "exception_handler",
       "status": "survived"
     },
     {
-      "site": "333:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "334:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "334:73",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "336:12",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -732,21 +287,6 @@
       "status": "survived"
     },
     {
-      "site": "340:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "340:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "340:30",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "344:4",
       "operator": "statement_deletion",
       "status": "survived"
@@ -754,41 +294,6 @@
     {
       "site": "344:4",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "346:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "347:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "347:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "347:44",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "347:52",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "347:66",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "348:27",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -797,31 +302,11 @@
       "status": "survived"
     },
     {
-      "site": "350:4",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
       "site": "351:8",
       "operator": "break_return",
       "status": "survived"
     },
     {
-      "site": "352:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "352:26",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "352:45",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
       "site": "356:4",
       "operator": "statement_deletion",
       "status": "survived"
@@ -829,46 +314,6 @@
     {
       "site": "356:4",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "358:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "359:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "359:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "359:44",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "359:56",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "360:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "361:27",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "361:38",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -877,77 +322,12 @@
       "status": "survived"
     },
     {
-      "site": "363:4",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "364:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "365:7",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "365:26",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "366:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "367:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "369:28",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "369:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "374:4",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "site": "374:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "380:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "381:7",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "382:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "384:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "384:44",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -962,28 +342,8 @@
       "status": "survived"
     },
     {
-      "site": "389:15",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "391:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "392:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "393:8",
       "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "395:4",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -994,11 +354,6 @@
     {
       "site": "399:4",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "404:8",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -1042,23 +397,8 @@
       "status": "survived"
     },
     {
-      "site": "409:4",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
       "site": "410:8",
       "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "411:7",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "411:26",
-      "operator": "constant_perturbation",
       "status": "survived"
     },
     {
@@ -1067,22 +407,7 @@
       "status": "survived"
     },
     {
-      "site": "413:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "418:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
       "site": "419:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "420:8",
       "operator": "break_return",
       "status": "survived"
     },
@@ -1094,11 +419,6 @@
     {
       "site": "422:8",
       "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "426:8",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -1122,11 +442,6 @@
       "status": "survived"
     },
     {
-      "site": "428:27",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
       "site": "428:38",
       "operator": "flip_bool",
       "status": "survived"
@@ -1137,58 +452,8 @@
       "status": "survived"
     },
     {
-      "site": "429:4",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "430:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "431:7",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "431:26",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "432:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "433:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "435:8",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "436:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "439:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "439:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "440:11",
-      "operator": "negate_compare",
       "status": "survived"
     },
     {
@@ -1202,26 +467,6 @@
       "status": "survived"
     },
     {
-      "site": "441:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "441:22",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "441:32",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "442:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "447:4",
       "operator": "statement_deletion",
       "status": "survived"
@@ -1232,78 +477,13 @@
       "status": "survived"
     },
     {
-      "site": "452:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "453:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "454:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "455:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "453:36",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "453:36",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "453:36",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "453:36",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "453:50",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "453:59",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "454:42",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
       "site": "454:42",
       "operator": "swap_operands",
       "status": "survived"
     },
     {
       "site": "454:42",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "454:42",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "454:42",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -1328,27 +508,12 @@
     },
     {
       "site": "455:50",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "455:50",
       "operator": "swap_operands",
       "status": "survived"
     },
     {
       "site": "455:50",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "455:50",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "455:50",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -1372,41 +537,6 @@
       "status": "survived"
     },
     {
-      "site": "457:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "458:27",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "458:27",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "458:27",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "458:27",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "458:41",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "458:50",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "466:4",
       "operator": "statement_deletion",
       "status": "survived"
@@ -1414,46 +544,11 @@
     {
       "site": "466:4",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "470:29",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "473:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "473:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "477:8",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "site": "477:36",
       "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "478:4",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "479:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "479:20",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -1472,33 +567,8 @@
       "status": "survived"
     },
     {
-      "site": "493:11",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "494:7",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "495:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "496:15",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "496:17",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
-      "site": "496:37",
-      "operator": "constant_perturbation",
       "status": "survived"
     },
     {
@@ -1507,57 +577,7 @@
       "status": "survived"
     },
     {
-      "site": "499:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "501:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "501:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "503:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "503:35",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "503:35",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "503:39",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "504:41",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "506:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "506:50",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "506:58",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -1572,111 +592,11 @@
       "status": "survived"
     },
     {
-      "site": "509:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "509:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "510:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "511:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "521:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "528:14",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "529:14",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "532:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "532:25",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "532:25",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "532:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "532:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "532:52",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "534:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "534:25",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "534:25",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "534:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "534:44",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "534:56",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "535:15",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "542:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "545:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -1684,111 +604,6 @@
     {
       "site": "545:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "550:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "550:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "551:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "551:44",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "556:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "560:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "561:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "565:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "566:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "570:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "571:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "575:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "576:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "580:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "581:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "586:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "587:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "591:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "592:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "596:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "597:8",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -1802,132 +617,17 @@
       "status": "survived"
     },
     {
-      "site": "608:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "608:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "609:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "609:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "612:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "614:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "615:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "621:8",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "site": "621:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "632:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "633:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "635:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "635:21",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "635:21",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "635:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "636:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "636:17",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "636:17",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "636:29",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "site": "637:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "637:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "637:67",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "639:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "639:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "640:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "641:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -1944,46 +644,6 @@
     {
       "site": "644:26",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "656:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "658:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "660:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "660:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "661:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "661:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "661:47",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "661:64",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -2012,68 +672,8 @@
       "status": "survived"
     },
     {
-      "site": "674:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "675:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "677:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "678:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "679:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "680:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "681:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "681:20",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
       "site": "681:26",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "681:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "682:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "683:18",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "684:29",
-      "operator": "slice_index",
       "status": "survived"
     },
     {
@@ -2092,93 +692,8 @@
       "status": "survived"
     },
     {
-      "site": "686:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "686:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "687:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "689:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "690:17",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "690:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "690:53",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "691:17",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "691:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "692:31",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "692:42",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "692:54",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
       "site": "694:8",
       "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "696:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "698:16",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "698:35",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "699:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "701:16",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -2187,28 +702,8 @@
       "status": "survived"
     },
     {
-      "site": "702:50",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "704:32",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
       "site": "704:42",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "707:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "707:50",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -2242,11 +737,6 @@
       "status": "survived"
     },
     {
-      "site": "710:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "716:21",
       "operator": "string_literal",
       "status": "survived"
@@ -2262,87 +752,12 @@
       "status": "survived"
     },
     {
-      "site": "732:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "733:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "734:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "734:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "734:44",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "735:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "736:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "736:41",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "736:41",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "736:41",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "736:41",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "736:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "736:57",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "737:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "738:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "739:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "740:12",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -2353,17 +768,7 @@
     },
     {
       "site": "739:40",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "739:40",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "739:40",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -2382,73 +787,13 @@
       "status": "survived"
     },
     {
-      "site": "740:46",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "740:46",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "740:46",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "740:46",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "740:46",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "740:46",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "740:53",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "740:62",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "740:71",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "741:54",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
       "site": "741:54",
       "operator": "swap_operands",
       "status": "survived"
     },
     {
       "site": "741:54",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "741:54",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "741:54",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -2472,57 +817,7 @@
       "status": "survived"
     },
     {
-      "site": "743:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "744:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "746:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "747:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "748:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "748:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "750:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "751:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "751:68",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "754:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "755:22",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -2532,137 +827,17 @@
       "status": "survived"
     },
     {
-      "site": "757:17",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "758:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "759:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "759:74",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "761:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "763:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "764:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "769:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "770:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "773:15",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "774:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "774:36",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "774:59",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "776:15",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "777:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "777:36",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "777:64",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "779:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "779:26",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "779:26",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "780:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "783:8",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "site": "783:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "788:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "789:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "791:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "791:33",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -2672,131 +847,11 @@
       "status": "survived"
     },
     {
-      "site": "792:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "792:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "792:61",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "792:65",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "793:15",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "793:29",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "793:34",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "793:40",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "793:46",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "795:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "795:19",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "795:19",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "797:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "798:21",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "798:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "798:44",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "798:57",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "799:35",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "799:46",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "799:58",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "801:12",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "803:15",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "803:34",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "804:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "805:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "810:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -2804,146 +859,11 @@
     {
       "site": "810:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "817:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "818:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "819:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "821:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "821:19",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "821:19",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "823:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "824:21",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "824:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "824:44",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "824:57",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "825:35",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "825:46",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "825:58",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "827:12",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "828:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "829:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "831:20",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "831:39",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "833:15",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "834:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "834:24",
-      "operator": "slice_index",
       "status": "survived"
     },
     {
       "site": "834:29",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "834:45",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "835:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "836:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "836:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "837:40",
-      "operator": "slice_index",
       "status": "survived"
     },
     {
@@ -2962,11 +882,6 @@
       "status": "survived"
     },
     {
-      "site": "838:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "847:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -2974,26 +889,6 @@
     {
       "site": "847:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "867:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "867:41",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "871:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "872:12",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -3022,63 +917,8 @@
       "status": "survived"
     },
     {
-      "site": "881:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "885:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "885:34",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "885:41",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "885:57",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "885:70",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "886:48",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
       "site": "886:59",
       "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "887:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "887:49",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "887:66",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "888:16",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -3092,52 +932,7 @@
       "status": "survived"
     },
     {
-      "site": "891:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "892:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "894:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "894:34",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "896:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "897:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "906:12",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "906:42",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "906:70",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "911:16",
       "operator": "statement_deletion",
       "status": "survived"
     },
@@ -3147,68 +942,8 @@
       "status": "survived"
     },
     {
-      "site": "918:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "918:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "918:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "922:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "923:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "926:20",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "927:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "930:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "930:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "930:47",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "930:63",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "930:76",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "931:54",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -3217,92 +952,7 @@
       "status": "survived"
     },
     {
-      "site": "932:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "932:55",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "932:73",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "934:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "936:28",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "936:29",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "936:29",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "936:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "936:57",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "937:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "938:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "938:25",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "938:25",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "938:39",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "938:57",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "939:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "939:41",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "939:70",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -3312,57 +962,7 @@
       "status": "survived"
     },
     {
-      "site": "942:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "942:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "948:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "948:21",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "950:15",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "950:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "951:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "952:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "954:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "954:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "955:29",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -3372,77 +972,7 @@
       "status": "survived"
     },
     {
-      "site": "966:12",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "967:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "969:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "970:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "971:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "972:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "973:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "979:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "983:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "985:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "987:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "987:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "988:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "988:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "989:33",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -3459,66 +989,6 @@
     {
       "site": "996:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1002:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1005:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1007:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1007:23",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1007:23",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1007:23",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1007:23",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1007:35",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1007:54",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1007:71",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1007:75",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1008:16",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -3547,62 +1017,7 @@
       "status": "survived"
     },
     {
-      "site": "1025:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1026:12",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1026:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1027:15",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1027:27",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1027:55",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1030:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1031:16",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1031:16",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1031:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1032:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1032:31",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -3612,57 +1027,7 @@
       "status": "survived"
     },
     {
-      "site": "1033:15",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1033:59",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1035:24",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
       "site": "1036:59",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1037:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "1038:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1038:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1040:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1041:16",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1041:18",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1041:48",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -3682,66 +1047,6 @@
       "status": "survived"
     },
     {
-      "site": "1090:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1091:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1092:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1093:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1094:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1095:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1097:16",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1097:16",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1098:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1100:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1100:30",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1101:15",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
       "site": "1101:15",
       "operator": "boundary_shift",
       "status": "survived"
@@ -3749,31 +1054,6 @@
     {
       "site": "1101:28",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1102:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1102:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1102:32",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
-      "site": "1102:38",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1103:40",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -3792,41 +1072,6 @@
       "status": "survived"
     },
     {
-      "site": "1107:25",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1108:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1108:30",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1108:30",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1108:30",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1109:24",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1109:24",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
       "site": "1110:24",
       "operator": "statement_deletion",
       "status": "survived"
@@ -3837,62 +1082,12 @@
       "status": "survived"
     },
     {
-      "site": "1112:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1114:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1115:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "1119:8",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "site": "1119:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1129:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1129:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1130:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1130:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1133:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1134:15",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1134:34",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -3902,22 +1097,7 @@
       "status": "survived"
     },
     {
-      "site": "1135:23",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1136:15",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
       "site": "1136:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1136:54",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -3927,67 +1107,7 @@
       "status": "survived"
     },
     {
-      "site": "1137:23",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1138:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1140:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1144:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1145:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1146:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "1146:17",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1147:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1148:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1148:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1149:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1151:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1151:25",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -3997,26 +1117,6 @@
       "status": "survived"
     },
     {
-      "site": "1152:21",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1153:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1153:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1155:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "1162:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -4024,21 +1124,6 @@
     {
       "site": "1162:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1174:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1177:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1180:15",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -4048,21 +1133,6 @@
     },
     {
       "site": "1181:23",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1182:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1184:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1186:19",
       "operator": "flip_bool",
       "status": "survived"
     },
@@ -4077,21 +1147,6 @@
       "status": "survived"
     },
     {
-      "site": "1188:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1190:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1192:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
       "site": "1193:20",
       "operator": "break_return",
       "status": "survived"
@@ -4102,103 +1157,13 @@
       "status": "survived"
     },
     {
-      "site": "1194:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1194:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1194:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1196:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1197:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1198:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1199:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1199:18",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1200:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1200:46",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1201:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1205:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1205:13",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1205:13",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1205:13",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1205:13",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1205:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1205:42",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "site": "1206:69",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1208:25",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -4217,66 +1182,11 @@
       "status": "survived"
     },
     {
-      "site": "1211:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1212:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1212:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1213:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1214:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1215:12",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "1216:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1218:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1213:23",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1219:48",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "1219:60",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1221:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "1227:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -4284,36 +1194,6 @@
     {
       "site": "1227:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1240:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1240:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1240:49",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1241:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1241:53",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1240:43",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -4327,73 +1207,13 @@
       "status": "survived"
     },
     {
-      "site": "1242:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1242:15",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1242:59",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1243:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1244:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1247:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1247:24",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1247:24",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1248:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1248:45",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "1249:12",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "1250:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "1250:23",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1252:16",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -4407,93 +1227,13 @@
       "status": "survived"
     },
     {
-      "site": "1253:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "1253:30",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "1255:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1258:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1261:12",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
       "site": "1262:16",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1262:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1264:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1264:35",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1265:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1266:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1266:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1267:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1268:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1268:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1270:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1272:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1272:26",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -4522,63 +1262,13 @@
       "status": "survived"
     },
     {
-      "site": "1275:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1276:58",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1277:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1278:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "1280:21",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "1284:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1285:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
       "site": "1286:12",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1286:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1288:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1288:31",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1289:33",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -4588,46 +1278,6 @@
     },
     {
       "site": "1290:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1291:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1292:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1292:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1293:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "1293:27",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1294:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1294:31",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1295:33",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -4642,71 +1292,6 @@
       "status": "survived"
     },
     {
-      "site": "1297:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1299:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1301:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "1302:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1302:31",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1303:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1303:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1304:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1305:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1305:27",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1307:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1307:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1308:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "1314:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -4714,181 +1299,11 @@
     {
       "site": "1314:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1325:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1325:38",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1325:63",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1325:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1325:71",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1327:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1328:58",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1329:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1330:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1336:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1337:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1337:45",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1339:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1342:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1342:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1343:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1343:45",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1343:55",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1344:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1345:20",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1345:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1346:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1345:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1348:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1349:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1349:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1349:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1350:8",
-      "operator": "exception_handler",
       "status": "survived"
     },
     {
       "site": "1351:12",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1351:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1352:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1352:21",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1353:21",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1352:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1353:33",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -4907,72 +1322,7 @@
       "status": "survived"
     },
     {
-      "site": "1390:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1390:15",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1390:59",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1391:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1391:39",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1392:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1394:16",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "1394:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1394:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1394:62",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1396:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1397:17",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1397:17",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1397:54",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -4982,58 +1332,8 @@
       "status": "survived"
     },
     {
-      "site": "1401:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "1402:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1402:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1408:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1408:22",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1408:22",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1408:34",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1409:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1409:45",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1410:12",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "1411:16",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -5042,28 +1342,8 @@
       "status": "survived"
     },
     {
-      "site": "1414:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1415:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1415:25",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
       "site": "1416:57",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1417:16",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -5077,31 +1357,6 @@
       "status": "survived"
     },
     {
-      "site": "1420:23",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1423:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1423:31",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1423:31",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1424:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1424:53",
       "operator": "string_literal",
       "status": "survived"
@@ -5109,21 +1364,6 @@
     {
       "site": "1425:20",
       "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "1427:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1427:30",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1427:52",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -5177,33 +1417,8 @@
       "status": "survived"
     },
     {
-      "site": "1432:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "1433:20",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1435:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1435:31",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1435:31",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1435:31",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -5222,16 +1437,6 @@
       "status": "survived"
     },
     {
-      "site": "1441:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1441:59",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1442:8",
       "operator": "exception_handler",
       "status": "survived"
@@ -5242,23 +1447,8 @@
       "status": "survived"
     },
     {
-      "site": "1447:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1447:30",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
       "site": "1448:62",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1449:16",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -5267,67 +1457,7 @@
       "status": "survived"
     },
     {
-      "site": "1451:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1452:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1452:26",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1452:26",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1452:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1452:52",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1454:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1454:53",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1455:51",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1456:20",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "1458:23",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1460:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1460:31",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -5338,32 +1468,12 @@
     },
     {
       "site": "1461:23",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "1461:23",
       "operator": "boundary_shift",
       "status": "survived"
     },
     {
       "site": "1461:23",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1461:23",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1462:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1462:33",
-      "operator": "slice_index",
       "status": "survived"
     },
     {
@@ -5377,28 +1487,8 @@
       "status": "survived"
     },
     {
-      "site": "1462:49",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1463:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1463:35",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
       "site": "1463:35",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1463:35",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -5447,23 +1537,8 @@
       "status": "survived"
     },
     {
-      "site": "1471:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1471:33",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
       "site": "1472:65",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1473:16",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -5477,68 +1552,8 @@
       "status": "survived"
     },
     {
-      "site": "1476:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1476:26",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1476:26",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1476:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1476:56",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1478:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1479:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1479:53",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1480:20",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "1482:23",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1484:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1484:33",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1484:33",
-      "operator": "swap_operands",
       "status": "survived"
     },
     {
@@ -5547,48 +1562,13 @@
       "status": "survived"
     },
     {
-      "site": "1486:52",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1486:58",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "1487:27",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1487:55",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1489:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1489:56",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1490:28",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
       "site": "1490:42",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1491:42",
-      "operator": "constant_perturbation",
       "status": "survived"
     },
     {
@@ -5598,31 +1578,6 @@
     },
     {
       "site": "1491:57",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1493:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1493:38",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1493:38",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1497:28",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1498:41",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -5637,28 +1592,8 @@
       "status": "survived"
     },
     {
-      "site": "1501:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1502:30",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1502:61",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1502:68",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1504:27",
-      "operator": "negate_compare",
       "status": "survived"
     },
     {
@@ -5668,22 +1603,7 @@
     },
     {
       "site": "1504:27",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1504:27",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1505:28",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1505:37",
-      "operator": "slice_index",
       "status": "survived"
     },
     {
@@ -5697,28 +1617,8 @@
       "status": "survived"
     },
     {
-      "site": "1506:35",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1507:28",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1507:39",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
       "site": "1507:39",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1507:39",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -5772,38 +1672,13 @@
       "status": "survived"
     },
     {
-      "site": "1513:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "1514:12",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "1519:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1520:16",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
       "site": "1520:16",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1520:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1529:8",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -5812,33 +1687,13 @@
       "status": "survived"
     },
     {
-      "site": "1531:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1532:16",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
       "site": "1532:16",
       "operator": "swap_operands",
       "status": "survived"
     },
     {
       "site": "1532:16",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1532:16",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1532:16",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -5847,98 +1702,8 @@
       "status": "survived"
     },
     {
-      "site": "1536:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1537:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1556:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1557:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1557:50",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1558:24",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "1558:25",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1558:25",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1559:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "1559:28",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1561:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1561:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1562:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1562:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1563:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1563:36",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1564:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1564:36",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1565:12",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -5948,16 +1713,6 @@
     },
     {
       "site": "1567:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1568:66",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1570:38",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -5972,13 +1727,8 @@
       "status": "survived"
     },
     {
-      "site": "1580:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "1581:12",
-      "operator": "arithmetic",
+      "operator": "swap_operands",
       "status": "survived"
     },
     {
@@ -5988,7 +1738,7 @@
     },
     {
       "site": "1581:12",
-      "operator": "arithmetic",
+      "operator": "swap_operands",
       "status": "survived"
     },
     {
@@ -5998,56 +1748,11 @@
     },
     {
       "site": "1581:12",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1581:12",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1581:12",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1581:12",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1581:12",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1581:12",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1581:12",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
       "site": "1584:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1586:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1586:39",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1586:55",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -6057,217 +1762,12 @@
       "status": "survived"
     },
     {
-      "site": "1590:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1590:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1591:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1591:51",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1592:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1595:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1596:51",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1597:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1597:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1598:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1599:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1600:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1599:27",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1603:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1603:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1604:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1610:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1611:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1614:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1617:12",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
       "site": "1618:16",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
-      "site": "1618:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1620:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1621:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1622:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1623:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1622:31",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1623:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1626:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1626:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1627:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1629:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1630:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1630:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1631:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1633:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1634:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1634:24",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1634:47",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "1634:49",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1634:63",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1635:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1635:38",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -6277,48 +1777,8 @@
       "status": "survived"
     },
     {
-      "site": "1636:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1636:44",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "1636:54",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1636:19",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "1636:19",
-      "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "site": "1636:19",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
       "site": "1636:19",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1636:31",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1637:18",
-      "operator": "negate_compare",
       "status": "survived"
     },
     {
@@ -6332,117 +1792,7 @@
       "status": "survived"
     },
     {
-      "site": "1637:32",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "1639:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1639:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1640:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1640:35",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1640:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1641:44",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1644:40",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "1644:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1644:56",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1645:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1646:49",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1647:18",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1647:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1647:56",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1648:35",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1649:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "1650:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1651:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1652:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1653:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1654:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1655:12",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -6452,26 +1802,6 @@
       "status": "survived"
     },
     {
-      "site": "1651:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1657:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1657:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1658:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "1664:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -6479,56 +1809,6 @@
     {
       "site": "1664:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1672:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1674:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1675:55",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1684:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1684:18",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1684:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1684:47",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1684:31",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1686:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1686:46",
-      "operator": "constant_perturbation",
       "status": "survived"
     },
     {
@@ -6547,11 +1827,6 @@
       "status": "survived"
     },
     {
-      "site": "1691:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1692:45",
       "operator": "constant_perturbation",
       "status": "survived"
@@ -6562,47 +1837,12 @@
       "status": "survived"
     },
     {
-      "site": "1693:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "1697:8",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "site": "1697:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1699:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1701:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1712:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1715:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1719:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1719:28",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -6627,92 +1867,12 @@
       "status": "survived"
     },
     {
-      "site": "1726:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1726:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1726:47",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1727:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1728:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1729:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1731:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1732:16",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "site": "1733:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1734:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1735:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1736:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1737:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1738:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1739:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1745:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1731:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1738:24",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -6732,73 +1892,13 @@
       "status": "survived"
     },
     {
-      "site": "1742:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1743:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1747:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1748:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1748:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1748:44",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1748:54",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "site": "1749:12",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1749:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1750:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1764:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1767:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1770:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1770:32",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -6812,32 +1912,7 @@
       "status": "survived"
     },
     {
-      "site": "1774:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1775:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1777:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1778:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1779:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1781:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -6852,98 +1927,8 @@
       "status": "survived"
     },
     {
-      "site": "1784:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1785:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1786:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1787:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1788:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1789:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1792:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1781:30",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1788:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1790:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1790:55",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1794:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1795:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1795:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1795:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1795:58",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1796:16",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1796:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1797:16",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -6977,157 +1962,12 @@
       "status": "survived"
     },
     {
-      "site": "1810:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1811:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1813:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1814:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1813:46",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1813:75",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1814:47",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1816:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1824:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1826:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1827:18",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1829:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1829:88",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1829:99",
       "operator": "flip_bool",
       "status": "survived"
     },
     {
-      "site": "1830:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1830:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1831:62",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1833:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1836:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1836:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1837:20",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "1838:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1838:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1838:71",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1838:90",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1839:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1840:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1840:51",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1842:19",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "1844:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1844:28",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7137,67 +1977,12 @@
       "status": "survived"
     },
     {
-      "site": "1846:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1847:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1847:22",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "1850:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1850:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1851:20",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "1852:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1854:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1855:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1856:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1858:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1859:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1860:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7237,37 +2022,7 @@
       "status": "survived"
     },
     {
-      "site": "1868:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1873:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1860:30",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "1867:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1869:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1869:59",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1870:76",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7302,16 +2057,6 @@
       "status": "survived"
     },
     {
-      "site": "1877:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1879:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "1881:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -7322,62 +2067,12 @@
       "status": "survived"
     },
     {
-      "site": "1882:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1883:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1884:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1885:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1887:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1887:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1889:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1905:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "1905:26",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "site": "1912:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1913:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1915:8",
       "operator": "statement_deletion",
       "status": "survived"
     },
@@ -7432,18 +2127,8 @@
       "status": "survived"
     },
     {
-      "site": "1970:16",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
       "site": "1982:12",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1983:16",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -7452,48 +2137,13 @@
       "status": "survived"
     },
     {
-      "site": "1986:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1986:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1987:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1988:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1989:16",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
       "site": "1989:16",
       "operator": "swap_operands",
       "status": "survived"
     },
     {
       "site": "1989:16",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "1989:16",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1989:16",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -7507,73 +2157,13 @@
       "status": "survived"
     },
     {
-      "site": "1996:44",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1999:47",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2007:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2007:35",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
       "site": "2008:8",
       "operator": "exception_handler",
       "status": "survived"
     },
     {
       "site": "2013:36",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "2013:36",
       "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "site": "2013:60",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "2014:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2014:21",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2015:58",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2020:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2021:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2021:24",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -7607,16 +2197,6 @@
       "status": "survived"
     },
     {
-      "site": "2039:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2041:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "2046:49",
       "operator": "string_literal",
       "status": "survived"
@@ -7642,92 +2222,12 @@
       "status": "survived"
     },
     {
-      "site": "2059:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2060:20",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "2060:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2061:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2062:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2064:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2064:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2065:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2066:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2070:59",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2071:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2071:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2071:46",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2072:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2073:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2074:16",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "site": "2075:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2076:16",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7742,22 +2242,7 @@
       "status": "survived"
     },
     {
-      "site": "2079:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2080:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2081:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2082:16",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7767,57 +2252,7 @@
       "status": "survived"
     },
     {
-      "site": "2084:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2089:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2076:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2083:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2085:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2086:72",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2091:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2092:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2092:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2092:44",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2092:54",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7832,38 +2267,8 @@
       "status": "survived"
     },
     {
-      "site": "2094:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "2097:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2097:42",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
       "site": "2100:38",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "2103:12",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "2104:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2105:20",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -7873,11 +2278,6 @@
     },
     {
       "site": "2107:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2108:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7892,22 +2292,7 @@
       "status": "survived"
     },
     {
-      "site": "2111:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2112:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2113:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2114:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7917,52 +2302,7 @@
       "status": "survived"
     },
     {
-      "site": "2116:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2118:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2108:30",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2115:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2116:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2120:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2121:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2121:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2121:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2121:58",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7972,38 +2312,8 @@
       "status": "survived"
     },
     {
-      "site": "2122:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2123:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "2124:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2124:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2124:39",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2125:12",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2131:11",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -8014,11 +2324,6 @@
     {
       "site": "2131:69",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2133:16",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -8057,62 +2362,12 @@
       "status": "survived"
     },
     {
-      "site": "2148:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2150:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2153:12",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "2154:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "2154:38",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "2155:47",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
       "site": "2155:55",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2156:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2156:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2156:59",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2157:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2158:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -8127,22 +2382,12 @@
       "status": "survived"
     },
     {
-      "site": "2161:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2162:20",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "site": "2163:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2164:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -8167,17 +2412,7 @@
       "status": "survived"
     },
     {
-      "site": "2169:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2171:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2161:30",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -8188,17 +2423,7 @@
     },
     {
       "site": "2169:35",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "2169:35",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "2169:35",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -8237,67 +2462,7 @@
       "status": "survived"
     },
     {
-      "site": "2175:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2177:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "2178:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2178:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2179:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2181:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2182:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2179:27",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2179:46",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2188:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2194:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "2196:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2197:8",
       "operator": "statement_deletion",
       "status": "survived"
     },
@@ -8317,17 +2482,7 @@
       "status": "survived"
     },
     {
-      "site": "2206:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2206:60",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2210:33",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -8342,32 +2497,12 @@
       "status": "survived"
     },
     {
-      "site": "2217:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2217:36",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
       "site": "2217:36",
       "operator": "swap_operands",
       "status": "survived"
     },
     {
       "site": "2217:36",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2219:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2219:30",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -8384,16 +2519,6 @@
     {
       "site": "2222:16",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2222:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2222:60",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -8417,16 +2542,6 @@
       "status": "survived"
     },
     {
-      "site": "2231:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2232:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2232:74",
       "operator": "string_literal",
       "status": "survived"
@@ -8444,16 +2559,6 @@
     {
       "site": "2237:26",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2239:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2245:16",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -8492,11 +2597,6 @@
       "status": "survived"
     },
     {
-      "site": "2251:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2251:60",
       "operator": "string_literal",
       "status": "survived"
@@ -8522,212 +2622,12 @@
       "status": "survived"
     },
     {
-      "site": "2276:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2279:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2279:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2279:50",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2280:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2281:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2281:54",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2279:44",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2279:61",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2280:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2281:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2282:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2282:36",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2283:21",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2284:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2284:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2284:50",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2285:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2286:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2286:65",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2284:44",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2284:61",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2285:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2286:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2287:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2287:36",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2299:12",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
-      "site": "2302:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2302:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2303:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2303:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2304:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2303:31",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2303:47",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2304:30",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2306:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2308:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2309:44",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2311:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2312:31",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2313:16",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "2315:26",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -8772,28 +2672,8 @@
       "status": "survived"
     },
     {
-      "site": "2332:22",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "2353:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "2353:32",
       "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2354:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2354:27",
-      "operator": "constant_perturbation",
       "status": "survived"
     },
     {
@@ -8807,51 +2687,6 @@
       "status": "survived"
     },
     {
-      "site": "2359:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2361:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2361:27",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "2361:27",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "2361:47",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2361:64",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2363:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2368:20",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "2370:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "2385:16",
       "operator": "statement_deletion",
       "status": "survived"
@@ -8862,38 +2697,13 @@
       "status": "survived"
     },
     {
-      "site": "2387:39",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2390:28",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "2391:65",
       "operator": "string_literal",
       "status": "survived"
     },
     {
-      "site": "2392:54",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2405:28",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "2407:55",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2408:55",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -8907,11 +2717,6 @@
       "status": "survived"
     },
     {
-      "site": "2416:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2419:19",
       "operator": "flip_bool",
       "status": "survived"
@@ -8922,27 +2727,7 @@
       "status": "survived"
     },
     {
-      "site": "2420:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2427:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2428:39",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2431:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2434:24",
       "operator": "statement_deletion",
       "status": "survived"
     },
@@ -8954,16 +2739,6 @@
     {
       "site": "2437:28",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2437:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2439:60",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -8983,26 +2758,6 @@
     },
     {
       "site": "2449:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2449:30",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2450:39",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2455:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2458:24",
       "operator": "statement_deletion",
       "status": "survived"
     },
@@ -9037,137 +2792,12 @@
       "status": "survived"
     },
     {
-      "site": "2473:31",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2474:40",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2478:43",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2479:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2480:32",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2484:24",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "2488:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2489:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2490:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2494:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "2497:20",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "site": "2497:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2499:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2499:30",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2500:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2500:36",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2501:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2502:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2503:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2504:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2508:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2508:37",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "2508:37",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "2508:37",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "2508:37",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "2508:49",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2509:28",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -9182,23 +2812,8 @@
       "status": "survived"
     },
     {
-      "site": "2510:71",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2511:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "2513:35",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "2513:61",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -9217,42 +2832,7 @@
       "status": "survived"
     },
     {
-      "site": "2518:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2529:40",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2535:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2536:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2536:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2537:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2537:45",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2538:28",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -9262,178 +2842,13 @@
       "status": "survived"
     },
     {
-      "site": "2537:55",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2538:38",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2547:36",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2554:31",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2555:45",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2556:28",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
       "site": "2557:20",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
-      "site": "2557:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2558:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2558:36",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2559:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2560:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2560:34",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2562:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2563:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2576:51",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2581:28",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2582:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2583:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2584:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2585:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2582:43",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2584:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2585:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2587:28",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2587:44",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2595:28",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "2595:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2595:56",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2597:53",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2598:40",
       "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2598:51",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "2598:51",
-      "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "site": "2603:32",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2604:50",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -9444,36 +2859,6 @@
     {
       "site": "2606:32",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2607:36",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2612:41",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2614:36",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "2614:36",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "2614:36",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2615:53",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -9492,48 +2877,8 @@
       "status": "survived"
     },
     {
-      "site": "2624:19",
-      "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
       "site": "2625:20",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2625:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2626:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2629:46",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2630:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2631:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2632:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2632:66",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -9542,117 +2887,7 @@
       "status": "survived"
     },
     {
-      "site": "2644:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2644:36",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2645:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2646:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "2655:49",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2666:19",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "2666:19",
-      "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "site": "2666:27",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "2667:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2667:36",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2668:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2669:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2670:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2671:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2671:37",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "2671:37",
-      "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "site": "2671:45",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "2673:23",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "2673:23",
-      "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "site": "2673:31",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "2674:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2675:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2676:28",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -9663,16 +2898,6 @@
     },
     {
       "site": "2678:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2679:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2676:45",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -9692,21 +2917,6 @@
       "status": "survived"
     },
     {
-      "site": "2681:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2682:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2683:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2688:47",
       "operator": "string_literal",
       "status": "survived"
@@ -9722,11 +2932,6 @@
       "status": "survived"
     },
     {
-      "site": "2695:23",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
       "site": "2695:45",
       "operator": "string_literal",
       "status": "survived"
@@ -9737,32 +2942,7 @@
       "status": "survived"
     },
     {
-      "site": "2697:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2700:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2700:45",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2702:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2703:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2704:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -9772,78 +2952,8 @@
       "status": "survived"
     },
     {
-      "site": "2704:38",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
       "site": "2704:46",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "2707:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2714:19",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "2714:41",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2715:28",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2717:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2719:67",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2726:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2726:36",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2727:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2728:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2730:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2728:35",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2729:40",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -9853,11 +2963,6 @@
     },
     {
       "site": "2734:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2738:28",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -9872,31 +2977,11 @@
       "status": "survived"
     },
     {
-      "site": "2740:41",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2740:58",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
       "site": "2740:67",
       "operator": "constant_perturbation",
       "status": "survived"
     },
     {
-      "site": "2743:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2751:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "2752:20",
       "operator": "swap_operands",
       "status": "survived"
@@ -9909,16 +2994,6 @@
     {
       "site": "2752:20",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "2752:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2752:56",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -9928,16 +3003,6 @@
     },
     {
       "site": "2754:31",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2759:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2759:36",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -9972,17 +3037,7 @@
       "status": "survived"
     },
     {
-      "site": "2768:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2769:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2778:37",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -9992,27 +3047,7 @@
       "status": "survived"
     },
     {
-      "site": "2780:31",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "2780:47",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2783:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2785:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2786:16",
       "operator": "statement_deletion",
       "status": "survived"
     },
@@ -10022,38 +3057,13 @@
       "status": "survived"
     },
     {
-      "site": "2788:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2789:20",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
       "site": "2789:20",
       "operator": "swap_operands",
       "status": "survived"
     },
     {
       "site": "2789:20",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "2789:20",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "2789:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2789:58",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -10062,47 +3072,17 @@
       "status": "survived"
     },
     {
-      "site": "2794:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2795:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2796:20",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
       "site": "2796:20",
       "operator": "swap_operands",
       "status": "survived"
     },
     {
       "site": "2796:20",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "site": "2796:20",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "2796:20",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
       "site": "2797:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2798:22",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -10112,57 +3092,7 @@
       "status": "survived"
     },
     {
-      "site": "2807:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2807:64",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2808:54",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2809:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2811:39",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2814:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2814:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2814:53",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2815:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2816:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2817:65",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -10177,28 +3107,8 @@
       "status": "survived"
     },
     {
-      "site": "2822:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
       "site": "2823:12",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2823:21",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2824:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2824:32",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -10208,66 +3118,6 @@
     },
     {
       "site": "2825:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2826:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "2829:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2829:21",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2832:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2833:16",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "2834:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2834:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2835:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2835:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2835:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2836:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2837:16",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -10287,33 +3137,8 @@
       "status": "survived"
     },
     {
-      "site": "2846:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "2846:61",
       "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2850:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2859:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2859:44",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2860:16",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -10323,11 +3148,6 @@
     },
     {
       "site": "2862:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2864:16",
       "operator": "statement_deletion",
       "status": "survived"
     },
@@ -10347,63 +3167,8 @@
       "status": "survived"
     },
     {
-      "site": "2869:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2876:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2876:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2876:47",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2876:63",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2876:76",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2877:55",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
       "site": "2877:66",
       "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2878:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2878:51",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "site": "2878:69",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "2879:20",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -10417,33 +3182,8 @@
       "status": "survived"
     },
     {
-      "site": "2883:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2883:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2885:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "site": "2886:12",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2894:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2894:32",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -10453,16 +3193,6 @@
     },
     {
       "site": "2896:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2903:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2904:12",
       "operator": "statement_deletion",
       "status": "survived"
     },
@@ -10477,177 +3207,7 @@
       "status": "survived"
     },
     {
-      "site": "2915:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2918:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2919:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2920:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2925:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2926:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2927:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2930:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2931:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2933:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2931:20",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
-      "site": "2931:31",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "2935:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2936:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2936:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2938:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2938:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2940:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2940:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2944:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2944:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2946:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2946:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2953:42",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2954:31",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "site": "2954:41",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2955:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2955:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2957:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2958:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2958:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2958:52",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2960:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2960:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2960:40",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -10664,67 +3224,68 @@
   ],
   "per_operator": {
     "statement_deletion": {
-      "killed": 117,
-      "survived": 575,
+      "killed": 545,
+      "survived": 147,
       "timeout": 0
     },
     "string_literal": {
-      "killed": 42,
-      "survived": 913,
+      "killed": 653,
+      "survived": 302,
       "timeout": 0
     },
     "swap_operands": {
-      "killed": 2,
-      "survived": 106,
+      "killed": 58,
+      "survived": 50,
       "timeout": 0
     },
     "constant_perturbation": {
-      "killed": 3,
-      "survived": 71,
+      "killed": 38,
+      "survived": 36,
       "timeout": 0
     },
     "flip_bool": {
-      "killed": 12,
-      "survived": 126,
+      "killed": 104,
+      "survived": 34,
       "timeout": 0
     },
     "break_return": {
-      "killed": 11,
-      "survived": 96,
+      "killed": 88,
+      "survived": 19,
       "timeout": 0
     },
     "exception_handler": {
-      "killed": 1,
-      "survived": 63,
+      "killed": 36,
+      "survived": 28,
       "timeout": 0
     },
     "arithmetic": {
-      "killed": 13,
-      "survived": 91,
+      "killed": 93,
+      "survived": 11,
       "timeout": 0
     },
     "negate_compare": {
-      "killed": 3,
-      "survived": 57,
+      "killed": 57,
+      "survived": 3,
       "timeout": 0
     },
     "boundary_shift": {
-      "killed": 0,
-      "survived": 15,
+      "killed": 8,
+      "survived": 7,
       "timeout": 0
     },
     "slice_index": {
-      "killed": 0,
-      "survived": 17,
+      "killed": 12,
+      "survived": 5,
       "timeout": 0
     }
   },
   "suites": [
     "tests/test_budgets.py::test_cumulative_usage_accumulates_across_sends",
     "tests/test_budgets.py::test_max_sends_blocks_first_recovery_send",
-    "tests/test_budgets.py::test_configured_but_unreported_metric_never_fires"
+    "tests/test_budgets.py::test_configured_but_unreported_metric_never_fires",
+    "tests/test_orchestrator_survivor_closure.py"
   ],
   "workers": 15,
-  "timeout_seconds": 30,
+  "timeout_seconds": 180,
   "line_count": 2963
 }
