@@ -909,55 +909,56 @@ def run_mutation_testing(
 
     results: list[MutantResult] = []
     cache_hits = 0
+    ordered: list[Optional[MutantResult]] = []
+    jobs: list[tuple[int, str, Mutant, bytes]] = []
+    for rel in targets:
+        path = project_dir / rel
+        try:
+            original = path.read_bytes()
+        except OSError as e:
+            ordered.append(MutantResult(
+                file=rel, operator="", site="", status="skipped",
+                detail=f"unreadable file ({e})"))
+            continue
+        try:
+            text = original.decode("utf-8")
+        except UnicodeDecodeError:
+            ordered.append(MutantResult(
+                file=rel, operator="", site="", status="skipped",
+                detail="file is not valid UTF-8"))
+            continue
+        try:
+            ast.parse(text)
+        except SyntaxError as e:
+            ordered.append(MutantResult(
+                file=rel, operator="", site="", status="skipped",
+                detail=f"file does not parse ({e})"))
+            continue
+        # Deterministic per-file seed derived from the stable relative path.
+        seed = int.from_bytes(
+            hashlib.sha256(rel.encode("utf-8")).digest()[:8], "big")
+        mutants = generate_mutants(
+            text, operators, seed=seed, max_mutants=spec.max_mutants)
+        suppressed = set(getattr(spec, "equivalent", None) or [])
+        for m in mutants:
+            if f"{rel}:{m.site}" in suppressed:
+                ordered.append(MutantResult(
+                    file=rel, operator=m.operator, site=m.site,
+                    status="skipped",
+                    detail="documented equivalent (see mission "
+                           "baseline/suppression justification)"))
+                continue
+            registry_argument = registry.get((rel, m.site, m.operator))
+            if registry_argument is not None:
+                ordered.append(MutantResult(
+                    file=rel, operator=m.operator, site=m.site,
+                    status="skipped",
+                    detail=f"documented equivalent: {registry_argument}"))
+                continue
+            slot = len(ordered)
+            ordered.append(None)
+            jobs.append((slot, rel, m, original))
     if effective_workers > 1:
-        ordered: list[Optional[MutantResult]] = []
-        jobs: list[tuple[int, str, Mutant, bytes]] = []
-        for rel in targets:
-            path = project_dir / rel
-            try:
-                original = path.read_bytes()
-            except OSError as e:
-                ordered.append(MutantResult(
-                    file=rel, operator="", site="", status="skipped",
-                    detail=f"unreadable file ({e})"))
-                continue
-            try:
-                text = original.decode("utf-8")
-            except UnicodeDecodeError:
-                ordered.append(MutantResult(
-                    file=rel, operator="", site="", status="skipped",
-                    detail="file is not valid UTF-8"))
-                continue
-            try:
-                ast.parse(text)
-            except SyntaxError as e:
-                ordered.append(MutantResult(
-                    file=rel, operator="", site="", status="skipped",
-                    detail=f"file does not parse ({e})"))
-                continue
-            seed = int.from_bytes(
-                hashlib.sha256(rel.encode("utf-8")).digest()[:8], "big")
-            mutants = generate_mutants(
-                text, operators, seed=seed, max_mutants=spec.max_mutants)
-            suppressed = set(getattr(spec, "equivalent", None) or [])
-            for m in mutants:
-                if f"{rel}:{m.site}" in suppressed:
-                    ordered.append(MutantResult(
-                        file=rel, operator=m.operator, site=m.site,
-                        status="skipped",
-                        detail="documented equivalent (see mission "
-                               "baseline/suppression justification)"))
-                    continue
-                registry_argument = registry.get((rel, m.site, m.operator))
-                if registry_argument is not None:
-                    ordered.append(MutantResult(
-                        file=rel, operator=m.operator, site=m.site,
-                        status="skipped",
-                        detail=f"documented equivalent: {registry_argument}"))
-                    continue
-                slot = len(ordered)
-                ordered.append(None)
-                jobs.append((slot, rel, m, original))
         if jobs:
             worker_count = min(effective_workers, len(jobs))
             temp_roots: list[Path] = []
@@ -1012,85 +1013,42 @@ def run_mutation_testing(
             finally:
                 for temp_root in temp_roots:
                     shutil.rmtree(temp_root, ignore_errors=True)
-        results = [r for r in ordered if r is not None]
     else:
-        for rel in targets:
-            path = project_dir / rel
-            try:
-                original = path.read_bytes()
-            except OSError as e:
-                results.append(MutantResult(
-                    file=rel, operator="", site="", status="skipped",
-                    detail=f"unreadable file ({e})"))
-                continue
-            try:
-                text = original.decode("utf-8")
-            except UnicodeDecodeError:
-                results.append(MutantResult(
-                    file=rel, operator="", site="", status="skipped",
-                    detail="file is not valid UTF-8"))
-                continue
-            try:
-                ast.parse(text)
-            except SyntaxError as e:
-                results.append(MutantResult(
-                    file=rel, operator="", site="", status="skipped",
-                    detail=f"file does not parse ({e})"))
-                continue
-            file_sha256 = hashlib.sha256(original).hexdigest()
-            # Deterministic per-file seed derived from the stable relative path.
-            seed = int.from_bytes(
-                hashlib.sha256(rel.encode("utf-8")).digest()[:8], "big")
-            mutants = generate_mutants(
-                text, operators, seed=seed, max_mutants=spec.max_mutants)
-            suppressed = set(getattr(spec, "equivalent", None) or [])
-            for m in mutants:
-                if f"{rel}:{m.site}" in suppressed:
-                    results.append(MutantResult(
+        for slot, rel, m, original in jobs:
+            cache_path: Optional[Path] = None
+            if cache_root is not None:
+                file_sha256 = hashlib.sha256(original).hexdigest()
+                key = mutation_cache_key(
+                    file_sha256, m.operator, m.site, suite_hash)
+                cache_path = cache_root / f"{key}.json"
+                if cache_path.exists():
+                    try:
+                        cached = json.loads(
+                            cache_path.read_text(encoding="utf-8"))
+                    except (OSError, ValueError) as e:
+                        raise ValueError(
+                            f"malformed mutation cache file {cache_path}: "
+                            f"{e}") from e
+                    if not isinstance(cached, dict) or cached.get(
+                            "status") not in _CACHEABLE_STATUSES:
+                        raise ValueError(
+                            f"malformed mutation cache file {cache_path}: "
+                            f"expected status in {_CACHEABLE_STATUSES!r}")
+                    ordered[slot] = MutantResult(
                         file=rel, operator=m.operator, site=m.site,
-                        status="skipped",
-                        detail="documented equivalent (see mission "
-                               "baseline/suppression justification)"))
+                        status=cached["status"], detail="cache hit")
+                    cache_hits += 1
                     continue
-                registry_argument = registry.get((rel, m.site, m.operator))
-                if registry_argument is not None:
-                    results.append(MutantResult(
-                        file=rel, operator=m.operator, site=m.site,
-                        status="skipped",
-                        detail=f"documented equivalent: {registry_argument}"))
-                    continue
-                cache_path: Optional[Path] = None
-                if cache_root is not None:
-                    key = mutation_cache_key(
-                        file_sha256, m.operator, m.site, suite_hash)
-                    cache_path = cache_root / f"{key}.json"
-                    if cache_path.exists():
-                        try:
-                            cached = json.loads(
-                                cache_path.read_text(encoding="utf-8"))
-                        except (OSError, ValueError) as e:
-                            raise ValueError(
-                                f"malformed mutation cache file {cache_path}: "
-                                f"{e}") from e
-                        if not isinstance(cached, dict) or cached.get(
-                                "status") not in _CACHEABLE_STATUSES:
-                            raise ValueError(
-                                f"malformed mutation cache file {cache_path}: "
-                                f"expected status in {_CACHEABLE_STATUSES!r}")
-                        results.append(MutantResult(
-                            file=rel, operator=m.operator, site=m.site,
-                            status=cached["status"], detail="cache hit"))
-                        cache_hits += 1
-                        continue
-                status, detail_text = _execute_mutant(
-                    path, original, m.source, run_suite)
-                if cache_path is not None:
-                    cache_path.parent.mkdir(parents=True, exist_ok=True)
-                    cache_path.write_text(
-                        json.dumps({"status": status}), encoding="utf-8")
-                results.append(MutantResult(
-                    file=rel, operator=m.operator, site=m.site,
-                    status=status, detail=detail_text))
+            status, detail_text = _execute_mutant(
+                project_dir / rel, original, m.source, run_suite)
+            if cache_path is not None:
+                cache_path.parent.mkdir(parents=True, exist_ok=True)
+                cache_path.write_text(
+                    json.dumps({"status": status}), encoding="utf-8")
+            ordered[slot] = MutantResult(
+                file=rel, operator=m.operator, site=m.site,
+                status=status, detail=detail_text)
+    results = [r for r in ordered if r is not None]
     if collect_results is not None:
         collect_results.extend(results)
 
