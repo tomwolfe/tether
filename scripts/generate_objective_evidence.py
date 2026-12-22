@@ -22,7 +22,7 @@ import re
 import shlex
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Sequence
 
 import yaml
@@ -44,6 +44,22 @@ MUTATION_REGISTRY_SCHEMA = "mutation-registry/v1"
 SEMANTIC_CLOSURE_SCHEMA = "semantic-closure/v1"
 UTILITY_CORPUS_SCHEMA = "utility-corpus/v1"
 HOLDOUT_RESULTS_SCHEMA = "holdout-results/v1"
+CACHE_ALLOWED_PATHS = frozenset({
+    ".ruff_cache/**",
+    ".pytest_cache/**",
+    ".mypy_cache/**",
+    "**/__pycache__/**",
+})
+_SALVAGE_NAME_TOKEN_RE = re.compile(r"(?<![a-z0-9])salvage(?![a-z0-9])")
+_EXTERNAL_PATH_TOKEN_RE = re.compile(
+    r"/(?:private/var|var/folders|private/tmp|var/tmp|tmp|temp|isolated)"
+    r"(?![a-z0-9_])"
+)
+_CP_COMMAND_TOKEN_RE = re.compile(r"\bcp\b")
+_RUN_ONLY_COPY_SENTENCE_RE = re.compile(
+    r'run only this copy command'
+    r'(?: with a shell tool, then reply "done" and stop immediately\.)?'
+)
 OBJECTIVE_ARTIFACTS = (
     "baseline",
     "mutation_registry",
@@ -988,6 +1004,128 @@ def _path_safe_session_id(session_id: Any) -> bool:
     )
 
 
+def _mission_name_has_salvage_token(name: str) -> bool:
+    lowered = name.lower()
+    if "salvage-" in lowered:
+        return True
+    return bool(_SALVAGE_NAME_TOKEN_RE.search(lowered))
+
+
+def _validate_success_session_contract(
+    report: dict[str, Any],
+    mission_doc: dict[str, Any],
+    mission_name: str,
+    required_model: str,
+    label: str,
+) -> None:
+    """Fail closed on invalid current successful session evidence."""
+    for candidate in (mission_doc.get("name"), mission_name):
+        if isinstance(candidate, str) and _mission_name_has_salvage_token(
+            candidate
+        ):
+            raise EvidenceError(
+                f"{label}: mission name {candidate!r} rejected: carries "
+                "forbidden salvage token"
+            )
+    if report.get("model") != required_model:
+        raise EvidenceError(
+            f"{label}: report.json field 'model' expected "
+            f"{required_model!r}, got {report.get('model')!r}"
+        )
+    if report.get("required_model") != required_model:
+        raise EvidenceError(
+            f"{label}: report.json field 'required_model' expected "
+            f"{required_model!r}, got {report.get('required_model')!r}"
+        )
+    if mission_doc.get("required_model") != required_model:
+        raise EvidenceError(
+            f"{label}: mission.json field 'required_model' expected "
+            f"{required_model!r}, got "
+            f"{mission_doc.get('required_model')!r}"
+        )
+    if mission_doc.get("name") != mission_name:
+        raise EvidenceError(
+            f"{label}: mission.json field 'name' "
+            f"{mission_doc.get('name')!r} does not match report "
+            f"mission_name {mission_name!r}"
+        )
+    goal = mission_doc.get("goal")
+    if not isinstance(goal, str) or not goal.strip():
+        raise EvidenceError(
+            f"{label}: mission.json field 'goal' must be a nonempty string, "
+            f"got {goal!r}"
+        )
+    normalized = " ".join(goal.lower().split())
+    if _RUN_ONLY_COPY_SENTENCE_RE.search(normalized) is not None:
+        raise EvidenceError(
+            f"{label}: mission.json field 'goal' rejected: forbidden "
+            "run-only transfer sentence is present"
+        )
+    external = _EXTERNAL_PATH_TOKEN_RE.search(normalized)
+    if external is not None:
+        raise EvidenceError(
+            f"{label}: mission.json field 'goal' rejected: forbidden "
+            f"external pre-built path token {external.group(0)!r} is present"
+        )
+    if _CP_COMMAND_TOKEN_RE.search(normalized) is not None:
+        raise EvidenceError(
+            f"{label}: mission.json field 'goal' rejected: forbidden shell "
+            "file-transfer command token 'cp' is present"
+        )
+    if "allowed_paths" not in mission_doc:
+        raise EvidenceError(
+            f"{label}: mission.json field 'allowed_paths' is missing; a "
+            "nonempty list of narrow relative paths is required"
+        )
+    raw_paths = mission_doc.get("allowed_paths")
+    if not isinstance(raw_paths, list) or not raw_paths:
+        raise EvidenceError(
+            f"{label}: mission.json field 'allowed_paths' must be a nonempty "
+            f"list of nonempty relative path strings, got {raw_paths!r}"
+        )
+    for index, raw_path in enumerate(raw_paths):
+        path_label = f"{label}: mission.json field 'allowed_paths[{index}]'"
+        if not isinstance(raw_path, str) or not raw_path.strip():
+            raise EvidenceError(
+                f"{path_label} must be a nonempty relative path string, got "
+                f"{raw_path!r}"
+            )
+        if raw_path != raw_path.strip() or "\x00" in raw_path:
+            raise EvidenceError(
+                f"{path_label} rejected broad/unsafe allowed path "
+                f"{raw_path!r}: path is padded or contains NUL"
+            )
+        norm = raw_path.replace("\\", "/")
+        if (
+            norm.startswith("/")
+            or norm.startswith("~")
+            or re.match(r"^[A-Za-z]:", norm) is not None
+            or PurePosixPath(norm).is_absolute()
+        ):
+            raise EvidenceError(
+                f"{path_label} rejected absolute/unsafe allowed path "
+                f"{raw_path!r}: allowed_paths must be relative"
+            )
+        if ".." in norm.split("/") or ".." in norm:
+            raise EvidenceError(
+                f"{path_label} rejected traversal allowed path {raw_path!r}: "
+                "'..' traversal is forbidden"
+            )
+        if ("*" in norm or "?" in norm) and (
+            raw_path not in CACHE_ALLOWED_PATHS
+        ):
+            raise EvidenceError(
+                f"{path_label} rejected broad/unsafe allowed path "
+                f"{raw_path!r}: wildcard globs are forbidden"
+            )
+        parts = [part for part in norm.split("/") if part not in ("", ".")]
+        if not parts:
+            raise EvidenceError(
+                f"{path_label} rejected broad/unsafe allowed path "
+                f"{raw_path!r}: expected a narrow explicit relative path"
+            )
+
+
 def discover_sessions(
     tether_root: Path,
     qed_root: Path,
@@ -1021,26 +1159,27 @@ def discover_sessions(
             report = _load_json_object(session_dir / "report.json")
             if report is None:
                 continue
-            mission_doc = _load_json_object(session_dir / "mission.json")
-            if mission_doc is None:
-                continue
             mission_name = report.get("mission_name")
             if not isinstance(mission_name, str) or mission_name not in current:
                 continue
-            if mission_doc.get("name") != mission_name:
-                continue
             if report.get("status") != "success":
                 continue
-            if report.get("model") != required_model:
-                continue
-            if report.get("required_model") != required_model:
-                continue
+            label = f"session {repo_label}/{session_dir.name}"
+            mission_doc = _load_live_json_object(
+                session_dir / "mission.json",
+                f"{label} mission.json",
+            )
+            _validate_success_session_contract(
+                report,
+                mission_doc,
+                mission_name,
+                required_model,
+                label,
+            )
             review = report.get("review")
             if not isinstance(review, dict):
                 continue
             if review.get("verdict") != "approve":
-                continue
-            if mission_doc.get("required_model") != required_model:
                 continue
             raw_session_id = report.get("session_id")
             if isinstance(raw_session_id, str) and raw_session_id.strip():

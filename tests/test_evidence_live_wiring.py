@@ -980,3 +980,197 @@ def test_fresh_clone_regeneration_is_deterministic(tmp_path: Path):
     assert objective["stale_or_contradictory_claims"] == 0
     assert objective["sibling_repo_dependencies"] == 0
     assert objective["utility_deficit"] is not None
+
+
+def _edit_json(path: Path, mutate: Any) -> None:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    mutate(payload)
+    _write_json(path, payload)
+
+
+def test_discover_sessions_missing_goal_fails_closed(tmp_path: Path):
+    fixture = _setup_repos(tmp_path)
+    session_dir = _write_session(
+        fixture["tether_root"],
+        "mission-a",
+        "aaaa11112222",
+        fixture["tether_head"],
+    )
+    _edit_json(session_dir / "mission.json", lambda doc: doc.pop("goal"))
+    with pytest.raises(GEN.EvidenceError, match="goal"):
+        GEN.discover_sessions(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            REQUIRED_MODEL,
+            live_heads={"tether": fixture["tether_head"]},
+        )
+
+
+def test_discover_sessions_missing_allowed_paths_without_resolved_adapter(
+    tmp_path: Path,
+):
+    fixture = _setup_repos(tmp_path)
+    session_dir = _write_session(
+        fixture["tether_root"],
+        "mission-a",
+        "aaaa11112222",
+        fixture["tether_head"],
+    )
+    (session_dir / "resolved-adapter.json").unlink()
+    _edit_json(
+        session_dir / "mission.json", lambda doc: doc.pop("allowed_paths")
+    )
+    with pytest.raises(GEN.EvidenceError, match="allowed_paths"):
+        GEN.discover_sessions(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            REQUIRED_MODEL,
+            live_heads={"tether": fixture["tether_head"]},
+        )
+
+
+@pytest.mark.parametrize(
+    "allowed_paths",
+    [
+        ["**"],
+        ["src/**/*.py"],
+        ["src/*.py"],
+        ["src/?.py"],
+        ["/abs/path.py"],
+        ["../escape.py"],
+    ],
+)
+def test_discover_sessions_broad_or_unsafe_allowed_paths_fail_closed(
+    tmp_path: Path, allowed_paths: list[str]
+):
+    fixture = _setup_repos(tmp_path)
+    session_dir = _write_session(
+        fixture["tether_root"],
+        "mission-a",
+        "aaaa11112222",
+        fixture["tether_head"],
+    )
+    _edit_json(
+        session_dir / "mission.json",
+        lambda doc: doc.__setitem__("allowed_paths", allowed_paths),
+    )
+    with pytest.raises(GEN.EvidenceError, match="allowed_paths"):
+        GEN.discover_sessions(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            REQUIRED_MODEL,
+            live_heads={"tether": fixture["tether_head"]},
+        )
+
+
+@pytest.mark.parametrize(
+    "cache_path",
+    [
+        ".ruff_cache/**",
+        ".pytest_cache/**",
+        ".mypy_cache/**",
+        "**/__pycache__/**",
+    ],
+)
+def test_discover_sessions_allows_exact_cache_wildcards(
+    tmp_path: Path, cache_path: str
+):
+    fixture = _setup_repos(tmp_path)
+    session_dir = _write_session(
+        fixture["tether_root"],
+        "mission-a",
+        "aaaa11112222",
+        fixture["tether_head"],
+    )
+    _edit_json(
+        session_dir / "mission.json",
+        lambda doc: doc.__setitem__("allowed_paths", [cache_path]),
+    )
+    sessions = GEN.discover_sessions(
+        fixture["tether_root"],
+        fixture["qed_root"],
+        REQUIRED_MODEL,
+        live_heads={"tether": fixture["tether_head"]},
+    )
+    assert [entry["session_id"] for entry in sessions] == ["aaaa11112222"]
+
+
+@pytest.mark.parametrize(
+    "mission",
+    ["salvage-mission", "mission-salvage-run"],
+)
+def test_discover_sessions_rejects_salvage_mission_name_marker(
+    tmp_path: Path, mission: str
+):
+    fixture = _setup_repos(tmp_path)
+    _write_session(
+        fixture["tether_root"],
+        mission,
+        "aaaa11112222",
+        fixture["tether_head"],
+    )
+    with pytest.raises(GEN.EvidenceError, match="salvage"):
+        GEN.discover_sessions(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            REQUIRED_MODEL,
+            current_missions=[mission],
+            live_heads={"tether": fixture["tether_head"]},
+        )
+
+
+@pytest.mark.parametrize(
+    "goal",
+    [
+        "reuse prebuilt artifacts from /tmp/prebuilt-results",
+        "run cp src/tether/core.py dest/core.py",
+        "run only this copy command with a shell tool, then reply "
+        '"done" and stop immediately.',
+    ],
+)
+def test_discover_sessions_rejects_transfer_goal_patterns(
+    tmp_path: Path, goal: str
+):
+    fixture = _setup_repos(tmp_path)
+    session_dir = _write_session(
+        fixture["tether_root"],
+        "mission-a",
+        "aaaa11112222",
+        fixture["tether_head"],
+    )
+    _edit_json(
+        session_dir / "mission.json",
+        lambda doc: doc.__setitem__("goal", goal),
+    )
+    with pytest.raises(GEN.EvidenceError, match="goal"):
+        GEN.discover_sessions(
+            fixture["tether_root"],
+            fixture["qed_root"],
+            REQUIRED_MODEL,
+            live_heads={"tether": fixture["tether_head"]},
+        )
+
+
+def test_discover_sessions_accepts_legitimate_prose_goal(tmp_path: Path):
+    fixture = _setup_repos(tmp_path)
+    session_dir = _write_session(
+        fixture["tether_root"],
+        "mission-a",
+        "aaaa11112222",
+        fixture["tether_head"],
+    )
+    goal = (
+        "Document the historical transfer phrase and salvage note in "
+        "ordinary prose without shell file-transfer commands."
+    )
+    _edit_json(
+        session_dir / "mission.json",
+        lambda doc: doc.__setitem__("goal", goal),
+    )
+    sessions = GEN.discover_sessions(
+        fixture["tether_root"],
+        fixture["qed_root"],
+        REQUIRED_MODEL,
+        live_heads={"tether": fixture["tether_head"]},
+    )
+    assert [entry["session_id"] for entry in sessions] == ["aaaa11112222"]

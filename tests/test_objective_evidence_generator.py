@@ -398,38 +398,10 @@ def test_discover_sessions_filters_and_derives_manifest_fields(
     )
     _make_session(
         tether_root,
-        "20261220-000003-other-current-000000000003",
-        "other-current",
-        head1,
-        report_model=WRONG_MODEL,
-    )
-    _make_session(
-        tether_root,
-        "20261220-000004-other-current-000000000004",
-        "other-current",
-        head1,
-        report_required_model=WRONG_MODEL,
-    )
-    _make_session(
-        tether_root,
         "20261220-000005-other-current-000000000005",
         "other-current",
         head1,
         verdict="request_changes",
-    )
-    _make_session(
-        tether_root,
-        "20261220-000006-other-current-000000000006",
-        "other-current",
-        head1,
-        mission_required_model=WRONG_MODEL,
-    )
-    _make_session(
-        tether_root,
-        "20261220-000007-other-current-000000000007",
-        "other-current",
-        head1,
-        mission_doc_name="different-name",
     )
 
     sessions = GEN.discover_sessions(
@@ -473,6 +445,8 @@ def _make_session(
     mission_doc_name: str | None = None,
     changed_files: list[str] | None = None,
     mutation_enabled: bool = False,
+    goal: str = "produce compliant narrow evidence change",
+    allowed_paths: list[str] | None = None,
 ) -> Path:
     session_dir = root / ".tether" / "sessions" / dirname
     report: dict[str, Any] = {
@@ -501,6 +475,12 @@ def _make_session(
         report["session_id"] = None
     mission_doc: dict[str, Any] = {
         "name": mission_doc_name or mission_name,
+        "goal": goal,
+        "allowed_paths": (
+            list(allowed_paths)
+            if allowed_paths is not None
+            else ["src/core.py"]
+        ),
         "required_model": mission_required_model,
         "verification": {
             "mutation": (
@@ -512,6 +492,39 @@ def _make_session(
     _write_json(session_dir / "report.json", report)
     _write_json(session_dir / "mission.json", mission_doc)
     return session_dir
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "needle"),
+    [
+        ({"report_model": WRONG_MODEL}, "field 'model'"),
+        ({"report_required_model": WRONG_MODEL}, "required_model"),
+        ({"mission_required_model": WRONG_MODEL}, "required_model"),
+        ({"mission_doc_name": "different-name"}, "does not match report"),
+    ],
+)
+def test_discover_sessions_invalid_model_or_name_fails_closed(
+    tmp_path: Path, kwargs: dict[str, Any], needle: str
+):
+    tether_root = tmp_path / "tether"
+    qed_root = tmp_path / "QED"
+    tether_root.mkdir(parents=True)
+    qed_root.mkdir(parents=True)
+    _make_session(
+        tether_root,
+        "20261220-000000-current-mission-invalidcontract",
+        "current-mission",
+        "1" * 40,
+        **kwargs,
+    )
+    with pytest.raises(GEN.EvidenceError, match=needle):
+        GEN.discover_sessions(
+            tether_root,
+            qed_root,
+            REQUIRED_MODEL,
+            current_missions=["current-mission"],
+            live_heads={"tether": "1" * 40},
+        )
 
 
 def test_discover_sessions_invalid_checkpoint_head_fails_closed(
