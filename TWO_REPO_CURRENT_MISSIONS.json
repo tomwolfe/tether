@@ -46,7 +46,10 @@
     "qed-19b-normalize-and-traversal-survivors",
     "qed-19b-helpers-part4-survivors",
     "qed-19b-final-parser-survivors",
-    "qed-19b-close-parser-survivors"
+    "qed-19b-close-parser-survivors",
+    "two-repo-07a-describe-docstring-closure",
+    "two-repo-07b-manifest-survivor-closure",
+    "two-repo-07c-manifest-break-return-equivalence"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
