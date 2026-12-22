@@ -1,0 +1,74 @@
+mission:
+  name: two-repo-08d3b-delete-duplicate-verification
+  goal: |
+    Phase D subtraction on src/tether/verification.py only. Do not commit.
+
+    Remove duplicated logic between the sequential and parallel branches of
+    run_mutation_testing (the two loops currently repeat per-target file
+    reading, UTF-8/AST validation, seed derivation, mutant generation, and
+    skipped/equivalent result handling). Consolidate them by reusing existing
+    helpers such as _execute_mutant and existing data structures so there is
+    ONE mutant-processing path for both worker counts while preserving every
+    observable behavior: deterministic ordering, cache semantics for the
+    single-worker path, timeout status classification, registry equivalents,
+    suppression, worker isolation, and error messages. CRITICAL cache semantics: in the single-worker path, each mutant MUST check for an existing cache entry immediately before execution and write its cache entry immediately after execution, so a later mutant with the same cache key (for example chained arithmetic mutants at the same site) hits the entry written by the earlier mutant; do NOT pre-check all mutant cache keys up front. Preserve original result ordering and cache_hits counts exactly.
+
+    Hard rules:
+    - No new top-level functions, classes, methods, or helpers. Reuse existing
+      ones only. Net line count of src/tether/verification.py must strictly
+      decrease (from 1204).
+    - Behavior must remain identical; all existing tests must pass unchanged.
+    - Do not remove validation, timeout handling, cache behavior, sandbox
+      safety, or public APIs. Do not pad with cosmetic edits or comments.
+
+constraints:
+  - "Only modify src/tether/verification.py; no new functions/methods/classes/helpers; net LOC must decrease; do not commit; do not touch tests."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "src/tether/verification.py"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import subprocess; n=int(subprocess.check_output(['wc','-l','src/tether/verification.py']).split()[0]); assert n < 1204, n; print('LOC',n)\""
+    - "ruff check src tests"
+    - "mypy src/tether"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_mutation.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1800
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3600
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1800"
+    timeout_seconds: 1800
