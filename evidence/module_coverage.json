@@ -1,0 +1,45 @@
+{
+  "frozen_at": {
+    "qed_head": "a6130eeb707663ad81c3fa2933837d6d31aa41ba",
+    "tether_head": "004236cce8eb3b28b2a74927d97ece5b7c946515"
+  },
+  "line_coverage_percent": {
+    "QED": {
+      "agentic_pipeline.py": 81.8,
+      "artifact_guard.py": 89.3,
+      "axiom_audit.py": 98.5,
+      "claim_binding.py": 98.1,
+      "parser.py": 98.4
+    },
+    "tether": {
+      "src/tether/__init__.py": 100.0,
+      "src/tether/__main__.py": 0.0,
+      "src/tether/_oscillation_fixture.py": 0.0,
+      "src/tether/adapters/__init__.py": 87.9,
+      "src/tether/adapters/base.py": 100.0,
+      "src/tether/adapters/command.py": 70.9,
+      "src/tether/adapters/experimental.py": 86.2,
+      "src/tether/adapters/mock.py": 93.5,
+      "src/tether/audit.py": 95.0,
+      "src/tether/autoprobes.py": 93.7,
+      "src/tether/certify.py": 94.6,
+      "src/tether/cleanroom.py": 86.1,
+      "src/tether/cli.py": 92.0,
+      "src/tether/config.py": 95.7,
+      "src/tether/conformance.py": 79.8,
+      "src/tether/context_files.py": 90.6,
+      "src/tether/describe.py": 100.0,
+      "src/tether/git_safety.py": 86.5,
+      "src/tether/manifest.py": 95.7,
+      "src/tether/mission.py": 91.5,
+      "src/tether/models.py": 97.5,
+      "src/tether/orchestrator.py": 98.4,
+      "src/tether/reliability.py": 100.0,
+      "src/tether/review_policy.py": 95.4,
+      "src/tether/smoke.py": 100.0,
+      "src/tether/untracked_helper.py": 100.0,
+      "src/tether/verification.py": 94.8
+    }
+  },
+  "schema": "module-coverage/v1"
+}

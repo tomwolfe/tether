@@ -377,8 +377,7 @@ derived from coverage data and frozen below. Tether candidate files are
 passable suite and is excluded from every canonical suite; a module with no
 covering passable test file (unmeasured) has an empty canonical suite and must
 be reported unmeasured/null, never zero, never killed by a failing baseline.
-Suite file order is the lexicographic order in the frozen list; `-x` fail-fast
-in a suite is a runner optimization only and does not change the suite set.
+Suite file order is a runner optimization only: suites may be executed in ascending baseline test-runtime order (fastest first) with `-x` fail-fast, and this never removes a suite from the frozen set or changes the mutant result. The frozen set of suite files for each module is exactly the table above; `-x` fail-fast is a runner optimization only and does not change the suite set.
 Per-module line coverage is the full ordinary-suite branch coverage percentage
 at the same baselines and is reported alongside every kill rate. Any change to
 this frozen map requires a Ledger amendment that only adds modules or
