@@ -35643,92 +35643,8 @@
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "1:0",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1:0",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "104:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "104:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "147:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "147:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "160:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "160:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "176:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "176:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "188:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "188:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "200:28",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "210:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "210:4",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -35757,18 +35673,6 @@
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "243:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "243:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "251:8",
       "operator": "break_return",
       "status": "survived"
@@ -35783,30 +35687,6 @@
       "file": "src/tether/orchestrator.py",
       "site": "259:8",
       "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "264:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "264:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "276:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "276:4",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -35829,32 +35709,8 @@
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "300:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "300:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "330:12",
       "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "344:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "344:4",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -35871,50 +35727,14 @@
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "356:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "356:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "361:50",
       "operator": "flip_bool",
       "status": "survived"
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "374:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "374:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "393:8",
       "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "399:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "399:4",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -35967,48 +35787,6 @@
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "447:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "447:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "466:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "466:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "483:55",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "484:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "484:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "501:20",
       "operator": "string_literal",
       "status": "survived"
@@ -36027,104 +35805,8 @@
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "545:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "545:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "601:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "601:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "621:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "621:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "666:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "666:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "694:8",
       "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "718:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "718:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "783:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "783:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "810:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "810:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "847:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "847:8",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -36147,86 +35829,14 @@
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "886:59",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "916:12",
       "operator": "exception_handler",
       "status": "survived"
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "931:65",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "940:16",
       "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "996:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "996:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1016:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1016:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1048:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1048:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1101:15",
-      "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1103:40",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1119:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1119:8",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -36250,30 +35860,6 @@
     {
       "file": "src/tether/orchestrator.py",
       "site": "1146:17",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1162:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1162:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1227:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1227:8",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -36321,48 +35907,6 @@
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "1290:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1296:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1296:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1314:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1314:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1365:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1365:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "1394:48",
       "operator": "string_literal",
       "status": "survived"
@@ -36383,24 +35927,6 @@
       "file": "src/tether/orchestrator.py",
       "site": "1429:44",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1442:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1443:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1455:51",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -36455,36 +35981,6 @@
       "file": "src/tether/orchestrator.py",
       "site": "1637:18",
       "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1664:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1664:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1697:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1697:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "1829:99",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -36573,12 +36069,6 @@
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "2100:38",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "2206:16",
       "operator": "statement_deletion",
       "status": "survived"
@@ -36627,38 +36117,8 @@
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "2385:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "2386:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "2427:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "2441:50",
       "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "2448:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "2449:16",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -36670,18 +36130,6 @@
     {
       "file": "src/tether/orchestrator.py",
       "site": "2472:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "2473:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "2510:24",
       "operator": "statement_deletion",
       "status": "survived"
     },
@@ -36699,12 +36147,6 @@
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "2598:40",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "2625:20",
       "operator": "statement_deletion",
       "status": "survived"
@@ -36717,32 +36159,8 @@
     },
     {
       "file": "src/tether/orchestrator.py",
-      "site": "2739:68",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "2761:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "2761:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
       "site": "2762:20",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "2762:46",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -36760,18 +36178,6 @@
     {
       "file": "src/tether/orchestrator.py",
       "site": "2823:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "2877:66",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/orchestrator.py",
-      "site": "2886:12",
       "operator": "statement_deletion",
       "status": "survived"
     },
