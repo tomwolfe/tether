@@ -67,7 +67,7 @@ EXPECTED_BEHAVIORS: dict[str, str] = {
     for fault_class in FAULT_CLASSES
 }
 
-CASES_PER_CLASS = 2
+CASES_PER_CLASS = 3
 
 ParameterBuilder = Callable[[bytes, str, int], dict[str, Any]]
 

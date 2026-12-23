@@ -249,7 +249,7 @@ def test_all_fault_classes_in_exact_order_with_valid_cases(
     ids: list[str] = []
     for fault_class in FAULT_CLASSES:
         cases = grouped[fault_class]
-        assert len(cases) >= 2, fault_class
+        assert len(cases) >= 3, fault_class
         for case in cases:
             assert isinstance(case["id"], str) and case["id"]
             ids.append(case["id"])
@@ -261,6 +261,7 @@ def test_all_fault_classes_in_exact_order_with_valid_cases(
             else:
                 assert case["expected_behavior"] == "fail_closed"
     assert len(ids) == len(set(ids))
+    assert len(matrix["cases"]) >= 40
     assert {case["fault_class"] for case in matrix["cases"]} == set(
         FAULT_CLASSES
     )
