@@ -1,0 +1,284 @@
+mission:
+  name: two-repo-09c-canonical-suite-artifacts
+  goal: "Phase 1 measurement artifacts and Ledger v3 order-amendment for Tether.\n\n1. Create evidence/canonical_suites.json with exactly this\
+    \ JSON content (sort_keys indent 2; preserve every module and suite name; do not add/remove entries):\n--- BEGIN canonical_suites.json ---\n\
+    {\n  \"frozen_at\": {\n    \"qed_head\": \"a6130eeb707663ad81c3fa2933837d6d31aa41ba\",\n    \"tether_head\": \"004236cce8eb3b28b2a74927d97ece5b7c946515\"\
+    \n  },\n  \"schema\": \"canonical-suite-map/v1\",\n  \"suites\": {\n    \"QED\": {\n      \"agentic_pipeline.py\": [\n        \"test_adversarial_binder_order.py\"\
+    ,\n        \"test_adversarial_digit_suffixed_identifier.py\",\n        \"test_adversarial_implicit_multiplication.py\",\n        \"test_adversarial_nat_truncation.py\"\
+    ,\n        \"test_adversarial_symbolic_denominator.py\",\n        \"test_adversarial_unknown_macro_fail_closed.py\",\n        \"test_pipeline.py\"\
+    ,\n        \"test_semantic_binding.py\"\n      ],\n      \"artifact_guard.py\": [\n        \"test_adversarial_binder_order.py\",\n       \
+    \ \"test_adversarial_digit_suffixed_identifier.py\",\n        \"test_adversarial_implicit_multiplication.py\",\n        \"test_adversarial_nat_truncation.py\"\
+    ,\n        \"test_adversarial_symbolic_denominator.py\",\n        \"test_adversarial_unknown_macro_fail_closed.py\",\n        \"test_axiom_audit.py\"\
+    ,\n        \"test_claim_binding_termination.py\",\n        \"test_holdout_generator.py\",\n        \"test_parser_mutation.py\",\n        \"\
+    test_parser_termination.py\",\n        \"test_pipeline.py\",\n        \"test_semantic_binding.py\",\n        \"test_semantic_closure.py\"\
+    ,\n        \"test_tether_invariants.py\"\n      ],\n      \"axiom_audit.py\": [\n        \"test_axiom_audit.py\",\n        \"test_tether_invariants.py\"\
+    \n      ],\n      \"claim_binding.py\": [\n        \"test_axiom_audit.py\",\n        \"test_tether_invariants.py\"\n      ],\n      \"parser.py\"\
+    : [\n        \"test_adversarial_binder_order.py\",\n        \"test_adversarial_digit_suffixed_identifier.py\",\n        \"test_adversarial_implicit_multiplication.py\"\
+    ,\n        \"test_adversarial_nat_truncation.py\",\n        \"test_adversarial_symbolic_denominator.py\",\n        \"test_adversarial_unknown_macro_fail_closed.py\"\
+    ,\n        \"test_axiom_audit.py\",\n        \"test_claim_binding_termination.py\",\n        \"test_holdout_generator.py\",\n        \"test_parser_mutation.py\"\
+    ,\n        \"test_parser_termination.py\",\n        \"test_pipeline.py\",\n        \"test_semantic_binding.py\",\n        \"test_semantic_closure.py\"\
+    ,\n        \"test_tether_invariants.py\"\n      ]\n    },\n    \"tether\": {\n      \"src/tether/__init__.py\": [\n        \"test_untracked_helper.py\"\
+    ,\n        \"test_transient_corpus.py\",\n        \"test_review_policy.py\",\n        \"test_mutation_killrate.py\",\n        \"test_scrub.py\"\
+    ,\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\",\n        \"test_adapters_describe.py\"\
+    ,\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\",\n        \"test_manifest_closure.py\",\n\
+    \        \"test_orchestrator_mutation_pins.py\",\n        \"test_autoprobes.py\",\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\"\
+    ,\n        \"test_transient.py\",\n        \"test_enumerate_mutations.py\",\n        \"test_workspace.py\",\n        \"test_mutation.py\"\
+    ,\n        \"test_recovery_integrity.py\",\n        \"test_multirepo_capture.py\",\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\"\
+    ,\n        \"test_adapters_cli.py\",\n        \"test_antigaming_fault_injection.py\",\n        \"test_recovery_strategy.py\",\n        \"\
+    test_orchestrator_survivor_closure_batch2.py\",\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\"\
+    ,\n        \"test_orchestrator_survivor_closure.py\",\n        \"test_git_state_guard.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\"\
+    ,\n        \"test_adapter_harness.py\",\n        \"test_reader_straggler.py\",\n        \"test_conformance.py\"\n      ],\n      \"src/tether/__main__.py\"\
+    : [],\n      \"src/tether/_oscillation_fixture.py\": [],\n      \"src/tether/adapters/__init__.py\": [\n        \"test_review_policy.py\"\
+    ,\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\",\n      \
+    \  \"test_adapters_describe.py\",\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\",\n     \
+    \   \"test_orchestrator_mutation_pins.py\",\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\",\n        \"test_transient.py\"\
+    ,\n        \"test_workspace.py\",\n        \"test_mutation.py\",\n        \"test_recovery_integrity.py\",\n        \"test_multirepo_capture.py\"\
+    ,\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\",\n        \"test_adapters_cli.py\",\n        \"test_antigaming_fault_injection.py\"\
+    ,\n        \"test_recovery_strategy.py\",\n        \"test_orchestrator_survivor_closure_batch2.py\",\n        \"test_core.py\",\n        \"\
+    test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\",\n        \"test_orchestrator_survivor_closure.py\",\n        \"test_git_state_guard.py\"\
+    ,\n        \"test_safety.py\",\n        \"test_review_gate.py\",\n        \"test_adapter_harness.py\",\n        \"test_reader_straggler.py\"\
+    ,\n        \"test_conformance.py\"\n      ],\n      \"src/tether/adapters/base.py\": [\n        \"test_review_policy.py\",\n        \"test_scrub.py\"\
+    ,\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\",\n        \"test_adapters_describe.py\"\
+    ,\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\",\n        \"test_orchestrator_mutation_pins.py\"\
+    ,\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\",\n        \"test_transient.py\",\n        \"test_workspace.py\"\
+    ,\n        \"test_mutation.py\",\n        \"test_recovery_integrity.py\",\n        \"test_multirepo_capture.py\",\n        \"test_budgets.py\"\
+    ,\n        \"test_autoprobes_mission.py\",\n        \"test_adapters_cli.py\",\n        \"test_antigaming_fault_injection.py\",\n        \"\
+    test_recovery_strategy.py\",\n        \"test_orchestrator_survivor_closure_batch2.py\",\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\"\
+    ,\n        \"test_cleanroom.py\",\n        \"test_orchestrator_survivor_closure.py\",\n        \"test_git_state_guard.py\",\n        \"test_safety.py\"\
+    ,\n        \"test_review_gate.py\",\n        \"test_adapter_harness.py\",\n        \"test_reader_straggler.py\",\n        \"test_conformance.py\"\
+    \n      ],\n      \"src/tether/adapters/command.py\": [\n        \"test_review_policy.py\",\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\"\
+    ,\n        \"test_orchestrator_survivor_closure_batch3.py\",\n        \"test_adapters_describe.py\",\n        \"test_redaction_lists.py\"\
+    ,\n        \"test_model_pin.py\",\n        \"test_docs.py\",\n        \"test_orchestrator_mutation_pins.py\",\n        \"test_ops_pipeline.py\"\
+    ,\n        \"test_two_repo_review_context.py\",\n        \"test_transient.py\",\n        \"test_workspace.py\",\n        \"test_mutation.py\"\
+    ,\n        \"test_recovery_integrity.py\",\n        \"test_multirepo_capture.py\",\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\"\
+    ,\n        \"test_adapters_cli.py\",\n        \"test_antigaming_fault_injection.py\",\n        \"test_recovery_strategy.py\",\n        \"\
+    test_orchestrator_survivor_closure_batch2.py\",\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\"\
+    ,\n        \"test_orchestrator_survivor_closure.py\",\n        \"test_git_state_guard.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\"\
+    ,\n        \"test_adapter_harness.py\",\n        \"test_reader_straggler.py\",\n        \"test_conformance.py\"\n      ],\n      \"src/tether/adapters/experimental.py\"\
+    : [\n        \"test_review_policy.py\",\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\"\
+    ,\n        \"test_adapters_describe.py\",\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\"\
+    ,\n        \"test_orchestrator_mutation_pins.py\",\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\",\n    \
+    \    \"test_transient.py\",\n        \"test_workspace.py\",\n        \"test_mutation.py\",\n        \"test_recovery_integrity.py\",\n    \
+    \    \"test_multirepo_capture.py\",\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\",\n        \"test_adapters_cli.py\"\
+    ,\n        \"test_antigaming_fault_injection.py\",\n        \"test_recovery_strategy.py\",\n        \"test_orchestrator_survivor_closure_batch2.py\"\
+    ,\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\",\n        \"test_orchestrator_survivor_closure.py\"\
+    ,\n        \"test_git_state_guard.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\",\n        \"test_adapter_harness.py\"\
+    ,\n        \"test_reader_straggler.py\",\n        \"test_conformance.py\"\n      ],\n      \"src/tether/adapters/mock.py\": [\n        \"\
+    test_review_policy.py\",\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\"\
+    ,\n        \"test_adapters_describe.py\",\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\"\
+    ,\n        \"test_orchestrator_mutation_pins.py\",\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\",\n    \
+    \    \"test_transient.py\",\n        \"test_workspace.py\",\n        \"test_mutation.py\",\n        \"test_recovery_integrity.py\",\n    \
+    \    \"test_multirepo_capture.py\",\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\",\n        \"test_adapters_cli.py\"\
+    ,\n        \"test_antigaming_fault_injection.py\",\n        \"test_recovery_strategy.py\",\n        \"test_orchestrator_survivor_closure_batch2.py\"\
+    ,\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\",\n        \"test_orchestrator_survivor_closure.py\"\
+    ,\n        \"test_git_state_guard.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\",\n        \"test_adapter_harness.py\"\
+    ,\n        \"test_reader_straggler.py\",\n        \"test_conformance.py\"\n      ],\n      \"src/tether/audit.py\": [\n        \"test_transient_corpus.py\"\
+    ,\n        \"test_review_policy.py\",\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\"\
+    ,\n        \"test_adapters_describe.py\",\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\"\
+    ,\n        \"test_orchestrator_mutation_pins.py\",\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\",\n    \
+    \    \"test_transient.py\",\n        \"test_workspace.py\",\n        \"test_mutation.py\",\n        \"test_recovery_integrity.py\",\n    \
+    \    \"test_multirepo_capture.py\",\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\",\n        \"test_adapters_cli.py\"\
+    ,\n        \"test_antigaming_fault_injection.py\",\n        \"test_recovery_strategy.py\",\n        \"test_orchestrator_survivor_closure_batch2.py\"\
+    ,\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\",\n        \"test_orchestrator_survivor_closure.py\"\
+    ,\n        \"test_git_state_guard.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n\
+    \      ],\n      \"src/tether/autoprobes.py\": [\n        \"test_review_policy.py\",\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\"\
+    ,\n        \"test_orchestrator_survivor_closure_batch3.py\",\n        \"test_adapters_describe.py\",\n        \"test_redaction_lists.py\"\
+    ,\n        \"test_model_pin.py\",\n        \"test_docs.py\",\n        \"test_orchestrator_mutation_pins.py\",\n        \"test_autoprobes.py\"\
+    ,\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\",\n        \"test_transient.py\",\n        \"test_workspace.py\"\
+    ,\n        \"test_mutation.py\",\n        \"test_recovery_integrity.py\",\n        \"test_multirepo_capture.py\",\n        \"test_budgets.py\"\
+    ,\n        \"test_autoprobes_mission.py\",\n        \"test_adapters_cli.py\",\n        \"test_antigaming_fault_injection.py\",\n        \"\
+    test_recovery_strategy.py\",\n        \"test_orchestrator_survivor_closure_batch2.py\",\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\"\
+    ,\n        \"test_cleanroom.py\",\n        \"test_orchestrator_survivor_closure.py\",\n        \"test_git_state_guard.py\",\n        \"test_safety.py\"\
+    ,\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n      ],\n      \"src/tether/certify.py\": [\n        \"test_scrub.py\"\
+    ,\n        \"test_cli_session_lookup.py\",\n        \"test_adapters_describe.py\",\n        \"test_docs.py\",\n        \"test_ops_pipeline.py\"\
+    ,\n        \"test_mutation.py\",\n        \"test_budgets.py\",\n        \"test_adapters_cli.py\",\n        \"test_core.py\",\n        \"test_safety.py\"\
+    ,\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n      ],\n      \"src/tether/cleanroom.py\": [\n        \"test_review_policy.py\"\
+    ,\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\",\n      \
+    \  \"test_adapters_describe.py\",\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\",\n     \
+    \   \"test_orchestrator_mutation_pins.py\",\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\",\n        \"test_transient.py\"\
+    ,\n        \"test_workspace.py\",\n        \"test_mutation.py\",\n        \"test_recovery_integrity.py\",\n        \"test_multirepo_capture.py\"\
+    ,\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\",\n        \"test_adapters_cli.py\",\n        \"test_antigaming_fault_injection.py\"\
+    ,\n        \"test_recovery_strategy.py\",\n        \"test_orchestrator_survivor_closure_batch2.py\",\n        \"test_core.py\",\n        \"\
+    test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\",\n        \"test_orchestrator_survivor_closure.py\",\n        \"test_git_state_guard.py\"\
+    ,\n        \"test_safety.py\",\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n      ],\n      \"src/tether/cli.py\":\
+    \ [\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_adapters_describe.py\",\n        \"test_docs.py\"\
+    ,\n        \"test_ops_pipeline.py\",\n        \"test_mutation.py\",\n        \"test_budgets.py\",\n        \"test_adapters_cli.py\",\n   \
+    \     \"test_core.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n      ],\n      \"\
+    src/tether/config.py\": [\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_adapters_describe.py\",\n \
+    \       \"test_docs.py\",\n        \"test_ops_pipeline.py\",\n        \"test_mutation.py\",\n        \"test_budgets.py\",\n        \"test_adapters_cli.py\"\
+    ,\n        \"test_core.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n      ],\n \
+    \     \"src/tether/conformance.py\": [\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_adapters_describe.py\"\
+    ,\n        \"test_docs.py\",\n        \"test_ops_pipeline.py\",\n        \"test_mutation.py\",\n        \"test_budgets.py\",\n        \"test_adapters_cli.py\"\
+    ,\n        \"test_core.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n      ],\n \
+    \     \"src/tether/context_files.py\": [\n        \"test_review_policy.py\",\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\"\
+    ,\n        \"test_orchestrator_survivor_closure_batch3.py\",\n        \"test_adapters_describe.py\",\n        \"test_redaction_lists.py\"\
+    ,\n        \"test_model_pin.py\",\n        \"test_docs.py\",\n        \"test_orchestrator_mutation_pins.py\",\n        \"test_ops_pipeline.py\"\
+    ,\n        \"test_two_repo_review_context.py\",\n        \"test_transient.py\",\n        \"test_workspace.py\",\n        \"test_mutation.py\"\
+    ,\n        \"test_recovery_integrity.py\",\n        \"test_multirepo_capture.py\",\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\"\
+    ,\n        \"test_adapters_cli.py\",\n        \"test_antigaming_fault_injection.py\",\n        \"test_recovery_strategy.py\",\n        \"\
+    test_orchestrator_survivor_closure_batch2.py\",\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\"\
+    ,\n        \"test_orchestrator_survivor_closure.py\",\n        \"test_git_state_guard.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\"\
+    ,\n        \"test_conformance.py\"\n      ],\n      \"src/tether/describe.py\": [\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\"\
+    ,\n        \"test_adapters_describe.py\",\n        \"test_docs.py\",\n        \"test_ops_pipeline.py\",\n        \"test_mutation.py\",\n \
+    \       \"test_budgets.py\",\n        \"test_adapters_cli.py\",\n        \"test_core.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\"\
+    ,\n        \"test_conformance.py\"\n      ],\n      \"src/tether/git_safety.py\": [\n        \"test_review_policy.py\",\n        \"test_scrub.py\"\
+    ,\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\",\n        \"test_adapters_describe.py\"\
+    ,\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\",\n        \"test_orchestrator_mutation_pins.py\"\
+    ,\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\",\n        \"test_transient.py\",\n        \"test_workspace.py\"\
+    ,\n        \"test_mutation.py\",\n        \"test_recovery_integrity.py\",\n        \"test_multirepo_capture.py\",\n        \"test_budgets.py\"\
+    ,\n        \"test_autoprobes_mission.py\",\n        \"test_adapters_cli.py\",\n        \"test_antigaming_fault_injection.py\",\n        \"\
+    test_recovery_strategy.py\",\n        \"test_orchestrator_survivor_closure_batch2.py\",\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\"\
+    ,\n        \"test_cleanroom.py\",\n        \"test_orchestrator_survivor_closure.py\",\n        \"test_git_state_guard.py\",\n        \"test_safety.py\"\
+    ,\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n      ],\n      \"src/tether/manifest.py\": [\n        \"test_review_policy.py\"\
+    ,\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\",\n      \
+    \  \"test_adapters_describe.py\",\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\",\n     \
+    \   \"test_manifest_closure.py\",\n        \"test_orchestrator_mutation_pins.py\",\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\"\
+    ,\n        \"test_transient.py\",\n        \"test_workspace.py\",\n        \"test_mutation.py\",\n        \"test_recovery_integrity.py\",\n\
+    \        \"test_multirepo_capture.py\",\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\",\n        \"test_adapters_cli.py\"\
+    ,\n        \"test_antigaming_fault_injection.py\",\n        \"test_recovery_strategy.py\",\n        \"test_orchestrator_survivor_closure_batch2.py\"\
+    ,\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\",\n        \"test_orchestrator_survivor_closure.py\"\
+    ,\n        \"test_git_state_guard.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n\
+    \      ],\n      \"src/tether/mission.py\": [\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_adapters_describe.py\"\
+    ,\n        \"test_model_pin.py\",\n        \"test_docs.py\",\n        \"test_orchestrator_mutation_pins.py\",\n        \"test_ops_pipeline.py\"\
+    ,\n        \"test_two_repo_review_context.py\",\n        \"test_transient.py\",\n        \"test_mutation.py\",\n        \"test_recovery_integrity.py\"\
+    ,\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\",\n        \"test_adapters_cli.py\",\n        \"test_antigaming_fault_injection.py\"\
+    ,\n        \"test_recovery_strategy.py\",\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\"\
+    ,\n        \"test_git_state_guard.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n\
+    \      ],\n      \"src/tether/models.py\": [\n        \"test_transient_corpus.py\",\n        \"test_review_policy.py\",\n        \"test_mutation_killrate.py\"\
+    ,\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\",\n      \
+    \  \"test_adapters_describe.py\",\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\",\n     \
+    \   \"test_orchestrator_mutation_pins.py\",\n        \"test_autoprobes.py\",\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\"\
+    ,\n        \"test_transient.py\",\n        \"test_enumerate_mutations.py\",\n        \"test_workspace.py\",\n        \"test_mutation.py\"\
+    ,\n        \"test_recovery_integrity.py\",\n        \"test_multirepo_capture.py\",\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\"\
+    ,\n        \"test_adapters_cli.py\",\n        \"test_antigaming_fault_injection.py\",\n        \"test_recovery_strategy.py\",\n        \"\
+    test_orchestrator_survivor_closure_batch2.py\",\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\"\
+    ,\n        \"test_orchestrator_survivor_closure.py\",\n        \"test_git_state_guard.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\"\
+    ,\n        \"test_adapter_harness.py\",\n        \"test_reader_straggler.py\",\n        \"test_conformance.py\"\n      ],\n      \"src/tether/orchestrator.py\"\
+    : [\n        \"test_review_policy.py\",\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\"\
+    ,\n        \"test_adapters_describe.py\",\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\"\
+    ,\n        \"test_orchestrator_mutation_pins.py\",\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\",\n    \
+    \    \"test_transient.py\",\n        \"test_workspace.py\",\n        \"test_mutation.py\",\n        \"test_recovery_integrity.py\",\n    \
+    \    \"test_multirepo_capture.py\",\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\",\n        \"test_adapters_cli.py\"\
+    ,\n        \"test_antigaming_fault_injection.py\",\n        \"test_recovery_strategy.py\",\n        \"test_orchestrator_survivor_closure_batch2.py\"\
+    ,\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\",\n        \"test_orchestrator_survivor_closure.py\"\
+    ,\n        \"test_git_state_guard.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n\
+    \      ],\n      \"src/tether/reliability.py\": [\n        \"test_transient_corpus.py\",\n        \"test_review_policy.py\",\n        \"test_scrub.py\"\
+    ,\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\",\n        \"test_adapters_describe.py\"\
+    ,\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\",\n        \"test_orchestrator_mutation_pins.py\"\
+    ,\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\",\n        \"test_transient.py\",\n        \"test_workspace.py\"\
+    ,\n        \"test_mutation.py\",\n        \"test_recovery_integrity.py\",\n        \"test_multirepo_capture.py\",\n        \"test_budgets.py\"\
+    ,\n        \"test_autoprobes_mission.py\",\n        \"test_adapters_cli.py\",\n        \"test_antigaming_fault_injection.py\",\n        \"\
+    test_recovery_strategy.py\",\n        \"test_orchestrator_survivor_closure_batch2.py\",\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\"\
+    ,\n        \"test_cleanroom.py\",\n        \"test_orchestrator_survivor_closure.py\",\n        \"test_git_state_guard.py\",\n        \"test_safety.py\"\
+    ,\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n      ],\n      \"src/tether/review_policy.py\": [\n        \"test_review_policy.py\"\
+    ,\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\",\n      \
+    \  \"test_adapters_describe.py\",\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\",\n     \
+    \   \"test_orchestrator_mutation_pins.py\",\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\",\n        \"test_transient.py\"\
+    ,\n        \"test_workspace.py\",\n        \"test_mutation.py\",\n        \"test_recovery_integrity.py\",\n        \"test_multirepo_capture.py\"\
+    ,\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\",\n        \"test_adapters_cli.py\",\n        \"test_antigaming_fault_injection.py\"\
+    ,\n        \"test_recovery_strategy.py\",\n        \"test_orchestrator_survivor_closure_batch2.py\",\n        \"test_core.py\",\n        \"\
+    test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\",\n        \"test_orchestrator_survivor_closure.py\",\n        \"test_git_state_guard.py\"\
+    ,\n        \"test_safety.py\",\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n      ],\n      \"src/tether/smoke.py\"\
+    : [\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_adapters_describe.py\",\n        \"test_docs.py\"\
+    ,\n        \"test_ops_pipeline.py\",\n        \"test_mutation.py\",\n        \"test_budgets.py\",\n        \"test_adapters_cli.py\",\n   \
+    \     \"test_core.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\",\n        \"test_conformance.py\"\n      ],\n      \"\
+    src/tether/untracked_helper.py\": [\n        \"test_untracked_helper.py\"\n      ],\n      \"src/tether/verification.py\": [\n        \"test_review_policy.py\"\
+    ,\n        \"test_mutation_killrate.py\",\n        \"test_scrub.py\",\n        \"test_cli_session_lookup.py\",\n        \"test_orchestrator_survivor_closure_batch3.py\"\
+    ,\n        \"test_adapters_describe.py\",\n        \"test_redaction_lists.py\",\n        \"test_model_pin.py\",\n        \"test_docs.py\"\
+    ,\n        \"test_orchestrator_mutation_pins.py\",\n        \"test_autoprobes.py\",\n        \"test_ops_pipeline.py\",\n        \"test_two_repo_review_context.py\"\
+    ,\n        \"test_transient.py\",\n        \"test_enumerate_mutations.py\",\n        \"test_workspace.py\",\n        \"test_mutation.py\"\
+    ,\n        \"test_recovery_integrity.py\",\n        \"test_multirepo_capture.py\",\n        \"test_budgets.py\",\n        \"test_autoprobes_mission.py\"\
+    ,\n        \"test_adapters_cli.py\",\n        \"test_antigaming_fault_injection.py\",\n        \"test_recovery_strategy.py\",\n        \"\
+    test_orchestrator_survivor_closure_batch2.py\",\n        \"test_core.py\",\n        \"test_two_repo_holdout_faults.py\",\n        \"test_cleanroom.py\"\
+    ,\n        \"test_orchestrator_survivor_closure.py\",\n        \"test_git_state_guard.py\",\n        \"test_safety.py\",\n        \"test_review_gate.py\"\
+    ,\n        \"test_conformance.py\"\n      ]\n    }\n  }\n}\n--- END canonical_suites.json ---\n\n2. Create evidence/module_coverage.json with\
+    \ exactly this JSON content:\n--- BEGIN module_coverage.json ---\n{\n  \"frozen_at\": {\n    \"qed_head\": \"a6130eeb707663ad81c3fa2933837d6d31aa41ba\"\
+    ,\n    \"tether_head\": \"004236cce8eb3b28b2a74927d97ece5b7c946515\"\n  },\n  \"line_coverage_percent\": {\n    \"QED\": {\n      \"agentic_pipeline.py\"\
+    : 81.8,\n      \"artifact_guard.py\": 89.3,\n      \"axiom_audit.py\": 98.5,\n      \"claim_binding.py\": 98.1,\n      \"parser.py\": 98.4\n\
+    \    },\n    \"tether\": {\n      \"src/tether/__init__.py\": 100.0,\n      \"src/tether/__main__.py\": 0.0,\n      \"src/tether/_oscillation_fixture.py\"\
+    : 0.0,\n      \"src/tether/adapters/__init__.py\": 87.9,\n      \"src/tether/adapters/base.py\": 100.0,\n      \"src/tether/adapters/command.py\"\
+    : 70.9,\n      \"src/tether/adapters/experimental.py\": 86.2,\n      \"src/tether/adapters/mock.py\": 93.5,\n      \"src/tether/audit.py\"\
+    : 95.0,\n      \"src/tether/autoprobes.py\": 93.7,\n      \"src/tether/certify.py\": 94.6,\n      \"src/tether/cleanroom.py\": 86.1,\n   \
+    \   \"src/tether/cli.py\": 92.0,\n      \"src/tether/config.py\": 95.7,\n      \"src/tether/conformance.py\": 79.8,\n      \"src/tether/context_files.py\"\
+    : 90.6,\n      \"src/tether/describe.py\": 100.0,\n      \"src/tether/git_safety.py\": 86.5,\n      \"src/tether/manifest.py\": 95.7,\n  \
+    \    \"src/tether/mission.py\": 91.5,\n      \"src/tether/models.py\": 97.5,\n      \"src/tether/orchestrator.py\": 98.4,\n      \"src/tether/reliability.py\"\
+    : 100.0,\n      \"src/tether/review_policy.py\": 95.4,\n      \"src/tether/smoke.py\": 100.0,\n      \"src/tether/untracked_helper.py\": 100.0,\n\
+    \      \"src/tether/verification.py\": 94.8\n    }\n  },\n  \"schema\": \"module-coverage/v1\"\n}\n--- END module_coverage.json ---\n\n3.\
+    \ In TWO_REPO_OBJECTIVE_LEDGER.md, replace the single sentence\n\"The canonical suite file order is the lexicographic order in the frozen\
+    \ list; `-x` fail-fast\nin a suite is a runner optimization only and does not change the suite set.\"\nWait: the actual ledger text says:\n\
+    \"Suite file order is the lexicographic order in the frozen list; `-x` fail-fast\nin a suite is a runner optimization only and does not change\
+    \ the suite set.\"\nFind that exact two-line wording (it may be wrapped differently) and replace it with:\n\"Suite file order is a runner\
+    \ optimization only: suites may be executed in ascending baseline test-runtime order (fastest first) with `-x` fail-fast, and this never removes\
+    \ a suite from the frozen set or changes the mutant result. The frozen set of suite files for each module is exactly the table above; `-x`\
+    \ fail-fast is a runner optimization only and does not change the suite set.\"\nPreserve every other ledger byte unchanged. Do not modify\
+    \ anything else. Do not commit.\n\nconstraints:\n  - \"Only create evidence/canonical_suites.json and evidence/module_coverage.json and make\
+    \ the one wording replacement in TWO_REPO_OBJECTIVE_LEDGER.md.\"\n  - \"Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator;\
+    \ do not commit.\""
+constraints:
+- Only create evidence/canonical_suites.json and evidence/module_coverage.json and perform the specified ledger order-wording replacement; do
+  not modify source/tests/other files; do not commit.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- evidence/canonical_suites.json
+- evidence/module_coverage.json
+- TWO_REPO_OBJECTIVE_LEDGER.md
+- .ruff_cache/**
+- .pytest_cache/**
+- .mypy_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+  - python3 -c "import json; m=json.load(open('evidence/canonical_suites.json')); assert m['schema']=='canonical-suite-map/v1'; assert len(m['suites']['tether'])==27
+    and len(m['suites']['QED'])==5; assert len(m['suites']['tether']['src/tether/orchestrator.py'])==30; assert len(m['suites']['QED']['parser.py'])==15;
+    assert m['suites']['tether']['src/tether/__main__.py']==[]; c=json.load(open('evidence/module_coverage.json')); assert c['schema']=='module-coverage/v1'
+    and len(c['line_coverage_percent']['tether'])==27 and len(c['line_coverage_percent']['QED'])==5; t=open('TWO_REPO_OBJECTIVE_LEDGER.md').read();
+    assert 'ascending baseline test-runtime order' in t and '## Ledger v3 addendum' in t; print('CANONICAL ARTIFACTS OK')"
+  - python3 -m pytest tests/test_docs.py -q -p no:cacheprovider
+  probes:
+  - command: python3 -m pytest tests/test_docs.py -q -p no:cacheprovider
+    contains: passed
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1200
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '900'
+    timeout_seconds: 900
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '900'
+    timeout_seconds: 900
