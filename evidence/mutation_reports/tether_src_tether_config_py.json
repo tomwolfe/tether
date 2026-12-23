@@ -2,14 +2,14 @@
   "schema": "mutation-measurement/v1",
   "repo": "tether",
   "module": "src/tether/config.py",
-  "head": "d5bd03c0150bdb2e807024209dba24cabf6a49b3",
+  "head": "12ecd26a467e6ff283e7ef0de361ff75a72a8239",
   "required_model": "opencode-go/deepseek-v4.1-flash",
   "module_sha256": "5fb4eea263fedd2436fef09b69dbe05adf2d166782d16e72b099ed7875b12419",
   "generated": 57,
-  "killed": 34,
-  "survived": 23,
+  "killed": 44,
+  "survived": 13,
   "timeout": 0,
-  "kill_rate": 0.5965,
+  "kill_rate": 0.7719,
   "survivors": [
     {
       "site": "1:0",
@@ -34,11 +34,6 @@
     {
       "site": "20:22",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "21:8",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -72,26 +67,6 @@
       "status": "survived"
     },
     {
-      "site": "61:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "62:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "63:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "66:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "74:4",
       "operator": "statement_deletion",
       "status": "survived"
@@ -99,43 +74,18 @@
     {
       "site": "74:4",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "83:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "87:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "87:67",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "92:27",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "94:4",
-      "operator": "statement_deletion",
       "status": "survived"
     }
   ],
   "per_operator": {
     "statement_deletion": {
-      "killed": 16,
-      "survived": 8,
+      "killed": 21,
+      "survived": 3,
       "timeout": 0
     },
     "string_literal": {
-      "killed": 5,
-      "survived": 10,
+      "killed": 8,
+      "survived": 7,
       "timeout": 0
     },
     "negate_compare": {
@@ -144,8 +94,8 @@
       "timeout": 0
     },
     "break_return": {
-      "killed": 6,
-      "survived": 4,
+      "killed": 8,
+      "survived": 2,
       "timeout": 0
     },
     "arithmetic": {
@@ -170,9 +120,20 @@
     }
   },
   "suites": [
-    "tests/test_core.py"
+    "tests/test_scrub.py",
+    "tests/test_cli_session_lookup.py",
+    "tests/test_adapters_describe.py",
+    "tests/test_docs.py",
+    "tests/test_ops_pipeline.py",
+    "tests/test_mutation.py",
+    "tests/test_budgets.py",
+    "tests/test_adapters_cli.py",
+    "tests/test_core.py",
+    "tests/test_safety.py",
+    "tests/test_review_gate.py",
+    "tests/test_conformance.py"
   ],
   "workers": 15,
-  "timeout_seconds": 30,
+  "timeout_seconds": 228,
   "line_count": 95
 }
