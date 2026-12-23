@@ -17,7 +17,7 @@ SCRIPT = TETHER_ROOT / "tools" / "generate_holdout_fault_matrix.py"
 COMMITTED_COMMITMENT = TETHER_ROOT / "tools" / "HOLDOUT_FAULT_SEED_HASHES.json"
 GENERATOR = "tether_fault_matrix_v1"
 REQUIRED_MODEL = "opencode-go/deepseek-v4.1-flash"
-PINNED_HASH = "8ad20eb469bc146c3bd608f399104fc6c5271ca8dfc14b0d070a9b1b0a94d692"
+PINNED_HASH = "034edfcf9fe54594d234f80abac397a1bee3eaf6bb62bb50aca0393968f761bd"
 FAULT_CLASSES = [
     "recycled_stale_evidence_numbers",
     "dirty_by_design_tree",
