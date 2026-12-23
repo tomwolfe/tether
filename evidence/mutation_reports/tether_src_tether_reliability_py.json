@@ -2,14 +2,14 @@
   "schema": "mutation-measurement/v1",
   "repo": "tether",
   "module": "src/tether/reliability.py",
-  "head": "d5bd03c0150bdb2e807024209dba24cabf6a49b3",
+  "head": "6a5272277a1678f65eff4cebc088f4bce18daafe",
   "required_model": "opencode-go/deepseek-v4.1-flash",
   "module_sha256": "e1f17e70f6ccae1b03c8d43eba55c01909c902f9ecc222c5daedd524aea7006c",
   "generated": 70,
-  "killed": 55,
-  "survived": 15,
+  "killed": 57,
+  "survived": 13,
   "timeout": 0,
-  "kill_rate": 0.7857,
+  "kill_rate": 0.8143,
   "survivors": [
     {
       "site": "1:0",
@@ -47,11 +47,6 @@
       "status": "survived"
     },
     {
-      "site": "81:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "82:33",
       "operator": "string_literal",
       "status": "survived"
@@ -80,17 +75,12 @@
       "site": "112:4",
       "operator": "string_literal",
       "status": "survived"
-    },
-    {
-      "site": "145:8",
-      "operator": "statement_deletion",
-      "status": "survived"
     }
   ],
   "per_operator": {
     "statement_deletion": {
-      "killed": 22,
-      "survived": 5,
+      "killed": 23,
+      "survived": 4,
       "timeout": 0
     },
     "string_literal": {
@@ -109,8 +99,8 @@
       "timeout": 0
     },
     "break_return": {
-      "killed": 6,
-      "survived": 1,
+      "killed": 7,
+      "survived": 0,
       "timeout": 0
     },
     "flip_bool": {
@@ -130,9 +120,39 @@
     }
   },
   "suites": [
-    "tests/test_transient.py"
+    "tests/test_transient_corpus.py",
+    "tests/test_review_policy.py",
+    "tests/test_scrub.py",
+    "tests/test_cli_session_lookup.py",
+    "tests/test_orchestrator_survivor_closure_batch3.py",
+    "tests/test_adapters_describe.py",
+    "tests/test_redaction_lists.py",
+    "tests/test_model_pin.py",
+    "tests/test_docs.py",
+    "tests/test_orchestrator_mutation_pins.py",
+    "tests/test_ops_pipeline.py",
+    "tests/test_two_repo_review_context.py",
+    "tests/test_transient.py",
+    "tests/test_workspace.py",
+    "tests/test_mutation.py",
+    "tests/test_recovery_integrity.py",
+    "tests/test_multirepo_capture.py",
+    "tests/test_budgets.py",
+    "tests/test_autoprobes_mission.py",
+    "tests/test_adapters_cli.py",
+    "tests/test_antigaming_fault_injection.py",
+    "tests/test_recovery_strategy.py",
+    "tests/test_orchestrator_survivor_closure_batch2.py",
+    "tests/test_core.py",
+    "tests/test_two_repo_holdout_faults.py",
+    "tests/test_cleanroom.py",
+    "tests/test_orchestrator_survivor_closure.py",
+    "tests/test_git_state_guard.py",
+    "tests/test_safety.py",
+    "tests/test_review_gate.py",
+    "tests/test_conformance.py"
   ],
   "workers": 15,
-  "timeout_seconds": 30,
+  "timeout_seconds": 353,
   "line_count": 156
 }
