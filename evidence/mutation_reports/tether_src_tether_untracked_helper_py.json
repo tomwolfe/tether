@@ -2,7 +2,7 @@
   "schema": "mutation-measurement/v1",
   "repo": "tether",
   "module": "src/tether/untracked_helper.py",
-  "head": "d5bd03c0150bdb2e807024209dba24cabf6a49b3",
+  "head": "2e452e70f669dad58ed6969339dd6a2f2a8834df",
   "required_model": "opencode-go/deepseek-v4.1-flash",
   "module_sha256": "df04f112b0f002325d6a6cdbca8403ea6e7938256d2791454e9ebbde3c526f81",
   "generated": 6,
@@ -58,6 +58,6 @@
     "tests/test_untracked_helper.py"
   ],
   "workers": 15,
-  "timeout_seconds": 30,
+  "timeout_seconds": 60,
   "line_count": 10
 }

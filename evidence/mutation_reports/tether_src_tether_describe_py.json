@@ -2,7 +2,7 @@
   "schema": "mutation-measurement/v1",
   "repo": "tether",
   "module": "src/tether/describe.py",
-  "head": "d5bd03c0150bdb2e807024209dba24cabf6a49b3",
+  "head": "2e452e70f669dad58ed6969339dd6a2f2a8834df",
   "required_model": "opencode-go/deepseek-v4.1-flash",
   "module_sha256": "1e3f0a6326f853473e0fb4230f70089c1c1b3d74a14ee6e76a2b048da81891a0",
   "generated": 18,
@@ -29,9 +29,20 @@
     }
   },
   "suites": [
-    "tests/test_adapters_describe.py"
+    "tests/test_scrub.py",
+    "tests/test_cli_session_lookup.py",
+    "tests/test_adapters_describe.py",
+    "tests/test_docs.py",
+    "tests/test_ops_pipeline.py",
+    "tests/test_mutation.py",
+    "tests/test_budgets.py",
+    "tests/test_adapters_cli.py",
+    "tests/test_core.py",
+    "tests/test_safety.py",
+    "tests/test_review_gate.py",
+    "tests/test_conformance.py"
   ],
   "workers": 15,
-  "timeout_seconds": 30,
+  "timeout_seconds": 198,
   "line_count": 48
 }
