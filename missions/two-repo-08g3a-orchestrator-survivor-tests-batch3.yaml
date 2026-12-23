@@ -1,0 +1,74 @@
+mission:
+  name: two-repo-08g3a-orchestrator-survivor-tests-batch3
+  goal: |
+    Phase G survivor closure batch 3a for src/tether/orchestrator.py: add
+    a concise fast behavioral test file tests/test_orchestrator_survivor_closure_batch3.py
+    targeting the remaining 189 orchestrator survivors. Do not commit and do
+    not modify product source, evidence files, or existing tests.
+
+    Read evidence/mutation_reports/tether_src_tether_orchestrator_py.json
+    (2334 generated / 2145 killed / 189 survived / 0 timeout). The survivors
+    are 70 statement_deletion, 62 string_literal, 14 break_return, 14
+    exception_handler, 13 flip_bool, 8 swap_operands, 5 boundary_shift, 3
+    constant_perturbation. Concentrated lines include the writer-lock helpers
+    around lines 200-466, report/evidence helpers 483-1048, review/verification
+    core around 1100-1511, recovery/report writing 1636-2048, and final report
+    paths 2206-2886. Use direct helper calls and lightweight fakes/tmp_path to
+    assert observable return values, error messages, persisted dicts/files,
+    lock state, and audit events. Never read source text or AST, inspect line
+    numbers, import mutant metadata, or assert nothing. Keep runtime minimal
+    (few seconds) by avoiding heavy git subprocess loops where direct helper
+    tests suffice.
+
+constraints:
+  - "Only create tests/test_orchestrator_survivor_closure_batch3.py; do not modify product source, evidence files, existing tests, or batch-1/2 test files; do not commit; no mutation enumeration."
+
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - "tests/test_orchestrator_survivor_closure_batch3.py"
+  - ".ruff_cache/**"
+  - ".pytest_cache/**"
+  - ".mypy_cache/**"
+  - "**/__pycache__/**"
+forbidden_paths: [".git/**", ".tether/**"]
+verification:
+  clean_room: true
+  clean_room_copy:
+    - "../QED"
+  commands:
+    - "python3 -m pytest tests/test_orchestrator_survivor_closure_batch3.py -q -p no:cacheprovider"
+    - "ruff check src tests"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_orchestrator_survivor_closure_batch3.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1800
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 7200
+  max_sends: 8
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "2400"
+    timeout_seconds: 2400
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "2400"
+    timeout_seconds: 2400
