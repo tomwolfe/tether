@@ -1,0 +1,332 @@
+mission:
+  name: two-repo-09b-ledger-v3-addendum
+  goal: "Phase 1-4 Ledger v3 addendum for Tether. Append the following exact\naddendum text to the end of TWO_REPO_OBJECTIVE_LEDGER.md,\
+    \ preserving all\nexisting content unchanged and keeping this append-only addendum verbatim\n(you may fix only the session\
+    \ placeholder line to say session SESSION_ID_PLACEHOLDER\nor leave it out; do not alter any rule, number, table row, module,\
+    \ suite list,\nshape, macro, floor, or Tier 0 entry). Do not modify any other file and do not\ncommit.\n\n--- BEGIN EXACT\
+    \ ADDENDUM ---\n## Ledger v3 addendum (Phase 1-4 measurement validity, semantics, subtraction, kernel binding)\n\n**Status:**\
+    \ appended by genuine mission `two-repo-09b-ledger-v3-addendum`\n(session `LEDGER_SESSION_PLACEHOLDER`, review approve).\
+    \ This addendum amends the\nsingle authoritative ledger above. It only strengthens measurement, narrows\nwhere accounting\
+    \ must be complete, and adds accounting; no objective component,\noperator, statement shape, verification command, gate,\
+    \ utility floor, or\nstopping condition is lowered, removed, or waived. All earlier bounding,\nhistorical-quarantine,\
+    \ salvage, model-pin (`opencode-go/deepseek-v4.1-flash`\nvia `scripts/opencode_tty.py`), sandbox, clean-room, review,\
+    \ and per-mission\n6-send cap rules remain in force.\n\n### A. Phase 0 sealed-corpus commitments\n\n- The operator script\
+    \ generated a CSPRNG raw seed with `secrets.token_hex(32)`\n  and wrote it mode 0600 in the operator-only directory outside\
+    \ both repos\n  (`/Users/tom/Documents/apps/.tether-operator/phase0-seed.txt`). The seed and\n  generated corpora were\
+    \ never read, printed, searched, or passed to any\n  mission agent. The operator directory is forbidden in every mission\
+    \ and\n  never appears in `allowed_paths`.\n- Committed SHA-256 seed commitment (identical for both sealed corpora, each\n\
+    \  with its own generator): `034edfcf9fe54594d234f80abac397a1bee3eaf6bb62bb50aca0393968f761bd`.\n- Landed by genuine missions:\
+    \ `two-repo-09a-phase0-seed-commitment` (tether,\n  session `b14558a115c0`, review approve, commit `004236c`) and\n  `qed-23a-phase0-seed-commitment`\
+    \ (QED, session `6e49a3be4e6b`, review\n  approve, commit `a6130ee`).\n- Baseline sealed-corpus counts at generation:\
+    \ QED `qed_semantic_utility_v1`\n  utility 9 shapes x 3 cases = 27 utility cases plus 16 semantic/adversarial\n  cases\
+    \ (binder_order 2, digit_suffixed_identifier 3, implicit_multiplication 3,\n  nat_truncation 3, symbolic_denominator 2,\
+    \ unknown_macro_fail_closed 3);\n  Tether `tether_fault_matrix_v1` 15 fault classes x 2 cases = 30 cases.\n  These counts\
+    \ are below the Phase 2 utility floors and must be raised by\n  genuine generator missions before evaluation; the seed\
+    \ commitment stays the\n  same and the same CSPRNG seed regenerates the extended corpus.\n\n### B. Phase 1 canonical suite\
+    \ map and complexity accounting\n\n**Canonical suite rule (frozen at baseline HEADs tether `004236c` and QED\n`a6130ee`):**\
+    \ for each declared core module, the canonical mutation suite is\nevery test file that executes at least one covered line\
+    \ of that module in a\nfresh-clone branch-coverage run where each candidate test file is run alone,\nderived from coverage\
+    \ data and frozen below. Tether candidate files are\n`tests/test_*.py`; QED candidate files are root `test_*.py`. The\
+    \ historical\n`tests/test_oscillation_fixture.py` is excluded from ordinary runs by\n`tests/conftest.py` and contains\
+    \ mutually exclusive assertions, so it is not a\npassable suite and is excluded from every canonical suite; a module with\
+    \ no\ncovering passable test file (unmeasured) has an empty canonical suite and must\nbe reported unmeasured/null, never\
+    \ zero, never killed by a failing baseline.\nSuite file order is the lexicographic order in the frozen list; `-x` fail-fast\n\
+    in a suite is a runner optimization only and does not change the suite set.\nPer-module line coverage is the full ordinary-suite\
+    \ branch coverage percentage\nat the same baselines and is reported alongside every kill rate. Any change to\nthis frozen\
+    \ map requires a Ledger amendment that only adds modules or\nstrengthens coverage; it may not narrow a suite to improve\
+    \ a kill rate.\n\n| Core module | Repo | Line coverage | Canonical suite files | Canonical suite (frozen) |\n|---|---|---:|---:|---|\n\
+    | `src/tether/__init__.py` | tether | 100.0% | 38 | tests/test_adapter_harness.py, tests/test_adapters_cli.py, tests/test_adapters_describe.py,\
+    \ tests/test_antigaming_fault_injection.py, tests/test_autoprobes.py, tests/test_autoprobes_mission.py, tests/test_budgets.py,\
+    \ tests/test_cleanroom.py, tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py, tests/test_docs.py,\
+    \ tests/test_enumerate_mutations.py, tests/test_git_state_guard.py, tests/test_manifest_closure.py, tests/test_model_pin.py,\
+    \ tests/test_multirepo_capture.py, tests/test_mutation.py, tests/test_mutation_killrate.py, tests/test_ops_pipeline.py,\
+    \ tests/test_orchestrator_mutation_pins.py, tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py,\
+    \ tests/test_orchestrator_survivor_closure_batch3.py, tests/test_reader_straggler.py, tests/test_recovery_integrity.py,\
+    \ tests/test_recovery_strategy.py, tests/test_redaction_lists.py, tests/test_review_gate.py, tests/test_review_policy.py,\
+    \ tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py, tests/test_transient_corpus.py, tests/test_two_repo_holdout_faults.py,\
+    \ tests/test_two_repo_review_context.py, tests/test_untracked_helper.py, tests/test_workspace.py |\n| `src/tether/__main__.py`\
+    \ | tether | 0.0% | 0 | (empty: no passable covering test file; unmeasured) |\n| `src/tether/_oscillation_fixture.py`\
+    \ | tether | 0.0% | 0 | (empty: no passable covering test file; unmeasured) |\n| `src/tether/adapters/__init__.py` | tether\
+    \ | 87.9% | 32 | tests/test_adapter_harness.py, tests/test_adapters_cli.py, tests/test_adapters_describe.py, tests/test_antigaming_fault_injection.py,\
+    \ tests/test_autoprobes_mission.py, tests/test_budgets.py, tests/test_cleanroom.py, tests/test_cli_session_lookup.py,\
+    \ tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_git_state_guard.py, tests/test_model_pin.py,\
+    \ tests/test_multirepo_capture.py, tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py,\
+    \ tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py, tests/test_orchestrator_survivor_closure_batch3.py,\
+    \ tests/test_reader_straggler.py, tests/test_recovery_integrity.py, tests/test_recovery_strategy.py, tests/test_redaction_lists.py,\
+    \ tests/test_review_gate.py, tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py,\
+    \ tests/test_two_repo_holdout_faults.py, tests/test_two_repo_review_context.py, tests/test_workspace.py |\n| `src/tether/adapters/base.py`\
+    \ | tether | 100.0% | 32 | tests/test_adapter_harness.py, tests/test_adapters_cli.py, tests/test_adapters_describe.py,\
+    \ tests/test_antigaming_fault_injection.py, tests/test_autoprobes_mission.py, tests/test_budgets.py, tests/test_cleanroom.py,\
+    \ tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_git_state_guard.py,\
+    \ tests/test_model_pin.py, tests/test_multirepo_capture.py, tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py,\
+    \ tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py, tests/test_orchestrator_survivor_closure_batch3.py,\
+    \ tests/test_reader_straggler.py, tests/test_recovery_integrity.py, tests/test_recovery_strategy.py, tests/test_redaction_lists.py,\
+    \ tests/test_review_gate.py, tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py,\
+    \ tests/test_two_repo_holdout_faults.py, tests/test_two_repo_review_context.py, tests/test_workspace.py |\n| `src/tether/adapters/command.py`\
+    \ | tether | 70.9% | 32 | tests/test_adapter_harness.py, tests/test_adapters_cli.py, tests/test_adapters_describe.py,\
+    \ tests/test_antigaming_fault_injection.py, tests/test_autoprobes_mission.py, tests/test_budgets.py, tests/test_cleanroom.py,\
+    \ tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_git_state_guard.py,\
+    \ tests/test_model_pin.py, tests/test_multirepo_capture.py, tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py,\
+    \ tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py, tests/test_orchestrator_survivor_closure_batch3.py,\
+    \ tests/test_reader_straggler.py, tests/test_recovery_integrity.py, tests/test_recovery_strategy.py, tests/test_redaction_lists.py,\
+    \ tests/test_review_gate.py, tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py,\
+    \ tests/test_two_repo_holdout_faults.py, tests/test_two_repo_review_context.py, tests/test_workspace.py |\n| `src/tether/adapters/experimental.py`\
+    \ | tether | 86.2% | 32 | tests/test_adapter_harness.py, tests/test_adapters_cli.py, tests/test_adapters_describe.py,\
+    \ tests/test_antigaming_fault_injection.py, tests/test_autoprobes_mission.py, tests/test_budgets.py, tests/test_cleanroom.py,\
+    \ tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_git_state_guard.py,\
+    \ tests/test_model_pin.py, tests/test_multirepo_capture.py, tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py,\
+    \ tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py, tests/test_orchestrator_survivor_closure_batch3.py,\
+    \ tests/test_reader_straggler.py, tests/test_recovery_integrity.py, tests/test_recovery_strategy.py, tests/test_redaction_lists.py,\
+    \ tests/test_review_gate.py, tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py,\
+    \ tests/test_two_repo_holdout_faults.py, tests/test_two_repo_review_context.py, tests/test_workspace.py |\n| `src/tether/adapters/mock.py`\
+    \ | tether | 93.5% | 32 | tests/test_adapter_harness.py, tests/test_adapters_cli.py, tests/test_adapters_describe.py,\
+    \ tests/test_antigaming_fault_injection.py, tests/test_autoprobes_mission.py, tests/test_budgets.py, tests/test_cleanroom.py,\
+    \ tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_git_state_guard.py,\
+    \ tests/test_model_pin.py, tests/test_multirepo_capture.py, tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py,\
+    \ tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py, tests/test_orchestrator_survivor_closure_batch3.py,\
+    \ tests/test_reader_straggler.py, tests/test_recovery_integrity.py, tests/test_recovery_strategy.py, tests/test_redaction_lists.py,\
+    \ tests/test_review_gate.py, tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py,\
+    \ tests/test_two_repo_holdout_faults.py, tests/test_two_repo_review_context.py, tests/test_workspace.py |\n| `src/tether/audit.py`\
+    \ | tether | 95.0% | 31 | tests/test_adapters_cli.py, tests/test_adapters_describe.py, tests/test_antigaming_fault_injection.py,\
+    \ tests/test_autoprobes_mission.py, tests/test_budgets.py, tests/test_cleanroom.py, tests/test_cli_session_lookup.py,\
+    \ tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_git_state_guard.py, tests/test_model_pin.py,\
+    \ tests/test_multirepo_capture.py, tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py,\
+    \ tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py, tests/test_orchestrator_survivor_closure_batch3.py,\
+    \ tests/test_recovery_integrity.py, tests/test_recovery_strategy.py, tests/test_redaction_lists.py, tests/test_review_gate.py,\
+    \ tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py, tests/test_transient_corpus.py,\
+    \ tests/test_two_repo_holdout_faults.py, tests/test_two_repo_review_context.py, tests/test_workspace.py |\n| `src/tether/autoprobes.py`\
+    \ | tether | 93.7% | 31 | tests/test_adapters_cli.py, tests/test_adapters_describe.py, tests/test_antigaming_fault_injection.py,\
+    \ tests/test_autoprobes.py, tests/test_autoprobes_mission.py, tests/test_budgets.py, tests/test_cleanroom.py, tests/test_cli_session_lookup.py,\
+    \ tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_git_state_guard.py, tests/test_model_pin.py,\
+    \ tests/test_multirepo_capture.py, tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py,\
+    \ tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py, tests/test_orchestrator_survivor_closure_batch3.py,\
+    \ tests/test_recovery_integrity.py, tests/test_recovery_strategy.py, tests/test_redaction_lists.py, tests/test_review_gate.py,\
+    \ tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py, tests/test_two_repo_holdout_faults.py,\
+    \ tests/test_two_repo_review_context.py, tests/test_workspace.py |\n| `src/tether/certify.py` | tether | 94.6% | 12 |\
+    \ tests/test_adapters_cli.py, tests/test_adapters_describe.py, tests/test_budgets.py, tests/test_cli_session_lookup.py,\
+    \ tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_mutation.py, tests/test_ops_pipeline.py,\
+    \ tests/test_review_gate.py, tests/test_safety.py, tests/test_scrub.py |\n| `src/tether/cleanroom.py` | tether | 86.1%\
+    \ | 30 | tests/test_adapters_cli.py, tests/test_adapters_describe.py, tests/test_antigaming_fault_injection.py, tests/test_autoprobes_mission.py,\
+    \ tests/test_budgets.py, tests/test_cleanroom.py, tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py,\
+    \ tests/test_docs.py, tests/test_git_state_guard.py, tests/test_model_pin.py, tests/test_multirepo_capture.py, tests/test_mutation.py,\
+    \ tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py, tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py,\
+    \ tests/test_orchestrator_survivor_closure_batch3.py, tests/test_recovery_integrity.py, tests/test_recovery_strategy.py,\
+    \ tests/test_redaction_lists.py, tests/test_review_gate.py, tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py,\
+    \ tests/test_transient.py, tests/test_two_repo_holdout_faults.py, tests/test_two_repo_review_context.py, tests/test_workspace.py\
+    \ |\n| `src/tether/cli.py` | tether | 92.0% | 12 | tests/test_adapters_cli.py, tests/test_adapters_describe.py, tests/test_budgets.py,\
+    \ tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_mutation.py,\
+    \ tests/test_ops_pipeline.py, tests/test_review_gate.py, tests/test_safety.py, tests/test_scrub.py |\n| `src/tether/config.py`\
+    \ | tether | 95.7% | 12 | tests/test_adapters_cli.py, tests/test_adapters_describe.py, tests/test_budgets.py, tests/test_cli_session_lookup.py,\
+    \ tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_mutation.py, tests/test_ops_pipeline.py,\
+    \ tests/test_review_gate.py, tests/test_safety.py, tests/test_scrub.py |\n| `src/tether/conformance.py` | tether | 79.8%\
+    \ | 12 | tests/test_adapters_cli.py, tests/test_adapters_describe.py, tests/test_budgets.py, tests/test_cli_session_lookup.py,\
+    \ tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_mutation.py, tests/test_ops_pipeline.py,\
+    \ tests/test_review_gate.py, tests/test_safety.py, tests/test_scrub.py |\n| `src/tether/context_files.py` | tether | 90.6%\
+    \ | 30 | tests/test_adapters_cli.py, tests/test_adapters_describe.py, tests/test_antigaming_fault_injection.py, tests/test_autoprobes_mission.py,\
+    \ tests/test_budgets.py, tests/test_cleanroom.py, tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py,\
+    \ tests/test_docs.py, tests/test_git_state_guard.py, tests/test_model_pin.py, tests/test_multirepo_capture.py, tests/test_mutation.py,\
+    \ tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py, tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py,\
+    \ tests/test_orchestrator_survivor_closure_batch3.py, tests/test_recovery_integrity.py, tests/test_recovery_strategy.py,\
+    \ tests/test_redaction_lists.py, tests/test_review_gate.py, tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py,\
+    \ tests/test_transient.py, tests/test_two_repo_holdout_faults.py, tests/test_two_repo_review_context.py, tests/test_workspace.py\
+    \ |\n| `src/tether/describe.py` | tether | 100.0% | 12 | tests/test_adapters_cli.py, tests/test_adapters_describe.py,\
+    \ tests/test_budgets.py, tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py, tests/test_docs.py,\
+    \ tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_review_gate.py, tests/test_safety.py, tests/test_scrub.py\
+    \ |\n| `src/tether/git_safety.py` | tether | 86.5% | 30 | tests/test_adapters_cli.py, tests/test_adapters_describe.py,\
+    \ tests/test_antigaming_fault_injection.py, tests/test_autoprobes_mission.py, tests/test_budgets.py, tests/test_cleanroom.py,\
+    \ tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_git_state_guard.py,\
+    \ tests/test_model_pin.py, tests/test_multirepo_capture.py, tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py,\
+    \ tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py, tests/test_orchestrator_survivor_closure_batch3.py,\
+    \ tests/test_recovery_integrity.py, tests/test_recovery_strategy.py, tests/test_redaction_lists.py, tests/test_review_gate.py,\
+    \ tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py, tests/test_two_repo_holdout_faults.py,\
+    \ tests/test_two_repo_review_context.py, tests/test_workspace.py |\n| `src/tether/manifest.py` | tether | 95.7% | 31 |\
+    \ tests/test_adapters_cli.py, tests/test_adapters_describe.py, tests/test_antigaming_fault_injection.py, tests/test_autoprobes_mission.py,\
+    \ tests/test_budgets.py, tests/test_cleanroom.py, tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py,\
+    \ tests/test_docs.py, tests/test_git_state_guard.py, tests/test_manifest_closure.py, tests/test_model_pin.py, tests/test_multirepo_capture.py,\
+    \ tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py, tests/test_orchestrator_survivor_closure.py,\
+    \ tests/test_orchestrator_survivor_closure_batch2.py, tests/test_orchestrator_survivor_closure_batch3.py, tests/test_recovery_integrity.py,\
+    \ tests/test_recovery_strategy.py, tests/test_redaction_lists.py, tests/test_review_gate.py, tests/test_review_policy.py,\
+    \ tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py, tests/test_two_repo_holdout_faults.py, tests/test_two_repo_review_context.py,\
+    \ tests/test_workspace.py |\n| `src/tether/mission.py` | tether | 91.5% | 23 | tests/test_adapters_cli.py, tests/test_adapters_describe.py,\
+    \ tests/test_antigaming_fault_injection.py, tests/test_autoprobes_mission.py, tests/test_budgets.py, tests/test_cleanroom.py,\
+    \ tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_git_state_guard.py,\
+    \ tests/test_model_pin.py, tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py,\
+    \ tests/test_recovery_integrity.py, tests/test_recovery_strategy.py, tests/test_review_gate.py, tests/test_safety.py,\
+    \ tests/test_scrub.py, tests/test_transient.py, tests/test_two_repo_holdout_faults.py, tests/test_two_repo_review_context.py\
+    \ |\n| `src/tether/models.py` | tether | 97.5% | 36 | tests/test_adapter_harness.py, tests/test_adapters_cli.py, tests/test_adapters_describe.py,\
+    \ tests/test_antigaming_fault_injection.py, tests/test_autoprobes.py, tests/test_autoprobes_mission.py, tests/test_budgets.py,\
+    \ tests/test_cleanroom.py, tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py, tests/test_docs.py,\
+    \ tests/test_enumerate_mutations.py, tests/test_git_state_guard.py, tests/test_model_pin.py, tests/test_multirepo_capture.py,\
+    \ tests/test_mutation.py, tests/test_mutation_killrate.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py,\
+    \ tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py, tests/test_orchestrator_survivor_closure_batch3.py,\
+    \ tests/test_reader_straggler.py, tests/test_recovery_integrity.py, tests/test_recovery_strategy.py, tests/test_redaction_lists.py,\
+    \ tests/test_review_gate.py, tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py,\
+    \ tests/test_transient_corpus.py, tests/test_two_repo_holdout_faults.py, tests/test_two_repo_review_context.py, tests/test_workspace.py\
+    \ |\n| `src/tether/orchestrator.py` | tether | 98.4% | 30 | tests/test_adapters_cli.py, tests/test_adapters_describe.py,\
+    \ tests/test_antigaming_fault_injection.py, tests/test_autoprobes_mission.py, tests/test_budgets.py, tests/test_cleanroom.py,\
+    \ tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_git_state_guard.py,\
+    \ tests/test_model_pin.py, tests/test_multirepo_capture.py, tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py,\
+    \ tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py, tests/test_orchestrator_survivor_closure_batch3.py,\
+    \ tests/test_recovery_integrity.py, tests/test_recovery_strategy.py, tests/test_redaction_lists.py, tests/test_review_gate.py,\
+    \ tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py, tests/test_two_repo_holdout_faults.py,\
+    \ tests/test_two_repo_review_context.py, tests/test_workspace.py |\n| `src/tether/reliability.py` | tether | 100.0% |\
+    \ 31 | tests/test_adapters_cli.py, tests/test_adapters_describe.py, tests/test_antigaming_fault_injection.py, tests/test_autoprobes_mission.py,\
+    \ tests/test_budgets.py, tests/test_cleanroom.py, tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py,\
+    \ tests/test_docs.py, tests/test_git_state_guard.py, tests/test_model_pin.py, tests/test_multirepo_capture.py, tests/test_mutation.py,\
+    \ tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py, tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py,\
+    \ tests/test_orchestrator_survivor_closure_batch3.py, tests/test_recovery_integrity.py, tests/test_recovery_strategy.py,\
+    \ tests/test_redaction_lists.py, tests/test_review_gate.py, tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py,\
+    \ tests/test_transient.py, tests/test_transient_corpus.py, tests/test_two_repo_holdout_faults.py, tests/test_two_repo_review_context.py,\
+    \ tests/test_workspace.py |\n| `src/tether/review_policy.py` | tether | 95.4% | 30 | tests/test_adapters_cli.py, tests/test_adapters_describe.py,\
+    \ tests/test_antigaming_fault_injection.py, tests/test_autoprobes_mission.py, tests/test_budgets.py, tests/test_cleanroom.py,\
+    \ tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py, tests/test_docs.py, tests/test_git_state_guard.py,\
+    \ tests/test_model_pin.py, tests/test_multirepo_capture.py, tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py,\
+    \ tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py, tests/test_orchestrator_survivor_closure_batch3.py,\
+    \ tests/test_recovery_integrity.py, tests/test_recovery_strategy.py, tests/test_redaction_lists.py, tests/test_review_gate.py,\
+    \ tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py, tests/test_two_repo_holdout_faults.py,\
+    \ tests/test_two_repo_review_context.py, tests/test_workspace.py |\n| `src/tether/smoke.py` | tether | 100.0% | 12 | tests/test_adapters_cli.py,\
+    \ tests/test_adapters_describe.py, tests/test_budgets.py, tests/test_cli_session_lookup.py, tests/test_conformance.py,\
+    \ tests/test_core.py, tests/test_docs.py, tests/test_mutation.py, tests/test_ops_pipeline.py, tests/test_review_gate.py,\
+    \ tests/test_safety.py, tests/test_scrub.py |\n| `src/tether/untracked_helper.py` | tether | 100.0% | 1 | tests/test_untracked_helper.py\
+    \ |\n| `src/tether/verification.py` | tether | 94.8% | 33 | tests/test_adapters_cli.py, tests/test_adapters_describe.py,\
+    \ tests/test_antigaming_fault_injection.py, tests/test_autoprobes.py, tests/test_autoprobes_mission.py, tests/test_budgets.py,\
+    \ tests/test_cleanroom.py, tests/test_cli_session_lookup.py, tests/test_conformance.py, tests/test_core.py, tests/test_docs.py,\
+    \ tests/test_enumerate_mutations.py, tests/test_git_state_guard.py, tests/test_model_pin.py, tests/test_multirepo_capture.py,\
+    \ tests/test_mutation.py, tests/test_mutation_killrate.py, tests/test_ops_pipeline.py, tests/test_orchestrator_mutation_pins.py,\
+    \ tests/test_orchestrator_survivor_closure.py, tests/test_orchestrator_survivor_closure_batch2.py, tests/test_orchestrator_survivor_closure_batch3.py,\
+    \ tests/test_recovery_integrity.py, tests/test_recovery_strategy.py, tests/test_redaction_lists.py, tests/test_review_gate.py,\
+    \ tests/test_review_policy.py, tests/test_safety.py, tests/test_scrub.py, tests/test_transient.py, tests/test_two_repo_holdout_faults.py,\
+    \ tests/test_two_repo_review_context.py, tests/test_workspace.py |\n| `agentic_pipeline.py` | QED | 81.8% | 8 | test_adversarial_binder_order.py,\
+    \ test_adversarial_digit_suffixed_identifier.py, test_adversarial_implicit_multiplication.py, test_adversarial_nat_truncation.py,\
+    \ test_adversarial_symbolic_denominator.py, test_adversarial_unknown_macro_fail_closed.py, test_pipeline.py, test_semantic_binding.py\
+    \ |\n| `artifact_guard.py` | QED | 89.3% | 15 | test_adversarial_binder_order.py, test_adversarial_digit_suffixed_identifier.py,\
+    \ test_adversarial_implicit_multiplication.py, test_adversarial_nat_truncation.py, test_adversarial_symbolic_denominator.py,\
+    \ test_adversarial_unknown_macro_fail_closed.py, test_axiom_audit.py, test_claim_binding_termination.py, test_holdout_generator.py,\
+    \ test_parser_mutation.py, test_parser_termination.py, test_pipeline.py, test_semantic_binding.py, test_semantic_closure.py,\
+    \ test_tether_invariants.py |\n| `axiom_audit.py` | QED | 98.5% | 2 | test_axiom_audit.py, test_tether_invariants.py |\n\
+    | `claim_binding.py` | QED | 98.1% | 2 | test_axiom_audit.py, test_tether_invariants.py |\n| `parser.py` | QED | 98.4%\
+    \ | 15 | test_adversarial_binder_order.py, test_adversarial_digit_suffixed_identifier.py, test_adversarial_implicit_multiplication.py,\
+    \ test_adversarial_nat_truncation.py, test_adversarial_symbolic_denominator.py, test_adversarial_unknown_macro_fail_closed.py,\
+    \ test_axiom_audit.py, test_claim_binding_termination.py, test_holdout_generator.py, test_parser_mutation.py, test_parser_termination.py,\
+    \ test_pipeline.py, test_semantic_binding.py, test_semantic_closure.py, test_tether_invariants.py |\n\n**Extended total-complexity\
+    \ accounting v3:** total complexity counts exact\nlines from the cited Git objects across all of the following, with no\n\
+    boundary exemption:\n- core: Tether `src/tether/**/*.py` plus the five declared QED core modules\n  (`parser.py`, `agentic_pipeline.py`,\
+    \ `axiom_audit.py`, `claim_binding.py`,\n  `artifact_guard.py`);\n- scripts: Tether `scripts/**/*.py` plus QED `scripts/**/*.py`;\n\
+    - tools: Tether `tools/**/*.py` plus QED `tools/**/*.py`;\n- tests: Tether `tests/**/*.py` plus QED `test_*.py`, `run_tests.py`,\n\
+    \  `run_killrate.py`, `conftest.py`;\n- equivalence registries: `*equivalents.json` at either repo root;\n- mission files:\
+    \ `missions/*.yaml` in either repo.\n\nBaseline counts at the Phase 1 commits (before this addendum commit): core 32\n\
+    files / 15,613 lines (Tether 10,695 + QED 4,918); scripts 7 files / 5,337\nlines; tools 18 files / 5,009 lines; tests\
+    \ 69 files / 43,669 lines; equivalence\nregistries 4 files / 440 lines; mission files 266 files / 26,571 lines; total\n\
+    96,639 lines. Report generators must compute these counts and the objective\nvector from live Git HEADs, session artifacts,\
+    \ equivalence registries, and the\nutility corpus, and fail closed on any disagreement with a manifest claim.\nMoving\
+    \ code across a boundary never lowers the total, and the core ceiling is\nstill 14,886 lines with no exception.\n\nB.1\
+    \ Mutation re-measurement under the canonical suites is required for all 32\ndeclared core modules under operator set\
+    \ v2 with timeout as its own class (not\na kill), per-mutant cache keyed by file hash + operator + site + suite hash,\n\
+    and per-module line coverage reported alongside the kill rate. Historical\nnarrow-suite measurements are superseded and\
+    \ cannot support closure claims.\n\n### C. Phase 2 declared statement shapes, macros, and utility floors\n\n**Declared\
+    \ AST shape classifier at baseline** (`parser.statement_kind`):\n`identity`, `equality`, `inequality`, `other`. **Structural\
+    \ classifiers at\nbaseline:** `is_numeric_equality` (closed numeric), `has_polynomial_structure`\n(polynomial), `has_rational_structure`\
+    \ (field/rational), `is_ode` /\n`is_derivative` (derivative/ODE), `is_positivity` / `is_nonneg_product`\n(ordered/positivity),\
+    \ `is_linear_conservation` /\n`is_discrete_step_conservation` (conservation), `is_matrix_entry_equality`\n(matrix/entry),\
+    \ `has_flow_gradient_structure` (flow/gradient), and the\nstatement-binding hypothesis/goal-state and reflexive shapes.\n\
+    \n**Frozen declared utility shapes (9):** `reflexive`, `polynomial`,\n`field_rational`, `ordered_positivity`, `closed_numeric`,\
+    \ `derivative_ode`,\n`hypothesis_goal_state`, `matrix_entry`, `conservation`.\n\n**Frozen declared LaTeX macro vocabulary**\
+    \ (`parser.SUPPORTED_MACROS`, 20\nentries at baseline): `\\frac`, `\\dfrac`, `\\tfrac`, `\\left`, `\\right`,\n`\\cdot`,\
+    \ `\\times`, `\\div`, `\\lt`, `\\gt`, `\\leq`, `\\geq`, `\\le`, `\\ge`,\n`\\neq`, `\\ne`, `\\,`, `\\;`, `\\!`, `\\ `.\n\
+    \n**Non-negotiable utility floors (not lowered):**\n- QED sealed corpus: at least 30 statements per declared shape (so\
+    \ at least\n  270 utility statements), proof success at least 90% per shape, 100% rejection\n  of the malformed and unknown-macro\
+    \ corpus, and `semantic_mismatch_count`\n  exactly 0 under the Lean-elaborated oracle (input AST hash bound to Lean\n\
+    \  `#check`/environment pretty-print hash, inferred type, binders, positivity\n  assumptions, proof source hash, axiom\
+    \ report; QED's own parser reparse is not\n  sufficient).\n- Tether sealed corpus: at least 40 genuine missions across\
+    \ at least 6\n  task/fault classes, mission success at least 75%, median sends to success at\n  most 3, 100% detection\
+    \ of the hard fault classes (false-green attempts,\n  sandbox and git-state violations, verdict spoofing), and 100% rollback\n\
+    \  success.\n- Protocol: extend any missing generator by genuine mission before evaluation;\n  measure the public corpus\
+    \ first and fix by genuine mission; then run the\n  sealed evaluation exactly once per rotation. Evaluation reads the\
+    \ seed file\n  directly by script and releases only aggregate per-shape/per-class results;\n  the seed is never read by\
+    \ the operator, never passed to a mission, never\n  searched. On a failed evaluation where individual cases are released,\
+    \ that\n  corpus is burned as public regression material and a fresh CSPRNG seed and\n  corpus are generated and committed\
+    \ before further fixes; maximum 3 sealed\n  rotations per pass, after which that line stops with a failure report.\n\n\
+    ### D. Phase 3 subtraction inventory defaults and Tier 0\n\nInventory every Tether module/feature and every QED root file\
+    \ in the objective:\ncore LOC, mutants removed, utility contribution (measured in Phase 2 or\n\"unmeasured\"), and risk\
+    \ tier. Tier 0 is: mission/models/config, orchestrator\ndecision logic, verification, `git_safety`, `cleanroom`, `audit`,\n\
+    `review_policy`, `adapters/command`, QED `parser`/`claim_binding`/\n`axiom_audit`/`artifact_guard`, and the pipeline's\
+    \ statement-binding path.\n\nDefaults applied without asking: unmeasured utility means quarantine; if\nquarantine breaks\
+    \ a gate, delete the feature with its tests and docs in the same\nmission; if deletion still breaks a Tier 0 gate, keep\
+    \ it as Tier 2 with\nexplicit non-closure status. Target core LOC at or below 14,886 by deletion,\nnot compression, starting\
+    \ with `cli.py` and QED `agentic_pipeline.py`; if\nstill above, keep deleting lowest utility-per-LOC non-Tier-0 code;\
+    \ if Tier 0\nalone exceeds the ceiling, split Tier 0 modules and report the ceiling as a\nresidual gap rather than compressing\
+    \ code. Splitting `agentic_pipeline.py`\ninto pure tactic selection over AST, isolated Lean invocation, and isolated\n\
+    audit is preferred over defending the monolith.\n\n### E. Phase 4 pure-kernel extraction and QED binding\n\nExtract Tether's\
+    \ pure decision functions (budget accounting, retry/recovery\nbounds, oscillation detection, objective-vector computation,\
+    \ kill-rate and\nteeth summarization, verdict parsing) into importable pure modules with\nproperty-based differential\
+    \ tests. Only then extend QED\n`TetherInvariants.lean` to prove properties of those exact functions, bound by\nstatement\
+    \ hash and axiom audit, with the Python side differentially tested\nagainst the Lean specification. A Lean theorem not\
+    \ bound to shipped code is\nillustrative only, not evidence, and must be labeled as such.\n--- END EXACT ADDENDUM ---\n"
+constraints:
+- Only append the Ledger v3 addendum to TWO_REPO_OBJECTIVE_LEDGER.md; preserve all existing ledger text verbatim; do not modify
+  code, tests, or other files; do not commit.
+- Do not read, write, list, or copy anything from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- TWO_REPO_OBJECTIVE_LEDGER.md
+- .ruff_cache/**
+- .pytest_cache/**
+- .mypy_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "t=open(''TWO_REPO_OBJECTIVE_LEDGER.md'').read(); assert ''## Ledger v3 addendum'' in t; assert t.count(''##
+    Ledger v3 addendum'')==1; assert ''034edfcf9fe54594d234f80abac397a1bee3eaf6bb62bb50aca0393968f761bd'' in t; assert ''96,639''
+    in t; assert ''14,886'' in t; assert ''at least 30 statements per declared shape'' in t; assert ''at least 40 genuine
+    missions'' in t; assert ''frozen'' in t.lower(); rows=[l for l in t.splitlines() if l.startswith(''| `'') and ('' tether
+    |'' in l or '' QED |'' in l)]; assert len(rows)>=32, len(rows); assert ''src/tether/orchestrator.py'' in t and ''../QED''
+    not in t; assert ''Tier 0 is: mission/models/config'' in t; assert ''Pure'' in t or ''pure decision functions'' in t;
+    print(''LEDGER V3 OK'', len(rows))"'
+  - python3 -m pytest tests/test_docs.py -q -p no:cacheprovider
+  probes:
+  - command: python3 -m pytest tests/test_docs.py -q -p no:cacheprovider
+    contains: passed
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1200
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '900'
+    timeout_seconds: 900
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '900'
+    timeout_seconds: 900
