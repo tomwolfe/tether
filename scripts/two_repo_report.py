@@ -71,6 +71,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import json
 import math
 import os
@@ -83,13 +84,30 @@ import tempfile
 from pathlib import Path, PurePosixPath
 from typing import Any, Iterator
 
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+_previous_dont_write_bytecode = sys.dont_write_bytecode
+sys.dont_write_bytecode = True
+try:
+    _complexity_accounting = importlib.import_module(
+        "complexity_accounting"
+    )
+finally:
+    sys.dont_write_bytecode = _previous_dont_write_bytecode
+compute_complexity_accounting = (
+    _complexity_accounting.compute_complexity_accounting
+)
+ComplexityAccountingError = _complexity_accounting.ComplexityAccountingError
+
 HEX40 = re.compile(r"^[0-9a-fA-F]{40}$")
 HEX64 = re.compile(r"^[0-9a-fA-F]{64}$")
 REPO_LABELS = ("tether", "QED")
 ARTIFACT_NAMES = ("report.json", "mission.json", "resolved-adapter.json", "patch.diff")
 MANIFEST_KEYS = frozenset({
     "bounded_universe", "required_model", "tether_head", "qed_head",
-    "sessions", "objective_evidence", "expected_objective", "non_goals",
+    "sessions", "objective_evidence", "expected_objective",
+    "expected_complexity_accounting", "non_goals",
     "residual_risks", "saturation_passes", "artifact_hashes",
 })
 OBJECTIVE_EVIDENCE_NAMES = (
@@ -311,6 +329,13 @@ def _validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
     ):
         raise ReportError(
             "manifest field 'expected_objective': expected JSON object"
+        )
+    if "expected_complexity_accounting" in manifest and not isinstance(
+        manifest["expected_complexity_accounting"], dict
+    ):
+        raise ReportError(
+            "manifest field 'expected_complexity_accounting': "
+            "expected JSON object"
         )
     for key in ("non_goals", "residual_risks", "saturation_passes"):
         if not isinstance(manifest[key], list):
@@ -2200,6 +2225,31 @@ def generate_report(
     sibling_repo_dependencies, core_lines_of_code = (
         _collect_core_source_metrics(tether_root, qed_root)
     )
+    try:
+        complexity_accounting = compute_complexity_accounting(
+            tether_root, qed_root
+        )
+    except ComplexityAccountingError as exc:
+        raise ReportError(
+            f"complexity accounting failed: {exc}"
+        ) from exc
+    if core_lines_of_code != complexity_accounting["core_lines_of_code"]:
+        raise ReportError(
+            "complexity accounting core_lines_of_code "
+            f"{complexity_accounting['core_lines_of_code']} != "
+            f"core source metric {core_lines_of_code}"
+        )
+    if "expected_complexity_accounting" in manifest and (
+        not _objective_values_equal(
+            manifest["expected_complexity_accounting"],
+            complexity_accounting,
+        )
+    ):
+        raise ReportError(
+            "manifest field 'expected_complexity_accounting': disagreement: "
+            f"expected {manifest['expected_complexity_accounting']!r} != "
+            f"live {complexity_accounting!r}"
+        )
 
     repo_roots = {"tether": tether_root, "QED": qed_root}
     live_heads = {
@@ -2244,6 +2294,15 @@ def generate_report(
         ),
         "core_lines_of_code": core_lines_of_code,
     }
+    if objective["core_lines_of_code"] != complexity_accounting[
+        "core_lines_of_code"
+    ]:
+        raise ReportError(
+            "objective core_lines_of_code "
+            f"{objective['core_lines_of_code']} != live complexity "
+            "accounting core_lines_of_code "
+            f"{complexity_accounting['core_lines_of_code']}"
+        )
     if "expected_objective" in manifest:
         for component, claimed_value in manifest["expected_objective"].items():
             if component not in objective:
@@ -2272,6 +2331,7 @@ def generate_report(
         "baseline_objective": baseline_objective,
         "objective": objective,
         "final_objective": dict(objective),
+        "complexity_accounting": complexity_accounting,
         "rescue_historical_count": rescue_historical,
         "utility_breakdown": utility_deficit,
         "computed_evidence": {

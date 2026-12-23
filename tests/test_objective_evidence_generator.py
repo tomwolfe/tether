@@ -15,6 +15,9 @@ import pytest
 TETHER_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = TETHER_ROOT / "scripts" / "generate_objective_evidence.py"
 REPORT_SCRIPT = TETHER_ROOT / "scripts" / "two_repo_report.py"
+COMPLEXITY_SCRIPT = (
+    TETHER_ROOT / "scripts" / "complexity_accounting.py"
+)
 EVIDENCE_SEED_DIR = TETHER_ROOT / "evidence"
 REQUIRED_MODEL = "opencode-go/deepseek-v4.1-flash"
 WRONG_MODEL = "opencode-go/not-the-required-model"
@@ -823,6 +826,9 @@ def _build_synthetic_two_repo_fixture(tmp_path: Path) -> dict[str, Any]:
         "scripts/two_repo_report.py": REPORT_SCRIPT.read_text(
             encoding="utf-8"
         ),
+        "scripts/complexity_accounting.py": COMPLEXITY_SCRIPT.read_text(
+            encoding="utf-8"
+        ),
         "TWO_REPO_CURRENT_MISSIONS.json": json.dumps(
             {
                 "required_model": REQUIRED_MODEL,
@@ -964,6 +970,12 @@ def test_generate_objective_evidence_writes_artifacts_manifest_and_report(
     assert stored_manifest["tether_head"] == fixture["tether_head"]
     assert stored_manifest["qed_head"] == fixture["qed_head"]
     assert stored_manifest["saturation_passes"] == []
+    live_accounting = GEN.compute_complexity_accounting(
+        tether_root, qed_root
+    )
+    assert stored_manifest["expected_complexity_accounting"] == (
+        live_accounting
+    )
     for forbidden in (
         "expected_objective",
         "objective",
@@ -1023,6 +1035,11 @@ def test_generate_objective_evidence_writes_artifacts_manifest_and_report(
     assert report["objective"]["unreproducible_gate_count"] == 0
     assert report["objective"]["sibling_repo_dependencies"] == 0
     assert report["rescue_historical_count"] == 19
+    assert report["complexity_accounting"] == live_accounting
+    assert (
+        report["objective"]["core_lines_of_code"]
+        == live_accounting["core_lines_of_code"]
+    )
 
 
 def test_generate_objective_evidence_missing_seed_fails_closed(

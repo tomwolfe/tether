@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import inspect
 import json
 import math
@@ -26,6 +27,22 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Sequence
 
 import yaml
+
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+_previous_dont_write_bytecode = sys.dont_write_bytecode
+sys.dont_write_bytecode = True
+try:
+    _complexity_accounting = importlib.import_module(
+        "complexity_accounting"
+    )
+finally:
+    sys.dont_write_bytecode = _previous_dont_write_bytecode
+compute_complexity_accounting = (
+    _complexity_accounting.compute_complexity_accounting
+)
+ComplexityAccountingError = _complexity_accounting.ComplexityAccountingError
 
 REQUIRED_MODEL = "opencode-go/deepseek-v4.1-flash"
 HEX40 = re.compile(r"^[0-9a-fA-F]{40}$")
@@ -1424,6 +1441,14 @@ def generate_objective_evidence(
 
     tether_head = _resolve_head(tether_root, runner)
     qed_head = _resolve_head(qed_root, runner)
+    try:
+        expected_complexity_accounting = compute_complexity_accounting(
+            tether_root, qed_root
+        )
+    except ComplexityAccountingError as exc:
+        raise EvidenceError(
+            f"complexity accounting failed: {exc}"
+        ) from exc
 
     seed_bytes = {
         name: _read_seed_artifact(tether_root, name)
@@ -1473,6 +1498,7 @@ def generate_objective_evidence(
         "qed_head": qed_head,
         "sessions": sessions,
         "objective_evidence": objective_evidence,
+        "expected_complexity_accounting": expected_complexity_accounting,
         "non_goals": list(NON_GOALS),
         "residual_risks": list(RESIDUAL_RISKS),
         "saturation_passes": [],

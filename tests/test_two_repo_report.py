@@ -19,6 +19,9 @@ import pytest
 
 TETHER_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = TETHER_ROOT / "scripts" / "two_repo_report.py"
+COMPLEXITY_SCRIPT = (
+    TETHER_ROOT / "scripts" / "complexity_accounting.py"
+)
 REQUIRED_MODEL = "opencode-go/deepseek-v4.1-flash"
 TTY_COMMAND = [
     "python3",
@@ -26,6 +29,21 @@ TTY_COMMAND = [
     REQUIRED_MODEL,
     "{prompt}",
 ]
+
+
+def _load_complexity_module() -> Any:
+    spec = importlib.util.spec_from_file_location(
+        "complexity_accounting_two_repo_report_test",
+        COMPLEXITY_SCRIPT,
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+COMPLEXITY = _load_complexity_module()
 
 
 def _write_json(path: Path, payload: Any) -> None:
@@ -486,11 +504,19 @@ def _assert_failed(
 
 
 def test_positive_control_outputs_json_markdown_and_hashes(fx: TwoRepoFixture):
+    live_accounting = COMPLEXITY.compute_complexity_accounting(
+        fx.tether_root, fx.qed_root
+    )
+    fx.manifest["expected_complexity_accounting"] = copy.deepcopy(
+        live_accounting
+    )
+    fx.write_manifest()
     proc = fx.run()
     assert proc.returncode == 0, proc.stderr
     assert "TWO_REPO REPORT OK" in proc.stdout
     assert fx.out_json.is_file() and fx.out_md.is_file()
     data = _read_json(fx.out_json)
+    assert data["complexity_accounting"] == live_accounting
     assert data["tether_head"] == fx.tether_head
     assert data["qed_head"] == fx.qed_head
     assert data["tether_clean"] is True
@@ -524,6 +550,9 @@ def test_positive_control_outputs_json_markdown_and_hashes(fx: TwoRepoFixture):
     )
     assert data["objective"]["median_sends_to_success"] == 2.5
     assert data["objective"]["core_lines_of_code"] == 1
+    assert data["objective"]["core_lines_of_code"] == (
+        live_accounting["core_lines_of_code"]
+    )
     assert data["final_objective"] == data["objective"]
     assert data["baseline_objective"] == fx.baseline_objective
     assert data["baseline_objective"] != data["final_objective"]
@@ -589,6 +618,23 @@ def test_positive_control_outputs_json_markdown_and_hashes(fx: TwoRepoFixture):
     ):
         assert expected in md
     assert _sha256(fx.sessions["tether"]["report_path"]) in md
+
+
+def test_mismatched_expected_complexity_accounting_fails_closed(
+    fx: TwoRepoFixture,
+):
+    live_accounting = COMPLEXITY.compute_complexity_accounting(
+        fx.tether_root, fx.qed_root
+    )
+    mismatched = copy.deepcopy(live_accounting)
+    mismatched["categories"]["tests"]["lines"] += 1
+    fx.manifest["expected_complexity_accounting"] = mismatched
+    fx.write_manifest()
+    _assert_failed(
+        fx,
+        "expected_complexity_accounting",
+        "disagreement",
+    )
 
 
 @pytest.mark.parametrize(

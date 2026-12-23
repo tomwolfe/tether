@@ -14,6 +14,9 @@ import pytest
 TETHER_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = TETHER_ROOT / "scripts" / "generate_objective_evidence.py"
 REPORT_SCRIPT = TETHER_ROOT / "scripts" / "two_repo_report.py"
+COMPLEXITY_SCRIPT = (
+    TETHER_ROOT / "scripts" / "complexity_accounting.py"
+)
 EVIDENCE_SEED_DIR = TETHER_ROOT / "evidence"
 REQUIRED_MODEL = "opencode-go/deepseek-v4.1-flash"
 WRONG_MODEL = "opencode-go/not-the-required-model"
@@ -109,6 +112,9 @@ def _base_tether_files() -> dict[str, str]:
             indent=2,
         ) + "\n",
         "scripts/two_repo_report.py": REPORT_SCRIPT.read_text(
+            encoding="utf-8"
+        ),
+        "scripts/complexity_accounting.py": COMPLEXITY_SCRIPT.read_text(
             encoding="utf-8"
         ),
         "src/tether/core.py": "VALUE = 1\n",
@@ -1128,9 +1134,20 @@ def test_fresh_clone_regeneration_is_deterministic(tmp_path: Path):
             runner=GEN.run_command,
             gate_runner=fake_gate_runner,
         )
+        live_accounting = GEN.compute_complexity_accounting(
+            tether_clone, qed_clone
+        )
         assert manifest["tether_head"] == fixture["tether_head"]
         assert manifest["qed_head"] == fixture["qed_head"]
+        assert manifest["expected_complexity_accounting"] == (
+            live_accounting
+        )
         report = json.loads(out_json.read_text(encoding="utf-8"))
+        assert report["complexity_accounting"] == live_accounting
+        assert (
+            report["objective"]["core_lines_of_code"]
+            == live_accounting["core_lines_of_code"]
+        )
         artifact_bytes = {
             name: (out_dir / f"{name}.json").read_bytes()
             for name in GEN.OBJECTIVE_ARTIFACTS
@@ -1140,6 +1157,9 @@ def test_fresh_clone_regeneration_is_deterministic(tmp_path: Path):
     report_a, artifacts_a = run_generation("clone-a")
     report_b, artifacts_b = run_generation("clone-b")
     assert report_a["objective"] == report_b["objective"]
+    assert report_a["complexity_accounting"] == (
+        report_b["complexity_accounting"]
+    )
     for name in (
         "baseline",
         "rescue_ledger",
