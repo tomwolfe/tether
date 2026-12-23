@@ -76,7 +76,12 @@
     "two-repo-08e4-refresh-failure-report-phaseE",
     "two-repo-08g1a-orchestrator-survivor-tests",
     "two-repo-08g1c-orchestrator-survivor-measurement",
-    "two-repo-08g1d-refresh-failure-report-phaseG"
+    "two-repo-08g1d-refresh-failure-report-phaseG",
+    "two-repo-08g2a-orchestrator-survivor-tests-batch2",
+    "two-repo-08g2b-orchestrator-survivor-measurement-batch2",
+    "two-repo-08g3a-orchestrator-survivor-tests-batch3",
+    "two-repo-08g3b-orchestrator-survivor-measurement-batch3",
+    "two-repo-08g3c-refresh-failure-report-phaseG3"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
