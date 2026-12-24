@@ -2,7 +2,7 @@
   "schema": "mutation-measurement/v1",
   "repo": "QED",
   "module": "axiom_audit.py",
-  "head": "804b57eed928ea03970d8b7b74816a78cc0a95b9",
+  "head": "17513b32be021cafcc12849d3b90844c5103552f",
   "required_model": "opencode-go/deepseek-v4.1-flash",
   "module_sha256": "931166c40ff35239128315f5a10f3da2c7911b45ec76a0ddb65ca17a120ed911",
   "generated": 347,
@@ -115,9 +115,10 @@
     }
   },
   "suites": [
-    "test_axiom_audit.py"
+    "test_axiom_audit.py",
+    "test_tether_invariants.py"
   ],
   "workers": 15,
-  "timeout_seconds": 30,
+  "timeout_seconds": 96,
   "line_count": 368
 }

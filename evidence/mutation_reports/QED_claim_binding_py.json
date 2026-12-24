@@ -2,7 +2,7 @@
   "schema": "mutation-measurement/v1",
   "repo": "QED",
   "module": "claim_binding.py",
-  "head": "804b57eed928ea03970d8b7b74816a78cc0a95b9",
+  "head": "17513b32be021cafcc12849d3b90844c5103552f",
   "required_model": "opencode-go/deepseek-v4.1-flash",
   "module_sha256": "2d72daa7504c5eddcb130ef502b3f70ddcb4e3b1af52cfee2c0b6623f8940bb7",
   "generated": 164,
@@ -146,9 +146,9 @@
   },
   "suites": [
     "test_axiom_audit.py",
-    "test_claim_binding_termination.py"
+    "test_tether_invariants.py"
   ],
   "workers": 15,
-  "timeout_seconds": 30,
+  "timeout_seconds": 96,
   "line_count": 186
 }
