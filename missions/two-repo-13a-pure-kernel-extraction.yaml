@@ -1,0 +1,116 @@
+mission:
+  name: two-repo-13a-pure-kernel-extraction
+  goal: "Phase 4 pure-kernel extraction and Python/Lean differential binding. Implement without weakening any gate/test and without changing remaining module behavior:\n1. Create src/tether/kernel.py with EXACTLY the following\
+    \ content (it is 78 lines):\n--- BEGIN src/tether/kernel.py ---\n\"\"\"Pure Tether decision kernel for property-based and Lean differential tests.\n\nNo function here performs I/O, reads configuration, spawns processes,\
+    \ or\nmutates its inputs. The six decision families are re-exported or implemented\nfrom the shipped review/verification logic so tests and QED Lean specs bind\nthe exact behavior used by the orchestrator and tools.\n\"\
+    \"\"\nfrom __future__ import annotations\n\nfrom typing import Any, Dict, Mapping, Optional\n\nfrom tether.review_policy import (\n    _OscillationDetector as OscillationDetector,\n    _budget_breach as budget_breach,\n\
+    \    _budget_message as budget_message,\n    _parse_review_verdict as parse_review_verdict,\n    _verdict_lines as verdict_lines,\n)\n\nOBJECTIVE_COMPONENT_KEYS = (\n    \"false_green_count\",\n    \"semantic_mismatch_count\"\
+    ,\n    \"unreproducible_gate_count\",\n    \"surviving_non_equivalent_mutants\",\n    \"stale_or_contradictory_claims\",\n    \"sibling_repo_dependencies\",\n    \"human_rescue_events\",\n    \"utility_deficit\",\n   \
+    \ \"median_sends_to_success\",\n    \"core_lines_of_code\",\n)\n\n\ndef retry_allowed(attempt: int, max_attempts: int) -> bool:\n    \"\"\"Pure retry/recovery bound: True iff another attempt may run.\"\"\"\n    if attempt\
+    \ < 0 or max_attempts < 0:\n        return False\n    return attempt < max_attempts\n\n\ndef budget_remaining(spent: int, limit: int) -> int:\n    \"\"\"Pure budget accounting: remaining nonnegative budget (Nat semantics).\"\
+    \"\"\n    if spent < 0 or limit < 0:\n        raise ValueError(\"spent and limit must be nonnegative\")\n    return max(0, limit - spent)\n\n\ndef oscillation_count(previous: int, next: int) -> int:\n    \"\"\"Pure oscillation\
+    \ evidence count: monotone signature repetition count.\"\"\"\n    if previous < 0 or next < 0:\n        raise ValueError(\"oscillation counts must be nonnegative\")\n    return previous + next\n\n\ndef kill_rate_denominator(killed:\
+    \ int, survived: int) -> int:\n    \"\"\"Kill-rate denominator: timeouts are excluded, killed+survived only.\"\"\"\n    if killed < 0 or survived < 0:\n        raise ValueError(\"killed and survived must be nonnegative\"\
+    )\n    return killed + survived\n\n\ndef kill_rate(killed: int, survived: int) -> float:\n    \"\"\"Rounded behavioral kill rate over killed+survived (0.0 when empty).\"\"\"\n    denominator = kill_rate_denominator(killed,\
+    \ survived)\n    return round(killed / denominator, 4) if denominator else 0.0\n\n\ndef teeth_rate(killed: int, survived: int) -> float:\n    \"\"\"Generated-probe teeth rate (same denominator semantics as kill_rate).\"\
+    \"\"\n    return kill_rate(killed, survived)\n\n\ndef objective_vector(components: Mapping[str, Any]) -> Dict[str, Any]:\n    \"\"\"Return objective components in frozen ledger order; fail closed.\"\"\"\n    missing =\
+    \ [key for key in OBJECTIVE_COMPONENT_KEYS if key not in components]\n    if missing:\n        raise ValueError(f\"missing objective component(s): {missing!r}\")\n    return {key: components[key] for key in OBJECTIVE_COMPONENT_KEYS}\n\
+    --- END src/tether/kernel.py ---\n2. Wire shipped code to the extracted pure kernel:\n   - In src/tether/orchestrator.py import retry_allowed from tether.kernel, and replace the review-retry condition `attempt < max_attempts`\
+    \ with `retry_allowed(attempt, max_attempts)` and the stop condition `attempt >= max_attempts` with `not retry_allowed(attempt, max_attempts)`. Keep existing review_policy re-exports and all other behavior unchanged.\n\
+    \   - In src/tether/verification.py import `kill_rate as _kernel_kill_rate` from tether.kernel and compute the mutation summary kill_rate line with `kill_rate = _kernel_kill_rate(killed, survived)` instead of the inline\
+    \ round formula. Preserve denominator semantics (timeouts excluded).\n   - In tools/enumerate_mutations.py build_report, use tether.kernel.kill_rate for the kill_rate field instead of the inline round formula (add the\
+    \ import alongside existing tether imports); preserve JSON output exactly.\n3. Add tests/test_kernel_properties.py with deterministic property-based/differential tests (stdlib only, fixed seeds, no network, no Lean) covering:\n\
+    \   - retry_allowed matches `attempt < max_attempts` over attempts/max 0..40, returns False for negative inputs, and whenever True then attempt + 1 <= max_attempts (mirrors QED Lean tether_retry_allowed_succ/iff).\n  \
+    \ - budget_remaining matches max(0, limit - spent) over 0..40 and equals 0 whenever limit <= spent (mirrors QED Lean tether_budget_remaining_zero_when_spent_exceeds).\n   - oscillation_count matches previous + next and\
+    \ previous <= oscillation_count(previous,next) (mirrors QED Lean tether_oscillation_count_monotone).\n   - kill_rate_denominator equals killed+survived and killed <= denominator; kill_rate matches round(killed/denominator,4)\
+    \ or 0.0, lies in [0,1], and teeth_rate == kill_rate (mirrors QED Lean tether_kill_rate_denominator_ge_killed).\n   - budget_breach and budget_message aliases are the exact review_policy functions; OscillationDetector\
+    \ detects repeated signatures; parse_review_verdict/verdict_lines parse an approve and request_changes verdict (including ANSI-wrapped line).\n   - objective_vector returns keys in OBJECTIVE_COMPONENT_KEYS order, preserves\
+    \ values incl None, and raises ValueError when a component is missing.\n   Also update tests/test_qed_tether_invariants.py EXPECTED_THEOREMS to the 9 names now in QED/TetherInvariants.lean: tether_budget_accounting, tether_retry_bounds,\
+    \ tether_objective_vector_computation, tether_kill_rate_arithmetic, tether_retry_allowed_iff, tether_retry_allowed_succ, tether_kill_rate_denominator_ge_killed, tether_budget_remaining_zero_when_spent_exceeds, tether_oscillation_count_monotone\
+    \ (keep assertion logic; no weakening).\n4. Do not modify any other source/tests and do not commit.\n\nconstraints:\n  - \"Only create src/tether/kernel.py and tests/test_kernel_properties.py and edit src/tether/orchestrator.py,\
+    \ src/tether/verification.py, tools/enumerate_mutations.py, tests/test_qed_tether_invariants.py; keep core LOC <= 14886; do not commit.\"\n  - \"Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator.\"\
+    \n\ngit_state_guard: true\nsandbox_mode: enforce\nrequire_change: true\nallowed_paths:\n  - \"src/tether/kernel.py\"\n  - \"tests/test_kernel_properties.py\"\n  - \"src/tether/orchestrator.py\"\n  - \"src/tether/verification.py\"\
+    \n  - \"tools/enumerate_mutations.py\"\n  - \"tests/test_qed_tether_invariants.py\"\n  - \".ruff_cache/**\"\n  - \".pytest_cache/**\"\n  - \".mypy_cache/**\"\n  - \"**/__pycache__/**\"\nforbidden_paths: [\".git/**\", \"\
+    .tether/**\", \"../.tether-operator/**\", \"/Users/tom/Documents/apps/.tether-operator/**\"]\nverification:\n  clean_room: true\n  clean_room_copy:\n    - \"../QED\"\n  commands:\n    - \"python3 -c \"from pathlib import\
+    \ Path; import sys; sys.path.insert(0,'scripts'); from complexity_accounting import compute_complexity_accounting; c=compute_complexity_accounting(Path('.'), Path('../QED')); print('CORE LOC', c['core_lines_of_code']);\
+    \ assert c['core_lines_of_code'] <= 14886; from tether import kernel; assert kernel.retry_allowed(0,1) and not kernel.retry_allowed(1,1); assert kernel.kill_rate_denominator(2,3)==5; assert kernel.budget_remaining(5,3)==0;\
+    \ assert kernel.oscillation_count(2,3)==5; t=Path('../QED/TetherInvariants.lean').read_text(); assert 'tetherRetryAllowed' in t and 'tetherOscillationCount' in t; print('KERNEL WIRED OK')\"\"\n    - \"ruff check src tests\"\
+    \n    - \"mypy src\"\n    - \"python3 -m pytest tests/test_kernel_properties.py tests/test_qed_tether_invariants.py tests/test_mutation.py tests/test_mutation_killrate.py tests/test_enumerate_mutations.py -q -p no:cacheprovider\"\
+    \n    - \"python3 -m pytest -q -p no:cacheprovider\"\n  probes:\n    - command: \"python3 -m pytest tests/test_kernel_properties.py -q -p no:cacheprovider\"\n      contains: \"passed\"\n  timeout_seconds: 1800\n  auto_probes:\n\
+    \    enabled: false\nreview:\n  enabled: true\n  required: true\n  adapter: command\n  retry_on_rejection: false\nrecovery:\n  max_attempts: 2\nbudget:\n  max_wall_seconds: 3600\n  max_sends: 6\nadapter: opencode\nrequired_model:\
+    \ opencode-go/deepseek-v4.1-flash\nadapters:\n  opencode:\n    command: [\"python3\", \"scripts/opencode_tty.py\", \"opencode-go/deepseek-v4.1-flash\", \"{prompt}\"]\n    env:\n      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash\n\
+    \      OPENCODE_TTY_TIMEOUT: \"1200\"\n    timeout_seconds: 1200\n  command:\n    command: [\"python3\", \"scripts/opencode_tty.py\", \"opencode-go/deepseek-v4.1-flash\", \"{prompt}\"]\n    env:\n      OPENCODE_MODEL:\
+    \ opencode-go/deepseek-v4.1-flash\n      OPENCODE_TTY_TIMEOUT: \"1200\"\n    timeout_seconds: 1200\n"
+constraints:
+- Only the listed files and wiring; keep core LOC <=14886; no behavior change beyond pure extraction; do not commit.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- src/tether/kernel.py
+- tests/test_kernel_properties.py
+- src/tether/orchestrator.py
+- src/tether/verification.py
+- tools/enumerate_mutations.py
+- tests/test_qed_tether_invariants.py
+- .ruff_cache/**
+- .pytest_cache/**
+- .mypy_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  clean_room_copy:
+  - ../QED
+  commands:
+  - python3 -c "from pathlib import Path; import sys; sys.path.insert(0,'scripts'); from complexity_accounting import compute_complexity_accounting; c=compute_complexity_accounting(Path('.'), Path('../QED')); print('CORE LOC',
+    c['core_lines_of_code']); assert c['core_lines_of_code'] <= 14886; from tether import kernel; assert kernel.retry_allowed(0,1) and not kernel.retry_allowed(1,1); assert kernel.kill_rate_denominator(2,3)==5; assert kernel.budget_remaining(5,3)==0;
+    assert kernel.oscillation_count(2,3)==5; t=Path('../QED/TetherInvariants.lean').read_text(); assert 'tetherRetryAllowed' in t and 'tetherOscillationCount' in t; print('KERNEL WIRED OK')"
+  - ruff check src tests
+  - mypy src
+  - python3 -m pytest tests/test_kernel_properties.py tests/test_qed_tether_invariants.py tests/test_mutation.py tests/test_mutation_killrate.py tests/test_enumerate_mutations.py -q -p no:cacheprovider
+  - python3 -m pytest -q -p no:cacheprovider
+  probes:
+  - command: python3 -m pytest tests/test_kernel_properties.py -q -p no:cacheprovider
+    contains: passed
+  timeout_seconds: 1800
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3600
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '1200'
+    timeout_seconds: 1200
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '1200'
+    timeout_seconds: 1200
