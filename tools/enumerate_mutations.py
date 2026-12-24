@@ -6,6 +6,12 @@ HEAD so untracked heavy directories (for example ``.venv``) are never copied.
 Each mutant is executed by an isolated parallel worker invoking the requested
 pytest suites with a per-mutant timeout class, and the results are written as
 deterministic ``mutation-measurement/v1`` JSON reports.
+
+Before any target is mutated, the exact requested suite must pass once on the
+clean clone at HEAD (with ``PYTHONPATH`` set to the clone's ``src`` for the
+``tether`` repo, matching worker execution). A nonzero exit, collection error,
+timeout, or empty/non-passing baseline raises ``EnumerationError`` and writes
+no report.
 """
 from __future__ import annotations
 
@@ -197,6 +203,7 @@ def make_suite_factory(
     def factory(worker_root: Path) -> Callable[[], tuple[bool, str]]:
         worker_root = Path(worker_root)
         env = os.environ.copy()
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
         if repo_label == "tether":
             env["PYTHONPATH"] = str(worker_root / "src")
         command = [
@@ -227,6 +234,41 @@ def make_suite_factory(
         return run_suite
 
     return factory
+
+
+def _verify_baseline_suite(
+    *,
+    clone_root: Path,
+    repo_label: str,
+    suites: Sequence[str],
+    timeout_seconds: int,
+) -> None:
+    """Fail closed unless the clean-clone HEAD baseline suite passes."""
+    run_suite = make_suite_factory(repo_label, suites, timeout_seconds)(
+        clone_root
+    )
+    try:
+        passed, detail = run_suite()
+    except subprocess.TimeoutExpired as exc:
+        raise EnumerationError(
+            f"baseline suite timed out after {timeout_seconds}s: {suites}"
+        ) from exc
+    if not passed:
+        summary = (detail or "").strip()
+        raise EnumerationError(
+            f"baseline suite failed before mutation: "
+            f"{summary or 'no output'}"
+        )
+    if not detail or not detail.strip():
+        raise EnumerationError(
+            "baseline suite produced no output; refusing to measure mutants"
+        )
+    match = re.search(r"\b(\d+)\s+passed\b", detail)
+    if match is None or int(match.group(1)) < 1:
+        raise EnumerationError(
+            "baseline suite reported no passing tests; refusing to measure "
+            "mutants"
+        )
 
 
 def measure_target(
@@ -376,11 +418,17 @@ def enumerate_mutations(
     }
     head = resolve_head(repo_root)
     out_dir = Path(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
 
     temp_root, clone_root = _clone_at_head(repo_root, head)
     written: list[Path] = []
     try:
+        _verify_baseline_suite(
+            clone_root=clone_root,
+            repo_label=repo_label,
+            suites=validated_suites,
+            timeout_seconds=timeout_seconds,
+        )
+        out_dir.mkdir(parents=True, exist_ok=True)
         for target in validated_targets:
             summary, results = measure_target(
                 clone_root=clone_root,

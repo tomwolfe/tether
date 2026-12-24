@@ -355,3 +355,36 @@ def test_synthetic_target_run_writes_deterministic_report(tmp_path: Path):
     ) == 1
     # The source target in the original repository is untouched.
     assert (repo / target).read_bytes() == target_bytes
+
+
+def test_failing_baseline_suite_raises_and_writes_no_report(tmp_path: Path):
+    repo = tmp_path / "synthetic"
+    target = "src/tether/sample.py"
+    suite = "tests/test_sample.py"
+    _init_repo(
+        repo,
+        {
+            "src/tether/__init__.py": "",
+            target: (
+                "def is_positive(value):\n"
+                "    return value > 0\n"
+            ),
+            suite: (
+                "def test_baseline_failure():\n"
+                "    assert False\n"
+            ),
+        },
+    )
+    out_dir = tmp_path / "out"
+
+    with pytest.raises(EM.EnumerationError, match="baseline"):
+        EM.enumerate_mutations(
+            repo_root=repo,
+            repo_label="tether",
+            targets=[target],
+            suites=[suite],
+            workers=1,
+            timeout_seconds=15,
+            out_dir=out_dir,
+        )
+    assert not out_dir.exists()

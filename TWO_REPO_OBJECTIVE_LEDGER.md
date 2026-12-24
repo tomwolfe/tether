@@ -523,3 +523,5 @@ against the Lean specification. A Lean theorem not bound to shipped code is
 illustrative only, not evidence, and must be labeled as such.
 
 Phase 3 subtraction note (mission two-repo-11b, session 46d18d211764): the Tier-2 unmeasured-utility features conformance.py and certify.py were deleted with tests and current docs by genuine mission, moving capability_flags verbatim into tether.adapters; core LOC is 14,770 (<= 14,886). The baseline canonical-suite map rows for those two deleted modules remain historical baseline records only; current declared core inventory excludes deleted modules, and evidence/canonical_suites.json plus evidence/module_coverage.json no longer list them.
+
+Baseline-gate note (mission two-repo-14d): the deleted test_conformance.py was removed from the canonical suite sets in evidence/canonical_suites.json after Phase 3 feature deletion, and tools/enumerate_mutations.py now fails closed (writing no report) when the clean-clone HEAD baseline suite fails or reports no passing tests.

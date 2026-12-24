@@ -97,8 +97,7 @@
         "test_safety.py",
         "test_review_gate.py",
         "test_adapter_harness.py",
-        "test_reader_straggler.py",
-        "test_conformance.py"
+        "test_reader_straggler.py"
       ],
       "src/tether/__main__.py": [],
       "src/tether/_oscillation_fixture.py": [],
@@ -133,8 +132,7 @@
         "test_safety.py",
         "test_review_gate.py",
         "test_adapter_harness.py",
-        "test_reader_straggler.py",
-        "test_conformance.py"
+        "test_reader_straggler.py"
       ],
       "src/tether/adapters/base.py": [
         "test_review_policy.py",
@@ -167,8 +165,7 @@
         "test_safety.py",
         "test_review_gate.py",
         "test_adapter_harness.py",
-        "test_reader_straggler.py",
-        "test_conformance.py"
+        "test_reader_straggler.py"
       ],
       "src/tether/adapters/command.py": [
         "test_review_policy.py",
@@ -201,8 +198,7 @@
         "test_safety.py",
         "test_review_gate.py",
         "test_adapter_harness.py",
-        "test_reader_straggler.py",
-        "test_conformance.py"
+        "test_reader_straggler.py"
       ],
       "src/tether/adapters/experimental.py": [
         "test_review_policy.py",
@@ -235,8 +231,7 @@
         "test_safety.py",
         "test_review_gate.py",
         "test_adapter_harness.py",
-        "test_reader_straggler.py",
-        "test_conformance.py"
+        "test_reader_straggler.py"
       ],
       "src/tether/adapters/mock.py": [
         "test_review_policy.py",
@@ -269,8 +264,7 @@
         "test_safety.py",
         "test_review_gate.py",
         "test_adapter_harness.py",
-        "test_reader_straggler.py",
-        "test_conformance.py"
+        "test_reader_straggler.py"
       ],
       "src/tether/audit.py": [
         "test_transient_corpus.py",
@@ -302,8 +296,7 @@
         "test_orchestrator_survivor_closure.py",
         "test_git_state_guard.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/autoprobes.py": [
         "test_review_policy.py",
@@ -335,8 +328,7 @@
         "test_orchestrator_survivor_closure.py",
         "test_git_state_guard.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/cleanroom.py": [
         "test_review_policy.py",
@@ -367,8 +359,7 @@
         "test_orchestrator_survivor_closure.py",
         "test_git_state_guard.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/cli.py": [
         "test_scrub.py",
@@ -381,8 +372,7 @@
         "test_adapters_cli.py",
         "test_core.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/config.py": [
         "test_scrub.py",
@@ -395,8 +385,7 @@
         "test_adapters_cli.py",
         "test_core.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/context_files.py": [
         "test_review_policy.py",
@@ -427,8 +416,7 @@
         "test_orchestrator_survivor_closure.py",
         "test_git_state_guard.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/describe.py": [
         "test_scrub.py",
@@ -441,8 +429,7 @@
         "test_adapters_cli.py",
         "test_core.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/git_safety.py": [
         "test_review_policy.py",
@@ -473,8 +460,7 @@
         "test_orchestrator_survivor_closure.py",
         "test_git_state_guard.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/manifest.py": [
         "test_review_policy.py",
@@ -506,8 +492,7 @@
         "test_orchestrator_survivor_closure.py",
         "test_git_state_guard.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/mission.py": [
         "test_scrub.py",
@@ -531,8 +516,7 @@
         "test_cleanroom.py",
         "test_git_state_guard.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/models.py": [
         "test_transient_corpus.py",
@@ -569,8 +553,7 @@
         "test_safety.py",
         "test_review_gate.py",
         "test_adapter_harness.py",
-        "test_reader_straggler.py",
-        "test_conformance.py"
+        "test_reader_straggler.py"
       ],
       "src/tether/orchestrator.py": [
         "test_review_policy.py",
@@ -601,8 +584,7 @@
         "test_orchestrator_survivor_closure.py",
         "test_git_state_guard.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/reliability.py": [
         "test_transient_corpus.py",
@@ -634,8 +616,7 @@
         "test_orchestrator_survivor_closure.py",
         "test_git_state_guard.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/review_policy.py": [
         "test_review_policy.py",
@@ -666,8 +647,7 @@
         "test_orchestrator_survivor_closure.py",
         "test_git_state_guard.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/smoke.py": [
         "test_scrub.py",
@@ -680,8 +660,7 @@
         "test_adapters_cli.py",
         "test_core.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ],
       "src/tether/untracked_helper.py": [
         "test_untracked_helper.py"
@@ -718,8 +697,7 @@
         "test_orchestrator_survivor_closure.py",
         "test_git_state_guard.py",
         "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
+        "test_review_gate.py"
       ]
     }
   }
