@@ -32,9 +32,9 @@ class OpencodeAdapter(CommandAdapter):
     """
 
     name = "opencode"
-    # Promoted per docs/ADAPTERS.md promotion record (2026-08-22): certified
-    # (conformance + live probe) plus multiple end-to-end real missions
-    # (dogfood-14, -16, -17, -18) through the real CLI.
+    # Promoted per docs/ADAPTERS.md promotion record (2026-08-22): live probe
+    # passed plus multiple end-to-end real missions (dogfood-14, -16, -17,
+    # -18) through the real CLI.
     verified = True
 
     def __init__(self, settings: Optional[Dict[str, Any]] = None,

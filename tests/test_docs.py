@@ -7,7 +7,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 def test_architecture_module_map_lists_agent_tooling_modules():
     text = (REPO_ROOT / "docs" / "ARCHITECTURE.md").read_text(encoding="utf-8")
     module_map = text.split("## Module map", 1)[1].split("```", 2)[1]
-    for module in ("smoke.py", "conformance.py", "certify.py"):
+    for module in ("smoke.py",):
         assert module in module_map, module
 
 
@@ -397,8 +397,7 @@ def test_documented_cli_commands_exist_in_click_app():
                  "rollback", "report", "diff", "logs", "adapters",
                  "sessions"):
         assert name in root.commands, name
-    assert {"list", "smoke", "conformance", "certify"} \
-        <= set(_click_app(adapters_app).commands)
+    assert {"list", "smoke"} <= set(_click_app(adapters_app).commands)
     assert {"list", "show", "stats", "clean", "scrub"} \
         <= set(_click_app(sessions_app).commands)
 
@@ -524,20 +523,6 @@ def test_mutation_operator_names_match_verification_module():
                      .split("### Clean-room verification", 1)[0]
     for operator in MUTATION_OPERATORS:
         assert operator in mutation, operator
-
-
-def test_conformance_check_names_match_doc():
-    from tether import conformance
-    names = {
-        conformance._AVAILABILITY, conformance._SUCCESS,
-        conformance._LOGS, conformance._FAILURE, conformance._TIMEOUT,
-        conformance._CANCEL, conformance._SPAWN, conformance._PROJECT_DIR,
-    }
-    assert len(names) == 8
-    doc = (REPO_ROOT / "docs" / "ADAPTERS.md").read_text(encoding="utf-8")
-    checks = doc.split("Checks:", 1)[1].split("Notes:", 1)[0]
-    for name in names:
-        assert f"`{name}`" in checks, name
 
 
 def test_adapters_capability_table_matches_classes():

@@ -1,7 +1,7 @@
 """Pure metadata gathering for `tether adapters describe`.
 
 `describe_adapter` resolves a name through the same registry path used by
-conformance/certify (`resolve_adapter` with the project config's adapters
+`tether adapters smoke` (`resolve_adapter` with the project config's adapters
 block) and returns one dict of static metadata. It never runs the adapter
 and never checks availability; the CLI layer owns all I/O (dogfood-43).
 """
@@ -18,7 +18,7 @@ def describe_adapter(
     """Return static adapter metadata for `name`, or raise ValueError.
 
     Resolution goes through ``registry.resolve_adapter`` with the caller's
-    adapters settings, exactly like smoke/conformance/certify. The returned
+    adapters settings, exactly like ``tether adapters smoke``. The returned
     mapping holds only stdlib types (dict/list/str/bool) in this key order:
     name, class, verified, capabilities, known_settings.
     """

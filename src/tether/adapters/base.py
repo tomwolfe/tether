@@ -28,7 +28,7 @@ class AgentAdapter(abc.ABC):
     # Capability metadata (dogfood-09): honest, static claims about what an
     # adapter supports. Defaults are the safe minimal assumptions; concrete
     # adapters override only what they truly provide. Surfaced in
-    # `tether adapters list` and honored by the conformance harness.
+    # `tether adapters list`.
     supports_cancel: bool = False
     supports_process_tree_kill: bool = False
     supports_usage: bool = False

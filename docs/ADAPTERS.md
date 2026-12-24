@@ -44,76 +44,6 @@ means the adapter CAN deliver output chunks to an installed
 `stream_callback`, not that sends became interactive (see CommandAdapter
 below).
 
-## The conformance harness
-
-`tether adapters conformance <name>` certifies adapter *behavior* rather than
-mere existence: it runs a battery of deterministic checks and prints a
-per-check report plus an overall verdict. The exit code is 0 only on PASS;
-skipped checks are allowed and shown with their reason.
-
-```bash
-tether adapters conformance mock      # passes out of the box
-tether adapters conformance command   # stub-driven; works without config too
-```
-
-Checks:
-
-- `availability` — `is_available()` returns `(bool, str)` and reports a working setup
-- `success_completes` — a trivial send reaches `completed`
-- `logs_capture_output` — stdout **and** stderr land in `AgentState.logs` (distinct markers)
-- `failure_maps_failed` — a forced nonzero-exit run maps to `failed`
-- `timeout_fails_and_terminates_tree` — a hanging command times out to `failed` and the spawned process tree dies
-- `cancel_terminates_active` — only when `supports_cancel`; cancelling mid-run returns a terminal state and kills the tree
-- `spawn_failure_unavailable` — a nonexistent binary maps to `unavailable`
-- `runs_in_project_dir` — the command executes with `project_dir` as its working directory
-
-Notes:
-
-- Command-family adapters are driven by throwaway stub executables written to
-  a temp directory, so fault injection (failure / timeout / cancel / missing
-  binary) is fully deterministic.
-- When no command is configured for `command`, the battery certifies the
-  generic plumbing via stubs and says so in the check detail.
-- The harness (`tether.conformance.run_conformance`) accepts ANY
-  `AgentAdapter` instance, so new adapters can self-certify; checks needing
-  fault injection a class cannot express are skipped, never silently passed.
-
-## Certification (`tether adapters certify <name>`)
-
-Conformance alone proves behavior against stubs; certification adds a live
-probe of the real CLI. One command runs three stages, in order:
-
-1. **Availability** — `is_available()` reports a working setup.
-2. **Conformance** — the full battery above must print `Verdict: PASS`.
-3. **Live probe** — the exact `tether adapters smoke` behavior (a trivial
-   send inside a throwaway directory) against the adapter's REAL configured
-   command — never stubs.
-
-It then prints a combined verdict:
-
-- `CERTIFIED (experimental): conformance passed + live probe passed; promote
-  candidate once real-mission behavior is demonstrated.` — exit 0.
-- `FAILED at <stage>: <reason>` — exit 1, naming availability, conformance,
-  or the live probe.
-
-Notes:
-
-- Mock's live probe is its normal send, so `tether adapters certify mock`
-  certifies out of the box.
-- An unavailable real command fails at the **live-probe stage** with the
-  underlying reason (missing binary, unconfigured `command`, ...). When no
-  command is configured for generic command plumbing, conformance still
-  certifies via stubs, but certification then correctly gates on the live
-  probe.
-- A configured command that misbehaves fails earlier, at the stage that
-  observed the problem (conformance checks drive fault-injection variants,
-  while `success_completes` exercises the instance itself).
-
-```bash
-tether adapters certify mock      # CERTIFIED out of the box
-tether adapters certify opencode  # live probe requires a real `opencode` binary
-```
-
 ## Reviewer sessions (review gate)
 
 The optional mission review gate opens a fresh session on the **mission's own
@@ -134,8 +64,9 @@ recorded in `report["review"]["reviewers"]`.
 `verified` is earned, not declared. An adapter may claim `verified=true` only
 when all of the following hold:
 
-1. **Certification**: `tether adapters certify <name>` passes — behavioral
-   conformance **plus** a live probe of the real CLI (see above).
+1. **Live probe**: a trivial prompt sent through the adapter's real CLI
+   (the `tether adapters smoke <name>` run) completes successfully. Stub
+   executables are never sufficient evidence.
 2. **Demonstrated real-mission behavior**: at least one recorded Tether
    mission ran end-to-end through the adapter against a real project
    (`completed` agent state, verification passed), showing behavior beyond
@@ -143,17 +74,16 @@ when all of the following hold:
 3. **Honest metadata**: `name`, `verified`, and the five capability flags
    match observed behavior.
 
-Until then an adapter stays `experimental`. Passing conformance alone is not
-sufficient evidence anymore. pi remains `experimental` today: its command
-shape was checked against `--help` output, but neither a certify live probe
+Until then an adapter stays `experimental`. A passing live probe alone is not
+sufficient evidence. pi remains `experimental` today: its command
+shape was checked against `--help` output, but neither a live probe
 nor a real mission has been recorded for it. opencode met all three criteria
 on 2026-08-22 and is promoted accordingly (record below).
 
 ### Promotion record: opencode verified=true (2026-08-22)
 
-1. **Certification**: `tether adapters certify opencode` PASSED — behavioral
-   conformance plus a live probe of the real CLI. Certificate:
-   `.tether/certificates/opencode-20260822T142025Z.json`.
+1. **Live probe**: a live probe of the real `opencode` CLI passed.
+   Certificate: `.tether/certificates/opencode-20260822T142025Z.json`.
 2. **Demonstrated real-mission behavior**: mission
    `dogfood-14-real-adapter-and-operational-intelligence` ran end-to-end
    through the real `opencode` CLI against this very repository as Tether
@@ -271,7 +201,7 @@ sandbox gate. `tests/test_safety.py` pins the pairing.
 
 End-to-end behavior (provider/model setup, exit codes, session handling) is
 **not** exercised by Tether's tests. opencode's real-world behavior has
-additionally been demonstrated outside the test suite — certification plus a
+additionally been demonstrated outside the test suite — a live probe plus a
 full real mission (see the promotion record above); pi remains unverified.
 Override the command template in `tether.yaml` if your version differs:
 
@@ -308,8 +238,8 @@ promotion record above).
 2. Set `name`, `verified` and the five capability flags honestly.
 3. Register it: `tether.adapters.register("myname", MyClass)` (or add to `_REGISTRY` in `src/tether/adapters/__init__.py`).
 4. Optionally add a preset class in `experimental.py` with documented assumptions.
-5. Self-certify: `tether adapters certify myname` must pass (and a real
-   mission must demonstrate behavior) before `verified` may be claimed
+5. Verify behavior: `tether adapters smoke myname` must pass, and a real
+   mission must demonstrate behavior, before `verified` may be claimed
    (see promotion criteria above).
 
 No changes to the core loop are needed or allowed for agent-specific behavior.

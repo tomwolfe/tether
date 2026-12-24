@@ -15,7 +15,8 @@ import typer
 
 import tether.adapters as registry
 from tether import __version__
-from tether import certify, conformance, smoke
+from tether import smoke
+from tether.adapters import capability_flags
 from tether.adapters.base import AgentAdapter
 from tether.audit import (
     append_event_to_log,
@@ -163,7 +164,7 @@ def adapters_list() -> None:
             ok, reason = adapter.is_available()
             status = "available" if ok else "unavailable"
             tag = "verified" if adapter.verified else "experimental"
-            caps = conformance.capability_flags(adapter)
+            caps = capability_flags(adapter)
             issue = reason or "-"
         except Exception as e:
             status, tag, caps, issue = "error", "unknown", "-", str(e)
@@ -207,96 +208,6 @@ def adapters_smoke(
     typer.echo("Smoke PASSED")
 
 
-@adapters_app.command("conformance")
-def adapters_conformance(
-    name: str = typer.Argument(..., help="Adapter name (see `tether adapters list`)."),
-    project_dir: Optional[Path] = typer.Option(
-        None, "--project-dir",
-        help="Project whose tether.yaml configures the adapter."),
-) -> None:
-    """Run the behavioral conformance battery; exit nonzero on FAIL."""
-    pd = _project_dir(project_dir)
-    try:
-        adapter_instance = smoke.build_smoke_adapter(name, pd)
-        report = conformance.run_conformance(adapter_instance)
-    except Exception as e:
-        typer.echo(f"Conformance ERROR: {e}", err=True)
-        raise typer.Exit(code=1)
-    typer.echo(report.summary())
-    if not report.ok:
-        raise typer.Exit(code=1)
-
-
-@adapters_app.command("certify")
-def adapters_certify(
-    name: str = typer.Argument(..., help="Adapter name (see `tether adapters list`)."),
-    project_dir: Optional[Path] = typer.Option(
-        None, "--project-dir",
-        help="Project whose tether.yaml configures the adapter."),
-    json_output: bool = typer.Option(
-        False, "--json",
-        help="Also print the full certificate JSON to stdout."),
-) -> None:
-    """Certify an adapter: availability, conformance, then a live probe.
-
-    The live probe sends a trivial prompt through the adapter's REAL
-    configured command inside a throwaway directory; stub-driven conformance
-    alone never certifies. Exit nonzero when any stage fails.
-    """
-    pd = _project_dir(project_dir)
-    try:
-        adapter_instance = smoke.build_smoke_adapter(name, pd)
-    except Exception as e:
-        typer.echo(f"Certify FAILED: {e}", err=True)
-        raise typer.Exit(code=1)
-    result = certify.run_certify(adapter_instance, name)
-
-    # Auditable artifact: written for every run (pass or fail) before any
-    # nonzero exit so failures are recorded too.
-    cert = certify.to_dict(result)
-    cert_dir = pd / ".tether" / "certificates"
-    cert_dir.mkdir(parents=True, exist_ok=True)
-    filename_stamp = str(cert["utc_timestamp"]).replace("-", "").replace(":", "")
-    cert_path = cert_dir / f"{name}-{filename_stamp}.json"
-    cert_path.write_text(json.dumps(cert, indent=2) + "\n", encoding="utf-8")
-
-    typer.echo(f"{'Adapter:':<14}{name}")
-    availability = ("available" if result.available
-                    else f"unavailable ({result.availability_reason})")
-    if result.failed_stage == certify.STAGE_AVAILABILITY:
-        typer.echo(f"{'Availability:':<14}{availability}")
-    elif result.availability_note:
-        typer.echo(f"{'Availability:':<14}{availability} -- {result.availability_note}")
-    else:
-        typer.echo(f"{'Availability:':<14}{availability}")
-
-    if result.conformance is not None:
-        for line in result.conformance.summary().splitlines():
-            typer.echo(f"  {line}")
-    else:
-        typer.echo("  Conformance: skipped (availability failed)")
-
-    probe = result.live_probe
-    if probe is not None:
-        exit_label = "-" if probe.exit_code is None else str(probe.exit_code)
-        status_line = (
-            f"status={probe.status or '-'} exit_code={exit_label} "
-            f"elapsed={probe.elapsed_seconds:.2f}s"
-        )
-        typer.echo(f"  Live probe [{'PASS' if probe.ok else 'FAIL'}] ({status_line}):")
-        for line in (probe.excerpt or "(no output)").splitlines() or ["(no output)"]:
-            typer.echo(f"    {line}")
-    else:
-        typer.echo("  Live probe: skipped (previous stage failed)")
-
-    typer.echo(result.verdict_line)
-    typer.echo(f"Certificate: {cert_path}")
-    if json_output:
-        typer.echo(json.dumps(cert, indent=2))
-    if not result.ok:
-        raise typer.Exit(code=1)
-
-
 @adapters_app.command("describe")
 def adapters_describe(
     name: str = typer.Argument(..., help="Adapter name (see `tether adapters list`)."),
@@ -306,8 +217,8 @@ def adapters_describe(
 ) -> None:
     """Print one JSON object of an adapter's static metadata.
 
-    Resolves the name through the same registry path as smoke/conformance/
-    certify without running the adapter; unknown names exit with code 2.
+    Resolves the name through the same registry path as `smoke` without
+    running the adapter; unknown names exit with code 2.
     """
     pd = _project_dir(project_dir)
     config = resolve_config(pd)

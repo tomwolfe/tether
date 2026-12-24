@@ -152,10 +152,10 @@ class CommandAdapter(AgentAdapter):
         the time we look, the tracked pid is a zombie while its children are
         very much alive and still writing to the project.
 
-        This is why a session could leak thousands of live agent processes
-        while ``adapters conformance`` still passed 8/8: conformance drives
-        stub binaries, and the only teardown path (cancel) is reached on
-        Ctrl-C or when the direct child is still running.
+        This is why a session could leak thousands of live agent processes:
+        the only teardown path (cancel) is reached on Ctrl-C or when the
+        direct child is still running, so a launcher that exits after spawning
+        descendants leaves those descendants in the group to be reaped here.
         """
         if os.name == "nt":
             self._windows_terminate_tree(proc, grace_seconds)

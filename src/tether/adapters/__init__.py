@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 from tether.adapters.base import AgentAdapter
 from tether.adapters.command import CommandAdapter
@@ -25,6 +25,22 @@ def register(name: str, cls: type[AgentAdapter]) -> None:
 
 def adapter_names() -> list[str]:
     return sorted(_REGISTRY)
+
+
+def capability_flags(adapter: AgentAdapter) -> str:
+    """Compact capability summary for `tether adapters list` rows."""
+    flags: List[str] = []
+    if getattr(adapter, "supports_cancel", False):
+        flags.append("cancel")
+    if getattr(adapter, "supports_process_tree_kill", False):
+        flags.append("tree-kill")
+    if getattr(adapter, "supports_usage", False):
+        flags.append("usage")
+    if getattr(adapter, "supports_streaming", False):
+        flags.append("streaming")
+    if getattr(adapter, "one_shot", True):
+        flags.append("one-shot")
+    return ",".join(flags) or "-"
 
 
 def unknown_setting_messages(adapters_config: Optional[Dict[str, Any]]) -> list[str]:

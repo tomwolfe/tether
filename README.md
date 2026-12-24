@@ -26,7 +26,6 @@ tether init                                        # write a starter tether.yaml
 tether validate-config                             # validate project config
 tether validate-mission examples/hello-success.yaml
 tether adapters list                               # availability, capabilities + verified/experimental status
-tether adapters conformance mock                    # behavioral conformance battery (PASS/FAIL)
 tether run examples/hello-success.yaml --adapter mock --project-dir /some/project
 tether report <session-id>                         # print report.json of a past session
 tether sessions list                               # list past sessions
@@ -87,9 +86,7 @@ tether adapters smoke opencode --prompt "Say hi"
 
 `smoke` builds the named adapter from project config, reports whether it is available, then sends a trivial prompt (default: `Reply with the single word OK`) **inside a temporary directory** — your git tree and files are never touched and no audit sessions are created. It prints availability, status, exit code, an output excerpt, and elapsed time; the exit code is 0 only if the adapter was available and its run completed successfully.
 
-The `opencode` preset is **verified** (certified plus multiple recorded real missions — docs/ADAPTERS.md); `pi` remains experimental/unverified — see docs/ADAPTERS.md.
-
-For a deeper probe, `tether adapters conformance <name>` runs a behavioral battery (availability reporting, success/failure/timeout state mapping, cancellation, stdout+stderr log capture, project-directory containment, spawn failure) and prints per-check results with a PASS/FAIL verdict; the exit code is nonzero on FAIL. `mock` passes out of the box and command-family adapters are exercised against deterministic stub executables. An adapter earns `verified` only by passing conformance plus a demonstrated real-CLI run — promotion criteria in docs/ADAPTERS.md.
+The `opencode` preset is **verified** (live-probed plus multiple recorded real missions — docs/ADAPTERS.md); `pi` remains experimental/unverified — see docs/ADAPTERS.md.
 
 For a machine-readable snapshot without running anything, `tether adapters describe <name>` resolves the name against your project config and prints exactly one indented JSON object to stdout: instance name, adapter class, `verified` flag, capability booleans (`cancel`, `process_tree_kill`, `usage`, `streaming`, `one_shot`), and sorted known settings — e.g. `tether adapters describe mock` reports `"verified": true`, `"one_shot": true`, and `"known_settings": ["scenario"]`. An unknown or unresolvable name prints `unknown adapter: <name>` to stderr and exits with code 2.
 

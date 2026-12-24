@@ -35,8 +35,6 @@ src/tether/
   reliability.py   Transient-failure classifier + bounded send retries (dogfood-31)
   audit.py         Session directories, events.jsonl, report.json, secret redaction
   smoke.py         One-trivial-prompt adapter probe inside a throwaway directory
-  conformance.py   Behavioral battery over any AgentAdapter with per-check results
-  certify.py       Availability + conformance + live-probe certification verdicts
   orchestrator.py  The core loop (adapter-agnostic): change capture, auto rollback
   cli.py           Typer CLI
 ```
