@@ -2,500 +2,49 @@
   "schema": "mutation-measurement/v1",
   "repo": "tether",
   "module": "src/tether/orchestrator.py",
-  "head": "d42c4bc4455fd05a3ae85cec4df3ca2351a3fe10",
+  "head": "0c1c086157ac4128944980d2c52aa4f670cbcd10",
   "required_model": "opencode-go/deepseek-v4.1-flash",
-  "module_sha256": "af8fd755f907c79d455c15bffa621c7988eb278bbeb3cac5a8897a96e6f302f1",
-  "generated": 2334,
-  "killed": 2244,
-  "survived": 90,
+  "module_sha256": "4a32ffd3b264d440556d3a8ba35dd8282272f893d036ac308e77a8cc86b47ced",
+  "generated": 2331,
+  "killed": 2331,
+  "survived": 0,
   "timeout": 0,
-  "kill_rate": 0.9614,
-  "survivors": [
-    {
-      "site": "200:28",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "220:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "222:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "224:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "229:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "251:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "256:4",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "259:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "286:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "289:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "293:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "330:12",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "348:39",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "351:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "361:50",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "393:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "407:50",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "410:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "412:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "419:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "421:4",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "422:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "428:50",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "435:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "501:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "506:66",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "507:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "694:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "874:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "877:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "878:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "916:12",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "940:16",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "1135:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1136:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1137:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "1146:17",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1240:60",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1241:42",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1273:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1273:38",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1273:63",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1273:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1273:71",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1394:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1428:23",
-      "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "site": "1428:23",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1429:44",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1461:23",
-      "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "site": "1461:23",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1462:46",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1504:27",
-      "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "site": "1504:27",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1506:32",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "1511:12",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "1636:19",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1637:18",
-      "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "site": "1881:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1881:17",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1912:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1916:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1916:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1917:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1918:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1918:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1939:20",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "site": "1942:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1942:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "1961:53",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2008:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "2048:12",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "site": "2206:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2206:60",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2222:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2235:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2235:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2251:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2251:60",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2299:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2441:50",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2465:34",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2472:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2510:56",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "2557:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2625:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2681:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2762:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2762:64",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "2783:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "2823:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    }
-  ],
+  "kill_rate": 1.0,
+  "survivors": [],
   "per_operator": {
     "statement_deletion": {
-      "killed": 670,
-      "survived": 22,
+      "killed": 692,
+      "survived": 0,
       "timeout": 0
     },
     "string_literal": {
-      "killed": 935,
-      "survived": 20,
+      "killed": 955,
+      "survived": 0,
       "timeout": 0
     },
     "swap_operands": {
-      "killed": 102,
-      "survived": 6,
+      "killed": 108,
+      "survived": 0,
       "timeout": 0
     },
     "constant_perturbation": {
-      "killed": 71,
-      "survived": 3,
+      "killed": 74,
+      "survived": 0,
       "timeout": 0
     },
     "flip_bool": {
-      "killed": 130,
-      "survived": 8,
+      "killed": 139,
+      "survived": 0,
       "timeout": 0
     },
     "break_return": {
-      "killed": 93,
-      "survived": 14,
+      "killed": 107,
+      "survived": 0,
       "timeout": 0
     },
     "exception_handler": {
-      "killed": 51,
-      "survived": 13,
+      "killed": 64,
+      "survived": 0,
       "timeout": 0
     },
     "arithmetic": {
@@ -504,13 +53,13 @@
       "timeout": 0
     },
     "negate_compare": {
-      "killed": 60,
+      "killed": 58,
       "survived": 0,
       "timeout": 0
     },
     "boundary_shift": {
-      "killed": 11,
-      "survived": 4,
+      "killed": 13,
+      "survived": 0,
       "timeout": 0
     },
     "slice_index": {
@@ -520,14 +69,38 @@
     }
   },
   "suites": [
-    "tests/test_budgets.py::test_cumulative_usage_accumulates_across_sends",
-    "tests/test_budgets.py::test_max_sends_blocks_first_recovery_send",
-    "tests/test_budgets.py::test_configured_but_unreported_metric_never_fires",
-    "tests/test_orchestrator_survivor_closure.py",
+    "tests/test_review_policy.py",
+    "tests/test_scrub.py",
+    "tests/test_cli_session_lookup.py",
+    "tests/test_orchestrator_survivor_closure_batch3.py",
+    "tests/test_adapters_describe.py",
+    "tests/test_redaction_lists.py",
+    "tests/test_model_pin.py",
+    "tests/test_docs.py",
+    "tests/test_orchestrator_mutation_pins.py",
+    "tests/test_ops_pipeline.py",
+    "tests/test_two_repo_review_context.py",
+    "tests/test_transient.py",
+    "tests/test_workspace.py",
+    "tests/test_mutation.py",
+    "tests/test_recovery_integrity.py",
+    "tests/test_multirepo_capture.py",
+    "tests/test_budgets.py",
+    "tests/test_autoprobes_mission.py",
+    "tests/test_adapters_cli.py",
+    "tests/test_antigaming_fault_injection.py",
+    "tests/test_recovery_strategy.py",
     "tests/test_orchestrator_survivor_closure_batch2.py",
-    "tests/test_orchestrator_survivor_closure_batch3.py"
+    "tests/test_core.py",
+    "tests/test_two_repo_holdout_faults.py",
+    "tests/test_cleanroom.py",
+    "tests/test_orchestrator_survivor_closure.py",
+    "tests/test_git_state_guard.py",
+    "tests/test_safety.py",
+    "tests/test_review_gate.py",
+    "tests/test_conformance.py"
   ],
   "workers": 15,
-  "timeout_seconds": 240,
-  "line_count": 2963
+  "timeout_seconds": 352,
+  "line_count": 2965
 }
