@@ -1,0 +1,94 @@
+mission:
+  name: two-repo-11b-delete-conformance-certify-redo
+  goal: "Phase 3 subtraction (redo after verification-session 5147d440 failure caused solely by missing clean_room_copy ../QED) to bring core LOC at or below the 14,886 ceiling by\ndeleting two Tier-2 features\
+    \ whose utility is unmeasured: the adapter\nconformance harness and the adapter certification command. Delete the\nfeatures with their tests and current docs, preserving all Tier-0 gates:\n1. Delete\
+    \ files src/tether/conformance.py, src/tether/certify.py, and\n   tests/test_conformance.py.\n2. Before deleting conformance.py, move its exact capability_flags(adapter)\n   function (the 13-line helper\
+    \ returning the compact comma-joined flags\n   string, else \"-\") into src/tether/adapters/__init__.py as a top-level\n   function named capability_flags. In src/tether/cli.py import it from\n   tether.adapters,\
+    \ remove certify and conformance from the `from tether\n   import ...` line, replace `conformance.capability_flags(adapter)` with\n   `capability_flags(adapter)`, and delete the whole adapters_conformance\n\
+    \   and adapters_certify command functions (from the\n   `@adapters_app.command(\"conformance\")` decorator through the line just\n   before `@adapters_app.command(\"describe\")`). Keep adapters list,\n\
+    \   smoke, and describe working unchanged.\n3. Update current documentation and its tests: in README.md remove the\n   `tether adapters conformance mock` quick-tour line and rewrite/remove\n   the paragraph\
+    \ advertising `tether adapters conformance`; in\n   docs/ADAPTERS.md remove the \"## The conformance harness\" section and the\n   \"## Certification (`tether adapters certify <name>`)\" section (and\
+    \ any\n   remaining current-tense claims that those commands exist); in\n   docs/ARCHITECTURE.md remove the conformance.py and certify.py module-map\n   lines; in tests/test_docs.py update the module-map\
+    \ assertion to require\n   only smoke.py, update the adapters command-set assertion to require only\n   list and smoke, and delete test_conformance_check_names_match_doc. Also\n   remove now-stale comments\
+    \ mentioning conformance/certify commands in\n   src/tether/describe.py comments and src/tether/adapters/base.py,\n   adapters/command.py, adapters/experimental.py comments. Historical\n   DOGFOODING\
+    \ narrative may stay as history.\n4. Do not weaken any remaining test or gate; do not modify models, mission,\n   verification, orchestrator, git_safety, audit, review_policy, cleanroom,\n   adapters/command\
+    \ behavior, or QED. Do not commit.\n"
+constraints:
+- Only the listed source deletion/moves and docs/tests updates; no behavior changes to remaining commands; do not commit.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- src/tether/conformance.py
+- src/tether/certify.py
+- tests/test_conformance.py
+- src/tether/adapters/__init__.py
+- src/tether/cli.py
+- src/tether/describe.py
+- src/tether/adapters/base.py
+- src/tether/adapters/command.py
+- src/tether/adapters/experimental.py
+- README.md
+- docs/ADAPTERS.md
+- docs/ARCHITECTURE.md
+- tests/test_docs.py
+- .ruff_cache/**
+- .pytest_cache/**
+- .mypy_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+  - python3 -c "from pathlib import Path; assert not Path('src/tether/conformance.py').exists() and not Path('src/tether/certify.py').exists() and not Path('tests/test_conformance.py').exists(); import
+    sys; sys.path.insert(0,'scripts'); from complexity_accounting import compute_complexity_accounting; c=compute_complexity_accounting(Path('.'), Path('../QED')); print('CORE LOC', c['core_lines_of_code']);
+    assert c['core_lines_of_code'] <= 14886, c['core_lines_of_code']; from tether.adapters import capability_flags; from tether.cli import adapters_app; print('DELETE OK')"
+  - ruff check src tests
+  - mypy src
+  - python3 -m pytest -q -p no:cacheprovider
+  probes:
+  - command: python3 -m pytest tests/test_docs.py tests/test_adapters_cli.py -q -p no:cacheprovider
+    contains: passed
+  timeout_seconds: 1800
+  auto_probes:
+    enabled: false
+  clean_room_copy:
+  - ../QED
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3600
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '1200'
+    timeout_seconds: 1200
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '1200'
+    timeout_seconds: 1200
