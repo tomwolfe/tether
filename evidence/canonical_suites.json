@@ -338,20 +338,6 @@
         "test_review_gate.py",
         "test_conformance.py"
       ],
-      "src/tether/certify.py": [
-        "test_scrub.py",
-        "test_cli_session_lookup.py",
-        "test_adapters_describe.py",
-        "test_docs.py",
-        "test_ops_pipeline.py",
-        "test_mutation.py",
-        "test_budgets.py",
-        "test_adapters_cli.py",
-        "test_core.py",
-        "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
-      ],
       "src/tether/cleanroom.py": [
         "test_review_policy.py",
         "test_scrub.py",
@@ -399,20 +385,6 @@
         "test_conformance.py"
       ],
       "src/tether/config.py": [
-        "test_scrub.py",
-        "test_cli_session_lookup.py",
-        "test_adapters_describe.py",
-        "test_docs.py",
-        "test_ops_pipeline.py",
-        "test_mutation.py",
-        "test_budgets.py",
-        "test_adapters_cli.py",
-        "test_core.py",
-        "test_safety.py",
-        "test_review_gate.py",
-        "test_conformance.py"
-      ],
-      "src/tether/conformance.py": [
         "test_scrub.py",
         "test_cli_session_lookup.py",
         "test_adapters_describe.py",

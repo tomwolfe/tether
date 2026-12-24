@@ -521,3 +521,5 @@ property-based differential tests. Only then extend QED
 statement hash and axiom audit, with the Python side differentially tested
 against the Lean specification. A Lean theorem not bound to shipped code is
 illustrative only, not evidence, and must be labeled as such.
+
+Phase 3 subtraction note (mission two-repo-11b, session 46d18d211764): the Tier-2 unmeasured-utility features conformance.py and certify.py were deleted with tests and current docs by genuine mission, moving capability_flags verbatim into tether.adapters; core LOC is 14,770 (<= 14,886). The baseline canonical-suite map rows for those two deleted modules remain historical baseline records only; current declared core inventory excludes deleted modules, and evidence/canonical_suites.json plus evidence/module_coverage.json no longer list them.
