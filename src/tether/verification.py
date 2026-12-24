@@ -1056,8 +1056,8 @@ def run_mutation_testing(
     survived = sum(1 for r in results if r.status == "survived")
     timeout_count = sum(1 for r in results if r.status == "timeout")
     skipped = sum(1 for r in results if r.status == "skipped")
-    denominator = killed + survived
-    kill_rate = round(killed / denominator, 4) if denominator else 0.0
+    from tether.kernel import kill_rate as _kernel_kill_rate
+    kill_rate = _kernel_kill_rate(killed, survived)
     per_file: dict[str, dict[str, int]] = {}
     per_operator: dict[str, dict[str, int]] = {}
     for r in results:

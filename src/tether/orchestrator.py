@@ -43,6 +43,7 @@ from tether.git_safety import (
     workspace_rollback,
 )
 from tether.git_safety import rollback as git_rollback
+from tether.kernel import retry_allowed
 from tether.manifest import diff_manifests, snapshot_manifest
 from tether.models import (
     AgentState,
@@ -2595,7 +2596,8 @@ class Orchestrator:
                         if (review_result["verdict"] == "request_changes"
                                 and review_spec.required):
                             if (getattr(review_spec, "retry_on_rejection",
-                                        False) and attempt < max_attempts):
+                                        False)
+                                    and retry_allowed(attempt, max_attempts)):
                                 # Review-triggered recovery routing: one
                                 # more pass through the EXISTING recovery
                                 # machinery, bounded by the same
@@ -2621,7 +2623,7 @@ class Orchestrator:
                     if review_retry_reason is None:
                         status = "success"
                         break
-                if attempt >= max_attempts:
+                if not retry_allowed(attempt, max_attempts):
                     status = "failed"
                     deliverable_output = missing_output or assertion_output \
                         or probe_output or auto_output or teeth_output \

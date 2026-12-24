@@ -32,7 +32,7 @@ from tether.models import (  # noqa: E402
     MutationSpec,
     MutationSummary,
 )
-from tether import verification  # noqa: E402
+from tether import kernel, verification  # noqa: E402
 
 REQUIRED_MODEL = "opencode-go/deepseek-v4.1-flash"
 MEASUREMENT_SCHEMA = "mutation-measurement/v1"
@@ -294,8 +294,7 @@ def build_report(
             f"{generated} != killed+survived+timeout "
             f"{killed + survived + timeout}"
         )
-    denominator = killed + survived
-    kill_rate = round(killed / denominator, 4) if denominator else 0.0
+    kill_rate = kernel.kill_rate(killed, survived)
     survivors = [
         {
             "site": row.site,
