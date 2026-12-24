@@ -2,14 +2,14 @@
   "schema": "mutation-measurement/v1",
   "repo": "QED",
   "module": "parser.py",
-  "head": "804b57eed928ea03970d8b7b74816a78cc0a95b9",
+  "head": "17513b32be021cafcc12849d3b90844c5103552f",
   "required_model": "opencode-go/deepseek-v4.1-flash",
   "module_sha256": "7ab1da0113ddd73f57336fd9cde8b95ab79e20540aff8a6a4a352e61363c8b1d",
   "generated": 1579,
-  "killed": 1528,
-  "survived": 51,
-  "timeout": 0,
-  "kill_rate": 0.9677,
+  "killed": 1517,
+  "survived": 50,
+  "timeout": 12,
+  "kill_rate": 0.9681,
   "survivors": [
     {
       "site": "401:28",
@@ -32,6 +32,21 @@
       "status": "survived"
     },
     {
+      "site": "424:8",
+      "operator": "statement_deletion",
+      "status": "timeout"
+    },
+    {
+      "site": "424:18",
+      "operator": "flip_bool",
+      "status": "timeout"
+    },
+    {
+      "site": "426:11",
+      "operator": "negate_compare",
+      "status": "timeout"
+    },
+    {
       "site": "427:12",
       "operator": "statement_deletion",
       "status": "survived"
@@ -42,6 +57,26 @@
       "status": "survived"
     },
     {
+      "site": "428:8",
+      "operator": "statement_deletion",
+      "status": "timeout"
+    },
+    {
+      "site": "437:8",
+      "operator": "statement_deletion",
+      "status": "timeout"
+    },
+    {
+      "site": "437:18",
+      "operator": "flip_bool",
+      "status": "timeout"
+    },
+    {
+      "site": "440:11",
+      "operator": "negate_compare",
+      "status": "timeout"
+    },
+    {
       "site": "441:12",
       "operator": "statement_deletion",
       "status": "survived"
@@ -50,6 +85,11 @@
       "site": "441:22",
       "operator": "flip_bool",
       "status": "survived"
+    },
+    {
+      "site": "442:8",
+      "operator": "statement_deletion",
+      "status": "timeout"
     },
     {
       "site": "478:12",
@@ -70,6 +110,11 @@
       "site": "519:32",
       "operator": "swap_operands",
       "status": "survived"
+    },
+    {
+      "site": "537:8",
+      "operator": "statement_deletion",
+      "status": "timeout"
     },
     {
       "site": "610:28",
@@ -202,6 +247,11 @@
       "status": "survived"
     },
     {
+      "site": "785:12",
+      "operator": "statement_deletion",
+      "status": "timeout"
+    },
+    {
       "site": "787:11",
       "operator": "swap_operands",
       "status": "survived"
@@ -217,9 +267,19 @@
       "status": "survived"
     },
     {
+      "site": "793:16",
+      "operator": "statement_deletion",
+      "status": "timeout"
+    },
+    {
       "site": "796:27",
       "operator": "swap_operands",
       "status": "survived"
+    },
+    {
+      "site": "799:8",
+      "operator": "statement_deletion",
+      "status": "timeout"
     },
     {
       "site": "800:4",
@@ -257,11 +317,6 @@
       "status": "survived"
     },
     {
-      "site": "1226:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
       "site": "1378:55",
       "operator": "string_literal",
       "status": "survived"
@@ -269,9 +324,9 @@
   ],
   "per_operator": {
     "statement_deletion": {
-      "killed": 334,
+      "killed": 326,
       "survived": 3,
-      "timeout": 0
+      "timeout": 8
     },
     "string_literal": {
       "killed": 450,
@@ -279,13 +334,13 @@
       "timeout": 0
     },
     "flip_bool": {
-      "killed": 100,
+      "killed": 98,
       "survived": 2,
-      "timeout": 0
+      "timeout": 2
     },
     "break_return": {
-      "killed": 227,
-      "survived": 19,
+      "killed": 228,
+      "survived": 18,
       "timeout": 0
     },
     "arithmetic": {
@@ -309,9 +364,9 @@
       "timeout": 0
     },
     "negate_compare": {
-      "killed": 59,
+      "killed": 57,
       "survived": 1,
-      "timeout": 0
+      "timeout": 2
     },
     "boundary_shift": {
       "killed": 14,
@@ -320,11 +375,23 @@
     }
   },
   "suites": [
+    "test_adversarial_binder_order.py",
+    "test_adversarial_digit_suffixed_identifier.py",
+    "test_adversarial_implicit_multiplication.py",
+    "test_adversarial_nat_truncation.py",
+    "test_adversarial_symbolic_denominator.py",
+    "test_adversarial_unknown_macro_fail_closed.py",
+    "test_axiom_audit.py",
+    "test_claim_binding_termination.py",
+    "test_holdout_generator.py",
+    "test_parser_mutation.py",
     "test_parser_termination.py",
+    "test_pipeline.py",
+    "test_semantic_binding.py",
     "test_semantic_closure.py",
-    "test_parser_mutation.py"
+    "test_tether_invariants.py"
   ],
   "workers": 15,
-  "timeout_seconds": 30,
+  "timeout_seconds": 207,
   "line_count": 1516
 }
