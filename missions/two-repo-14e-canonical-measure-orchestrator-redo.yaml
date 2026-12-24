@@ -1,0 +1,81 @@
+mission:
+  name: two-repo-14e-canonical-measure-orchestrator-redo
+  goal: 'Phase 1 canonical-suite operator-v2 mutation re-measurement batch two-repo-14e-canonical-measure-orchestrator-redo for tether core modules src/tether/orchestrator.py from repository root .. Do not commit and do not modify source, tests, or any
+    evidence file except the report JSON files written by the commands.
+
+
+    Run exactly these commands from the tether repo root (Tether repo cwd /Users/tom/Documents/apps/tether; do not change workers, timeouts, suites, or target paths):
+
+    python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/orchestrator.py --suite tests/test_review_policy.py --suite tests/test_scrub.py --suite tests/test_cli_session_lookup.py --suite tests/test_orchestrator_survivor_closure_batch3.py
+    --suite tests/test_adapters_describe.py --suite tests/test_redaction_lists.py --suite tests/test_model_pin.py --suite tests/test_docs.py --suite tests/test_orchestrator_mutation_pins.py --suite tests/test_ops_pipeline.py --suite tests/test_two_repo_review_context.py
+    --suite tests/test_transient.py --suite tests/test_workspace.py --suite tests/test_mutation.py --suite tests/test_recovery_integrity.py --suite tests/test_multirepo_capture.py --suite tests/test_budgets.py --suite tests/test_autoprobes_mission.py --suite
+    tests/test_adapters_cli.py --suite tests/test_antigaming_fault_injection.py --suite tests/test_recovery_strategy.py --suite tests/test_orchestrator_survivor_closure_batch2.py --suite tests/test_core.py --suite tests/test_two_repo_holdout_faults.py
+    --suite tests/test_cleanroom.py --suite tests/test_orchestrator_survivor_closure.py --suite tests/test_git_state_guard.py --suite tests/test_safety.py --suite tests/test_review_gate.py --workers 15 --timeout-seconds 291 --out-dir evidence/mutation_reports
+
+
+    The reports must be generated fresh by the commands; do not hand-edit JSON. If the QED repo is read-only to the mission, the enumeration command only reads/clones QED and writes reports under tether evidence/mutation_reports.
+
+    Constraints: only the listed evidence/mutation_reports JSON files may change; do not commit.'
+constraints:
+- 'Only regenerate these report JSON files using the exact commands: evidence/mutation_reports/tether_src_tether_orchestrator_py.json; do not modify source, tests, canonical maps, or other evidence; do not commit.'
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- evidence/mutation_reports/tether_src_tether_orchestrator_py.json
+- .ruff_cache/**
+- .pytest_cache/**
+- .mypy_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+  - python3 -c "import json; d=json.load(open('evidence/mutation_reports/tether_src_tether_orchestrator_py.json')); assert d['schema']=='mutation-measurement/v1' and d['repo']=='tether' and d['module']=='src/tether/orchestrator.py'; assert d['generated']==d['killed']+d['survived']+d['timeout'];
+    assert d['suites']==[('tests/'+s if not s.startswith('tests/') else s) for s in json.load(open('evidence/canonical_suites.json'))['suites']['tether']['src/tether/orchestrator.py']]; assert d['required_model']=='opencode-go/deepseek-v4.1-flash'; print('CANONICAL
+    BATCH OK')"
+  - python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider
+  probes:
+  - command: python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider
+    contains: passed
+  timeout_seconds: 1800
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 14400
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '12000'
+    timeout_seconds: 12000
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '12000'
+    timeout_seconds: 12000
