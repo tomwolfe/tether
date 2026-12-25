@@ -10228,30 +10228,6 @@
       "status": "survived"
     },
     {
-      "file": "src/tether/_oscillation_fixture.py",
-      "site": "1:0",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/_oscillation_fixture.py",
-      "site": "1:0",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/_oscillation_fixture.py",
-      "site": "8:0",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/_oscillation_fixture.py",
-      "site": "8:7",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "file": "src/tether/adapters/__init__.py",
       "site": "1:0",
       "operator": "statement_deletion",
@@ -20596,7 +20572,6 @@
       "parser.py",
       "src/tether/__init__.py",
       "src/tether/__main__.py",
-      "src/tether/_oscillation_fixture.py",
       "src/tether/adapters/__init__.py",
       "src/tether/adapters/base.py",
       "src/tether/adapters/command.py",
@@ -20629,7 +20604,6 @@
       "parser.py",
       "src/tether/__init__.py",
       "src/tether/__main__.py",
-      "src/tether/_oscillation_fixture.py",
       "src/tether/adapters/__init__.py",
       "src/tether/adapters/base.py",
       "src/tether/adapters/command.py",

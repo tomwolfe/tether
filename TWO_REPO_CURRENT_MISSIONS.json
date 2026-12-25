@@ -108,7 +108,10 @@
     "qed-24a-sealed-generator-floor",
     "qed-24b-public-floor-templates",
     "qed-25b-kernel-invariants-redo",
-    "qed-25c-prune-unused-parser-equivalence"
+    "qed-25c-prune-unused-parser-equivalence",
+    "two-repo-17a-phase0-inventory-outofscope-deletion",
+    "two-repo-17b-enumerate-cache-coverage",
+    "two-repo-17c-canonical-map-unmeasured-cleanup"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
