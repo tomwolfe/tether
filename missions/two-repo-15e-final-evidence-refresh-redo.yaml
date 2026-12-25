@@ -1,0 +1,88 @@
+mission:
+  name: two-repo-15e-final-evidence-refresh-redo
+  goal: "Redo after session d6b75e2c failed only because the verifier shell string embedded double-quoted JSON inside double quotes (agent work and tests passed).\nFinal Phase 1/3 live-evidence refresh and current-mission accounting (do not commit):\n\
+    1. Delete the two stale mutation reports for deleted Phase 3 modules: evidence/mutation_reports/tether_src_tether_conformance_py.json and evidence/mutation_reports/tether_src_tether_certify_py.json.\n2. Update TWO_REPO_CURRENT_MISSIONS.json:\
+    \ remove two-repo-02-hygiene from current_missions (it has allowed_paths [\"**\"], forbidden by mission rule) and append it to historical_missions if not already there; append each of these successful genuine current-pass mission names to\
+    \ current_missions if not already present (preserve existing order and all other fields): [\"two-repo-09a-phase0-seed-commitment\", \"two-repo-09b-ledger-v3-addendum\", \"two-repo-09c-canonical-suite-artifacts\", \"two-repo-10b-canonical-measure-small1-redo\"\
+    , \"two-repo-10c-tether-sealed-generator-floor\", \"two-repo-10d-canonical-measure-batch2\", \"two-repo-10e-complexity-accounting\", \"two-repo-10f-canonical-measure-batch3\", \"two-repo-10g-canonical-measure-batch4\", \"two-repo-10h-canonical-measure-batch5\"\
+    , \"two-repo-10i-canonical-measure-batch6\", \"two-repo-11b-delete-conformance-certify-redo\", \"two-repo-11c-phase3-inventory\", \"two-repo-12a-canonical-measure-qed1\", \"two-repo-12b-canonical-measure-qed2\", \"two-repo-13b-pure-kernel-extraction-redo\"\
+    , \"two-repo-14d-canonical-map-baseline-gate-redo\", \"two-repo-14f-canonical-measure-orchestrator-redo2\", \"two-repo-15a-canonical-measure-verification\", \"two-repo-15b-canonical-measure-cleanroom\", \"two-repo-15c-canonical-measure-gitsafety\"\
+    , \"qed-23a-phase0-seed-commitment\", \"qed-24a-sealed-generator-floor\", \"qed-24b-public-floor-templates\", \"qed-25b-kernel-invariants-redo\"]. Keep required_model opencode-go/deepseek-v4.1-flash and all other keys unchanged; write valid\
+    \ JSON indent=2 trailing newline.\n3. Run exactly: python3 scripts/generate_objective_evidence.py --tether-root . --qed-root ../QED --write-evidence-artifacts\n   so evidence/mutation_registry.json, evidence/semantic_closure.json, evidence/utility_corpus.json\
+    \ are regenerated from live evidence (do not hand-edit those JSON files).\n4. Constraints: only the two deleted report files, TWO_REPO_CURRENT_MISSIONS.json, and the three regenerated evidence artifacts may change; do not modify source/tests/ledger/docs;\
+    \ do not commit.\n"
+constraints:
+- Only the listed evidence/missions files; regenerate evidence artifacts only by running the exact generator command; do not commit.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- evidence/mutation_reports/tether_src_tether_conformance_py.json
+- evidence/mutation_reports/tether_src_tether_certify_py.json
+- TWO_REPO_CURRENT_MISSIONS.json
+- evidence/mutation_registry.json
+- evidence/semantic_closure.json
+- evidence/utility_corpus.json
+- .ruff_cache/**
+- .pytest_cache/**
+- .mypy_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  clean_room_copy:
+  - ../QED
+  commands:
+  - python3 -c "import json,pathlib; assert not pathlib.Path('evidence/mutation_reports/tether_src_tether_conformance_py.json').exists(); assert not pathlib.Path('evidence/mutation_reports/tether_src_tether_certify_py.json').exists(); cm=json.load(open('TWO_REPO_CURRENT_MISSIONS.json'));
+    cur=cm['current_missions']; want=['two-repo-09a-phase0-seed-commitment', 'two-repo-09b-ledger-v3-addendum', 'two-repo-09c-canonical-suite-artifacts', 'two-repo-10b-canonical-measure-small1-redo', 'two-repo-10c-tether-sealed-generator-floor',
+    'two-repo-10d-canonical-measure-batch2', 'two-repo-10e-complexity-accounting', 'two-repo-10f-canonical-measure-batch3', 'two-repo-10g-canonical-measure-batch4', 'two-repo-10h-canonical-measure-batch5', 'two-repo-10i-canonical-measure-batch6',
+    'two-repo-11b-delete-conformance-certify-redo', 'two-repo-11c-phase3-inventory', 'two-repo-12a-canonical-measure-qed1', 'two-repo-12b-canonical-measure-qed2', 'two-repo-13b-pure-kernel-extraction-redo', 'two-repo-14d-canonical-map-baseline-gate-redo',
+    'two-repo-14f-canonical-measure-orchestrator-redo2', 'two-repo-15a-canonical-measure-verification', 'two-repo-15b-canonical-measure-cleanroom', 'two-repo-15c-canonical-measure-gitsafety', 'qed-23a-phase0-seed-commitment', 'qed-24a-sealed-generator-floor',
+    'qed-24b-public-floor-templates', 'qed-25b-kernel-invariants-redo']; assert all(m in cur for m in want), [m for m in want if m not in cur]; assert 'two-repo-02-hygiene' not in cur; assert 'two-repo-02-hygiene' in cm.get('historical_missions',[]);
+    r=json.load(open('evidence/mutation_registry.json')); assert r['measured'] is True; cov=r['coverage']; assert len(cov['measured_modules'])==30 and cov['missing_modules']==[]; assert len(cov['declared_modules'])==30; assert 'src/tether/conformance.py'
+    not in cov['declared_modules'] and 'src/tether/certify.py' not in cov['declared_modules']; print('FINAL EVIDENCE REFRESH OK', len(cur), len(r['entries']))"
+  - python3 -m pytest tests/test_evidence_live_wiring.py tests/test_docs.py -q -p no:cacheprovider
+  probes:
+  - command: python3 -m pytest tests/test_evidence_live_wiring.py -q -p no:cacheprovider
+    contains: passed
+  timeout_seconds: 900
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1800
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '900'
+    timeout_seconds: 900
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '900'
+    timeout_seconds: 900
