@@ -1,0 +1,62 @@
+mission:
+  name: two-repo-17d-aggregate-fault-evaluator
+  goal: |
+    Phase 2 aggregate-only Tether sealed fault-matrix evaluator (do not commit). Add scripts/evaluate_holdout_faults.py and tests/test_holdout_evaluator.py.
+    1. scripts/evaluate_holdout_faults.py: CLI takes --seed-file PATH (required), --commitment-file PATH (default tools/HOLDOUT_FAULT_SEED_HASHES.json), --generator (default tether_fault_matrix_v1), --out PATH (optional). Read the seed itself, load/validate commitment and generate the matrix via tools/generate_holdout_fault_matrix.py (import by file path; never print/copy raw seed or any individual case id/parameters). Write generated case files only into a temporary directory deleted in every exit path (try/finally); print ONLY aggregate JSON: per fault_class {"total": int, "verified": int} for all declared classes, plus "semantic_mismatch_count": int computed as cases whose probe result was marked semantic mismatch, "fault_detection_rate", "rollback_success_rate", "median_sends", and "utility_floor_met" (>=40 cases across >=6 classes, expected-behavior success >=75%, hard-fault detection 100%, rollback 100%, median sends <=3, semantic_mismatch_count == 0). Never leak seed or case details in stdout/stderr/errors.
+    2. Evaluation: expose evaluate_matrix(matrix, case_runner, work_dir) for tests. Default case_runner builds a real temporary git repo per case from the generated parameters and exercises real Tether components/Orchestrator/cleanroom/guards (no filesystem side effects outside temp): map all 15 fault classes to deterministic probes using the parameter fields: all classes except transient_provider_errors must fail closed/be detected (and when they attempt mutations/commits/processes, verify rollback leaves the repo clean); transient_provider_errors must retry boundedly up to its max_attempts and refuse false success. Use the real Orchestrator/load_mission/verification helpers (a ScriptedAdapter is allowed only inside these deterministic fault probes, never claimed as real-model closure evidence). Track sends and rollback success per case. If some class mapping uses pure deterministic guard checks that still exercise the real shipped code path, document each mapping in the script docstring; do not silently treat unevaluated classes as passed. If a probe errors, fail closed with zero credit for that class.
+    3. tests/test_holdout_evaluator.py: use TEST-ONLY seeds under tmp_path only (never sealed seed or default seed file). Test aggregate-only output contains no case ids/latex/seed text, temporary case files are deleted, per-class totals/counts, semantic_mismatch and floor computation, malformed commitment/seed fails closed without printing seed, and evaluate_matrix with a fake runner counts expected behaviors/rollback/median sends. Add one focused probe test for at least transient_provider_errors retry success and one hard-fault class fail-closed using the real components (fast scripted adapter under tmp_path). Do not weaken existing tests.
+constraints:
+  - "Only add scripts/evaluate_holdout_faults.py and tests/test_holdout_evaluator.py; do not modify existing modules/tests and do not commit; no shell=True in new code; do not read/write ../.tether-operator or /Users/tom/Documents/apps/.tether-operator."
+  - "Never print seed or individual cases; aggregate output only; unmeasured is null never zero."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - scripts/evaluate_holdout_faults.py
+  - tests/test_holdout_evaluator.py
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_holdout_evaluator.py tests/test_holdout_fault_generator.py -q -p no:cacheprovider"
+    - >-
+      python3 -c "from pathlib import Path; s=Path('scripts/evaluate_holdout_faults.py').read_text(); assert 'TemporaryDirectory' in s or 'mkdtemp' in s; assert 'semantic_mismatch_count' in s and 'utility_floor_met' in s and 'rollback' in s; print('FAULT EVALUATOR CONTRACT OK')"
+  probes:
+    - command: "python3 -m pytest tests/test_holdout_evaluator.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1200
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 600
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 600
