@@ -2,14 +2,14 @@
   "schema": "mutation-measurement/v1",
   "repo": "tether",
   "module": "src/tether/adapters/base.py",
-  "head": "2e452e70f669dad58ed6969339dd6a2f2a8834df",
+  "head": "fc930303413163246cf90d3855c8aaa9b0625dbe",
   "required_model": "opencode-go/deepseek-v4.1-flash",
-  "module_sha256": "3fb1f082473c01a2b27330a835b0d1375a0c663ca7e773178f6639eca76af3ae",
+  "module_sha256": "19fd941ae72dee3c215f573f54f3964de2e466fe794bdeb984729a05bc74669d",
   "generated": 37,
-  "killed": 22,
-  "survived": 15,
+  "killed": 20,
+  "survived": 17,
   "timeout": 0,
-  "kill_rate": 0.5946,
+  "kill_rate": 0.5405,
   "survivors": [
     {
       "site": "1:0",
@@ -43,6 +43,16 @@
     },
     {
       "site": "26:21",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "site": "32:28",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "site": "33:39",
       "operator": "flip_bool",
       "status": "survived"
     },
@@ -99,8 +109,8 @@
       "timeout": 0
     },
     "flip_bool": {
-      "killed": 5,
-      "survived": 1,
+      "killed": 3,
+      "survived": 3,
       "timeout": 0
     },
     "break_return": {
@@ -140,10 +150,9 @@
     "tests/test_safety.py",
     "tests/test_review_gate.py",
     "tests/test_adapter_harness.py",
-    "tests/test_reader_straggler.py",
-    "tests/test_conformance.py"
+    "tests/test_reader_straggler.py"
   ],
   "workers": 15,
-  "timeout_seconds": 383,
+  "timeout_seconds": 352,
   "line_count": 75
 }
