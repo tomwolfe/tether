@@ -1,0 +1,118 @@
+mission:
+  name: two-repo-17f-final-report-and-evidence-refresh
+  goal: |
+    Phase 0/1/2 accounting refresh and final failure report (do not commit).
+    1. Delete the stale mutation report for the deleted fixture: evidence/mutation_reports/tether_src_tether__oscillation_fixture_py.json (it references a module no longer present).
+    2. Update TWO_REPO_CURRENT_MISSIONS.json: append these successful genuine current-pass missions to current_missions in order if absent: "two-repo-17a-phase0-inventory-outofscope-deletion", "two-repo-17b-enumerate-cache-coverage", "two-repo-17c-canonical-map-unmeasured-cleanup". Preserve every other field and existing entries/order; valid JSON indent=2 trailing newline. Do NOT add failed missions.
+    3. Regenerate evidence artifacts with the exact command: python3 scripts/generate_objective_evidence.py --tether-root . --qed-root ../QED --write-evidence-artifacts
+       Do not hand-edit evidence/mutation_registry.json, evidence/semantic_closure.json, or evidence/utility_corpus.json. The regenerated registry must honestly remain measured:false with missing_modules exactly ["src/tether/cli.py", "src/tether/kernel.py"] (never zero), must exclude deleted _oscillation_fixture/certify/conformance, and must not include the stale _oscillation report.
+    4. Rewrite TWO_REPO_CURRENT_FAILURE_REPORT.md by PREPENDING the exact markdown block below at the very top of the existing file, followed by a blank line and the original file content byte-for-byte unchanged. Do not modify any other file and do not commit.
+--- BEGIN EXACT PREFIX ---
+# Bounded Two-Repository Failure Report — Tether / QED
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+Bounded universe: only `tether/` and `QED/` cloned from their own Git repositories with no sibling repositories and no prior `.tether` state; no unrestricted global minimality is claimed.
+
+## Current pass update (Phases 0-2, 2026-12-24)
+
+This section is the current failure report for this pass; all text below the horizontal marker is superseded historical material retained only for audit.
+
+### Live state and final gate
+- Pre-report-commit live HEADs: Tether `044bff6f52054a8fcf88c48f39bda3d208640830`, QED `a06bd87b1bf81d17702384287a893e11a4d1fcc7`; both trees clean before this report mission. This report commit advances only the Tether documentation/evidence HEAD.
+- Phase 0 fresh-clone baseline at `tether 98c576f` / `QED ae157bc`: Tether `1485 passed, 47 skipped`, `ruff` clean, `mypy` 26 source files clean; QED `640 passed`, `test_tether_invariants.py` 1 passed with real Lean. No stale mutation reports at baseline (all 29 then-existing report module SHA-256 matched HEAD).
+- Final fresh-clone gate (only `tether/` and `QED/` cloned into an isolated temp dir, no sibling repos, no prior `.tether` state): Tether `1490 passed, 47 skipped`; `ruff check src tests` All checks passed; `mypy src` Success, 25 source files; QED `640 passed`; QED `test_tether_invariants.py` `1 passed` (real Lean, axiom audit clean).
+
+### Objective vector before vs after
+| # | Component | Before (prior report/pass start) | After |
+|---|---|---|---|
+| 1 | `false_green_count` | 0 current | **0 current** |
+| 2 | `semantic_mismatch_count` | null | **null** (sealed evaluation not run; derivative_ode semantics not landed) |
+| 3 | `unreproducible_gate_count` | 0 | **0 at the final fresh-clone gate commits** |
+| 4 | `surviving_non_equivalent_mutants` | null (`measured:false`, missing cli/kernel) | **null** (`measured:false`, missing `src/tether/cli.py`, `src/tether/kernel.py`; registry refreshed from live reports) |
+| 5 | `stale_or_contradictory_claims` | 0 | **0 current** after ledger inventory correction, stale deleted-module report removal, and this report |
+| 6 | `sibling_repo_dependencies` | 0 | **0** |
+| 7 | `human_rescue_events` | 0 current (19 historical) | **0 current pass** (historical 19 disclosed separately) |
+| 8 | `utility_deficit` | null | **null** (public QED 8/9 shapes 30/30 from prior pass; derivative_ode unlanded; sealed evaluation 0/3 rotations; floor unmet) |
+| 9 | `median_sends_to_success` | 3.0 | **3.0** over prior 29 successful genuine current missions; new successful current missions this pass: `two-repo-17a` (b2280d30863f), `two-repo-17b` (a650e61a34fd), `two-repo-17c` (852c67908a45) |
+| 10 | `core_lines_of_code` | 14,850 (total complexity 100,468, over 100,349 ceiling) | **14,842** (`<= 14,886`); **total complexity 98,752** (`<= 100,349`, net decrease) |
+
+### What actually landed this pass
+- **Phase 0 inventory correction + subtraction:** mission `two-repo-17a` (session `b2280d30863f`, review approve) corrected Ledger section 1.1 to exactly the 26 live Tether core modules (including `kernel.py`, `review_policy.py`; excluding deleted `certify.py`, `conformance.py`) and deleted 15 out-of-scope portfolio/domain tools/tests (3,927 lines), bringing total complexity back under the 100,349 ceiling.
+- **Phase 1 enumeration infrastructure:** mission `two-repo-17b` (session `a650e61a34fd`, review approve) added optional `--cache-dir` and `--coverage-map` to `tools/enumerate_mutations.py`, reusing `verification.py` `mutation_cache_key`, `load_coverage_map`, and `select_targeted_suites`, with fail-closed malformed cache/coverage handling, timeout-class preservation, and focused tests (cache hits, malformed cache/coverage no-report failures, coverage-guided selection, timeout round-trip).
+- **Phase 1 canonical map/fixture cleanup:** mission `two-repo-17c` (session `852c67908a45`, review approve) deleted the contradictory unmeasured `_oscillation_fixture.py` + its test and conftest ignore, added real covering test `test_main_entry.py`, amended `evidence/canonical_suites.json` for `kernel.py` (`test_kernel_properties.py`) and `__main__.py` (`test_main_entry.py`), measured module coverage (`kernel.py` 85.0%, `__main__.py` 100.0%), and recorded the Ledger amendment.
+- **Phase 1/2 measurement attempts that failed closed (no uncommitted changes retained; all failed sessions preserved):**
+  - `two-repo-17d-aggregate-fault-evaluator` session `bcec8958ae91`: execution timeout at 600 s while implementing the 15-class evaluator harness; its orphaned agent was later cleaned up; line deferred.
+  - `two-repo-17e-canonical-measure-kernel-main` initial session `7317384c7205` and redo session `609c97f7448e`: sandbox violation due operator/orphan contamination by untracked files from failed 17d (same root cause twice -> kernel/`__main__` measurement line stopped; both modules remain unmeasured).
+  - `qed-26a-derivative-ode-consequence-semantics` session `3cb949583004`: execution timeout at 700 s (agent ran broad tests before finishing; partial code discarded).
+  - `qed-26a2-derivative-ode-consequence-semantics-redo` session `deb5d657a98b`: verification passed but review rejected the change: binder-name collision not fail-closed (`dODE/dt = 1 / ODE` duplicate `hODE`, `dA/dt = 1 / A + hA` duplicate `hA`).
+  - `qed-26a3-derivative-ode-consequence-semantics-redo2` session `1a3db8b5dacf`: execution timeout at 900 s (same root cause as 26a timeout; ODE line stopped per stopping rule; partial code discarded).
+- **Evidence refresh (this mission):** stale `_oscillation_fixture` mutation report removed; registry regenerated from live reports and honestly `measured:false` with `missing_modules` `["src/tether/cli.py", "src/tether/kernel.py"]`; `TWO_REPO_CURRENT_MISSIONS.json` updated.
+
+### Modules closed / kill rates
+- No new module reached exhaustive closure this pass. New infrastructure tests and canonical-map entries landed; measurement reports for `kernel.py` and `__main__.py` remain unmeasured (stopped line), and `cli.py` remains unmeasured; all existing per-module kill rates and timeout rows in `evidence/mutation_reports/*.json` are unchanged. Timeout rows remain unresolved and are never counted as killed.
+
+### Residual gaps (honest, fail-closed)
+- **Phase 2 utility floor:** `derivative_ode` consequence semantics NOT landed (three failed missions above; binder-collision review finding remains open); sealed QED and Tether aggregate evaluators NOT landed; no sealed evaluation rotation run (0/3); `semantic_mismatch_count` and `utility_deficit` remain null (unmeasured, never zero); utility floor unmet.
+- **Phase 1:** `src/tether/cli.py`, `src/tether/kernel.py`, and `src/tether/__main__.py` remain unmeasured after the stopped kernel/main line; timeout adjudication (29 timeout rows across reports) not performed; targeted semantic-operator verdict hardening not performed; wrapper/enumerator self-checks that already existed were retained and new cache/coverage checks added, but full Phase 1 closure is incomplete.
+- **Phase 3-5:** extraction/five-file QED core scope not performed, exhaustive operator-v2 survivor closure for Tier-0 modules not performed, two adversarial saturation passes not performed, and the stopping rule is NOT met. `NOT CLOSED` banner preserved.
+- **Next smallest mission:** `qed-26b-aggregate-holdout-evaluator` (independent of the stopped ODE line; add aggregate-only evaluator + fake-pipeline tests), then an isolated clean-environment rerun of the ODE consequence mission only after operator review of the binder-collision requirement, and kernel/`__main__` canonical measurement in a fresh workspace with no lingering agents.
+--- END EXACT PREFIX ---
+constraints:
+  - "Only delete the stale _oscillation report, update TWO_REPO_CURRENT_MISSIONS.json, regenerate the three evidence JSON artifacts via the exact generator command, and prepend the exact report prefix preserving original bytes; do not modify source/tests/ledger/missions; do not commit."
+  - "Do not hand-edit mutation reports or evidence JSON; do not read/write ../.tether-operator or /Users/tom/Documents/apps/.tether-operator."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - evidence/mutation_reports/tether_src_tether__oscillation_fixture_py.json
+  - evidence/mutation_registry.json
+  - evidence/semantic_closure.json
+  - evidence/utility_corpus.json
+  - TWO_REPO_CURRENT_MISSIONS.json
+  - TWO_REPO_CURRENT_FAILURE_REPORT.md
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+    - >-
+      python3 -c "import json,hashlib; from pathlib import Path; assert not Path('evidence/mutation_reports/tether_src_tether__oscillation_fixture_py.json').exists(); r=json.load(open('evidence/mutation_registry.json')); cov=r['coverage']; assert r['measured'] is False; assert cov['missing_modules']==['src/tether/cli.py','src/tether/kernel.py'], cov['missing_modules']; assert 'src/tether/_oscillation_fixture.py' not in cov['declared_modules'] and 'src/tether/certify.py' not in cov['declared_modules'] and 'src/tether/conformance.py' not in cov['declared_modules']; m=json.load(open('TWO_REPO_CURRENT_MISSIONS.json')); cur=m['current_missions']; want=['two-repo-17a-phase0-inventory-outofscope-deletion','two-repo-17b-enumerate-cache-coverage','two-repo-17c-canonical-map-unmeasured-cleanup']; assert all(x in cur for x in want); t=Path('TWO_REPO_CURRENT_FAILURE_REPORT.md').read_text(); assert t.startswith('# Bounded Two-Repository Failure Report'); assert 'Status: NOT CLOSED' in t[:500]; assert '044bff6f52054a8fcf88c48f39bda3d208640830' in t and 'a06bd87b1bf81d17702384287a893e11a4d1fcc7' in t; assert '14,842' in t and '98,752' not in t; assert 'NOT CLOSED' in t; print('FINAL REPORT/EVIDENCE REFRESH OK', len(cur), len(r['entries']))"
+    - "python3 -m pytest tests/test_evidence_live_wiring.py tests/test_two_repo_report.py tests/test_docs.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_complexity_accounting.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 900
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1500
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "800"
+    timeout_seconds: 850
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "800"
+    timeout_seconds: 850
