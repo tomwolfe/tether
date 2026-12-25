@@ -22,10 +22,10 @@ core inventory is exactly the actual Python modules present under
 phantom/stale claim and must not be listed as core.
 
 - `__init__.py`, `__main__.py`, `_oscillation_fixture.py`
-- `audit.py`, `autoprobes.py`, `certify.py`, `cleanroom.py`, `cli.py`,
-  `config.py`, `conformance.py`, `context_files.py`, `describe.py`,
-  `git_safety.py`, `manifest.py`, `mission.py`, `models.py`,
-  `orchestrator.py`, `reliability.py`, `smoke.py`,
+- `audit.py`, `autoprobes.py`, `cleanroom.py`, `cli.py`,
+  `config.py`, `context_files.py`, `describe.py`,
+  `git_safety.py`, `kernel.py`, `manifest.py`, `mission.py`, `models.py`,
+  `orchestrator.py`, `reliability.py`, `review_policy.py`, `smoke.py`,
   `untracked_helper.py`, `verification.py`
 - `adapters/__init__.py`, `adapters/base.py`, `adapters/command.py`,
   `adapters/experimental.py`, `adapters/mock.py`
@@ -39,6 +39,12 @@ Out of core scope (downstream portfolio machinery): six-repository evidence
 collectors/report generators, `tools/verify_*` domain verifiers,
 `tools/portfolio_*`, and portfolio mission files. They must not be required
 by core two-repository gates.
+
+Phase 0 inventory correction note: section 1.1 was corrected from the live
+tree (26 modules under `tether/src/tether/`), including `kernel.py` and
+`review_policy.py` and excluding previously deleted legacy modules.
+Canonical-suite, module-coverage, and historical baseline rows for deleted
+modules are historical only.
 
 ### 1.2 QED core modules
 
