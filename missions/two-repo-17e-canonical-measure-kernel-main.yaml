@@ -1,0 +1,71 @@
+mission:
+  name: two-repo-17e-canonical-measure-kernel-main
+  goal: |
+    Phase 1 canonical measurement for the newly covered small modules and evidence refresh (do not commit).
+    1. Delete the stale report for the deleted fixture: evidence/mutation_reports/tether_src_tether__oscillation_fixture_py.json.
+    2. Run full operator-v2 enumeration against clean clones at HEAD with the new canonical suites:
+       python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/kernel.py --suite tests/test_kernel_properties.py --workers 8 --timeout-seconds 60 --out-dir evidence/mutation_reports
+       python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/__main__.py --suite tests/test_main_entry.py --workers 8 --timeout-seconds 60 --out-dir evidence/mutation_reports
+       Do not hand-write reports; enumeration must generate evidence/mutation_reports/tether_src_tether_kernel_py.json and evidence/mutation_reports/tether_src_tether___main___py.json with full counts, module_sha256/HEAD binding, timeout as its own class.
+    3. Regenerate live evidence artifacts from the real reports by running exactly: python3 scripts/generate_objective_evidence.py --tether-root . --qed-root ../QED --write-evidence-artifacts
+       Do not hand-edit evidence/mutation_registry.json, evidence/semantic_closure.json, or evidence/utility_corpus.json. The registry must honestly remain measured:false with missing_modules exactly ["src/tether/cli.py"] (cli still unmeasured; never zero), and must include kernel.py and __main__.py in measured_modules and exclude deleted _oscillation_fixture/certify/conformance.
+constraints:
+  - "Only delete the stale _oscillation report and create/update the two new enumerated reports plus regenerated mutation_registry.json/semantic_closure.json/utility_corpus.json; do not modify source/tests/scripts; do not commit."
+  - "Never hand-edit mutation reports or evidence JSON; run the exact enumeration and generator commands."
+  - "Do not read/write ../.tether-operator or /Users/tom/Documents/apps/.tether-operator."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - evidence/mutation_reports/tether_src_tether__oscillation_fixture_py.json
+  - evidence/mutation_reports/tether_src_tether_kernel_py.json
+  - evidence/mutation_reports/tether_src_tether___main___py.json
+  - evidence/mutation_registry.json
+  - evidence/semantic_closure.json
+  - evidence/utility_corpus.json
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+    - >-
+      python3 -c "import json,hashlib; from pathlib import Path; assert not Path('evidence/mutation_reports/tether_src_tether__oscillation_fixture_py.json').exists(); names=['evidence/mutation_reports/tether_src_tether_kernel_py.json','evidence/mutation_reports/tether_src_tether___main___py.json']; [json.load(open(n)) for n in names]; k=json.load(open(names[0])); m=json.load(open(names[1])); assert k['module']=='src/tether/kernel.py' and k['schema']=='mutation-measurement/v1' and k['required_model']=='opencode-go/deepseek-v4.1-flash'; assert k['generated']==k['killed']+k['survived']+k['timeout']; assert k['module_sha256']==hashlib.sha256(Path('src/tether/kernel.py').read_bytes()).hexdigest(); assert m['module']=='src/tether/__main__.py' and m['generated']==m['killed']+m['survived']+m['timeout']; assert m['module_sha256']==hashlib.sha256(Path('src/tether/__main__.py').read_bytes()).hexdigest(); r=json.load(open('evidence/mutation_registry.json')); cov=r['coverage']; assert r['measured'] is False; assert cov['missing_modules']==['src/tether/cli.py'], cov['missing_modules']; assert 'src/tether/kernel.py' in cov['measured_modules'] and 'src/tether/__main__.py' in cov['measured_modules']; assert 'src/tether/_oscillation_fixture.py' not in cov['declared_modules']; print('SMALL MODULE MEASUREMENT OK', k['generated'], m['generated'], len(cov['measured_modules']))"
+    - "python3 -m pytest tests/test_enumerate_mutations.py tests/test_evidence_live_wiring.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 900
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1200
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 600
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 600
