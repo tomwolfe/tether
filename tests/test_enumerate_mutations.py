@@ -15,6 +15,7 @@ TOOLS_DIR = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(TOOLS_DIR))
 
 import enumerate_mutations as EM  # noqa: E402
+from tether import verification  # noqa: E402
 from tether.models import MutantResult, MutationSummary  # noqa: E402
 
 
@@ -388,3 +389,347 @@ def test_failing_baseline_suite_raises_and_writes_no_report(tmp_path: Path):
             out_dir=out_dir,
         )
     assert not out_dir.exists()
+
+
+def _sample_target_repo(tmp_path: Path) -> tuple[Path, str, str]:
+    repo = tmp_path / "synthetic"
+    target = "src/tether/sample.py"
+    suite = "tests/test_sample.py"
+    _init_repo(
+        repo,
+        {
+            "src/tether/__init__.py": "",
+            target: (
+                "def is_positive(value):\n"
+                "    return value > 0\n"
+            ),
+            suite: (
+                "from tether.sample import is_positive\n"
+                "\n"
+                "\n"
+                "def test_positive():\n"
+                "    assert is_positive(1) is True\n"
+                "    assert is_positive(-1) is False\n"
+            ),
+        },
+    )
+    return repo, target, suite
+
+
+def _first_mutant_cache_key(
+    repo: Path, target: str, suites: list[str]
+) -> str:
+    raw = (repo / target).read_bytes()
+    seed = int.from_bytes(
+        hashlib.sha256(target.encode("utf-8")).digest()[:8], "big"
+    )
+    mutants = verification.generate_mutants(
+        raw.decode("utf-8"),
+        list(verification.MUTATION_OPERATORS),
+        seed=seed,
+        max_mutants=10**9,
+    )
+    return verification.mutation_cache_key(
+        hashlib.sha256(raw).hexdigest(),
+        mutants[0].operator,
+        mutants[0].site,
+        EM.selected_suite_hash(suites),
+    )
+
+
+def test_cache_second_run_reuses_statuses_without_rerunning_suite(
+    monkeypatch, tmp_path: Path
+):
+    repo, target, suite = _sample_target_repo(tmp_path)
+    cache_dir = tmp_path / "cache"
+    pytest_calls: list[list[str]] = []
+    real_run = EM.subprocess.run
+
+    def counting_run(command, *args: Any, **kwargs: Any):
+        parts = [str(part) for part in command]
+        if "pytest" in parts:
+            pytest_calls.append(parts)
+        return real_run(command, *args, **kwargs)
+
+    monkeypatch.setattr(EM.subprocess, "run", counting_run)
+
+    first_out = tmp_path / "out1"
+    rc = EM.main([
+        "--repo-root", str(repo),
+        "--repo-label", "tether",
+        "--target", target,
+        "--suite", suite,
+        "--workers", "1",
+        "--timeout-seconds", "15",
+        "--out-dir", str(first_out),
+        "--cache-dir", str(cache_dir),
+    ])
+    assert rc == 0
+    report_path = first_out / "tether_src_tether_sample_py.json"
+    first_report = json.loads(report_path.read_text(encoding="utf-8"))
+    # Baseline precheck plus one suite run per mutant.
+    assert len(pytest_calls) == 5
+    cache_files = sorted(cache_dir.glob("*.json"))
+    assert len(cache_files) == 4
+    assert all(
+        json.loads(path.read_text(encoding="utf-8"))["status"]
+        in ("killed", "survived", "timeout")
+        for path in cache_files
+    )
+
+    pytest_calls.clear()
+    second_out = tmp_path / "out2"
+    rc = EM.main([
+        "--repo-root", str(repo),
+        "--repo-label", "tether",
+        "--target", target,
+        "--suite", suite,
+        "--workers", "1",
+        "--timeout-seconds", "15",
+        "--out-dir", str(second_out),
+        "--cache-dir", str(cache_dir),
+    ])
+    assert rc == 0
+    second_report = json.loads(
+        (second_out / "tether_src_tether_sample_py.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert second_report == first_report
+    # Only the clean-clone baseline precheck may invoke pytest.
+    assert len(pytest_calls) == 1
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        "{not valid json",
+        "{}",
+        json.dumps({"status": "bogus"}),
+        json.dumps({"status": "skipped"}),
+    ],
+)
+def test_malformed_cache_fails_closed_and_writes_no_report(
+    tmp_path: Path, payload: str
+):
+    repo, target, suite = _sample_target_repo(tmp_path)
+    cache_dir = tmp_path / "cache"
+    cache_dir.mkdir()
+    key = _first_mutant_cache_key(repo, target, [suite])
+    (cache_dir / f"{key}.json").write_text(payload, encoding="utf-8")
+    out_dir = tmp_path / "out"
+    with pytest.raises(EM.EnumerationError, match="cache"):
+        EM.enumerate_mutations(
+            repo_root=repo,
+            repo_label="tether",
+            targets=[target],
+            suites=[suite],
+            workers=1,
+            timeout_seconds=15,
+            out_dir=out_dir,
+            cache_dir=cache_dir,
+        )
+    assert not out_dir.exists()
+
+
+@pytest.mark.parametrize(
+    "kind",
+    ["missing", "malformed-json", "invalid-schema"],
+)
+def test_malformed_coverage_map_fails_closed_and_writes_no_report(
+    tmp_path: Path, kind: str
+):
+    repo, target, suite = _sample_target_repo(tmp_path)
+    coverage_path = tmp_path / "coverage.json"
+    if kind == "missing":
+        pass
+    elif kind == "malformed-json":
+        coverage_path.write_text("{broken", encoding="utf-8")
+    else:
+        coverage_path.write_text(
+            json.dumps({"schema": "coverage-map/other", "suites": {}}),
+            encoding="utf-8",
+        )
+    out_dir = tmp_path / "out"
+    cache_dir = tmp_path / "cache"
+    with pytest.raises(EM.EnumerationError, match="coverage"):
+        EM.enumerate_mutations(
+            repo_root=repo,
+            repo_label="tether",
+            targets=[target],
+            suites=[suite],
+            workers=1,
+            timeout_seconds=15,
+            out_dir=out_dir,
+            coverage_map=coverage_path,
+            cache_dir=cache_dir,
+        )
+    assert not out_dir.exists()
+    assert not cache_dir.exists()
+
+
+def test_coverage_selection_excludes_non_covering_killer_suite(tmp_path: Path):
+    repo = tmp_path / "synthetic"
+    target = "src/tether/sample.py"
+    covering_suite = "tests/test_cover.py"
+    noncovering_suite = "tests/test_other.py"
+    _init_repo(
+        repo,
+        {
+            "src/tether/__init__.py": "",
+            target: (
+                "def is_positive(value):\n"
+                "    return value > 0\n"
+            ),
+            covering_suite: (
+                "from tether.sample import is_positive\n"
+                "\n"
+                "\n"
+                "def test_cover():\n"
+                "    assert is_positive(5) is True\n"
+            ),
+            noncovering_suite: (
+                "from tether.sample import is_positive\n"
+                "\n"
+                "\n"
+                "def test_other():\n"
+                "    assert is_positive(0) is False\n"
+            ),
+        },
+    )
+    coverage_path = tmp_path / "coverage.json"
+    coverage_path.write_text(
+        json.dumps({
+            "schema": "coverage-map/v1",
+            "suites": {
+                covering_suite: [target],
+                noncovering_suite: ["src/tether/other.py"],
+            },
+        }),
+        encoding="utf-8",
+    )
+    suites = [covering_suite, noncovering_suite]
+
+    guided_out = tmp_path / "guided"
+    EM.enumerate_mutations(
+        repo_root=repo,
+        repo_label="tether",
+        targets=[target],
+        suites=suites,
+        workers=1,
+        timeout_seconds=15,
+        out_dir=guided_out,
+        coverage_map=coverage_path,
+    )
+    guided = json.loads(
+        (guided_out / "tether_src_tether_sample_py.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert guided["suites"] == [covering_suite]
+    assert guided["generated"] == 4
+    assert guided["killed"] == 2
+    assert guided["survived"] == 2
+    guided_survivor_ops = {
+        row["operator"] for row in guided["survivors"]
+    }
+    assert "boundary_shift" in guided_survivor_ops
+
+    full_out = tmp_path / "full"
+    EM.enumerate_mutations(
+        repo_root=repo,
+        repo_label="tether",
+        targets=[target],
+        suites=suites,
+        workers=1,
+        timeout_seconds=15,
+        out_dir=full_out,
+    )
+    full = json.loads(
+        (full_out / "tether_src_tether_sample_py.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert full["suites"] == suites
+    # The non-covering suite would have killed the boundary_shift mutant.
+    assert full["killed"] == 3
+    assert full["survived"] == 1
+
+
+def test_timeout_status_round_trips_through_cache(
+    monkeypatch, tmp_path: Path
+):
+    repo, target, suite = _sample_target_repo(tmp_path)
+    original_source = (repo / target).read_text(encoding="utf-8")
+    cache_dir = tmp_path / "cache"
+    real_factory = EM.make_suite_factory
+
+    def timeout_factory(repo_label, suites, timeout_seconds):
+        factory = real_factory(repo_label, suites, timeout_seconds)
+
+        def wrapper(worker_root: Path):
+            run_suite = factory(worker_root)
+
+            def run_with_timeout():
+                mutated = (Path(worker_root) / target).read_text(
+                    encoding="utf-8"
+                )
+                if mutated != original_source:
+                    raise subprocess.TimeoutExpired(
+                        ["pytest"], timeout_seconds
+                    )
+                return run_suite()
+
+            return run_with_timeout
+
+        return wrapper
+
+    monkeypatch.setattr(EM, "make_suite_factory", timeout_factory)
+    first_out = tmp_path / "out1"
+    EM.enumerate_mutations(
+        repo_root=repo,
+        repo_label="tether",
+        targets=[target],
+        suites=[suite],
+        workers=1,
+        timeout_seconds=15,
+        out_dir=first_out,
+        cache_dir=cache_dir,
+    )
+    first = json.loads(
+        (first_out / "tether_src_tether_sample_py.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert first["generated"] == 4
+    assert first["killed"] == 0
+    assert first["survived"] == 0
+    assert first["timeout"] == 4
+    assert first["kill_rate"] == 0.0
+    cache_files = sorted(cache_dir.glob("*.json"))
+    assert len(cache_files) == 4
+    assert all(
+        json.loads(path.read_text(encoding="utf-8")) == {"status": "timeout"}
+        for path in cache_files
+    )
+
+    monkeypatch.setattr(EM, "make_suite_factory", real_factory)
+    second_out = tmp_path / "out2"
+    EM.enumerate_mutations(
+        repo_root=repo,
+        repo_label="tether",
+        targets=[target],
+        suites=[suite],
+        workers=1,
+        timeout_seconds=15,
+        out_dir=second_out,
+        cache_dir=cache_dir,
+    )
+    second = json.loads(
+        (second_out / "tether_src_tether_sample_py.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert second == first
+    assert second["timeout"] == 4
+    assert second["killed"] == 0

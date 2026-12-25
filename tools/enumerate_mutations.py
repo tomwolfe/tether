@@ -5,7 +5,10 @@ Runs each target against a temporary git clone of the repository at its live
 HEAD so untracked heavy directories (for example ``.venv``) are never copied.
 Each mutant is executed by an isolated parallel worker invoking the requested
 pytest suites with a per-mutant timeout class, and the results are written as
-deterministic ``mutation-measurement/v1`` JSON reports.
+deterministic ``mutation-measurement/v1`` JSON reports. Optional coverage maps
+select the covering suites per target (falling back to all suites when a target
+is uncovered), and optional per-mutant caching reuses exact cached statuses
+without executing the suite again.
 
 Before any target is mutated, the exact requested suite must pass once on the
 clean clone at HEAD (with ``PYTHONPATH`` set to the clone's ``src`` for the
@@ -16,6 +19,7 @@ no report.
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -24,6 +28,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable, Sequence
 
@@ -42,6 +47,7 @@ from tether import kernel, verification  # noqa: E402
 
 REQUIRED_MODEL = "opencode-go/deepseek-v4.1-flash"
 MEASUREMENT_SCHEMA = "mutation-measurement/v1"
+_CACHEABLE_STATUSES = ("killed", "survived", "timeout")
 _HEX40 = re.compile(r"^[0-9a-fA-F]{40}$")
 
 
@@ -236,6 +242,279 @@ def make_suite_factory(
     return factory
 
 
+def selected_suite_hash(suites: Sequence[str]) -> str:
+    """Return the deterministic SHA-256 hash of the selected suite list.
+
+    The hash covers the canonical JSON list of suites actually used for one
+    target: compact JSON with preserved order and UTF-8 encoding. The repo
+    label is intentionally not part of the hash.
+    """
+    payload = json.dumps(
+        list(suites), separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _read_cache_status(cache_path: Path) -> str | None:
+    """Read one mutant cache entry, returning ``None`` when absent.
+
+    Any existing but unreadable, malformed, missing-field, or invalid-status
+    cache entry fails closed with ``EnumerationError``.
+    """
+    try:
+        raw = cache_path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return None
+    except (OSError, UnicodeError) as exc:
+        raise EnumerationError(
+            f"cannot read mutation cache file {cache_path}: {exc}"
+        ) from exc
+    try:
+        data = json.loads(raw)
+    except ValueError as exc:
+        raise EnumerationError(
+            f"malformed mutation cache file {cache_path}: {exc}"
+        ) from exc
+    if not isinstance(data, dict) or "status" not in data:
+        raise EnumerationError(
+            f"malformed mutation cache file {cache_path}: expected object "
+            "with 'status'"
+        )
+    status = data.get("status")
+    if status not in _CACHEABLE_STATUSES:
+        raise EnumerationError(
+            f"malformed mutation cache file {cache_path}: invalid status "
+            f"{status!r}"
+        )
+    return status
+
+
+def _write_cache_status(cache_path: Path, status: str) -> None:
+    """Persist an executed mutant status; skipped results are never cached."""
+    if status not in _CACHEABLE_STATUSES:
+        return
+    try:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(
+            json.dumps({"status": status}), encoding="utf-8"
+        )
+    except OSError as exc:
+        raise EnumerationError(
+            f"cannot write mutation cache file {cache_path}: {exc}"
+        ) from exc
+
+
+def _build_mutation_summary(
+    results: Sequence[MutantResult], cache_hits: int
+) -> MutationSummary:
+    """Build the aggregate summary matching verification.py semantics."""
+    killed = sum(1 for row in results if row.status == "killed")
+    survived = sum(1 for row in results if row.status == "survived")
+    timeout = sum(1 for row in results if row.status == "timeout")
+    skipped = sum(1 for row in results if row.status == "skipped")
+    per_file: dict[str, dict[str, int]] = {}
+    per_operator: dict[str, dict[str, int]] = {}
+    for row in results:
+        counts = per_file.setdefault(
+            row.file, {"killed": 0, "survived": 0, "timeout": 0}
+        )
+        if row.status in _CACHEABLE_STATUSES:
+            counts[row.status] += 1
+        if row.operator:
+            op_counts = per_operator.setdefault(
+                row.operator, {"killed": 0, "survived": 0, "timeout": 0}
+            )
+            if row.status in _CACHEABLE_STATUSES:
+                op_counts[row.status] += 1
+    return MutationSummary(
+        total=len(results),
+        killed=killed,
+        survived=survived,
+        timeout=timeout,
+        skipped=skipped,
+        cache_hits=cache_hits,
+        kill_rate=kernel.kill_rate(killed, survived),
+        per_file=per_file,
+        per_operator=per_operator,
+    )
+
+
+def _measure_target_cached(
+    *,
+    clone_root: Path,
+    target: str,
+    repo_label: str,
+    suites: Sequence[str],
+    workers: int,
+    timeout_seconds: int,
+    module_sha256: str,
+    cache_dir: Path,
+    suite_hash: str,
+) -> tuple[MutationSummary, list[MutantResult]]:
+    """Measure one target with per-mutant cache lookups and isolated workers."""
+    path = clone_root / target
+    try:
+        original = path.read_bytes()
+    except OSError as exc:
+        skipped = MutantResult(
+            file=target,
+            operator="",
+            site="",
+            status="skipped",
+            detail=f"unreadable file ({exc})",
+        )
+        results = [skipped]
+        return _build_mutation_summary(results, 0), results
+    try:
+        text = original.decode("utf-8")
+    except UnicodeDecodeError:
+        skipped = MutantResult(
+            file=target,
+            operator="",
+            site="",
+            status="skipped",
+            detail="file is not valid UTF-8",
+        )
+        results = [skipped]
+        return _build_mutation_summary(results, 0), results
+    try:
+        ast.parse(text)
+    except SyntaxError as exc:
+        skipped = MutantResult(
+            file=target,
+            operator="",
+            site="",
+            status="skipped",
+            detail=f"file does not parse ({exc})",
+        )
+        results = [skipped]
+        return _build_mutation_summary(results, 0), results
+
+    seed = int.from_bytes(
+        hashlib.sha256(target.encode("utf-8")).digest()[:8], "big"
+    )
+    mutants = verification.generate_mutants(
+        text,
+        list(verification.MUTATION_OPERATORS),
+        seed=seed,
+        max_mutants=10**9,
+    )
+    cache_root = Path(cache_dir)
+    ordered: list[MutantResult | None] = []
+    jobs: list[tuple[int, Any, Path]] = []
+    cache_hits = 0
+    for mutant in mutants:
+        key = verification.mutation_cache_key(
+            module_sha256, mutant.operator, mutant.site, suite_hash
+        )
+        cache_path = cache_root / f"{key}.json"
+        cached_status = _read_cache_status(cache_path)
+        if cached_status is not None:
+            ordered.append(MutantResult(
+                file=target,
+                operator=mutant.operator,
+                site=mutant.site,
+                status=cached_status,
+                detail="cache hit",
+            ))
+            cache_hits += 1
+            continue
+        slot = len(ordered)
+        ordered.append(None)
+        jobs.append((slot, mutant, cache_path))
+
+    if jobs:
+        factory = make_suite_factory(repo_label, suites, timeout_seconds)
+        if workers > 1:
+            worker_count = min(workers, len(jobs))
+            temp_roots: list[Path] = []
+            try:
+                worker_suites: list[Callable[[], tuple[bool, str]]] = []
+                copy_roots: list[Path] = []
+                for _ in range(worker_count):
+                    temp_root = Path(tempfile.mkdtemp(
+                        prefix="tether-mutation-worker-"
+                    ))
+                    temp_roots.append(temp_root)
+                    copy_root = temp_root / "project"
+                    shutil.copytree(
+                        clone_root,
+                        copy_root,
+                        ignore=shutil.ignore_patterns(".git", ".tether"),
+                    )
+                    copy_roots.append(copy_root)
+                    closure = factory(copy_root)
+                    if not callable(closure):
+                        raise EnumerationError(
+                            "worker_suite_factory must return a callable "
+                            "suite closure"
+                        )
+                    worker_suites.append(closure)
+                assignments = [
+                    jobs[i::worker_count] for i in range(worker_count)
+                ]
+
+                def run_worker(
+                    assignment: list[tuple[int, Any, Path]],
+                    copy_root: Path,
+                    suite: Callable[[], tuple[bool, str]],
+                ) -> list[tuple[int, MutantResult]]:
+                    produced: list[tuple[int, MutantResult]] = []
+                    for slot, mutant, _cache_path in assignment:
+                        status, detail = verification._execute_mutant(
+                            copy_root / target,
+                            original,
+                            mutant.source,
+                            suite,
+                        )
+                        produced.append((slot, MutantResult(
+                            file=target,
+                            operator=mutant.operator,
+                            site=mutant.site,
+                            status=status,
+                            detail=detail,
+                        )))
+                    return produced
+
+                with ThreadPoolExecutor(
+                    max_workers=worker_count
+                ) as executor:
+                    futures = [
+                        executor.submit(
+                            run_worker,
+                            assignments[i],
+                            copy_roots[i],
+                            worker_suites[i],
+                        )
+                        for i in range(worker_count)
+                    ]
+                    for future in futures:
+                        for slot, result in future.result():
+                            ordered[slot] = result
+            finally:
+                for temp_root in temp_roots:
+                    shutil.rmtree(temp_root, ignore_errors=True)
+        else:
+            run_suite = factory(clone_root)
+            for slot, mutant, _cache_path in jobs:
+                status, detail = verification._execute_mutant(
+                    clone_root / target, original, mutant.source, run_suite
+                )
+                ordered[slot] = MutantResult(
+                    file=target,
+                    operator=mutant.operator,
+                    site=mutant.site,
+                    status=status,
+                    detail=detail,
+                )
+        for slot, _mutant, cache_path in jobs:
+            result = ordered[slot]
+            if result is not None:
+                _write_cache_status(cache_path, result.status)
+    results = [row for row in ordered if row is not None]
+    return _build_mutation_summary(results, cache_hits), results
+
+
 def _verify_baseline_suite(
     *,
     clone_root: Path,
@@ -279,8 +558,34 @@ def measure_target(
     suites: Sequence[str],
     workers: int,
     timeout_seconds: int,
+    module_sha256: str | None = None,
+    cache_dir: Path | None = None,
+    suite_hash: str | None = None,
 ) -> tuple[MutationSummary, list[MutantResult]]:
     """Measure one target against the clone using isolated parallel workers."""
+    if cache_dir is not None:
+        if module_sha256 is None:
+            try:
+                module_sha256 = hashlib.sha256(
+                    (Path(clone_root) / target).read_bytes()
+                ).hexdigest()
+            except OSError as exc:
+                raise EnumerationError(
+                    f"cannot read target {target!r}: {exc}"
+                ) from exc
+        if suite_hash is None:
+            suite_hash = selected_suite_hash(suites)
+        return _measure_target_cached(
+            clone_root=clone_root,
+            target=target,
+            repo_label=repo_label,
+            suites=suites,
+            workers=workers,
+            timeout_seconds=timeout_seconds,
+            module_sha256=module_sha256,
+            cache_dir=Path(cache_dir),
+            suite_hash=suite_hash,
+        )
     factory = make_suite_factory(repo_label, suites, timeout_seconds)
     collected: list[MutantResult] = []
     spec = MutationSpec(
@@ -385,6 +690,8 @@ def enumerate_mutations(
     workers: int,
     timeout_seconds: int,
     out_dir: Path,
+    cache_dir: Path | None = None,
+    coverage_map: Path | None = None,
 ) -> list[Path]:
     """Measure all explicit targets and write deterministic JSON reports."""
     repo_root = Path(repo_root).resolve()
@@ -412,6 +719,27 @@ def enumerate_mutations(
         _validate_target(repo_root, target) for target in targets
     ]
     validated_suites = _validate_suites(suites)
+    coverage_data: dict[str, list[str]] | None = None
+    if coverage_map is not None:
+        try:
+            coverage_data = verification.load_coverage_map(
+                Path(coverage_map)
+            )
+        except (ValueError, OSError) as exc:
+            raise EnumerationError(
+                f"invalid coverage map {coverage_map}: {exc}"
+            ) from exc
+    cache_root = Path(cache_dir) if cache_dir is not None else None
+    selected_suites_by_target: dict[str, list[str]] = {}
+    for target in validated_targets:
+        if coverage_data is not None:
+            selected_suites_by_target[target] = (
+                verification.select_targeted_suites(
+                    target, validated_suites, coverage_data
+                )
+            )
+        else:
+            selected_suites_by_target[target] = list(validated_suites)
     metadata = {
         target: _read_module_metadata(repo_root, target)
         for target in validated_targets
@@ -428,29 +756,37 @@ def enumerate_mutations(
             suites=validated_suites,
             timeout_seconds=timeout_seconds,
         )
-        out_dir.mkdir(parents=True, exist_ok=True)
+        measured: list[tuple[str, dict[str, Any]]] = []
         for target in validated_targets:
+            selected_suites = selected_suites_by_target[target]
+            suite_hash = selected_suite_hash(selected_suites)
+            module_sha256, line_count = metadata[target]
             summary, results = measure_target(
                 clone_root=clone_root,
                 target=target,
                 repo_label=repo_label,
-                suites=validated_suites,
+                suites=selected_suites,
                 workers=workers,
                 timeout_seconds=timeout_seconds,
+                module_sha256=module_sha256,
+                cache_dir=cache_root,
+                suite_hash=suite_hash,
             )
-            module_sha256, line_count = metadata[target]
             payload = build_report(
                 repo_label=repo_label,
                 target=target,
                 head=head,
                 module_sha256=module_sha256,
                 line_count=line_count,
-                suites=validated_suites,
+                suites=selected_suites,
                 workers=workers,
                 timeout_seconds=timeout_seconds,
                 summary=summary,
                 results=results,
             )
+            measured.append((target, payload))
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for target, payload in measured:
             path = report_path(out_dir, repo_label, target)
             path.write_text(
                 json.dumps(payload, indent=2) + "\n", encoding="utf-8"
@@ -501,6 +837,18 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--timeout-seconds", type=int, default=30)
     parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=None,
+        help="optional directory for per-mutant result cache files",
+    )
+    parser.add_argument(
+        "--coverage-map",
+        type=Path,
+        default=None,
+        help="optional coverage-map/v1 JSON for per-target suite selection",
+    )
     return parser
 
 
@@ -515,6 +863,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             workers=args.workers,
             timeout_seconds=args.timeout_seconds,
             out_dir=args.out_dir,
+            cache_dir=args.cache_dir,
+            coverage_map=args.coverage_map,
         )
     except (EnumerationError, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
