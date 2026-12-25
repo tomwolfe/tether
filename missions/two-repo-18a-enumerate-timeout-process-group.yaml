@@ -1,0 +1,100 @@
+mission:
+  name: two-repo-18a-enumerate-timeout-process-group
+  goal: |
+    Phase A mutation-harness timeout hardening (do not commit).
+
+    Root cause: in tools/enumerate_mutations.py, make_suite_factory uses
+    subprocess.run(..., timeout=...). On timeout subprocess.run kills only
+    the direct pytest child and then blocks in communicate() while any
+    surviving grandchild (for example a hung `lean` process) still holds the
+    stdout/stderr pipes open. A single pathological mutant can therefore hang
+    a mutation worker forever even though its per-mutant timeout expired.
+    This blocked the canonical QED agentic_pipeline.py measurement.
+
+    Required change in tools/enumerate_mutations.py only:
+    1. Run the suite subprocess in its own process group/session (for
+       example subprocess.Popen(..., start_new_session=True) with stdout and
+       stderr piped, text mode), wait via communicate(timeout=timeout_seconds).
+    2. On timeout, kill the entire process group (os.killpg(os.getpgid or
+       proc.pid, SIGKILL)) and the direct process as a fallback, then bound
+       any post-kill communicate/wait so inherited pipe descriptors held by
+       descendants cannot block the worker. Terminate/close pipes if needed.
+    3. Preserve the public behavior of the returned suite callable: return
+       (passed, combined stdout+stderr detail) on completion with the same
+       shell=False argv, cwd, env (including tether-only PYTHONPATH), and
+       still raise subprocess.TimeoutExpired on timeout so _execute_mutant
+       records status "timeout" and _verify_baseline_suite fails closed.
+       Baseline timeout must fail closed and write no report as before.
+    4. Do not weaken any verification, timeout classification, report field,
+       or validation. Do not change mutation operators or report schema.
+
+    Tests in tests/test_enumerate_mutations.py:
+    - Update the existing suite-factory tests that monkeypatched
+      subprocess.run so they verify the new process-group implementation's
+      command argv, cwd, env/PYTHONPATH, shell-free behavior, and timeout
+      propagation without weakening assertions.
+    - Add a real regression test that a suite child spawning a grandchild
+      which inherits stdout/stderr and sleeps far beyond the timeout raises
+      subprocess.TimeoutExpired promptly (for example timeout 1s, assert it
+      returns in well under 15s) and does not leave the grandchild holding
+      the test run open. Clean up any spawned process in a finally block.
+    - Keep all existing tests passing; add focused coverage for the killpg /
+      timeout path so the harness never hangs again.
+
+    Verification order (focused test file first, full suite last):
+    1. python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider
+    2. python3 -m pytest -q -p no:cacheprovider
+constraints:
+  - "Only modify tools/enumerate_mutations.py and tests/test_enumerate_mutations.py; do not commit; do not touch evidence or mission files."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - tools/enumerate_mutations.py
+  - tests/test_enumerate_mutations.py
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+    - "python3 -m pytest -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 1200
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1800
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 1000
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 1000
