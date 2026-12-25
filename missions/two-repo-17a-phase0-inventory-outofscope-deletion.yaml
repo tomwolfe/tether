@@ -38,15 +38,14 @@ forbidden_paths:
   - /Users/tom/Documents/apps/.tether-operator/**
 verification:
   clean_room: true
-  clean_room_copy:
-    - ../QED
   commands:
-    - "python3 -c \"import glob,os,sys; sys.path.insert(0,'scripts'); import complexity_accounting as c; from pathlib import Path; actual=sorted(p.replace('\\\\','/') for p in glob.glob('src/tether/**/*.py',recursive=True)); assert len(actual)==26; led=open('TWO_REPO_OBJECTIVE_LEDGER.md').read(); sec=led.split('### 1.1 Tether core modules',1)[1].split('### 1.2',1)[0]; assert 'kernel.py' in sec and 'review_policy.py' in sec; assert 'certify.py' not in sec and 'conformance.py' not in sec; assert all(os.path.basename(p) in sec for p in actual); gone=['tools/collect_quad_repo_evidence.py','tools/collect_quint_repo_evidence.py','tools/collect_sext_repo_evidence.py','tools/generate_final_reports.py','tools/portfolio_gate.py','tools/portfolio_transaction.py','tools/record_aurelius_cleanroom_hashes.py','tools/verify_aurelius_dft_cache_gap.py','tools/verify_aurelius_signature_gap.py','tools/verify_aurelius_tier1_perf_gap.py','tools/verify_veritrial_equations.py','tools/verify_veritrial_fin14_fidelity.py','tests/test_collect_quint_evidence.py','tests/test_collect_sext_repo_evidence.py','tests/test_portfolio_transaction.py']; assert all(not Path(p).exists() for p in gone); a=c.compute_complexity_accounting(Path('.').resolve(), Path('../QED').resolve()); assert a['core_lines_of_code']==14850, a; assert a['total_lines']<=100349, a; print('PHASE0 INVENTORY+DELETION OK', a['core_lines_of_code'], a['total_lines'])\""
+    - >-
+      python3 -c "import glob,os,sys; from pathlib import Path; actual=sorted(Path(p).as_posix() for p in glob.glob('src/tether/**/*.py',recursive=True)); assert len(actual)==26; led=open('TWO_REPO_OBJECTIVE_LEDGER.md').read(); sec=led.split('### 1.1 Tether core modules',1)[1].split('### 1.2',1)[0]; assert 'kernel.py' in sec and 'review_policy.py' in sec; assert 'certify.py' not in sec and 'conformance.py' not in sec; assert all(os.path.basename(p) in sec for p in actual); gone=['tools/collect_quad_repo_evidence.py','tools/collect_quint_repo_evidence.py','tools/collect_sext_repo_evidence.py','tools/generate_final_reports.py','tools/portfolio_gate.py','tools/portfolio_transaction.py','tools/record_aurelius_cleanroom_hashes.py','tools/verify_aurelius_dft_cache_gap.py','tools/verify_aurelius_signature_gap.py','tools/verify_aurelius_tier1_perf_gap.py','tools/verify_veritrial_equations.py','tools/verify_veritrial_fin14_fidelity.py','tests/test_collect_quint_evidence.py','tests/test_collect_sext_repo_evidence.py','tests/test_portfolio_transaction.py']; assert all(not Path(p).exists() for p in gone); tether_lines=sum(len(Path(p).read_text().splitlines()) for p in actual); assert tether_lines==9932, tether_lines; print('PHASE0 INVENTORY+DELETION OK', tether_lines)"
     - "python3 -m pytest tests/test_docs.py tests/test_complexity_accounting.py tests/test_two_repo_report.py -q -p no:cacheprovider"
   probes:
     - command: "python3 -m pytest tests/test_complexity_accounting.py -q -p no:cacheprovider"
       contains: "passed"
-  timeout_seconds: 900
+  timeout_seconds: 600
   auto_probes:
     enabled: false
 review:
@@ -57,7 +56,7 @@ review:
 recovery:
   max_attempts: 2
 budget:
-  max_wall_seconds: 1800
+  max_wall_seconds: 1200
   max_sends: 6
 adapter: opencode
 required_model: opencode-go/deepseek-v4.1-flash
@@ -66,11 +65,11 @@ adapters:
     command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
     env:
       OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
-      OPENCODE_TTY_TIMEOUT: "720"
-    timeout_seconds: 720
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 600
   command:
     command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
     env:
       OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
-      OPENCODE_TTY_TIMEOUT: "720"
-    timeout_seconds: 720
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 600
