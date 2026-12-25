@@ -13,8 +13,7 @@
     },
     "tether": {
       "src/tether/__init__.py": 100.0,
-      "src/tether/__main__.py": 0.0,
-      "src/tether/_oscillation_fixture.py": 0.0,
+      "src/tether/__main__.py": 100.0,
       "src/tether/adapters/__init__.py": 87.9,
       "src/tether/adapters/base.py": 100.0,
       "src/tether/adapters/command.py": 70.9,
@@ -28,6 +27,7 @@
       "src/tether/context_files.py": 90.6,
       "src/tether/describe.py": 100.0,
       "src/tether/git_safety.py": 86.5,
+      "src/tether/kernel.py": 85.0,
       "src/tether/manifest.py": 95.7,
       "src/tether/mission.py": 91.5,
       "src/tether/models.py": 97.5,

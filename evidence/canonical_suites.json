@@ -99,8 +99,9 @@
         "test_adapter_harness.py",
         "test_reader_straggler.py"
       ],
-      "src/tether/__main__.py": [],
-      "src/tether/_oscillation_fixture.py": [],
+      "src/tether/__main__.py": [
+        "test_main_entry.py"
+      ],
       "src/tether/adapters/__init__.py": [
         "test_review_policy.py",
         "test_scrub.py",
@@ -461,6 +462,9 @@
         "test_git_state_guard.py",
         "test_safety.py",
         "test_review_gate.py"
+      ],
+      "src/tether/kernel.py": [
+        "test_kernel_properties.py"
       ],
       "src/tether/manifest.py": [
         "test_review_policy.py",
