@@ -1,0 +1,69 @@
+mission:
+  name: two-repo-17c-canonical-map-unmeasured-cleanup
+  goal: |
+    Phase 1 canonical-map cleanup and covering-suite repair (do not commit).
+    1. Delete the deliberately contradictory unmeasured fixture feature: src/tether/_oscillation_fixture.py and tests/test_oscillation_fixture.py. Clean tests/conftest.py so it no longer references that deleted file or TETHER_RUN_OSCILLATION_FIXTURE (leave a simple one-line module docstring; no collect_ignore). This is a feature deletion with its test in the same mission.
+    2. Add tests/test_main_entry.py with a deterministic test that monkeypatches tether.cli.app to a recording callable, runs tether.__main__ via runpy.run_module("tether.__main__", run_name="__main__"), and asserts the patched app was invoked exactly once. This is the real covering suite for src/tether/__main__.py.
+    3. Update evidence/canonical_suites.json (preserve schema "canonical-suite-map/v1" and every other module entry unchanged): remove "src/tether/_oscillation_fixture.py"; set "src/tether/__main__.py" to ["test_main_entry.py"]; add "src/tether/kernel.py" to the tether map with ["test_kernel_properties.py"].
+    4. Update evidence/module_coverage.json preserving frozen_at and all other entries: remove "src/tether/_oscillation_fixture.py"; measure real line coverage for src/tether/kernel.py with tests/test_kernel_properties.py and for src/tether/__main__.py with tests/test_main_entry.py using python3 -m coverage (branch coverage, source path, no cacheprovider), and record the measured percentages as numbers (one decimal) under the tether map; do not guess or zero unmeasured values.
+    5. Append a short Ledger amendment note at the end of TWO_REPO_OBJECTIVE_LEDGER.md (section B note area or file end) recording that the canonical suite map was amended by adding kernel.py (test_kernel_properties.py) and __main__.py (test_main_entry.py), that _oscillation_fixture.py was deleted with its contradictory test, and that baseline table rows for deleted modules remain historical only. Do not change any existing frozen rows or floors.
+constraints:
+  - "Only modify tests/conftest.py, tests/test_main_entry.py, evidence/canonical_suites.json, evidence/module_coverage.json, TWO_REPO_OBJECTIVE_LEDGER.md and delete the two oscillation fixture files; do not commit."
+  - "No test weakening; do not read/write ../.tether-operator or /Users/tom/Documents/apps/.tether-operator."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - src/tether/_oscillation_fixture.py
+  - tests/test_oscillation_fixture.py
+  - tests/conftest.py
+  - tests/test_main_entry.py
+  - evidence/canonical_suites.json
+  - evidence/module_coverage.json
+  - TWO_REPO_OBJECTIVE_LEDGER.md
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+    - >-
+      python3 -c "import json; from pathlib import Path; assert not Path('src/tether/_oscillation_fixture.py').exists() and not Path('tests/test_oscillation_fixture.py').exists(); c=json.load(open('evidence/canonical_suites.json')); t=c['suites']['tether']; assert 'src/tether/_oscillation_fixture.py' not in t; assert t['src/tether/__main__.py']==['test_main_entry.py']; assert t['src/tether/kernel.py']==['test_kernel_properties.py']; m=json.load(open('evidence/module_coverage.json'))['line_coverage_percent']['tether']; assert 'src/tether/_oscillation_fixture.py' not in m; assert isinstance(m['src/tether/kernel.py'],(int,float)) and m['src/tether/kernel.py']>0; assert isinstance(m['src/tether/__main__.py'],(int,float)) and m['src/tether/__main__.py']>0; assert 'collect_ignore' not in Path('tests/conftest.py').read_text(); print('CANONICAL MAP CLEANUP OK')"
+    - "python3 -m pytest tests/test_main_entry.py tests/test_kernel_properties.py tests/test_docs.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_main_entry.py tests/test_kernel_properties.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1200
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 600
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 600
