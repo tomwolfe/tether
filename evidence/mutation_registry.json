@@ -232,177 +232,21 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "231:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "232:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "232:8",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "233:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "234:10",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "234:10",
-      "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "235:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "235:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "236:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "237:12",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "237:17",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "239:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "239:16",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "240:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "241:14",
-      "operator": "negate_compare",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "file": "agentic_pipeline.py",
       "site": "241:14",
       "operator": "boundary_shift",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "242:15",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "242:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "243:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "243:25",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "244:17",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "244:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "245:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "245:25",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "246:19",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "246:28",
-      "operator": "constant_perturbation",
       "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
       "site": "248:12",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "248:17",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "249:11",
-      "operator": "negate_compare",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "file": "agentic_pipeline.py",
@@ -418,146 +262,14 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "251:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "251:16",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "251:21",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "251:21",
       "operator": "swap_operands",
       "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "251:25",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "252:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "252:22",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "253:8",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "255:21",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "256:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "256:31",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "257:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "258:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "258:31",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "259:17",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "259:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "259:31",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "259:46",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "260:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "263:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "263:19",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "264:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "264:20",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "264:26",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -574,27 +286,9 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "265:15",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "266:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "267:16",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "267:20",
-      "operator": "arithmetic",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "file": "agentic_pipeline.py",
@@ -660,18 +354,6 @@
       "file": "agentic_pipeline.py",
       "site": "270:16",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "271:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "271:11",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -772,18 +454,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "320:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "320:25",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "320:42",
       "operator": "string_literal",
       "status": "survived"
@@ -792,48 +462,6 @@
       "file": "agentic_pipeline.py",
       "site": "320:16",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "321:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "322:32",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "322:39",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "322:47",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "323:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "323:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "325:8",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -852,12 +480,6 @@
       "file": "agentic_pipeline.py",
       "site": "328:16",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "331:8",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -886,18 +508,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "337:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "338:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "339:12",
       "operator": "break_return",
       "status": "survived"
@@ -918,18 +528,6 @@
       "file": "agentic_pipeline.py",
       "site": "341:43",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "343:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "343:15",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -1072,24 +670,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "401:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "401:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "402:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "403:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -1108,68 +688,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "408:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "409:8",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "427:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "431:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "433:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "434:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "436:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "431:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "433:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "434:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "436:11",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -1294,12 +814,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "473:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "474:58",
       "operator": "swap_operands",
       "status": "survived"
@@ -1315,12 +829,6 @@
       "site": "475:8",
       "operator": "statement_deletion",
       "status": "timeout"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "475:13",
-      "operator": "constant_perturbation",
-      "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
@@ -1378,12 +886,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "519:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "521:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -1396,26 +898,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "524:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "525:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "527:12",
       "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "528:11",
-      "operator": "negate_compare",
       "status": "survived"
     },
     {
@@ -1444,24 +928,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "530:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "530:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "531:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "531:19",
       "operator": "arithmetic",
       "status": "survived"
@@ -1474,50 +940,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "532:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "532:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "533:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "533:19",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "533:19",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "534:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "534:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "535:15",
-      "operator": "negate_compare",
       "status": "survived"
     },
     {
@@ -1530,24 +954,6 @@
       "file": "agentic_pipeline.py",
       "site": "536:16",
       "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "537:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "537:19",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "537:19",
-      "operator": "swap_operands",
       "status": "survived"
     },
     {
@@ -1643,12 +1049,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "554:28",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "554:28",
       "operator": "boundary_shift",
       "status": "survived"
     },
@@ -1666,38 +1066,14 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "556:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "559:8",
       "operator": "break_return",
       "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "561:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "562:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "564:12",
       "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "565:11",
-      "operator": "negate_compare",
       "status": "survived"
     },
     {
@@ -1726,92 +1102,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "567:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "567:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "568:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "568:23",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "568:23",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "568:37",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "569:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "569:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "570:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "570:19",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "570:19",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "571:11",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "571:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "572:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "572:24",
-      "operator": "negate_compare",
       "status": "survived"
     },
     {
@@ -1824,12 +1116,6 @@
       "file": "agentic_pipeline.py",
       "site": "572:19",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "572:40",
-      "operator": "swap_operands",
       "status": "survived"
     },
     {
@@ -1882,18 +1168,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "581:0",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "582:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "582:17",
       "operator": "string_literal",
       "status": "survived"
@@ -1932,24 +1206,6 @@
       "file": "agentic_pipeline.py",
       "site": "587:4",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "588:7",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "588:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "589:8",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -2122,12 +1378,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "613:7",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "614:8",
       "operator": "break_return",
       "status": "survived"
@@ -2140,72 +1390,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "615:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "616:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "617:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "618:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "621:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "621:15",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "622:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "623:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "624:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "625:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "625:39",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "648:4",
       "operator": "statement_deletion",
       "status": "survived"
@@ -2214,12 +1398,6 @@
       "file": "agentic_pipeline.py",
       "site": "648:4",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "655:4",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -2230,20 +1408,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "660:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "663:14",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "666:4",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -2320,12 +1486,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "704:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "705:4",
       "operator": "string_literal",
       "status": "survived"
@@ -2339,90 +1499,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "707:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "692:14",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "693:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "694:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "695:18",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "696:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "697:15",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "698:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "699:18",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "700:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "701:14",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "702:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "703:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "704:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "705:11",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -2452,18 +1528,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "717:4",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "717:11",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "722:4",
       "operator": "statement_deletion",
       "status": "survived"
@@ -2476,180 +1540,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "731:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "732:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "732:26",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "733:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "733:24",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "734:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "734:30",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "735:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "735:25",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "736:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "736:31",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "737:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "737:22",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "738:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "738:24",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "739:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "739:28",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "740:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "740:26",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "741:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "741:22",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "742:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "742:32",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "743:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "743:34",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "744:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "744:33",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "745:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "745:29",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "750:4",
       "operator": "statement_deletion",
       "status": "survived"
@@ -2658,42 +1548,12 @@
       "file": "agentic_pipeline.py",
       "site": "750:4",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "757:4",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
       "site": "757:16",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "758:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "759:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "760:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "761:4",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -2716,37 +1576,7 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "771:7",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "772:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "772:15",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "774:37",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "774:51",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "775:12",
       "operator": "break_return",
       "status": "survived"
     },
@@ -2758,20 +1588,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "775:65",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "776:4",
       "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "776:11",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -2784,12 +1602,6 @@
       "file": "agentic_pipeline.py",
       "site": "780:4",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "783:8",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -2800,79 +1612,7 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "785:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "786:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "786:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "787:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "788:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "789:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "790:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "791:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "792:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "793:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "794:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "796:12",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "800:4",
       "operator": "statement_deletion",
       "status": "survived"
     },
@@ -2890,12 +1630,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "803:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "808:4",
       "operator": "statement_deletion",
       "status": "survived"
@@ -2903,126 +1637,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "808:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "819:17",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "819:27",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "819:39",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "819:53",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "823:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "824:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "824:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "824:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "824:46",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "825:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "825:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "825:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "826:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "826:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "826:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "826:53",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "827:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "827:27",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "831:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "831:17",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -3036,12 +1650,6 @@
       "file": "agentic_pipeline.py",
       "site": "831:36",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "834:8",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -3130,90 +1738,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "846:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "847:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "847:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "848:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "848:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "848:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "849:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "849:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "849:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "850:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "850:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "855:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "856:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "856:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "857:13",
       "operator": "string_literal",
       "status": "survived"
@@ -3233,168 +1757,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "858:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "863:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "864:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "864:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "865:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "865:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "865:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "866:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "866:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "866:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "866:46",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "867:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "867:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "867:39",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "868:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "868:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "868:35",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "868:51",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "869:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "869:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "869:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "869:50",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "873:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "874:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "874:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "875:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "875:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "875:37",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -3424,72 +1786,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "880:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "881:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "881:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "882:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "882:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "883:13",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "883:27",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "883:38",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "883:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "887:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "887:17",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "887:27",
       "operator": "string_literal",
       "status": "survived"
@@ -3504,12 +1800,6 @@
       "file": "agentic_pipeline.py",
       "site": "887:51",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "889:4",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -3556,36 +1846,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "903:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "903:17",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "904:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "904:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "912:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "914:43",
       "operator": "flip_bool",
       "status": "survived"
@@ -3610,72 +1870,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "946:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "946:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "946:27",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "946:39",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "946:49",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "947:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "947:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "947:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "947:47",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "947:56",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "948:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "952:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -3684,12 +1878,6 @@
       "file": "agentic_pipeline.py",
       "site": "952:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "953:8",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -3707,19 +1895,7 @@
     {
       "file": "agentic_pipeline.py",
       "site": "954:22",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "954:22",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "954:22",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -3731,19 +1907,7 @@
     {
       "file": "agentic_pipeline.py",
       "site": "954:26",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "954:26",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "954:26",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -3772,38 +1936,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "954:73",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "954:81",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "957:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "958:17",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "958:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "959:31",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -3820,86 +1954,14 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "964:15",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "964:36",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "965:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "968:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "968:32",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "968:32",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "968:32",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "968:32",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "968:46",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
       "site": "968:56",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "971:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "971:87",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "971:107",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "973:24",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -3960,13 +2022,7 @@
       "file": "agentic_pipeline.py",
       "site": "985:12",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "986:12",
-      "operator": "arithmetic",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "file": "agentic_pipeline.py",
@@ -4294,12 +2350,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1034:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1034:34",
       "operator": "string_literal",
       "status": "survived"
@@ -4314,12 +2364,6 @@
       "file": "agentic_pipeline.py",
       "site": "1037:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1039:12",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -4378,12 +2422,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1045:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1046:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -4397,19 +2435,7 @@
     {
       "file": "agentic_pipeline.py",
       "site": "1046:22",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1046:22",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1046:22",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -4421,19 +2447,7 @@
     {
       "file": "agentic_pipeline.py",
       "site": "1046:26",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1046:26",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1046:26",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -4492,18 +2506,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1052:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1052:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1053:16",
       "operator": "statement_deletion",
       "status": "survived"
@@ -4548,18 +2550,6 @@
       "file": "agentic_pipeline.py",
       "site": "1068:16",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1068:28",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1068:49",
-      "operator": "constant_perturbation",
       "status": "survived"
     },
     {
@@ -4678,32 +2668,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1092:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1092:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1092:26",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1092:26",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1092:26",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -4732,30 +2698,12 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1100:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1101:8",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1102:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1103:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1106:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -4763,18 +2711,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "1106:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1114:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1114:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -4798,61 +2734,7 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1133:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1133:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1134:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1141:17",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1141:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1144:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1144:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1148:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1149:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1150:12",
       "operator": "statement_deletion",
       "status": "survived"
     },
@@ -4871,12 +2753,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "1164:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1175:33",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -4912,18 +2788,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1225:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1225:30",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1225:48",
       "operator": "string_literal",
       "status": "survived"
@@ -4936,30 +2800,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1227:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1227:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1228:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1228:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1232:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -4967,66 +2807,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "1232:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1248:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1248:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1248:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1250:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1250:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1250:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1258:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1262:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1262:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1262:25",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -5068,42 +2848,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1281:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1281:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1281:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1283:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1283:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1283:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1285:12",
       "operator": "break_return",
       "status": "survived"
@@ -5117,36 +2861,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "1285:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1288:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1288:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1288:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1290:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1296:24",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -5278,30 +2992,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1413:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1413:23",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1414:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1420:27",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1423:71",
       "operator": "string_literal",
       "status": "survived"
@@ -5310,24 +3000,6 @@
       "file": "agentic_pipeline.py",
       "site": "1434:21",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1436:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1436:23",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1437:20",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -5428,60 +3100,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1475:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1477:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1478:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1479:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1480:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1481:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1480:29",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1483:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1484:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1485:20",
       "operator": "break_return",
       "status": "survived"
@@ -5506,67 +3124,13 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1487:20",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1487:27",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1487:34",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1488:16",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1489:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1489:23",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1489:29",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1495:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1496:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1496:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1496:28",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -5614,30 +3178,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1524:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1525:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1525:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1526:18",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1528:62",
       "operator": "string_literal",
       "status": "survived"
@@ -5656,18 +3196,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1540:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1541:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1545:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -5676,12 +3204,6 @@
       "file": "agentic_pipeline.py",
       "site": "1545:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1565:11",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -5692,98 +3214,14 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1568:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1571:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1573:15",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1574:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1576:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1578:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1578:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1578:40",
       "operator": "constant_perturbation",
       "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1578:43",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1579:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1580:20",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1580:26",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1580:26",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1580:32",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1583:15",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1585:15",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -5800,96 +3238,12 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1587:15",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1587:57",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1592:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1593:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1593:15",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1596:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1597:29",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1598:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1599:15",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1603:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1605:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1605:25",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1607:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1610:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1611:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1620:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -5898,24 +3252,6 @@
       "file": "agentic_pipeline.py",
       "site": "1620:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1628:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1629:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1630:8",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -6052,18 +3388,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1647:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1647:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1648:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -6072,24 +3396,6 @@
       "file": "agentic_pipeline.py",
       "site": "1648:21",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1649:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1650:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1657:8",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -6112,62 +3418,14 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1668:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1668:27",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1670:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1670:37",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1672:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1675:12",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1676:15",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1679:20",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1679:51",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1681:12",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -6190,12 +3448,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1692:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1696:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -6216,12 +3468,6 @@
       "file": "agentic_pipeline.py",
       "site": "1719:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1720:8",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -6232,36 +3478,12 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1721:27",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1722:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1722:19",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1722:24",
       "operator": "constant_perturbation",
       "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1723:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1727:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -6269,18 +3491,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "1727:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1732:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1732:36",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -6288,24 +3498,6 @@
       "file": "agentic_pipeline.py",
       "site": "1734:12",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1736:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1738:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1739:20",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -6318,24 +3510,6 @@
       "file": "agentic_pipeline.py",
       "site": "1739:46",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1740:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1742:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1744:20",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -6358,37 +3532,7 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1749:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1749:57",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1749:65",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1750:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1751:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1756:41",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -6430,44 +3574,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1765:33",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1766:12",
       "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1766:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1767:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1769:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1769:65",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1770:15",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -6484,44 +3592,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1773:15",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1775:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1776:36",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1777:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1777:23",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1778:8",
       "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1778:15",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -6544,138 +3616,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1793:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1796:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1796:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1799:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1799:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1802:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1802:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1806:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1806:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1809:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1809:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1811:11",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1812:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1812:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1815:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1815:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1818:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1818:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1821:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1821:19",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1823:8",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1823:15",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1826:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -6684,12 +3624,6 @@
       "file": "agentic_pipeline.py",
       "site": "1826:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1845:8",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -6772,18 +3706,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1892:22",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1903:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1909:15",
       "operator": "flip_bool",
       "status": "survived"
@@ -6802,12 +3724,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1919:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1920:16",
       "operator": "statement_deletion",
       "status": "survived"
@@ -6816,12 +3732,6 @@
       "file": "agentic_pipeline.py",
       "site": "1921:16",
       "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1922:21",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -6922,18 +3832,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1961:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1961:41",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1973:20",
       "operator": "statement_deletion",
       "status": "survived"
@@ -6941,12 +3839,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "1973:37",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "1978:39",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -6976,12 +3868,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "1992:15",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "1994:73",
       "operator": "constant_perturbation",
       "status": "survived"
@@ -6995,24 +3881,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "1995:8",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2008:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2009:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2010:16",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7036,43 +3904,7 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2017:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2018:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2019:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2020:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2021:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2018:27",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2019:25",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7126,12 +3958,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2047:62",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2062:74",
       "operator": "swap_operands",
       "status": "survived"
@@ -7144,37 +3970,7 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2066:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2067:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2068:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2069:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2070:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2071:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7188,42 +3984,6 @@
       "file": "agentic_pipeline.py",
       "site": "2071:45",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2090:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2090:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2090:47",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2091:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2091:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2091:52",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -7270,86 +4030,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2123:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2124:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2125:28",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2126:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2127:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2128:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2126:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2127:50",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2128:48",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2135:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2135:47",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2136:32",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2139:12",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2140:16",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -7361,12 +4043,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "2142:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2143:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7390,18 +4066,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2147:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2143:34",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2144:33",
       "operator": "flip_bool",
       "status": "survived"
@@ -7415,12 +4079,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "2146:30",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2147:30",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7534,26 +4192,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2172:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2172:27",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2172:27",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2172:27",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -7582,26 +4222,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2172:66",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2172:76",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2173:16",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2175:20",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -7614,18 +4236,6 @@
       "file": "agentic_pipeline.py",
       "site": "2180:40",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2181:20",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2185:24",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -7654,24 +4264,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2189:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2190:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2190:55",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2190:63",
       "operator": "string_literal",
       "status": "survived"
@@ -7680,24 +4272,6 @@
       "file": "agentic_pipeline.py",
       "site": "2190:70",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2191:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2195:24",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2195:36",
-      "operator": "arithmetic",
       "status": "survived"
     },
     {
@@ -7720,42 +4294,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2197:33",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2197:45",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2197:61",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2199:28",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2200:28",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2202:28",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2204:47",
       "operator": "flip_bool",
       "status": "survived"
@@ -7768,26 +4306,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2208:28",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2209:43",
-      "operator": "arithmetic",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2209:43",
       "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2211:28",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -7798,19 +4318,7 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2213:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2214:32",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2215:32",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -7846,38 +4354,14 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2213:44",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2217:42",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2217:57",
       "operator": "constant_perturbation",
       "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2218:42",
-      "operator": "slice_index",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2218:57",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2220:28",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -7894,24 +4378,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2221:58",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2222:32",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2224:35",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2225:36",
       "operator": "statement_deletion",
       "status": "survived"
@@ -7920,18 +4386,6 @@
       "file": "agentic_pipeline.py",
       "site": "2225:44",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2232:32",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2235:35",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -7972,36 +4426,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2241:32",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2245:36",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2245:65",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2246:36",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2247:39",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2248:40",
       "operator": "statement_deletion",
       "status": "survived"
@@ -8010,12 +4434,6 @@
       "file": "agentic_pipeline.py",
       "site": "2248:70",
       "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2250:36",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -8038,24 +4456,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2258:36",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2260:62",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2262:39",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2263:40",
       "operator": "statement_deletion",
       "status": "survived"
@@ -8068,42 +4468,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2265:36",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2268:73",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2269:36",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2270:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2271:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2272:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2273:40",
       "operator": "string_literal",
       "status": "survived"
@@ -8111,24 +4475,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "2274:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2280:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2270:51",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2272:52",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -8212,66 +4558,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2309:12",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2309:18",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2309:35",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2309:40",
-      "operator": "negate_compare",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2309:46",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2309:59",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2312:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2313:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2314:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2315:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2323:16",
       "operator": "string_literal",
       "status": "survived"
@@ -8284,18 +4570,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2325:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2314:27",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2316:22",
       "operator": "string_literal",
       "status": "survived"
@@ -8304,18 +4578,6 @@
       "file": "agentic_pipeline.py",
       "site": "2316:77",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2317:81",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2325:42",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -8340,12 +4602,6 @@
       "file": "agentic_pipeline.py",
       "site": "2337:16",
       "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2337:23",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -8506,24 +4762,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2362:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2363:12",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2362:23",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2362:64",
       "operator": "string_literal",
       "status": "survived"
@@ -8548,43 +4786,7 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2387:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2387:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2388:11",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2390:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2390:73",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2392:16",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2393:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -8608,12 +4810,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2393:31",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2394:31",
       "operator": "string_literal",
       "status": "survived"
@@ -8626,62 +4822,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2398:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2399:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2400:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2401:16",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2402:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2399:27",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2400:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2405:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2405:33",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2406:8",
-      "operator": "break_return",
       "status": "survived"
     },
     {
@@ -8700,24 +4842,6 @@
       "file": "agentic_pipeline.py",
       "site": "2429:42",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2430:8",
-      "operator": "exception_handler",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2431:12",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2431:19",
-      "operator": "string_literal",
       "status": "survived"
     },
     {
@@ -8950,12 +5074,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2544:49",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2546:32",
       "operator": "statement_deletion",
       "status": "survived"
@@ -9046,49 +5164,13 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2616:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2616:40",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2617:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2617:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2617:40",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2618:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2619:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2619:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -9106,25 +5188,7 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2621:20",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2622:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2623:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2623:20",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -9138,18 +5202,6 @@
       "file": "agentic_pipeline.py",
       "site": "2624:25",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2625:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2627:7",
-      "operator": "flip_bool",
       "status": "survived"
     },
     {
@@ -9174,18 +5226,6 @@
       "file": "agentic_pipeline.py",
       "site": "2629:17",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2631:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2632:4",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
@@ -9226,36 +5266,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2642:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2644:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2648:14",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2649:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2649:14",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2650:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -9268,12 +5278,6 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2650:43",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2651:8",
       "operator": "statement_deletion",
       "status": "survived"
@@ -9281,12 +5285,6 @@
     {
       "file": "agentic_pipeline.py",
       "site": "2651:16",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2651:42",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -9436,32 +5434,8 @@
     },
     {
       "file": "agentic_pipeline.py",
-      "site": "2667:25",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2667:13",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
       "site": "2667:41",
       "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2670:15",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "agentic_pipeline.py",
-      "site": "2671:4",
-      "operator": "statement_deletion",
       "status": "survived"
     },
     {
