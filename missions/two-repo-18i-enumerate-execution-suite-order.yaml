@@ -1,0 +1,107 @@
+mission:
+  name: two-repo-18i-enumerate-execution-suite-order
+  goal: |
+    Phase A1 supporting infrastructure: support a ledger-permitted
+    fastest-first suite execution order in tools/enumerate_mutations.py
+    WITHOUT changing the frozen canonical suite set, report metadata, or
+    cache key.
+
+    Background: the ledger allows suite files to be executed in ascending
+    baseline test-runtime order with `-x` fail-fast; this is a runner
+    optimization only and must not change the suite set, report, or cache
+    identity. Existing cache entries were keyed by the canonical --suite
+    order and must remain valid.
+
+    Do NOT add any sibling-repo lookup, symlink, atexit cleanup, or
+    environment/PWD probing. Only modify tools/enumerate_mutations.py and
+    tests/test_enumerate_mutations.py. Do not commit.
+
+    Required behavior:
+    1. Add an optional repeatable CLI argument --execution-order NAME (and
+       matching view parameter) giving the order in which the exact --suite
+       files are actually passed to pytest.
+    2. Validation is fail-closed: when --execution-order is omitted, execute
+       in --suite order (unchanged). When provided, it must contain the exact
+       same multiset of suite strings as --suite (no missing, extra, or
+       duplicate entries); otherwise raise EnumerationError and write no
+       report/no status. Empty --execution-order when explicitly supplied
+       must fail closed.
+    3. The canonical --suite order remains the identity for:
+       - reported `suites` field and selected_suite_hash() cache key (so
+         existing cache entries remain valid when only execution order
+         changes),
+       - any existing canonical validation.
+       Only the actual pytest argv order in make_suite_factory (including the
+       baseline suite run) uses the execution order.
+    4. All existing cache/resume/status/no-report/fail-closed behavior stays
+       unchanged. Do not change mutant generation, operators, schema,
+       timeouts, or report counts.
+
+    Tests in tests/test_enumerate_mutations.py:
+    - Add tests that --execution-order with the same suite set executes
+      pytest in the requested order while report `suites` and cache key/hash
+      still reflect the canonical --suite order, and that a cache entry
+      written under one execution order is reused when only execution order
+      changes.
+    - Add fail-closed tests for missing/extra/duplicate/empty execution order
+      (no report, nonzero/EnumerationError) and for CLI wiring of the
+      repeatable option.
+    - Keep every existing test passing without weakening assertions.
+
+    Verification (focused file only; full repository suite is not part of
+    this clean-room mission because an unrelated existing test requires a
+    sibling checkout):
+    python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider
+constraints:
+  - "Only modify tools/enumerate_mutations.py and tests/test_enumerate_mutations.py; do not commit; do not touch evidence or mission files."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; do not create symlinks or access any sibling repo."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - tools/enumerate_mutations.py
+  - tests/test_enumerate_mutations.py
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 300
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1200
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "700"
+    timeout_seconds: 800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "700"
+    timeout_seconds: 800
