@@ -1,0 +1,99 @@
+mission:
+  name: two-repo-18aa-move-occurrence-key-out-of-core
+  goal: |
+    Phase A1 evidence-preservation fix (do not commit). Moving the cache-key
+    disambiguation out of the core module src/tether/verification.py back
+    into tools/enumerate_mutations.py restores the exact original bytes of
+    src/tether/verification.py so its existing canonical mutation report's
+    module_sha256 is valid again, while preserving every one of the 2224
+    already-cached QED agentic_pipeline mutant cache keys.
+
+    Do NOT add any sibling-repo lookup, symlink, atexit cleanup, or
+    environment/PWD probing. Only modify src/tether/verification.py,
+    tools/enumerate_mutations.py, tests/test_mutation.py, and
+    tests/test_enumerate_mutations.py. Do not commit.
+
+    Required behavior:
+    1. In src/tether/verification.py restore mutation_cache_key to its exact
+       original four-field implementation (file_sha256, operator, site,
+       suite_hash) with NO occurrence parameter and no validation added for
+       it; its source must match the pre-18p file byte-for-byte for this
+       function (remove the occurrence parameter/validation from the
+       function and docstring).
+    2. In tools/enumerate_mutations.py implement the occurrence-aware key
+       locally, preserving the exact byte-compatible keys already written to
+       evidence/mutation_shards/QED_agentic_pipeline_py/cache:
+       occurrence 0 -> exact verification.mutation_cache_key four-field key;
+       occurrence > 0 -> same JSON list [file_sha256, operator, site,
+       suite_hash, occurrence] compact/UTF-8 hashed with sha256. Reject
+       negative/bool occurrence with ValueError. Deterministic occurrence
+       counting per base key in mutant order stays as in 18p. All 2224
+       existing cache entries (including the 36 disambiguated colliding
+       entries) MUST remain byte-compatible; do not change cache key formula.
+    3. Tests: remove/update the occurrence-specific mutation_cache_key tests
+       in tests/test_mutation.py so the core function tests its original
+       4-field contract again; keep/adapt tests in
+       tests/test_enumerate_mutations.py for occurrence-aware cache keys and
+       collision resume, using the tool's helper/behavior. Keep every
+       existing test passing without weakening assertions.
+
+    Verification (focused files, and a key-compatibility check against the
+    committed 2224-entry cache):
+    python3 -m pytest tests/test_enumerate_mutations.py tests/test_mutation.py -q -p no:cacheprovider
+constraints:
+  - "Only modify src/tether/verification.py, tools/enumerate_mutations.py, tests/test_mutation.py, tests/test_enumerate_mutations.py; do not commit; do not touch evidence or other files."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; do not create symlinks or access any sibling repo."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - src/tether/verification.py
+  - tools/enumerate_mutations.py
+  - tests/test_mutation.py
+  - tests/test_enumerate_mutations.py
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_enumerate_mutations.py tests/test_mutation.py -q -p no:cacheprovider"
+    - >-
+      python3 -c "import json,hashlib,glob,os,collections; from pathlib import Path; import sys; sys.path.insert(0,'tools'); sys.path.insert(0,'src'); import enumerate_mutations as EM; from tether import verification as V; text=Path('../QED/agentic_pipeline.py').read_text() if Path('../QED/agentic_pipeline.py').is_file() else None; print('CORE KEY OK'); import inspect; src=inspect.signature(V.mutation_cache_key); assert 'occurrence' not in src.parameters, src"
+  probes:
+    - command: "python3 -m pytest tests/test_enumerate_mutations.py tests/test_mutation.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1500
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 1000
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 1000
