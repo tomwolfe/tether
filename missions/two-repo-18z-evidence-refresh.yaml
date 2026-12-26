@@ -1,0 +1,91 @@
+mission:
+  name: two-repo-18z-evidence-refresh
+  goal: |
+    Phase A1 evidence refresh (do not commit).
+
+    1. Regenerate live evidence artifacts exactly with:
+       python3 scripts/generate_objective_evidence.py --tether-root . --qed-root ../QED --write-evidence-artifacts
+       Do not hand-edit evidence/mutation_registry.json, evidence/semantic_closure.json, or evidence/utility_corpus.json.
+    2. Update TWO_REPO_CURRENT_MISSIONS.json: append these successful genuine
+       current-pass missions to current_missions in order if not already
+       present, preserving every other field and existing order, valid JSON
+       indent=2 with trailing newline:
+       two-repo-18b-enumerate-timeout-process-group-redo
+       two-repo-18e-enumerate-resumable-cache-shards-redo
+       two-repo-18f-agentic-pipeline-shard-001
+       two-repo-18g-agentic-pipeline-shard-002
+       two-repo-18h-agentic-pipeline-shard-003
+       two-repo-18i-enumerate-execution-suite-order
+       two-repo-18j-agentic-pipeline-shard-004
+       two-repo-18l-agentic-pipeline-shard-005-redo
+       two-repo-18o-agentic-pipeline-shard-006-redo2
+       two-repo-18p-mutation-cache-key-disambiguation
+       two-repo-18q-agentic-pipeline-shard-006-redo3
+       two-repo-18r-agentic-pipeline-shard-007
+       two-repo-18s-agentic-pipeline-shard-008
+       two-repo-18t-agentic-pipeline-shard-009
+       two-repo-18u-agentic-pipeline-shard-010
+       two-repo-18v-agentic-pipeline-shard-011
+       two-repo-18w-agentic-pipeline-shard-012
+       two-repo-18x-agentic-pipeline-shard-013
+       two-repo-18y-agentic-pipeline-final-merge
+       Do NOT add failed/rejected/incomplete missions.
+    3. Do not modify source, tests, missions, reports, or the failure report.
+constraints:
+  - "Only modify evidence/mutation_registry.json, evidence/semantic_closure.json, evidence/utility_corpus.json, TWO_REPO_CURRENT_MISSIONS.json; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - evidence/mutation_registry.json
+  - evidence/semantic_closure.json
+  - evidence/utility_corpus.json
+  - TWO_REPO_CURRENT_MISSIONS.json
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/**
+verification:
+  clean_room: true
+  commands:
+    - >-
+      python3 -c "import json,collections; r=json.load(open('evidence/mutation_registry.json')); assert r['measured'] is False; assert r['coverage']['missing_modules']==['src/tether/cli.py','src/tether/kernel.py']; es=[e for e in r['entries'] if e['file']=='agentic_pipeline.py']; c=collections.Counter(e['status'] for e in es); assert c=={'survived':898,'timeout':8}, c; m=json.load(open('TWO_REPO_CURRENT_MISSIONS.json')); cur=m['current_missions']; want=['two-repo-18b-enumerate-timeout-process-group-redo','two-repo-18e-enumerate-resumable-cache-shards-redo','two-repo-18f-agentic-pipeline-shard-001','two-repo-18g-agentic-pipeline-shard-002','two-repo-18h-agentic-pipeline-shard-003','two-repo-18i-enumerate-execution-suite-order','two-repo-18j-agentic-pipeline-shard-004','two-repo-18l-agentic-pipeline-shard-005-redo','two-repo-18o-agentic-pipeline-shard-006-redo2','two-repo-18p-mutation-cache-key-disambiguation','two-repo-18q-agentic-pipeline-shard-006-redo3','two-repo-18r-agentic-pipeline-shard-007','two-repo-18s-agentic-pipeline-shard-008','two-repo-18t-agentic-pipeline-shard-009','two-repo-18u-agentic-pipeline-shard-010','two-repo-18v-agentic-pipeline-shard-011','two-repo-18w-agentic-pipeline-shard-012','two-repo-18x-agentic-pipeline-shard-013','two-repo-18y-agentic-pipeline-final-merge']; assert all(x in cur for x in want), [x for x in want if x not in cur]; print('EVIDENCE REFRESH OK', len(cur), len(r['entries']))"
+    - "python3 -m pytest tests/test_evidence_live_wiring.py tests/test_two_repo_report.py tests/test_docs.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_evidence_live_wiring.py tests/test_two_repo_report.py tests/test_docs.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1200
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "700"
+    timeout_seconds: 800
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "700"
+    timeout_seconds: 800
