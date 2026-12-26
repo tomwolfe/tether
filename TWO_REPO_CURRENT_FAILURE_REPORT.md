@@ -3,6 +3,51 @@
 **Status: NOT CLOSED. The bounded stopping rule is NOT met.**
 Bounded universe: only `tether/` and `QED/` cloned from their own Git repositories with no sibling repositories and no prior `.tether` state; no unrestricted global minimality is claimed.
 
+## Current pass update (Phase A1, 2026-12-26)
+
+This section is the current failure report for this pass; all text below the horizontal marker is superseded historical material retained only for audit.
+
+### Live state and final gate
+- Pre-report-commit live HEADs: Tether `be367450dbd968c3c193122901aedd6271a686c4`, QED `a06bd87b1bf81d17702384287a893e11a4d1fcc7`; both trees clean before this report mission. This report commit advances only Tether documentation/mission-accounting HEAD.
+- Per-mission verification was green on the changed focused suites; a full fresh-clone final gate has NOT been re-run after this pass (residual gate gap; prior green gate at `044bff6`/`a06bd87` does not cover the new changes).
+- Model pin on every mission send/review: `opencode-go/deepseek-v4.1-flash` via `scripts/opencode_tty.py`.
+
+### Objective vector before vs after
+| # | Component | Before | After |
+|---|---|---|---|
+| 1 | `false_green_count` | 0 current | **0 current** (failed/contaminated attempts were rejected or discarded, never cited as current evidence) |
+| 2 | `semantic_mismatch_count` | null | **null** (sealed evaluation not run) |
+| 3 | `unreproducible_gate_count` | 0 | **not re-gated this pass** (focused mission verifications green; full fresh-clone gate pending) |
+| 4 | `surviving_non_equivalent_mutants` | null (`measured:false`, missing cli/kernel) | **null** (`measured:false`, missing `src/tether/cli.py`, `src/tether/kernel.py`; registry refreshed: 2744 rows = 2641 survived + 33 timeout + 70 equivalent) |
+| 5 | `stale_or_contradictory_claims` | 0 | **0 current** after evidence regeneration and this report |
+| 6 | `sibling_repo_dependencies` | 0 | **0** |
+| 7 | `human_rescue_events` | 0 current (19 historical) | **0 current pass** (historical 19 disclosed separately) |
+| 8 | `utility_deficit` | null | **null** (sealed evaluation 0/3 rotations; public floor incomplete; derivative_ode unlanded) |
+| 9 | `median_sends_to_success` | 3.0 | **3.0** over prior + new successful missions |
+| 10 | `core_lines_of_code` | 14,842 (`<= 14,886`) | **14,842** (`<= 14,886`; extended total complexity 102,676 lines including added auditable mission records) |
+
+### What actually landed this pass
+- **Mutation harness timeout hardening:** mission `two-repo-18b-enumerate-timeout-process-group-redo` (session `43a184d430f7`, review approve) made `tools/enumerate_mutations.py` launch suite subprocesses in a new session/process group, SIGKILL the whole group on timeout and bound cleanup so a hung grandchild (Lean) cannot block a worker forever; preserves TimeoutExpired propagation and adds real timeout regression coverage. A prior attempt `two-repo-18a` was rejected by review for an unrelated clean-room sibling-QED symlink hook and discarded.
+- **Resumable bounded canonical measurement:** mission `two-repo-18e-enumerate-resumable-cache-shards-redo` (session `854c947a1b24`, review approve) added atomic incremental per-mutant cache writes, `--max-new-mutants`, `--no-report`, `--require-cache-complete`, and progress JSON, failing closed on unreadable/unparseable targets. Mission `two-repo-18i-enumerate-execution-suite-order` (session `070b9e20177f`, review approve) added ledger-permitted fastest-first suite execution while preserving canonical report/cache identity. Mission `two-repo-18p-mutation-cache-key-disambiguation` (session `ad36dea74c77`, review approve) and `two-repo-18aa-move-occurrence-key-out-of-core` (session `6c5c6fa3dbbb`, review approve) fixed distinct mutants sharing an operator/site cache key (36 extra mutants across 26 collision groups) while keeping disambiguation in the tool and restoring `src/tether/verification.py` byte-for-byte so its existing canonical mutation report stays valid.
+- **Phase A1 canonical remeasurement of QED `agentic_pipeline.py` COMPLETED:** 13 bounded resumable shard missions (`18f/18g/18h/18j/18l/18q/18r/18s/18t/18u/18v/18w/18x`, all review approve) measured all 2224 operator-v2 mutants against the full frozen 8-suite canonical set; final merge mission `two-repo-18y-agentic-pipeline-final-merge` (session `8d42deaca57b`, review approve) generated `evidence/mutation_reports/QED_agentic_pipeline_py.json` from the canonical cache. Result: **2224 generated, 1318 killed, 898 survived, 8 timeout, kill rate 0.5948** (timeout kept as its own class). The superseded one-suite report had 2224/647/1573/4, kill rate 0.2914; canonical remeasurement erased ~675 phantom survivor rows. `agentic_pipeline.py` is still a weak module with 898 surviving mutants and 8 timeouts, but no longer the worst-measured artifact.
+- **Evidence refresh:** mission `two-repo-18ac-evidence-refresh-redo2` (session `a56cb874858b`, review approve) regenerated `evidence/mutation_registry.json` (measured `false`, missing `src/tether/cli.py` and `src/tether/kernel.py`), semantic/utility artifacts, and mission accounting from live reports. A prior refresh `two-repo-18z` failed closed on the stale verification report before 18aa restored core bytes; `two-repo-18ab` was rejected for listing failed mission `18o` and corrected in 18ac.
+- Failed/stopped missions this pass (all preserved, none cited): `18a` review reject, `18c` killed after duplicate orphan monolith/wall budget, `18d` review reject, `18k` sandbox violation, `18m` sandbox violation, `18n` budget exceeded, `18o` review reject, `18z` stale-report fail-closed, `18ab` review reject. Two earlier contaminated shard runs of `18f` were discarded and rerun cleanly.
+
+### Modules closed / kill rates
+- QED `agentic_pipeline.py` canonical report is now current at HEAD `a06bd87` (module sha256 unchanged): 1318 killed / 898 survived / 8 timeout (kill rate 0.5948). No module reached exhaustive closure; the 8 new timeout rows join the pre-existing 25 timeout rows (33 timeout rows total across reports) and are not counted as killed.
+
+### Residual gaps (honest, fail-closed)
+- **Phase A not finished:** A2 fresh-clone coverage verification/amendment for `axiom_audit.py` and `claim_binding.py` not performed; A3 canonical measurement of `src/tether/cli.py`, `src/tether/kernel.py`, `src/tether/__main__.py` not performed (missing modules keep component 4 null); A4 adjudication of all 33 timeout rows not performed (8 new agentic_pipeline timeouts + 25 prior).
+- **Phase B not started:** derivative_ode consequence semantics (`ast_to_lean(ODE) is None`, `HasDerivAt` hypothesis, `deriv` goal, binder-collision fail-closed) not landed (three prior ODE missions failed/stopped).
+- **Phase C not started:** sealed aggregate evaluators not landed, sealed evaluation 0 of 3 rotations, utility floor unmet (`semantic_mismatch_count` and `utility_deficit` remain null, never zero).
+- **Phases D/E/F not started:** subtraction targets remain; exhaustive survivor closure not started; two adversarial saturation passes not performed. Stopping rule NOT met; `NOT CLOSED` banner preserved.
+- **Next smallest mission:** Phase A2 - verify fresh-clone coverage and canonical suites for `axiom_audit.py` and `claim_binding.py`; then A3/A4.
+
+# Bounded Two-Repository Failure Report - Tether / QED
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+Bounded universe: only `tether/` and `QED/` cloned from their own Git repositories with no sibling repositories and no prior `.tether` state; no unrestricted global minimality is claimed.
+
 ## Current pass update (Phases 0-2, 2026-12-24)
 
 This section is the current failure report for this pass; all text below the horizontal marker is superseded historical material retained only for audit.

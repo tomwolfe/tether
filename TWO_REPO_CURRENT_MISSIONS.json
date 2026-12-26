@@ -130,7 +130,8 @@
     "two-repo-18w-agentic-pipeline-shard-012",
     "two-repo-18x-agentic-pipeline-shard-013",
     "two-repo-18y-agentic-pipeline-final-merge",
-    "two-repo-18aa-move-occurrence-key-out-of-core"
+    "two-repo-18aa-move-occurrence-key-out-of-core",
+    "two-repo-18ac-evidence-refresh-redo2"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
