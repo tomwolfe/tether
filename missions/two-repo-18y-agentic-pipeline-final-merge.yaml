@@ -1,0 +1,77 @@
+mission:
+  name: two-repo-18y-agentic-pipeline-final-merge
+  goal: |
+    Phase A1 final canonical report assembly for QED agentic_pipeline.py (do
+    not commit). All 2224 mutant results are cached in the committed shard
+    cache under evidence/mutation_shards/QED_agentic_pipeline_py/cache.
+
+    Run exactly this command once from the tether repo root, in the
+    foreground, and WAIT for it to finish (clean-clone baseline + cache-hit
+    report assembly, expected a few minutes):
+
+    python3 tools/enumerate_mutations.py --repo-root ../QED --repo-label QED --target agentic_pipeline.py --suite test_adversarial_binder_order.py --suite test_adversarial_digit_suffixed_identifier.py --suite test_adversarial_implicit_multiplication.py --suite test_adversarial_nat_truncation.py --suite test_adversarial_symbolic_denominator.py --suite test_adversarial_unknown_macro_fail_closed.py --suite test_pipeline.py --suite test_semantic_binding.py --execution-order test_adversarial_unknown_macro_fail_closed.py --execution-order test_semantic_binding.py --execution-order test_adversarial_binder_order.py --execution-order test_adversarial_symbolic_denominator.py --execution-order test_adversarial_nat_truncation.py --execution-order test_adversarial_implicit_multiplication.py --execution-order test_adversarial_digit_suffixed_identifier.py --execution-order test_pipeline.py --workers 15 --timeout-seconds 240 --out-dir evidence/mutation_reports --cache-dir evidence/mutation_shards/QED_agentic_pipeline_py/cache --require-cache-complete
+
+    Do not run in the background and do not create pid files, polling loops,
+    or symlinks. Do not hand-edit the report or cache. Do not modify source,
+    tests, canonical maps, or other evidence. Do not run the full QED pytest
+    suite or any other long command. Do not modify anything under ../QED.
+    The report must be generated fresh by the tool from the canonical cache;
+    timeout stays its own class, never counted as killed. If it fails,
+    report failure honestly and do not fabricate files.
+constraints:
+  - "Only regenerate evidence/mutation_reports/QED_agentic_pipeline_py.json with the exact command; do not modify source, tests, canonical maps, cache, other evidence, or any file outside allowed_paths; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; do not create background processes or pid files."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - evidence/mutation_reports/QED_agentic_pipeline_py.json
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/**
+  - src/tether/verification.py
+  - tools/enumerate_mutations.py
+verification:
+  clean_room: true
+  commands:
+    - >-
+      python3 -c "import json,hashlib; from pathlib import Path; d=json.load(open('evidence/mutation_reports/QED_agentic_pipeline_py.json')); c=json.load(open('evidence/canonical_suites.json'))['suites']['QED']['agentic_pipeline.py']; assert d['schema']=='mutation-measurement/v1' and d['repo']=='QED' and d['module']=='agentic_pipeline.py'; assert d['generated']==2224 and d['generated']==d['killed']+d['survived']+d['timeout'], d; assert d['suites']==c; assert d['required_model']=='opencode-go/deepseek-v4.1-flash'; assert d['module_sha256']==hashlib.sha256(Path('../QED/agentic_pipeline.py').read_bytes()).hexdigest() if Path('../QED/agentic_pipeline.py').is_file() else True; assert d['timeout']==8 and d['survived']==898 and d['killed']==1318, (d['killed'],d['survived'],d['timeout']); assert len(d['survivors'])==d['survived']+d['timeout']; print('AGENTIC PIPELINE CANONICAL REPORT OK', d['generated'], d['killed'], d['survived'], d['timeout'], d['kill_rate'])"
+    - "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 300
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1800
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
+    timeout_seconds: 1300
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
+    timeout_seconds: 1300
