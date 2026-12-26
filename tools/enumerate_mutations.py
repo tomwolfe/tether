@@ -143,9 +143,10 @@ def _validate_suites(suites: Sequence[str]) -> list[str]:
     return validated
 
 
-def _read_module_metadata(repo_root: Path, target: str) -> tuple[str, int]:
+def _load_target_source(path: Path, target: str) -> tuple[bytes, str]:
+    """Read, UTF-8 decode, and parse a target, failing closed."""
     try:
-        raw = (repo_root / target).read_bytes()
+        raw = path.read_bytes()
     except OSError as exc:
         raise EnumerationError(
             f"cannot read target {target!r}: {exc}"
@@ -156,6 +157,17 @@ def _read_module_metadata(repo_root: Path, target: str) -> tuple[str, int]:
         raise EnumerationError(
             f"target {target!r} is not valid UTF-8: {exc}"
         ) from exc
+    try:
+        ast.parse(text)
+    except SyntaxError as exc:
+        raise EnumerationError(
+            f"target {target!r} does not parse: {exc}"
+        ) from exc
+    return raw, text
+
+
+def _read_module_metadata(repo_root: Path, target: str) -> tuple[str, int]:
+    raw, text = _load_target_source(repo_root / target, target)
     return hashlib.sha256(raw).hexdigest(), len(text.splitlines())
 
 
@@ -329,19 +341,50 @@ def _read_cache_status(cache_path: Path) -> str | None:
     return status
 
 
+def _write_text_atomic(path: Path, content: str, *, what: str) -> None:
+    """Write ``content`` via a temp file in the destination directory."""
+    tmp_path: Path | None = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp_name = tempfile.mkstemp(
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            dir=str(path.parent),
+        )
+        tmp_path = Path(tmp_name)
+        try:
+            handle = os.fdopen(fd, "w", encoding="utf-8")
+        except BaseException:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+            raise
+        with handle:
+            handle.write(content)
+        os.replace(tmp_path, path)
+        tmp_path = None
+    except OSError as exc:
+        raise EnumerationError(
+            f"cannot write {what} {path}: {exc}"
+        ) from exc
+    finally:
+        if tmp_path is not None:
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+
+
 def _write_cache_status(cache_path: Path, status: str) -> None:
     """Persist an executed mutant status; skipped results are never cached."""
     if status not in _CACHEABLE_STATUSES:
         return
-    try:
-        cache_path.parent.mkdir(parents=True, exist_ok=True)
-        cache_path.write_text(
-            json.dumps({"status": status}), encoding="utf-8"
-        )
-    except OSError as exc:
-        raise EnumerationError(
-            f"cannot write mutation cache file {cache_path}: {exc}"
-        ) from exc
+    _write_text_atomic(
+        cache_path,
+        json.dumps({"status": status}),
+        what="mutation cache file",
+    )
 
 
 def _build_mutation_summary(
@@ -390,45 +433,13 @@ def _measure_target_cached(
     module_sha256: str,
     cache_dir: Path,
     suite_hash: str,
+    max_new_mutants: int | None = None,
+    no_report: bool = False,
+    require_cache_complete: bool = False,
+    progress: dict[str, Any] | None = None,
 ) -> tuple[MutationSummary, list[MutantResult]]:
     """Measure one target with per-mutant cache lookups and isolated workers."""
-    path = clone_root / target
-    try:
-        original = path.read_bytes()
-    except OSError as exc:
-        skipped = MutantResult(
-            file=target,
-            operator="",
-            site="",
-            status="skipped",
-            detail=f"unreadable file ({exc})",
-        )
-        results = [skipped]
-        return _build_mutation_summary(results, 0), results
-    try:
-        text = original.decode("utf-8")
-    except UnicodeDecodeError:
-        skipped = MutantResult(
-            file=target,
-            operator="",
-            site="",
-            status="skipped",
-            detail="file is not valid UTF-8",
-        )
-        results = [skipped]
-        return _build_mutation_summary(results, 0), results
-    try:
-        ast.parse(text)
-    except SyntaxError as exc:
-        skipped = MutantResult(
-            file=target,
-            operator="",
-            site="",
-            status="skipped",
-            detail=f"file does not parse ({exc})",
-        )
-        results = [skipped]
-        return _build_mutation_summary(results, 0), results
+    original, text = _load_target_source(clone_root / target, target)
 
     seed = int.from_bytes(
         hashlib.sha256(target.encode("utf-8")).digest()[:8], "big"
@@ -441,7 +452,7 @@ def _measure_target_cached(
     )
     cache_root = Path(cache_dir)
     ordered: list[MutantResult | None] = []
-    jobs: list[tuple[int, Any, Path]] = []
+    uncached_jobs: list[tuple[int, Any, Path]] = []
     cache_hits = 0
     for mutant in mutants:
         key = verification.mutation_cache_key(
@@ -461,7 +472,27 @@ def _measure_target_cached(
             continue
         slot = len(ordered)
         ordered.append(None)
-        jobs.append((slot, mutant, cache_path))
+        uncached_jobs.append((slot, mutant, cache_path))
+
+    total = len(mutants)
+    cached_before = cache_hits
+    if require_cache_complete and uncached_jobs:
+        raise EnumerationError(
+            f"{target}: mutation cache incomplete: "
+            f"{len(uncached_jobs)} of {total} mutants uncached"
+        )
+    limit = (
+        max_new_mutants
+        if max_new_mutants is not None
+        else len(uncached_jobs)
+    )
+    jobs = uncached_jobs[:limit]
+    if not no_report and len(jobs) < len(uncached_jobs):
+        raise EnumerationError(
+            f"{target}: refusing to build an incomplete report: "
+            f"{len(uncached_jobs) - len(jobs)} of {total} mutants "
+            "remain uncached; rerun with --no-report to cache shards"
+        )
 
     if jobs:
         factory = make_suite_factory(repo_label, suites, timeout_seconds)
@@ -500,13 +531,14 @@ def _measure_target_cached(
                     suite: Callable[[], tuple[bool, str]],
                 ) -> list[tuple[int, MutantResult]]:
                     produced: list[tuple[int, MutantResult]] = []
-                    for slot, mutant, _cache_path in assignment:
+                    for slot, mutant, cache_path in assignment:
                         status, detail = verification._execute_mutant(
                             copy_root / target,
                             original,
                             mutant.source,
                             suite,
                         )
+                        _write_cache_status(cache_path, status)
                         produced.append((slot, MutantResult(
                             file=target,
                             operator=mutant.operator,
@@ -536,10 +568,11 @@ def _measure_target_cached(
                     shutil.rmtree(temp_root, ignore_errors=True)
         else:
             run_suite = factory(clone_root)
-            for slot, mutant, _cache_path in jobs:
+            for slot, mutant, cache_path in jobs:
                 status, detail = verification._execute_mutant(
                     clone_root / target, original, mutant.source, run_suite
                 )
+                _write_cache_status(cache_path, status)
                 ordered[slot] = MutantResult(
                     file=target,
                     operator=mutant.operator,
@@ -547,11 +580,18 @@ def _measure_target_cached(
                     status=status,
                     detail=detail,
                 )
-        for slot, _mutant, cache_path in jobs:
-            result = ordered[slot]
-            if result is not None:
-                _write_cache_status(cache_path, result.status)
     results = [row for row in ordered if row is not None]
+    new_executed = len(jobs)
+    cached_after = cached_before + new_executed
+    if progress is not None:
+        progress.update({
+            "total": total,
+            "cached_before": cached_before,
+            "new_executed": new_executed,
+            "cached_after": cached_after,
+            "remaining": total - cached_after,
+            "completed": total - cached_after == 0,
+        })
     return _build_mutation_summary(results, cache_hits), results
 
 
@@ -601,8 +641,39 @@ def measure_target(
     module_sha256: str | None = None,
     cache_dir: Path | None = None,
     suite_hash: str | None = None,
+    max_new_mutants: int | None = None,
+    no_report: bool = False,
+    require_cache_complete: bool = False,
+    progress: dict[str, Any] | None = None,
 ) -> tuple[MutationSummary, list[MutantResult]]:
     """Measure one target against the clone using isolated parallel workers."""
+    if max_new_mutants is not None and (
+        isinstance(max_new_mutants, bool)
+        or not isinstance(max_new_mutants, int)
+        or max_new_mutants < 0
+    ):
+        raise EnumerationError(
+            f"max_new_mutants must be an integer >= 0, "
+            f"got {max_new_mutants!r}"
+        )
+    if not isinstance(no_report, bool):
+        raise EnumerationError(
+            f"no_report must be a boolean, got {no_report!r}"
+        )
+    if not isinstance(require_cache_complete, bool):
+        raise EnumerationError(
+            f"require_cache_complete must be a boolean, "
+            f"got {require_cache_complete!r}"
+        )
+    if cache_dir is None:
+        if max_new_mutants is not None:
+            raise EnumerationError("--max-new-mutants requires --cache-dir")
+        if no_report:
+            raise EnumerationError("--no-report requires --cache-dir")
+        if require_cache_complete:
+            raise EnumerationError(
+                "--require-cache-complete requires --cache-dir"
+            )
     if cache_dir is not None:
         if module_sha256 is None:
             try:
@@ -625,6 +696,10 @@ def measure_target(
             module_sha256=module_sha256,
             cache_dir=Path(cache_dir),
             suite_hash=suite_hash,
+            max_new_mutants=max_new_mutants,
+            no_report=no_report,
+            require_cache_complete=require_cache_complete,
+            progress=progress,
         )
     factory = make_suite_factory(repo_label, suites, timeout_seconds)
     collected: list[MutantResult] = []
@@ -732,6 +807,10 @@ def enumerate_mutations(
     out_dir: Path,
     cache_dir: Path | None = None,
     coverage_map: Path | None = None,
+    max_new_mutants: int | None = None,
+    no_report: bool = False,
+    require_cache_complete: bool = False,
+    status_out: Path | None = None,
 ) -> list[Path]:
     """Measure all explicit targets and write deterministic JSON reports."""
     repo_root = Path(repo_root).resolve()
@@ -753,11 +832,44 @@ def enumerate_mutations(
         raise EnumerationError(
             f"timeout_seconds must be an integer > 0, got {timeout_seconds!r}"
         )
+    if max_new_mutants is not None and (
+        isinstance(max_new_mutants, bool)
+        or not isinstance(max_new_mutants, int)
+        or max_new_mutants < 0
+    ):
+        raise EnumerationError(
+            f"max_new_mutants must be an integer >= 0, "
+            f"got {max_new_mutants!r}"
+        )
+    if not isinstance(no_report, bool):
+        raise EnumerationError(
+            f"no_report must be a boolean, got {no_report!r}"
+        )
+    if not isinstance(require_cache_complete, bool):
+        raise EnumerationError(
+            f"require_cache_complete must be a boolean, "
+            f"got {require_cache_complete!r}"
+        )
+    if cache_dir is None:
+        if max_new_mutants is not None:
+            raise EnumerationError("--max-new-mutants requires --cache-dir")
+        if no_report:
+            raise EnumerationError("--no-report requires --cache-dir")
+        if require_cache_complete:
+            raise EnumerationError(
+                "--require-cache-complete requires --cache-dir"
+            )
+        if status_out is not None:
+            raise EnumerationError("--status-out requires --cache-dir")
     if not targets:
         raise EnumerationError("at least one --target is required")
     validated_targets = [
         _validate_target(repo_root, target) for target in targets
     ]
+    if status_out is not None and len(validated_targets) != 1:
+        raise EnumerationError(
+            "--status-out requires exactly one --target"
+        )
     validated_suites = _validate_suites(suites)
     coverage_data: dict[str, list[str]] | None = None
     if coverage_map is not None:
@@ -770,6 +882,7 @@ def enumerate_mutations(
                 f"invalid coverage map {coverage_map}: {exc}"
             ) from exc
     cache_root = Path(cache_dir) if cache_dir is not None else None
+    status_path = Path(status_out) if status_out is not None else None
     selected_suites_by_target: dict[str, list[str]] = {}
     for target in validated_targets:
         if coverage_data is not None:
@@ -797,10 +910,14 @@ def enumerate_mutations(
             timeout_seconds=timeout_seconds,
         )
         measured: list[tuple[str, dict[str, Any]]] = []
+        status_target: str | None = None
+        status_progress: dict[str, Any] | None = None
+        remaining_budget = max_new_mutants
         for target in validated_targets:
             selected_suites = selected_suites_by_target[target]
             suite_hash = selected_suite_hash(selected_suites)
             module_sha256, line_count = metadata[target]
+            progress: dict[str, Any] = {}
             summary, results = measure_target(
                 clone_root=clone_root,
                 target=target,
@@ -811,7 +928,22 @@ def enumerate_mutations(
                 module_sha256=module_sha256,
                 cache_dir=cache_root,
                 suite_hash=suite_hash,
+                max_new_mutants=remaining_budget,
+                no_report=no_report,
+                require_cache_complete=require_cache_complete,
+                progress=progress,
             )
+            if remaining_budget is not None:
+                remaining_budget = max(
+                    0, remaining_budget - int(progress.get(
+                        "new_executed", 0
+                    ))
+                )
+            if status_path is not None:
+                status_target = target
+                status_progress = progress
+            if no_report:
+                continue
             payload = build_report(
                 repo_label=repo_label,
                 target=target,
@@ -825,18 +957,40 @@ def enumerate_mutations(
                 results=results,
             )
             measured.append((target, payload))
-        out_dir.mkdir(parents=True, exist_ok=True)
-        for target, payload in measured:
-            path = report_path(out_dir, repo_label, target)
-            path.write_text(
-                json.dumps(payload, indent=2) + "\n", encoding="utf-8"
-            )
-            written.append(path)
-            print(
-                f"{repo_label} {target}: killed={payload['killed']} "
-                f"survived={payload['survived']} "
-                f"timeout={payload['timeout']} "
-                f"kill_rate={payload['kill_rate']:.4f} -> {path}"
+        if not no_report:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            for target, payload in measured:
+                path = report_path(out_dir, repo_label, target)
+                path.write_text(
+                    json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+                )
+                written.append(path)
+                print(
+                    f"{repo_label} {target}: killed={payload['killed']} "
+                    f"survived={payload['survived']} "
+                    f"timeout={payload['timeout']} "
+                    f"kill_rate={payload['kill_rate']:.4f} -> {path}"
+                )
+        if status_path is not None:
+            if status_target is None or status_progress is None:
+                raise EnumerationError(
+                    "cannot write cache status: no target progress recorded"
+                )
+            status_payload = {
+                "schema": "mutation-cache-progress/v1",
+                "repo": repo_label,
+                "module": status_target,
+                "total": status_progress["total"],
+                "cached_before": status_progress["cached_before"],
+                "new_executed": status_progress["new_executed"],
+                "cached_after": status_progress["cached_after"],
+                "remaining": status_progress["remaining"],
+                "completed": status_progress["completed"],
+            }
+            _write_text_atomic(
+                status_path,
+                json.dumps(status_payload, indent=2) + "\n",
+                what="mutation cache status file",
             )
     finally:
         shutil.rmtree(temp_root, ignore_errors=True)
@@ -889,6 +1043,41 @@ def _build_parser() -> argparse.ArgumentParser:
         default=None,
         help="optional coverage-map/v1 JSON for per-target suite selection",
     )
+    parser.add_argument(
+        "--max-new-mutants",
+        type=int,
+        default=None,
+        metavar="N",
+        help=(
+            "execute at most N currently uncached mutants "
+            "(requires --cache-dir)"
+        ),
+    )
+    parser.add_argument(
+        "--no-report",
+        action="store_true",
+        help=(
+            "run selected new mutants without building/writing the canonical "
+            "report (requires --cache-dir)"
+        ),
+    )
+    parser.add_argument(
+        "--require-cache-complete",
+        action="store_true",
+        help=(
+            "fail closed before mutation if any mutant is uncached "
+            "(requires --cache-dir)"
+        ),
+    )
+    parser.add_argument(
+        "--status-out",
+        type=Path,
+        default=None,
+        help=(
+            "optional atomically written mutation-cache-progress/v1 JSON "
+            "status path (requires --cache-dir)"
+        ),
+    )
     return parser
 
 
@@ -905,6 +1094,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             out_dir=args.out_dir,
             cache_dir=args.cache_dir,
             coverage_map=args.coverage_map,
+            max_new_mutants=args.max_new_mutants,
+            no_report=args.no_report,
+            require_cache_complete=args.require_cache_complete,
+            status_out=args.status_out,
         )
     except (EnumerationError, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)

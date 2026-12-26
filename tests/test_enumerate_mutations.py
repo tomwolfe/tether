@@ -34,12 +34,15 @@ def _git(repo: Path, *args: str) -> str:
     return proc.stdout.strip()
 
 
-def _init_repo(repo: Path, files: dict[str, str]) -> str:
+def _init_repo(repo: Path, files: dict[str, str | bytes]) -> str:
     repo.mkdir(parents=True, exist_ok=True)
     for rel, content in files.items():
         path = repo / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
+        if isinstance(content, bytes):
+            path.write_bytes(content)
+        else:
+            path.write_text(content, encoding="utf-8")
     _git(repo, "init", "-q")
     _git(repo, "config", "user.email", "enumerate-test@example.invalid")
     _git(repo, "config", "user.name", "Enumerate Test")
@@ -892,3 +895,341 @@ def test_timeout_status_round_trips_through_cache(
     assert second == first
     assert second["timeout"] == 4
     assert second["killed"] == 0
+
+
+def _counting_pytest_popen(
+    monkeypatch: pytest.MonkeyPatch,
+) -> list[list[str]]:
+    pytest_calls: list[list[str]] = []
+    real_popen = subprocess.Popen
+
+    def counting_popen(command, *args: Any, **kwargs: Any):
+        parts = [str(part) for part in command]
+        if "pytest" in parts:
+            pytest_calls.append(parts)
+        return real_popen(command, *args, **kwargs)
+
+    monkeypatch.setattr(EM.subprocess, "Popen", counting_popen)
+    return pytest_calls
+
+
+def test_cache_shards_bounded_resume_and_complete_report(
+    monkeypatch, tmp_path: Path
+):
+    repo, target, suite = _sample_target_repo(tmp_path)
+    cache_dir = tmp_path / "cache"
+    pytest_calls = _counting_pytest_popen(monkeypatch)
+    base_args = [
+        "--repo-root", str(repo),
+        "--repo-label", "tether",
+        "--target", target,
+        "--suite", suite,
+        "--workers", "1",
+        "--timeout-seconds", "15",
+        "--cache-dir", str(cache_dir),
+    ]
+
+    first_out = tmp_path / "out1"
+    first_status = tmp_path / "status1.json"
+    rc = EM.main([
+        *base_args,
+        "--max-new-mutants", "1",
+        "--no-report",
+        "--out-dir", str(first_out),
+        "--status-out", str(first_status),
+    ])
+    assert rc == 0
+    cache_files = list(cache_dir.iterdir())
+    assert len(cache_files) == 1
+    assert cache_files[0].suffix == ".json"
+    assert sorted(path.name for path in cache_files) == [
+        cache_files[0].name
+    ]
+    assert not first_out.exists()
+    # Only the baseline precheck and the single bounded mutant ran.
+    assert len(pytest_calls) == 2
+    first_progress = json.loads(
+        first_status.read_text(encoding="utf-8")
+    )
+    assert first_progress == {
+        "schema": "mutation-cache-progress/v1",
+        "repo": "tether",
+        "module": target,
+        "total": 4,
+        "cached_before": 0,
+        "new_executed": 1,
+        "cached_after": 1,
+        "remaining": 3,
+        "completed": False,
+    }
+
+    pytest_calls.clear()
+    second_out = tmp_path / "out2"
+    second_status = tmp_path / "status2.json"
+    rc = EM.main([
+        *base_args,
+        "--max-new-mutants", "3",
+        "--no-report",
+        "--out-dir", str(second_out),
+        "--status-out", str(second_status),
+    ])
+    assert rc == 0
+    assert len(list(cache_dir.glob("*.json"))) == 4
+    assert not second_out.exists()
+    # Baseline precheck plus only the three previously uncached mutants.
+    assert len(pytest_calls) == 4
+    second_progress = json.loads(
+        second_status.read_text(encoding="utf-8")
+    )
+    assert second_progress == {
+        "schema": "mutation-cache-progress/v1",
+        "repo": "tether",
+        "module": target,
+        "total": 4,
+        "cached_before": 1,
+        "new_executed": 3,
+        "cached_after": 4,
+        "remaining": 0,
+        "completed": True,
+    }
+
+    pytest_calls.clear()
+    final_out = tmp_path / "final_out"
+    final_status = tmp_path / "final_status.json"
+    rc = EM.main([
+        *base_args,
+        "--max-new-mutants", "0",
+        "--require-cache-complete",
+        "--out-dir", str(final_out),
+        "--status-out", str(final_status),
+    ])
+    assert rc == 0
+    # Only the baseline precheck invokes pytest; all mutants are cache hits.
+    assert len(pytest_calls) == 1
+    report_file = (
+        final_out / "tether_src_tether_sample_py.json"
+    )
+    assert sorted(path.name for path in final_out.iterdir()) == [
+        report_file.name
+    ]
+    report = json.loads(report_file.read_text(encoding="utf-8"))
+    _assert_report_shape(report)
+    assert report["generated"] == 4
+    assert report["killed"] == 3
+    assert report["survived"] == 1
+    assert report["timeout"] == 0
+    assert report["generated"] == (
+        report["killed"] + report["survived"] + report["timeout"]
+    )
+    assert sum(
+        counts["killed"] + counts["survived"] + counts["timeout"]
+        for counts in report["per_operator"].values()
+    ) == report["generated"]
+    assert len(report["survivors"]) == 1
+    assert report["survivors"][0]["status"] == "survived"
+    final_progress = json.loads(
+        final_status.read_text(encoding="utf-8")
+    )
+    assert final_progress == {
+        "schema": "mutation-cache-progress/v1",
+        "repo": "tether",
+        "module": target,
+        "total": 4,
+        "cached_before": 4,
+        "new_executed": 0,
+        "cached_after": 4,
+        "remaining": 0,
+        "completed": True,
+    }
+
+
+def test_require_cache_complete_fails_before_mutation_and_writes_no_report(
+    monkeypatch, tmp_path: Path
+):
+    repo, target, suite = _sample_target_repo(tmp_path)
+    cache_dir = tmp_path / "cache"
+    rc = EM.main([
+        "--repo-root", str(repo),
+        "--repo-label", "tether",
+        "--target", target,
+        "--suite", suite,
+        "--workers", "1",
+        "--timeout-seconds", "15",
+        "--cache-dir", str(cache_dir),
+        "--no-report",
+        "--out-dir", str(tmp_path / "populate_out"),
+    ])
+    assert rc == 0
+    cache_files = sorted(cache_dir.glob("*.json"))
+    assert len(cache_files) == 4
+    cache_files[-1].unlink()
+
+    executed: list[Any] = []
+
+    def record_execute(*args: Any, **kwargs: Any):
+        executed.append(args)
+        return "killed", ""
+
+    monkeypatch.setattr(
+        EM.verification, "_execute_mutant", record_execute
+    )
+    out_dir = tmp_path / "out"
+    status_path = tmp_path / "status.json"
+    with pytest.raises(EM.EnumerationError, match="incomplete"):
+        EM.enumerate_mutations(
+            repo_root=repo,
+            repo_label="tether",
+            targets=[target],
+            suites=[suite],
+            workers=1,
+            timeout_seconds=15,
+            out_dir=out_dir,
+            cache_dir=cache_dir,
+            max_new_mutants=0,
+            require_cache_complete=True,
+            status_out=status_path,
+        )
+    assert executed == []
+    assert not out_dir.exists()
+    assert not status_path.exists()
+    assert len(list(cache_dir.glob("*.json"))) == 3
+
+
+@pytest.mark.parametrize(
+    "flag",
+    [
+        "max-new-mutants",
+        "no-report",
+        "require-cache-complete",
+        "status-out",
+    ],
+)
+def test_cache_view_flags_require_cache_dir(tmp_path: Path, flag: str):
+    repo, target, suite = _sample_target_repo(tmp_path)
+    out_dir = tmp_path / "out"
+    status_path = tmp_path / "status.json"
+    argv = [
+        "--repo-root", str(repo),
+        "--repo-label", "tether",
+        "--target", target,
+        "--suite", suite,
+        "--workers", "1",
+        "--timeout-seconds", "15",
+        "--out-dir", str(out_dir),
+    ]
+    if flag == "max-new-mutants":
+        argv.extend(["--max-new-mutants", "1"])
+    elif flag == "no-report":
+        argv.append("--no-report")
+    elif flag == "require-cache-complete":
+        argv.append("--require-cache-complete")
+    else:
+        argv.extend(["--status-out", str(status_path)])
+    assert EM.main(argv) == 1
+    assert not out_dir.exists()
+    assert not status_path.exists()
+
+
+def test_negative_max_new_mutants_fails_closed(tmp_path: Path):
+    repo, target, suite = _sample_target_repo(tmp_path)
+    cache_dir = tmp_path / "cache"
+    out_dir = tmp_path / "out"
+    with pytest.raises(EM.EnumerationError, match="max_new_mutants"):
+        EM.enumerate_mutations(
+            repo_root=repo,
+            repo_label="tether",
+            targets=[target],
+            suites=[suite],
+            workers=1,
+            timeout_seconds=15,
+            out_dir=out_dir,
+            cache_dir=cache_dir,
+            max_new_mutants=-1,
+        )
+    assert not cache_dir.exists()
+    assert not out_dir.exists()
+
+
+def test_malformed_cache_fails_closed_in_no_report_mode(tmp_path: Path):
+    repo, target, suite = _sample_target_repo(tmp_path)
+    cache_dir = tmp_path / "cache"
+    cache_dir.mkdir()
+    key = _first_mutant_cache_key(repo, target, [suite])
+    (cache_dir / f"{key}.json").write_text("{broken", encoding="utf-8")
+    out_dir = tmp_path / "out"
+    status_path = tmp_path / "status.json"
+    with pytest.raises(EM.EnumerationError, match="cache"):
+        EM.enumerate_mutations(
+            repo_root=repo,
+            repo_label="tether",
+            targets=[target],
+            suites=[suite],
+            workers=1,
+            timeout_seconds=15,
+            out_dir=out_dir,
+            cache_dir=cache_dir,
+            max_new_mutants=1,
+            no_report=True,
+            status_out=status_path,
+        )
+    assert not out_dir.exists()
+    assert not status_path.exists()
+
+
+def _broken_target_repo(
+    tmp_path: Path, kind: str
+) -> tuple[Path, str, str]:
+    repo = tmp_path / "broken_repo"
+    target = "src/tether/broken.py"
+    suite = "tests/test_ok.py"
+    if kind == "non-utf8":
+        content: str | bytes = b"def broken():\n    return 1\n# \xff\xfe\n"
+    elif kind == "unparseable":
+        content = "def broken(:\n    pass\n"
+    else:
+        content = "def broken():\n    return 1\n"
+    _init_repo(
+        repo,
+        {
+            "src/tether/__init__.py": "",
+            target: content,
+            suite: "def test_ok():\n    assert True\n",
+        },
+    )
+    if kind == "unreadable":
+        (repo / target).chmod(0)
+    return repo, target, suite
+
+
+@pytest.mark.parametrize(
+    "kind", ["unreadable", "non-utf8", "unparseable"]
+)
+@pytest.mark.parametrize("no_report", [False, True])
+def test_invalid_target_fails_closed_without_report_or_status(
+    tmp_path: Path, kind: str, no_report: bool
+):
+    repo, target, suite = _broken_target_repo(tmp_path, kind)
+    try:
+        cache_dir = tmp_path / "cache"
+        out_dir = tmp_path / "out"
+        status_path = tmp_path / "status.json"
+        argv = [
+            "--repo-root", str(repo),
+            "--repo-label", "tether",
+            "--target", target,
+            "--suite", suite,
+            "--workers", "1",
+            "--timeout-seconds", "15",
+            "--out-dir", str(out_dir),
+            "--cache-dir", str(cache_dir),
+            "--status-out", str(status_path),
+        ]
+        if no_report:
+            argv.append("--no-report")
+        assert EM.main(argv) == 1
+        assert not out_dir.exists()
+        assert not status_path.exists()
+        assert not cache_dir.exists()
+    finally:
+        if kind == "unreadable":
+            (repo / target).chmod(0o644)
