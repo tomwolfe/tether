@@ -3,8 +3,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import signal
 import subprocess
 import sys
+import time
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -216,13 +219,23 @@ def test_suite_factory_uses_shell_free_command_timeout_and_pythonpath(
 ):
     calls: list[dict[str, Any]] = []
 
-    def fake_run(command: list[str], **kwargs: Any):
-        calls.append({"command": command, **kwargs})
-        return subprocess.CompletedProcess(
-            command, 1, stdout="out", stderr="err"
-        )
+    class FakePopen:
+        def __init__(self, command: list[str], **kwargs: Any):
+            self.command = command
+            self.kwargs = kwargs
+            self.pid = 4242
+            self.stdout = None
+            self.stderr = None
+            self.returncode = 1
+            self.communicate_timeout: Any = None
+            calls.append({"command": command, **kwargs})
 
-    monkeypatch.setattr(EM.subprocess, "run", fake_run)
+        def communicate(self, timeout: Any = None):
+            self.communicate_timeout = timeout
+            calls[-1]["communicate_timeout"] = timeout
+            return "out", "err"
+
+    monkeypatch.setattr(EM.subprocess, "Popen", FakePopen)
     worker_root = tmp_path / "worker"
     suite = EM.make_suite_factory("tether", ["tests/test_a.py"], 17)(
         worker_root
@@ -243,34 +256,180 @@ def test_suite_factory_uses_shell_free_command_timeout_and_pythonpath(
         "tests/test_a.py",
     ]
     assert call["cwd"] == str(worker_root)
-    assert call["timeout"] == 17
+    assert call["communicate_timeout"] == 17
     assert call["shell"] is False
+    assert call["stdout"] is subprocess.PIPE
+    assert call["stderr"] is subprocess.PIPE
+    assert call["text"] is True
+    assert call["start_new_session"] is True
     assert call["env"]["PYTHONPATH"] == str(worker_root / "src")
 
     qed_calls: list[dict[str, Any]] = []
 
-    def fake_qed_run(command: list[str], **kwargs: Any):
-        qed_calls.append({"command": command, **kwargs})
-        return subprocess.CompletedProcess(command, 0, stdout="ok", stderr="")
+    class FakeQedPopen(FakePopen):
+        def __init__(self, command: list[str], **kwargs: Any):
+            super().__init__(command, **kwargs)
+            self.returncode = 0
+            qed_calls.append({"command": command, **kwargs})
 
-    monkeypatch.setattr(EM.subprocess, "run", fake_qed_run)
+        def communicate(self, timeout: Any = None):
+            self.communicate_timeout = timeout
+            qed_calls[-1]["communicate_timeout"] = timeout
+            return "ok", ""
+
+    monkeypatch.setattr(EM.subprocess, "Popen", FakeQedPopen)
     passed, detail = EM.make_suite_factory("QED", ["tests/test_q.py"], 5)(
         worker_root
     )()
     assert passed is True and detail == "ok"
+    assert qed_calls[0]["command"][-1] == "tests/test_q.py"
+    assert qed_calls[0]["cwd"] == str(worker_root)
+    assert qed_calls[0]["shell"] is False
+    assert qed_calls[0]["start_new_session"] is True
+    assert qed_calls[0]["communicate_timeout"] == 5
     assert qed_calls[0]["env"].get("PYTHONPATH") != str(worker_root / "src")
 
 
 def test_timeout_expired_propagates_from_suite_factory(
     monkeypatch, tmp_path: Path
 ):
-    def fake_run(command: list[str], **kwargs: Any):
-        raise subprocess.TimeoutExpired(command, kwargs["timeout"])
+    class CloseableStream:
+        def __init__(self):
+            self.closed = False
 
-    monkeypatch.setattr(EM.subprocess, "run", fake_run)
-    suite = EM.make_suite_factory("QED", ["tests/test_q.py"], 1)(tmp_path)
-    with pytest.raises(subprocess.TimeoutExpired):
+        def close(self):
+            self.closed = True
+
+    class FakeProcess:
+        def __init__(self):
+            self.pid = 4321
+            self.stdout = CloseableStream()
+            self.stderr = CloseableStream()
+            self.communicate_timeouts: list[Any] = []
+            self.wait_timeouts: list[Any] = []
+            self.killed = False
+
+        def communicate(self, timeout: Any = None):
+            self.communicate_timeouts.append(timeout)
+            raise subprocess.TimeoutExpired(["pytest"], timeout)
+
+        def kill(self):
+            self.killed = True
+
+        def wait(self, timeout: Any = None):
+            self.wait_timeouts.append(timeout)
+            return -signal.SIGKILL
+
+    proc = FakeProcess()
+    killpg_calls: list[tuple[int, int]] = []
+    monkeypatch.setattr(
+        EM.subprocess, "Popen", lambda *args, **kwargs: proc
+    )
+    monkeypatch.setattr(EM.os, "getpgid", lambda pid: 98765)
+    monkeypatch.setattr(
+        EM.os,
+        "killpg",
+        lambda pgid, sig: killpg_calls.append((pgid, sig)),
+    )
+    suite = EM.make_suite_factory("QED", ["tests/test_q.py"], 5)(tmp_path)
+    with pytest.raises(subprocess.TimeoutExpired) as excinfo:
         suite()
+    assert excinfo.value.timeout == 5
+    assert killpg_calls == [(98765, signal.SIGKILL)]
+    assert proc.killed is True
+    assert proc.communicate_timeouts == [5, 1]
+    assert proc.wait_timeouts == [1]
+    assert proc.stdout.closed is True
+    assert proc.stderr.closed is True
+
+
+def test_kill_process_group_falls_back_to_proc_pid(monkeypatch):
+    class CloseableStream:
+        def close(self):
+            pass
+
+    class FakeProcess:
+        pid = 2468
+        stdout = CloseableStream()
+        stderr = CloseableStream()
+
+        def communicate(self, timeout: Any = None):
+            return "", ""
+
+        def kill(self):
+            pass
+
+        def wait(self, timeout: Any = None):
+            return 0
+
+    killpg_calls: list[tuple[int, int]] = []
+    monkeypatch.setattr(
+        EM.os, "getpgid", lambda pid: (_ for _ in ()).throw(OSError())
+    )
+    monkeypatch.setattr(
+        EM.os,
+        "killpg",
+        lambda pgid, sig: killpg_calls.append((pgid, sig)),
+    )
+    EM._kill_process_group(FakeProcess())
+    assert killpg_calls == [(2468, signal.SIGKILL)]
+
+
+def test_suite_timeout_kills_hanging_grandchild_promptly(tmp_path: Path):
+    worker_root = tmp_path / "worker"
+    tests_dir = worker_root / "tests"
+    tests_dir.mkdir(parents=True)
+    pid_file = tmp_path / "grandchild.pid"
+    (worker_root / "pytest.ini").write_text(
+        "[pytest]\naddopts = -s\n", encoding="utf-8"
+    )
+    (tests_dir / "test_hang.py").write_text(
+        "import subprocess\n"
+        "import sys\n"
+        "import time\n"
+        "from pathlib import Path\n"
+        "\n"
+        "def test_spawns_hanging_grandchild():\n"
+        "    child = subprocess.Popen(\n"
+        "        [sys.executable, '-c', 'import time; time.sleep(60)']\n"
+        "    )\n"
+        f"    Path({str(pid_file)!r}).write_text(\n"
+        "        str(child.pid), encoding='utf-8'\n"
+        "    )\n"
+        "    time.sleep(60)\n",
+        encoding="utf-8",
+    )
+    suite = EM.make_suite_factory(
+        "QED", ["tests/test_hang.py"], 1
+    )(worker_root)
+    started = time.monotonic()
+    try:
+        with pytest.raises(subprocess.TimeoutExpired):
+            suite()
+        elapsed = time.monotonic() - started
+        assert elapsed < 15
+        assert pid_file.exists()
+        pid = int(pid_file.read_text(encoding="utf-8"))
+        deadline = time.monotonic() + 5
+        while True:
+            try:
+                os.kill(pid, 0)
+            except ProcessLookupError:
+                break
+            if time.monotonic() >= deadline:
+                pytest.fail(f"grandchild {pid} survived suite timeout")
+            time.sleep(0.05)
+    finally:
+        if pid_file.exists():
+            try:
+                pid = int(pid_file.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                pid = None
+            if pid is not None:
+                try:
+                    os.kill(pid, signal.SIGKILL)
+                except OSError:
+                    pass
 
 
 def test_synthetic_target_run_writes_deterministic_report(tmp_path: Path):
@@ -443,15 +602,15 @@ def test_cache_second_run_reuses_statuses_without_rerunning_suite(
     repo, target, suite = _sample_target_repo(tmp_path)
     cache_dir = tmp_path / "cache"
     pytest_calls: list[list[str]] = []
-    real_run = EM.subprocess.run
+    real_popen = subprocess.Popen
 
-    def counting_run(command, *args: Any, **kwargs: Any):
+    def counting_popen(command, *args: Any, **kwargs: Any):
         parts = [str(part) for part in command]
         if "pytest" in parts:
             pytest_calls.append(parts)
-        return real_run(command, *args, **kwargs)
+        return real_popen(command, *args, **kwargs)
 
-    monkeypatch.setattr(EM.subprocess, "run", counting_run)
+    monkeypatch.setattr(EM.subprocess, "Popen", counting_popen)
 
     first_out = tmp_path / "out1"
     rc = EM.main([

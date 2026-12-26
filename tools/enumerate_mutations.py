@@ -25,6 +25,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -198,6 +199,40 @@ def _clone_at_head(repo_root: Path, head: str) -> tuple[Path, Path]:
     return temp_root, clone_root
 
 
+def _kill_process_group(proc: subprocess.Popen[str]) -> None:
+    """Kill a suite subprocess and its process group after a timeout.
+
+    Bounded cleanup ensures escaped descendants holding inherited stdout or
+    stderr pipe descriptors cannot block the worker indefinitely.
+    """
+    try:
+        pgid = os.getpgid(proc.pid)
+    except OSError:
+        pgid = proc.pid
+    try:
+        os.killpg(pgid, signal.SIGKILL)
+    except OSError:
+        pass
+    try:
+        proc.kill()
+    except OSError:
+        pass
+    try:
+        proc.communicate(timeout=1)
+    except (subprocess.TimeoutExpired, OSError, ValueError):
+        pass
+    try:
+        proc.wait(timeout=1)
+    except subprocess.TimeoutExpired:
+        pass
+    for stream in (proc.stdout, proc.stderr):
+        if stream is not None:
+            try:
+                stream.close()
+            except OSError:
+                pass
+
+
 def make_suite_factory(
     repo_label: str,
     suites: Sequence[str],
@@ -224,17 +259,22 @@ def make_suite_factory(
         ]
 
         def run_suite() -> tuple[bool, str]:
-            proc = subprocess.run(
+            proc = subprocess.Popen(
                 command,
                 cwd=str(worker_root),
                 env=env,
-                capture_output=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
                 text=True,
-                timeout=timeout_seconds,
-                check=False,
                 shell=False,
+                start_new_session=True,
             )
-            detail = (proc.stdout or "") + (proc.stderr or "")
+            try:
+                stdout, stderr = proc.communicate(timeout=timeout_seconds)
+            except subprocess.TimeoutExpired:
+                _kill_process_group(proc)
+                raise
+            detail = (stdout or "") + (stderr or "")
             return proc.returncode == 0, detail
 
         return run_suite
