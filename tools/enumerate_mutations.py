@@ -388,6 +388,40 @@ def selected_suite_hash(suites: Sequence[str]) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def mutation_cache_key(
+    file_sha256: str,
+    operator: str,
+    site: str,
+    suite_hash: str,
+    occurrence: int = 0,
+) -> str:
+    """Occurrence-aware cache key for one mutant in this enumeration tool.
+
+    ``occurrence == 0`` keeps the exact four-field key produced by
+    ``verification.mutation_cache_key`` so existing cache entries remain
+    byte-compatible. Later colliding mutants append the occurrence to the
+    same compact UTF-8 JSON payload before hashing.
+    """
+    if (
+        isinstance(occurrence, bool)
+        or not isinstance(occurrence, int)
+        or occurrence < 0
+    ):
+        raise ValueError(
+            f"occurrence must be a non-negative integer, got {occurrence!r}"
+        )
+    if occurrence == 0:
+        return verification.mutation_cache_key(
+            file_sha256, operator, site, suite_hash
+        )
+    payload = json.dumps(
+        [file_sha256, operator, site, suite_hash, occurrence],
+        separators=(",", ":"),
+        ensure_ascii=False,
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
 def _read_cache_status(cache_path: Path) -> str | None:
     """Read one mutant cache entry, returning ``None`` when absent.
 
@@ -545,7 +579,7 @@ def _measure_target_cached(
         base_key = (module_sha256, mutant.operator, mutant.site, suite_hash)
         occurrence = occurrences.get(base_key, 0)
         occurrences[base_key] = occurrence + 1
-        key = verification.mutation_cache_key(
+        key = mutation_cache_key(
             module_sha256, mutant.operator, mutant.site, suite_hash,
             occurrence=occurrence,
         )

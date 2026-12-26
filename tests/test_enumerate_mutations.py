@@ -591,7 +591,7 @@ def _first_mutant_cache_key(
         seed=seed,
         max_mutants=10**9,
     )
-    return verification.mutation_cache_key(
+    return EM.mutation_cache_key(
         hashlib.sha256(raw).hexdigest(),
         mutants[0].operator,
         mutants[0].site,
@@ -1240,6 +1240,47 @@ def test_cache_shards_bounded_resume_and_complete_report(
     }
 
 
+def test_tool_cache_key_occurrence_matches_legacy_and_disambiguates():
+    args = ("a" * 64, "arithmetic", "1:7", "suite-v1")
+    base = EM.mutation_cache_key(*args)
+    assert base == verification.mutation_cache_key(*args)
+    expected_legacy = hashlib.sha256(
+        json.dumps(
+            list(args), separators=(",", ":"), ensure_ascii=False
+        ).encode("utf-8")
+    ).hexdigest()
+    assert base == expected_legacy
+    assert EM.mutation_cache_key(*args, occurrence=0) == base
+    assert EM.mutation_cache_key(*args, 0) == base
+    expected_second = hashlib.sha256(
+        json.dumps(
+            [*args, 2], separators=(",", ":"), ensure_ascii=False
+        ).encode("utf-8")
+    ).hexdigest()
+    first = EM.mutation_cache_key(*args, occurrence=1)
+    second = EM.mutation_cache_key(*args, occurrence=2)
+    assert first == hashlib.sha256(
+        json.dumps(
+            [*args, 1], separators=(",", ":"), ensure_ascii=False
+        ).encode("utf-8")
+    ).hexdigest()
+    assert second == expected_second
+    assert len({base, first, second}) == 3
+    assert all(len(key) == 64 for key in (base, first, second))
+
+
+@pytest.mark.parametrize(
+    "bad_occurrence",
+    [-1, -5, True, False, 1.0, 1.5, "1", None],
+)
+def test_tool_cache_key_rejects_invalid_occurrence(bad_occurrence):
+    with pytest.raises(ValueError):
+        EM.mutation_cache_key(
+            "a" * 64, "arithmetic", "1:7", "suite-v1",
+            occurrence=bad_occurrence,
+        )
+
+
 def test_cache_keys_disambiguate_colliding_same_site_mutants(
     monkeypatch, tmp_path: Path
 ):
@@ -1298,7 +1339,7 @@ def test_cache_keys_disambiguate_colliding_same_site_mutants(
     ).hexdigest()
     suite_hash = EM.selected_suite_hash([suite])
     expected_keys = [
-        verification.mutation_cache_key(
+        EM.mutation_cache_key(
             module_sha256,
             mutant.operator,
             mutant.site,

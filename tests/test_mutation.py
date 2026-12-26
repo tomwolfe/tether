@@ -1055,6 +1055,13 @@ def test_cache_key_changes_for_each_component():
     base = mutation_cache_key("a" * 64, "flip_bool", "1:7", "suite-v1")
     assert len(base) == 64
     int(base, 16)
+    assert base == hashlib.sha256(
+        json.dumps(
+            ["a" * 64, "flip_bool", "1:7", "suite-v1"],
+            separators=(",", ":"),
+            ensure_ascii=False,
+        ).encode("utf-8")
+    ).hexdigest()
     assert base == mutation_cache_key(
         "a" * 64, "flip_bool", "1:7", "suite-v1")
     variants = {
@@ -1065,37 +1072,6 @@ def test_cache_key_changes_for_each_component():
         mutation_cache_key("a" * 64, "flip_bool", "1:7", "suite-v2"),
     }
     assert len(variants) == 5
-
-
-def test_cache_key_occurrence_preserves_zero_and_disambiguates():
-    args = ("a" * 64, "arithmetic", "1:7", "suite-v1")
-    base = mutation_cache_key(*args)
-    expected_legacy = hashlib.sha256(
-        json.dumps(
-            list(args), separators=(",", ":"), ensure_ascii=False
-        ).encode("utf-8")
-    ).hexdigest()
-    assert base == expected_legacy
-    assert mutation_cache_key(*args, occurrence=0) == base
-    assert mutation_cache_key(*args, 0) == base
-    first = mutation_cache_key(*args, occurrence=1)
-    second = mutation_cache_key(*args, occurrence=2)
-    assert first == mutation_cache_key(*args, 1)
-    assert second == mutation_cache_key(*args, 2)
-    assert len({base, first, second}) == 3
-    assert all(len(key) == 64 for key in (base, first, second))
-
-
-@pytest.mark.parametrize(
-    "bad_occurrence",
-    [-1, -5, True, False, 1.0, 1.5, "1", None],
-)
-def test_cache_key_rejects_invalid_occurrence(bad_occurrence):
-    with pytest.raises(ValueError):
-        mutation_cache_key(
-            "a" * 64, "arithmetic", "1:7", "suite-v1",
-            occurrence=bad_occurrence,
-        )
 
 
 def test_cache_miss_writes_json_and_second_run_hits_without_suite(tmp_path):

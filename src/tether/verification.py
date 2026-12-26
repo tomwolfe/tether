@@ -617,22 +617,10 @@ _CACHEABLE_STATUSES = ("killed", "survived", "timeout")
 
 
 def mutation_cache_key(file_sha256: str, operator: str, site: str,
-                       suite_hash: str, occurrence: int = 0) -> str:
-    """Stable SHA-256 hex cache key for one mutant result.
-
-    ``occurrence`` distinguishes distinct mutants that share an operator and
-    source site (for example nested binary operations). ``occurrence == 0``
-    preserves the original four-field key bytes for existing cache entries.
-    """
-    if isinstance(occurrence, bool) or not isinstance(occurrence, int) \
-            or occurrence < 0:
-        raise ValueError(
-            f"occurrence must be a non-negative integer, got {occurrence!r}")
-    fields: list[object] = [file_sha256, operator, site, suite_hash]
-    if occurrence:
-        fields.append(occurrence)
+                       suite_hash: str) -> str:
+    """Stable SHA-256 hex cache key for one mutant result."""
     payload = json.dumps(
-        fields,
+        [file_sha256, operator, site, suite_hash],
         separators=(",", ":"), ensure_ascii=False,
     ).encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
