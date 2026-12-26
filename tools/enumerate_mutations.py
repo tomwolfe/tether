@@ -29,6 +29,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable, Sequence
@@ -141,6 +142,86 @@ def _validate_suites(suites: Sequence[str]) -> list[str]:
             )
         validated.append(suite)
     return validated
+
+
+def _validate_execution_order(
+    suites: Sequence[str], execution_order: Sequence[str]
+) -> list[str]:
+    """Validate an explicit suite execution order against canonical suites."""
+    if isinstance(execution_order, (str, bytes)):
+        raise EnumerationError(
+            "--execution-order must be a sequence of suite paths, "
+            f"got {execution_order!r}"
+        )
+    try:
+        ordered = list(execution_order)
+    except TypeError as exc:
+        raise EnumerationError(
+            f"--execution-order must be a sequence of suite paths: {exc}"
+        ) from exc
+    if not ordered:
+        raise EnumerationError(
+            "--execution-order must not be empty when provided"
+        )
+    for suite in ordered:
+        if (
+            not isinstance(suite, str)
+            or not suite.strip()
+            or suite != suite.strip()
+            or "\x00" in suite
+        ):
+            raise EnumerationError(
+                "--execution-order entries must be nonempty pytest paths, "
+                f"got {suite!r}"
+            )
+    suite_counts = Counter(suites)
+    order_counts = Counter(ordered)
+    if order_counts != suite_counts:
+        missing = sorted((suite_counts - order_counts).elements())
+        extra = sorted((order_counts - suite_counts).elements())
+        parts: list[str] = []
+        if missing:
+            parts.append(f"missing={missing!r}")
+        if extra:
+            parts.append(f"extra={extra!r}")
+        detail = "; ".join(parts) or "suite multiplicities differ"
+        raise EnumerationError(
+            "--execution-order must contain the exact same suites as "
+            "--suite (no missing, extra, or duplicate entries: "
+            f"{detail})"
+        )
+    return ordered
+
+
+def _normalize_suite_path(suite: str) -> str:
+    return Path(suite.replace("\\", "/")).as_posix()
+
+
+def _filter_execution_order(
+    selected_suites: Sequence[str],
+    execution_order: Sequence[str],
+) -> list[str]:
+    """Restrict an execution order to the selected canonical suites."""
+    selected = list(selected_suites)
+    remaining = list(range(len(selected)))
+    ordered: list[str] = []
+    for suite in execution_order:
+        match = next((i for i in remaining if selected[i] == suite), None)
+        if match is None:
+            normalized = _normalize_suite_path(suite)
+            match = next(
+                (
+                    i for i in remaining
+                    if _normalize_suite_path(selected[i]) == normalized
+                ),
+                None,
+            )
+        if match is not None:
+            ordered.append(selected[match])
+            remaining.remove(match)
+    if remaining:
+        ordered.extend(selected[i] for i in remaining)
+    return ordered
 
 
 def _load_target_source(path: Path, target: str) -> tuple[bytes, str]:
@@ -437,8 +518,13 @@ def _measure_target_cached(
     no_report: bool = False,
     require_cache_complete: bool = False,
     progress: dict[str, Any] | None = None,
+    execution_order: Sequence[str] | None = None,
 ) -> tuple[MutationSummary, list[MutantResult]]:
     """Measure one target with per-mutant cache lookups and isolated workers."""
+    if execution_order is not None:
+        execution_suites = _validate_execution_order(suites, execution_order)
+    else:
+        execution_suites = list(suites)
     original, text = _load_target_source(clone_root / target, target)
 
     seed = int.from_bytes(
@@ -495,7 +581,9 @@ def _measure_target_cached(
         )
 
     if jobs:
-        factory = make_suite_factory(repo_label, suites, timeout_seconds)
+        factory = make_suite_factory(
+            repo_label, execution_suites, timeout_seconds
+        )
         if workers > 1:
             worker_count = min(workers, len(jobs))
             temp_roots: list[Path] = []
@@ -601,11 +689,16 @@ def _verify_baseline_suite(
     repo_label: str,
     suites: Sequence[str],
     timeout_seconds: int,
+    execution_order: Sequence[str] | None = None,
 ) -> None:
     """Fail closed unless the clean-clone HEAD baseline suite passes."""
-    run_suite = make_suite_factory(repo_label, suites, timeout_seconds)(
-        clone_root
-    )
+    if execution_order is not None:
+        execution_suites = _validate_execution_order(suites, execution_order)
+    else:
+        execution_suites = list(suites)
+    run_suite = make_suite_factory(
+        repo_label, execution_suites, timeout_seconds
+    )(clone_root)
     try:
         passed, detail = run_suite()
     except subprocess.TimeoutExpired as exc:
@@ -645,6 +738,7 @@ def measure_target(
     no_report: bool = False,
     require_cache_complete: bool = False,
     progress: dict[str, Any] | None = None,
+    execution_order: Sequence[str] | None = None,
 ) -> tuple[MutationSummary, list[MutantResult]]:
     """Measure one target against the clone using isolated parallel workers."""
     if max_new_mutants is not None and (
@@ -665,6 +759,10 @@ def measure_target(
             f"require_cache_complete must be a boolean, "
             f"got {require_cache_complete!r}"
         )
+    if execution_order is not None:
+        execution_suites = _validate_execution_order(suites, execution_order)
+    else:
+        execution_suites = list(suites)
     if cache_dir is None:
         if max_new_mutants is not None:
             raise EnumerationError("--max-new-mutants requires --cache-dir")
@@ -700,8 +798,11 @@ def measure_target(
             no_report=no_report,
             require_cache_complete=require_cache_complete,
             progress=progress,
+            execution_order=execution_suites,
         )
-    factory = make_suite_factory(repo_label, suites, timeout_seconds)
+    factory = make_suite_factory(
+        repo_label, execution_suites, timeout_seconds
+    )
     collected: list[MutantResult] = []
     spec = MutationSpec(
         operators=list(verification.MUTATION_OPERATORS),
@@ -811,6 +912,7 @@ def enumerate_mutations(
     no_report: bool = False,
     require_cache_complete: bool = False,
     status_out: Path | None = None,
+    execution_order: Sequence[str] | None = None,
 ) -> list[Path]:
     """Measure all explicit targets and write deterministic JSON reports."""
     repo_root = Path(repo_root).resolve()
@@ -871,6 +973,11 @@ def enumerate_mutations(
             "--status-out requires exactly one --target"
         )
     validated_suites = _validate_suites(suites)
+    validated_execution_order: list[str] | None = None
+    if execution_order is not None:
+        validated_execution_order = _validate_execution_order(
+            validated_suites, execution_order
+        )
     coverage_data: dict[str, list[str]] | None = None
     if coverage_map is not None:
         try:
@@ -908,6 +1015,7 @@ def enumerate_mutations(
             repo_label=repo_label,
             suites=validated_suites,
             timeout_seconds=timeout_seconds,
+            execution_order=validated_execution_order,
         )
         measured: list[tuple[str, dict[str, Any]]] = []
         status_target: str | None = None
@@ -915,6 +1023,13 @@ def enumerate_mutations(
         remaining_budget = max_new_mutants
         for target in validated_targets:
             selected_suites = selected_suites_by_target[target]
+            selected_execution_order = (
+                _filter_execution_order(
+                    selected_suites, validated_execution_order
+                )
+                if validated_execution_order is not None
+                else None
+            )
             suite_hash = selected_suite_hash(selected_suites)
             module_sha256, line_count = metadata[target]
             progress: dict[str, Any] = {}
@@ -932,6 +1047,7 @@ def enumerate_mutations(
                 no_report=no_report,
                 require_cache_complete=require_cache_complete,
                 progress=progress,
+                execution_order=selected_execution_order,
             )
             if remaining_budget is not None:
                 remaining_budget = max(
@@ -1028,6 +1144,16 @@ def _build_parser() -> argparse.ArgumentParser:
         required=True,
         help="pytest path passed to the per-mutant suite; repeatable",
     )
+    parser.add_argument(
+        "--execution-order",
+        action="append",
+        default=None,
+        metavar="NAME",
+        help=(
+            "optional pytest suite execution order; repeat once per suite "
+            "to permute --suite (report/cache identity stays --suite order)"
+        ),
+    )
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--timeout-seconds", type=int, default=30)
     parser.add_argument("--out-dir", type=Path, required=True)
@@ -1098,6 +1224,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             no_report=args.no_report,
             require_cache_complete=args.require_cache_complete,
             status_out=args.status_out,
+            execution_order=args.execution_order,
         )
     except (EnumerationError, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)

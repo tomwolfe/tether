@@ -599,6 +599,129 @@ def _first_mutant_cache_key(
     )
 
 
+def _two_suite_target_repo(
+    tmp_path: Path,
+) -> tuple[Path, str, str, str]:
+    repo = tmp_path / "synthetic_two_suites"
+    target = "src/tether/sample.py"
+    suite_a = "tests/test_a.py"
+    suite_b = "tests/test_b.py"
+    _init_repo(
+        repo,
+        {
+            "src/tether/__init__.py": "",
+            target: (
+                "def is_positive(value):\n"
+                "    return value > 0\n"
+            ),
+            suite_a: (
+                "from tether.sample import is_positive\n"
+                "\n"
+                "\n"
+                "def test_positive():\n"
+                "    assert is_positive(1) is True\n"
+                "    assert is_positive(-1) is False\n"
+            ),
+            suite_b: (
+                "from tether.sample import is_positive\n"
+                "\n"
+                "\n"
+                "def test_more_positive():\n"
+                "    assert is_positive(2) is True\n"
+            ),
+        },
+    )
+    return repo, target, suite_a, suite_b
+
+
+def test_parser_execution_order_is_optional_and_repeatable():
+    parser = EM._build_parser()
+    base = [
+        "--repo-label", "tether",
+        "--target", "tests/test_mod.py",
+        "--suite", "tests/test_a.py",
+        "--out-dir", "out",
+    ]
+    omitted = parser.parse_args(base)
+    assert omitted.execution_order is None
+    wired = parser.parse_args([
+        *base,
+        "--execution-order", "tests/test_b.py",
+        "--execution-order", "tests/test_a.py",
+    ])
+    assert wired.execution_order == [
+        "tests/test_b.py",
+        "tests/test_a.py",
+    ]
+
+
+@pytest.mark.parametrize(
+    "kind", ["missing", "extra", "duplicate", "empty"]
+)
+def test_invalid_execution_order_fails_closed_without_report_or_status(
+    tmp_path: Path, kind: str
+):
+    repo, target, suite = _sample_target_repo(tmp_path)
+    other_suite = "tests/test_other.py"
+    canonical_suites = [suite, other_suite]
+    if kind == "missing":
+        execution_order = [suite]
+    elif kind == "extra":
+        execution_order = [
+            suite, other_suite, "tests/test_extra.py",
+        ]
+    elif kind == "duplicate":
+        execution_order = [suite, suite]
+    else:
+        execution_order = []
+    out_dir = tmp_path / "out"
+    cache_dir = tmp_path / "cache"
+    status_path = tmp_path / "status.json"
+    with pytest.raises(EM.EnumerationError, match="execution-order"):
+        EM.enumerate_mutations(
+            repo_root=repo,
+            repo_label="tether",
+            targets=[target],
+            suites=canonical_suites,
+            execution_order=execution_order,
+            workers=1,
+            timeout_seconds=15,
+            out_dir=out_dir,
+            cache_dir=cache_dir,
+            status_out=status_path,
+        )
+    assert not out_dir.exists()
+    assert not cache_dir.exists()
+    assert not status_path.exists()
+
+
+def test_invalid_execution_order_cli_returns_nonzero_without_outputs(
+    tmp_path: Path,
+):
+    repo, target, suite = _sample_target_repo(tmp_path)
+    other_suite = "tests/test_other.py"
+    out_dir = tmp_path / "out"
+    cache_dir = tmp_path / "cache"
+    status_path = tmp_path / "status.json"
+    rc = EM.main([
+        "--repo-root", str(repo),
+        "--repo-label", "tether",
+        "--target", target,
+        "--suite", suite,
+        "--suite", other_suite,
+        "--execution-order", suite,
+        "--workers", "1",
+        "--timeout-seconds", "15",
+        "--out-dir", str(out_dir),
+        "--cache-dir", str(cache_dir),
+        "--status-out", str(status_path),
+    ])
+    assert rc == 1
+    assert not out_dir.exists()
+    assert not cache_dir.exists()
+    assert not status_path.exists()
+
+
 def test_cache_second_run_reuses_statuses_without_rerunning_suite(
     monkeypatch, tmp_path: Path
 ):
@@ -911,6 +1034,80 @@ def _counting_pytest_popen(
 
     monkeypatch.setattr(EM.subprocess, "Popen", counting_popen)
     return pytest_calls
+
+
+def test_execution_order_controls_pytest_argv_but_not_report_or_cache(
+    monkeypatch, tmp_path: Path
+):
+    repo, target, suite_a, suite_b = _two_suite_target_repo(tmp_path)
+    cache_dir = tmp_path / "cache"
+    pytest_calls = _counting_pytest_popen(monkeypatch)
+    first_out = tmp_path / "out_first"
+    rc = EM.main([
+        "--repo-root", str(repo),
+        "--repo-label", "tether",
+        "--target", target,
+        "--suite", suite_a,
+        "--suite", suite_b,
+        "--execution-order", suite_b,
+        "--execution-order", suite_a,
+        "--workers", "1",
+        "--timeout-seconds", "15",
+        "--out-dir", str(first_out),
+        "--cache-dir", str(cache_dir),
+    ])
+    assert rc == 0
+    # Baseline precheck plus one suite run per mutant.
+    assert len(pytest_calls) == 5
+    assert all(call[-2:] == [suite_b, suite_a] for call in pytest_calls)
+    first_report = json.loads(
+        (first_out / "tether_src_tether_sample_py.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert first_report["suites"] == [suite_a, suite_b]
+    canonical_key = _first_mutant_cache_key(
+        repo, target, [suite_a, suite_b]
+    )
+    reversed_key = _first_mutant_cache_key(
+        repo, target, [suite_b, suite_a]
+    )
+    assert canonical_key != reversed_key
+    assert (cache_dir / f"{canonical_key}.json").is_file()
+    assert not (cache_dir / f"{reversed_key}.json").exists()
+    cache_files_before = sorted(
+        path.name for path in cache_dir.glob("*.json")
+    )
+    assert len(cache_files_before) == 4
+
+    pytest_calls.clear()
+    second_out = tmp_path / "out_second"
+    rc = EM.main([
+        "--repo-root", str(repo),
+        "--repo-label", "tether",
+        "--target", target,
+        "--suite", suite_a,
+        "--suite", suite_b,
+        "--execution-order", suite_a,
+        "--execution-order", suite_b,
+        "--workers", "1",
+        "--timeout-seconds", "15",
+        "--out-dir", str(second_out),
+        "--cache-dir", str(cache_dir),
+    ])
+    assert rc == 0
+    # Only the baseline precheck reruns, in the new execution order.
+    assert len(pytest_calls) == 1
+    assert pytest_calls[0][-2:] == [suite_a, suite_b]
+    second_report = json.loads(
+        (second_out / "tether_src_tether_sample_py.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert second_report == first_report
+    assert sorted(
+        path.name for path in cache_dir.glob("*.json")
+    ) == cache_files_before
 
 
 def test_cache_shards_bounded_resume_and_complete_report(
