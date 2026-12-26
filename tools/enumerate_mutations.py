@@ -540,9 +540,14 @@ def _measure_target_cached(
     ordered: list[MutantResult | None] = []
     uncached_jobs: list[tuple[int, Any, Path]] = []
     cache_hits = 0
+    occurrences: dict[tuple[str, str, str, str], int] = {}
     for mutant in mutants:
+        base_key = (module_sha256, mutant.operator, mutant.site, suite_hash)
+        occurrence = occurrences.get(base_key, 0)
+        occurrences[base_key] = occurrence + 1
         key = verification.mutation_cache_key(
-            module_sha256, mutant.operator, mutant.site, suite_hash
+            module_sha256, mutant.operator, mutant.site, suite_hash,
+            occurrence=occurrence,
         )
         cache_path = cache_root / f"{key}.json"
         cached_status = _read_cache_status(cache_path)

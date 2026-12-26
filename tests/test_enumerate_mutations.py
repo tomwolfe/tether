@@ -1240,6 +1240,252 @@ def test_cache_shards_bounded_resume_and_complete_report(
     }
 
 
+def test_cache_keys_disambiguate_colliding_same_site_mutants(
+    monkeypatch, tmp_path: Path
+):
+    target = "src/tether/sample.py"
+    source = (
+        "def divide(a, b, c):\n"
+        "    return a / b / c\n"
+    )
+    suite = "tests/test_sample.py"
+    repo = tmp_path / "collision_repo"
+    _init_repo(
+        repo,
+        {
+            "src/tether/__init__.py": "",
+            target: source,
+            suite: (
+                "from tether.sample import divide\n"
+                "\n"
+                "\n"
+                "def test_divide_callable():\n"
+                "    assert callable(divide)\n"
+            ),
+        },
+    )
+    seed = int.from_bytes(
+        hashlib.sha256(target.encode("utf-8")).digest()[:8], "big"
+    )
+    mutants = verification.generate_mutants(
+        source,
+        list(verification.MUTATION_OPERATORS),
+        seed=seed,
+        max_mutants=10**9,
+    )
+    arithmetic = [m for m in mutants if m.operator == "arithmetic"]
+    assert len(arithmetic) == 2
+    assert len({m.site for m in arithmetic}) == 1
+    assert len({m.source for m in arithmetic}) == 2
+    total = len(mutants)
+    assert total == 5
+
+    occurrences: list[int] = []
+    seen: dict[tuple[str, str], int] = {}
+    for mutant in mutants:
+        base = (mutant.operator, mutant.site)
+        occurrence = seen.get(base, 0)
+        seen[base] = occurrence + 1
+        occurrences.append(occurrence)
+    assert occurrences.count(1) == 2
+    statuses = [
+        "killed" if occurrence == 0 else "survived"
+        for occurrence in occurrences
+    ]
+
+    module_sha256 = hashlib.sha256(
+        (repo / target).read_bytes()
+    ).hexdigest()
+    suite_hash = EM.selected_suite_hash([suite])
+    expected_keys = [
+        verification.mutation_cache_key(
+            module_sha256,
+            mutant.operator,
+            mutant.site,
+            suite_hash,
+            occurrence=occurrences[index],
+        )
+        for index, mutant in enumerate(mutants)
+    ]
+    assert len(set(expected_keys)) == total
+    for index, mutant in enumerate(mutants):
+        if occurrences[index] == 0:
+            assert expected_keys[index] == verification.mutation_cache_key(
+                module_sha256, mutant.operator, mutant.site, suite_hash
+            )
+
+    status_by_source = {
+        mutant.source: statuses[index]
+        for index, mutant in enumerate(mutants)
+    }
+    assert len(status_by_source) == total
+    executed_sources: list[str] = []
+
+    def fake_execute_mutant(
+        path: Path, original: bytes, mutated_source: str, suite_closure: Any
+    ) -> tuple[str, str]:
+        executed_sources.append(mutated_source)
+        return status_by_source[mutated_source], ""
+
+    monkeypatch.setattr(
+        EM.verification, "_execute_mutant", fake_execute_mutant
+    )
+
+    cache_dir = tmp_path / "cache"
+    common = {
+        "repo_root": repo,
+        "repo_label": "tether",
+        "targets": [target],
+        "suites": [suite],
+        "workers": 1,
+        "timeout_seconds": 15,
+        "cache_dir": cache_dir,
+    }
+
+    first_out = tmp_path / "out1"
+    first_status = tmp_path / "status1.json"
+    EM.enumerate_mutations(
+        **common,
+        max_new_mutants=2,
+        no_report=True,
+        out_dir=first_out,
+        status_out=first_status,
+    )
+    assert not first_out.exists()
+    assert executed_sources == [m.source for m in mutants[:2]]
+    assert sorted(path.name for path in cache_dir.glob("*.json")) == sorted(
+        f"{key}.json" for key in expected_keys[:2]
+    )
+    for index in range(2):
+        assert json.loads(
+            (cache_dir / f"{expected_keys[index]}.json").read_text(
+                encoding="utf-8"
+            )
+        ) == {"status": statuses[index]}
+    assert json.loads(first_status.read_text(encoding="utf-8")) == {
+        "schema": "mutation-cache-progress/v1",
+        "repo": "tether",
+        "module": target,
+        "total": total,
+        "cached_before": 0,
+        "new_executed": 2,
+        "cached_after": 2,
+        "remaining": 3,
+        "completed": False,
+    }
+
+    second_out = tmp_path / "out2"
+    second_status = tmp_path / "status2.json"
+    EM.enumerate_mutations(
+        **common,
+        max_new_mutants=1,
+        no_report=True,
+        out_dir=second_out,
+        status_out=second_status,
+    )
+    assert not second_out.exists()
+    assert executed_sources == [m.source for m in mutants[:3]]
+    assert sorted(path.name for path in cache_dir.glob("*.json")) == sorted(
+        f"{key}.json" for key in expected_keys[:3]
+    )
+    assert not (cache_dir / f"{expected_keys[3]}.json").exists()
+    assert json.loads(second_status.read_text(encoding="utf-8")) == {
+        "schema": "mutation-cache-progress/v1",
+        "repo": "tether",
+        "module": target,
+        "total": total,
+        "cached_before": 2,
+        "new_executed": 1,
+        "cached_after": 3,
+        "remaining": 2,
+        "completed": False,
+    }
+
+    third_out = tmp_path / "out3"
+    third_status = tmp_path / "status3.json"
+    EM.enumerate_mutations(
+        **common,
+        max_new_mutants=2,
+        no_report=True,
+        out_dir=third_out,
+        status_out=third_status,
+    )
+    assert not third_out.exists()
+    assert executed_sources == [m.source for m in mutants]
+    assert sorted(path.name for path in cache_dir.glob("*.json")) == sorted(
+        f"{key}.json" for key in expected_keys
+    )
+    for index, status in enumerate(statuses):
+        assert json.loads(
+            (cache_dir / f"{expected_keys[index]}.json").read_text(
+                encoding="utf-8"
+            )
+        ) == {"status": status}
+    assert json.loads(third_status.read_text(encoding="utf-8")) == {
+        "schema": "mutation-cache-progress/v1",
+        "repo": "tether",
+        "module": target,
+        "total": total,
+        "cached_before": 3,
+        "new_executed": 2,
+        "cached_after": total,
+        "remaining": 0,
+        "completed": True,
+    }
+
+    final_out = tmp_path / "final_out"
+    final_status = tmp_path / "final_status.json"
+    EM.enumerate_mutations(
+        **common,
+        require_cache_complete=True,
+        out_dir=final_out,
+        status_out=final_status,
+    )
+    assert executed_sources == [m.source for m in mutants]
+    report_file = final_out / "tether_src_tether_sample_py.json"
+    assert sorted(path.name for path in final_out.iterdir()) == [
+        report_file.name
+    ]
+    report = json.loads(report_file.read_text(encoding="utf-8"))
+    _assert_report_shape(report)
+    expected_per_operator: dict[str, dict[str, int]] = {}
+    for mutant, status in zip(mutants, statuses):
+        counts = expected_per_operator.setdefault(
+            mutant.operator, {"killed": 0, "survived": 0, "timeout": 0}
+        )
+        counts[status] += 1
+    assert report["generated"] == total
+    assert report["killed"] == statuses.count("killed")
+    assert report["survived"] == statuses.count("survived")
+    assert report["timeout"] == 0
+    assert report["per_operator"] == expected_per_operator
+    assert sorted(
+        (row["operator"], row["site"], row["status"])
+        for row in report["survivors"]
+    ) == sorted(
+        (mutant.operator, mutant.site, statuses[index])
+        for index, mutant in enumerate(mutants)
+        if statuses[index] == "survived"
+    )
+    assert json.loads(final_status.read_text(encoding="utf-8")) == {
+        "schema": "mutation-cache-progress/v1",
+        "repo": "tether",
+        "module": target,
+        "total": total,
+        "cached_before": total,
+        "new_executed": 0,
+        "cached_after": total,
+        "remaining": 0,
+        "completed": True,
+    }
+    for index, status in enumerate(statuses):
+        assert json.loads(
+            (cache_dir / f"{expected_keys[index]}.json").read_text(
+                encoding="utf-8"
+            )
+        ) == {"status": status}
+
+
 def test_require_cache_complete_fails_before_mutation_and_writes_no_report(
     monkeypatch, tmp_path: Path
 ):
