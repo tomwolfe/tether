@@ -1,0 +1,11 @@
+{
+  "schema": "mutation-cache-progress/v1",
+  "repo": "QED",
+  "module": "agentic_pipeline.py",
+  "total": 2224,
+  "cached_before": 800,
+  "new_executed": 200,
+  "cached_after": 1000,
+  "remaining": 1224,
+  "completed": false
+}
