@@ -59,6 +59,51 @@ def _pin_yaml(model: str = REQUIRED_MODEL) -> str:
     )
 
 
+def _experimental_adapter_source() -> str:
+    return (
+        '"""Adapter presets for opencode and pi."""\n\n\n'
+        "class OpencodeAdapter:\n"
+        '    """Verified preset for the opencode CLI."""\n\n'
+        '    name = "opencode"\n'
+        "    verified = True\n\n\n"
+        "class PiAdapter:\n"
+        '    """Experimental preset for the pi CLI; unverified."""\n\n'
+        '    name = "pi"\n'
+        "    verified = False\n"
+    )
+
+
+def _ledger_markdown(
+    tether_modules: list[str],
+    qed_modules: list[str] | None = None,
+) -> str:
+    qed_entries = (
+        list(qed_modules) if qed_modules is not None else ["parser.py"]
+    )
+    lines = [
+        "# Two-repo objective ledger",
+        "",
+        "### 1.1 Tether core modules",
+        "",
+        *(f"- `{module}`" for module in tether_modules),
+        "",
+        "Supporting executable tools in scope: `scripts/opencode_tty.py`.",
+        "",
+        (
+            "Phase 0 inventory correction note: historical `ghost.py` is "
+            "not a live module."
+        ),
+        "",
+        "### 1.2 QED core modules",
+        "",
+        *(f"- `{module}`" for module in qed_entries),
+        "",
+        "Supporting tests/gates in scope: `test_pipeline.py`.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def _git(repo: Path, *args: str) -> str:
     proc = subprocess.run(
         ["git", "-C", str(repo), *args],
@@ -118,6 +163,13 @@ def _base_tether_files() -> dict[str, str]:
             encoding="utf-8"
         ),
         "src/tether/core.py": "VALUE = 1\n",
+        "src/tether/adapters/experimental.py": (
+            _experimental_adapter_source()
+        ),
+        "TWO_REPO_OBJECTIVE_LEDGER.md": _ledger_markdown(
+            ["core.py", "adapters/experimental.py"],
+            ["parser.py"],
+        ),
         "evidence/baseline.json": (
             EVIDENCE_SEED_DIR / "baseline.json"
         ).read_text(encoding="utf-8"),
@@ -225,6 +277,26 @@ def _mutation_report(
 def _write_report(tether_root: Path, name: str, payload: Any) -> None:
     _write_json(
         tether_root / "evidence" / "mutation_reports" / name, payload
+    )
+
+
+def _write_adapter_report(fixture: dict[str, Any]) -> None:
+    tether_root = fixture["tether_root"]
+    _write_report(
+        tether_root,
+        "adapter.json",
+        _mutation_report(
+            "tether",
+            "src/tether/adapters/experimental.py",
+            fixture["tether_head"],
+            module_sha256=_sha256_file(
+                tether_root
+                / "src"
+                / "tether"
+                / "adapters"
+                / "experimental.py"
+            ),
+        ),
     )
 
 
@@ -377,6 +449,7 @@ def _write_valid_live_inputs(
             timeout=0,
         ),
     )
+    _write_adapter_report(fixture)
     assert (tether_root / "src" / "tether" / "core.py").is_file()
     assert (qed_root / "parser.py").is_file()
 
@@ -424,8 +497,16 @@ def test_valid_measurement_reports_produce_measured_entries_and_mapping(
             },
         ],
         "coverage": {
-            "declared_modules": ["parser.py", "src/tether/core.py"],
-            "measured_modules": ["parser.py", "src/tether/core.py"],
+            "declared_modules": [
+                "parser.py",
+                "src/tether/adapters/experimental.py",
+                "src/tether/core.py",
+            ],
+            "measured_modules": [
+                "parser.py",
+                "src/tether/adapters/experimental.py",
+                "src/tether/core.py",
+            ],
             "missing_modules": [],
         },
     }
@@ -587,6 +668,7 @@ def test_ancestor_report_head_with_unchanged_module_passes(tmp_path: Path):
             module_sha256=_sha256_file(qed_root / "parser.py"),
         ),
     )
+    _write_adapter_report(fixture)
     artifacts = GEN.build_live_evidence_artifacts(
         tether_root,
         qed_root,
@@ -595,6 +677,7 @@ def test_ancestor_report_head_with_unchanged_module_passes(tmp_path: Path):
     assert artifacts["mutation_registry"]["measured"] is True
     assert artifacts["mutation_registry"]["coverage"]["measured_modules"] == [
         "parser.py",
+        "src/tether/adapters/experimental.py",
         "src/tether/core.py",
     ]
 
@@ -953,6 +1036,7 @@ def test_qed_equivalence_registry_is_loaded_and_matched(tmp_path: Path):
             ],
         ),
     )
+    _write_adapter_report(fixture)
     artifacts = GEN.build_live_evidence_artifacts(
         fixture["tether_root"],
         fixture["qed_root"],
@@ -1098,6 +1182,10 @@ def test_fresh_clone_regeneration_is_deterministic(tmp_path: Path):
             assert proc.returncode == 0, proc.stderr
         _write_report(tether_clone, "tether.json", tether_report)
         _write_report(tether_clone, "qed.json", qed_report)
+        _write_adapter_report({
+            "tether_root": tether_clone,
+            "tether_head": fixture["tether_head"],
+        })
         _write_json(
             tether_clone / "evidence" / "holdout_results.json",
             holdout_results,

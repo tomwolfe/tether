@@ -90,6 +90,79 @@ def _claim_stale(audit: dict[str, Any], needle: str) -> bool:
     return bool(matches[0]["stale"])
 
 
+def _experimental_adapter_source(
+    module_doc: str = "Adapter presets for opencode and pi.",
+    opencode_doc: str = "Verified preset for the opencode CLI.",
+    pi_doc: str = "Experimental preset for the pi CLI; unverified.",
+) -> str:
+    return (
+        f'"""{module_doc}"""\n\n\n'
+        "class OpencodeAdapter:\n"
+        f'    """{opencode_doc}"""\n\n'
+        '    name = "opencode"\n'
+        "    verified = True\n\n\n"
+        "class PiAdapter:\n"
+        f'    """{pi_doc}"""\n\n'
+        '    name = "pi"\n'
+        "    verified = False\n"
+    )
+
+
+def _ledger_markdown(
+    tether_modules: list[str],
+    qed_modules: list[str] | None = None,
+) -> str:
+    qed_entries = (
+        list(qed_modules) if qed_modules is not None else ["parser.py"]
+    )
+    lines = [
+        "# Two-repo objective ledger",
+        "",
+        "### 1.1 Tether core modules",
+        "",
+        *(f"- `{module}`" for module in tether_modules),
+        "",
+        "Supporting executable tools in scope: `scripts/opencode_tty.py`.",
+        "",
+        (
+            "Phase 0 inventory correction note: historical `ghost.py` is "
+            "not a live module."
+        ),
+        "",
+        "### 1.2 QED core modules",
+        "",
+        *(f"- `{module}`" for module in qed_entries),
+        "",
+        "Supporting tests/gates in scope: `test_pipeline.py`.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def _write_consistent_source_tree(
+    tether_root: Path,
+    qed_root: Path,
+) -> None:
+    adapter_path = (
+        tether_root
+        / "src"
+        / "tether"
+        / "adapters"
+        / "experimental.py"
+    )
+    adapter_path.parent.mkdir(parents=True, exist_ok=True)
+    adapter_path.write_text(
+        _experimental_adapter_source(), encoding="utf-8"
+    )
+    qed_parser = qed_root / "parser.py"
+    qed_parser.parent.mkdir(parents=True, exist_ok=True)
+    qed_parser.write_text("VALUE = 1\n", encoding="utf-8")
+    (tether_root / "TWO_REPO_OBJECTIVE_LEDGER.md").write_text(
+        _ledger_markdown(["adapters/experimental.py"]),
+        encoding="utf-8",
+    )
+
+
 def _write_pin_files(
     tether_root: Path,
     qed_root: Path,
@@ -110,6 +183,7 @@ def _write_pin_files(
             "current_missions": ["mission-a", "mission-b"],
         },
     )
+    _write_consistent_source_tree(tether_root, qed_root)
 
 
 def test_build_gate_evidence_records_true_false_and_shell_free_argv(
@@ -217,6 +291,138 @@ def test_build_claims_audit_clean_pin_files_are_not_stale(tmp_path: Path):
         "TWO_REPO_CURRENT_MISSIONS.json" in text
         for text in _claims_by_text(audit)
     )
+    assert _claim_stale(audit, "adapter docstrings") is False
+    assert _claim_stale(audit, "ledger inventory") is False
+
+
+def test_build_claims_audit_blanket_unverified_module_with_verified_adapter_is_stale(
+    tmp_path: Path,
+):
+    tether_root = tmp_path / "tether"
+    qed_root = tmp_path / "QED"
+    _write_pin_files(tether_root, qed_root)
+    adapter_path = (
+        tether_root
+        / "src"
+        / "tether"
+        / "adapters"
+        / "experimental.py"
+    )
+    adapter_path.write_text(
+        _experimental_adapter_source(
+            module_doc=(
+                "STATUS: EXPERIMENTAL / UNVERIFIED\n"
+                "Adapter presets for opencode and pi."
+            )
+        ),
+        encoding="utf-8",
+    )
+    audit = GEN.build_claims_audit(
+        tether_root, qed_root, REQUIRED_MODEL
+    )
+    assert _claim_stale(audit, "adapter docstrings") is True
+    assert _claim_stale(audit, "ledger inventory") is False
+
+
+def test_build_claims_audit_verified_adapter_docstring_saying_unverified_is_stale(
+    tmp_path: Path,
+):
+    tether_root = tmp_path / "tether"
+    qed_root = tmp_path / "QED"
+    _write_pin_files(tether_root, qed_root)
+    adapter_path = (
+        tether_root
+        / "src"
+        / "tether"
+        / "adapters"
+        / "experimental.py"
+    )
+    adapter_path.write_text(
+        _experimental_adapter_source(
+            opencode_doc="Unverified preset for the opencode CLI."
+        ),
+        encoding="utf-8",
+    )
+    audit = GEN.build_claims_audit(
+        tether_root, qed_root, REQUIRED_MODEL
+    )
+    assert _claim_stale(audit, "adapter docstrings") is True
+
+
+def test_build_claims_audit_unverified_adapter_claiming_verified_preset_is_stale(
+    tmp_path: Path,
+):
+    tether_root = tmp_path / "tether"
+    qed_root = tmp_path / "QED"
+    _write_pin_files(tether_root, qed_root)
+    adapter_path = (
+        tether_root
+        / "src"
+        / "tether"
+        / "adapters"
+        / "experimental.py"
+    )
+    adapter_path.write_text(
+        _experimental_adapter_source(
+            pi_doc="Verified preset for the pi CLI."
+        ),
+        encoding="utf-8",
+    )
+    audit = GEN.build_claims_audit(
+        tether_root, qed_root, REQUIRED_MODEL
+    )
+    assert _claim_stale(audit, "adapter docstrings") is True
+
+
+def test_build_claims_audit_phantom_ledger_module_is_stale(tmp_path: Path):
+    tether_root = tmp_path / "tether"
+    qed_root = tmp_path / "QED"
+    _write_pin_files(tether_root, qed_root)
+    (tether_root / "TWO_REPO_OBJECTIVE_LEDGER.md").write_text(
+        _ledger_markdown(["adapters/experimental.py", "ghost.py"]),
+        encoding="utf-8",
+    )
+    audit = GEN.build_claims_audit(
+        tether_root, qed_root, REQUIRED_MODEL
+    )
+    assert _claim_stale(audit, "ledger inventory") is True
+
+
+def test_build_claims_audit_unlisted_live_module_is_stale(tmp_path: Path):
+    tether_root = tmp_path / "tether"
+    qed_root = tmp_path / "QED"
+    _write_pin_files(tether_root, qed_root)
+    (tether_root / "src" / "tether" / "extra.py").write_text(
+        "VALUE = 1\n", encoding="utf-8"
+    )
+    audit = GEN.build_claims_audit(
+        tether_root, qed_root, REQUIRED_MODEL
+    )
+    assert _claim_stale(audit, "ledger inventory") is True
+
+
+def test_build_claims_audit_missing_qed_ledger_module_is_stale(
+    tmp_path: Path,
+):
+    tether_root = tmp_path / "tether"
+    qed_root = tmp_path / "QED"
+    _write_pin_files(tether_root, qed_root)
+    (qed_root / "parser.py").unlink()
+    audit = GEN.build_claims_audit(
+        tether_root, qed_root, REQUIRED_MODEL
+    )
+    assert _claim_stale(audit, "ledger inventory") is True
+
+
+def test_build_claims_audit_missing_ledger_is_stale(tmp_path: Path):
+    tether_root = tmp_path / "tether"
+    qed_root = tmp_path / "QED"
+    _write_pin_files(tether_root, qed_root)
+    (tether_root / "TWO_REPO_OBJECTIVE_LEDGER.md").unlink()
+    audit = GEN.build_claims_audit(
+        tether_root, qed_root, REQUIRED_MODEL
+    )
+    assert _claim_stale(audit, "ledger inventory") is True
 
 
 @pytest.mark.parametrize(
@@ -836,6 +1042,12 @@ def _build_synthetic_two_repo_fixture(tmp_path: Path) -> dict[str, Any]:
             },
             indent=2,
         ) + "\n",
+        "TWO_REPO_OBJECTIVE_LEDGER.md": _ledger_markdown(
+            ["adapters/experimental.py"]
+        ),
+        "src/tether/adapters/experimental.py": (
+            _experimental_adapter_source()
+        ),
     }
     for name, data in seed_bytes.items():
         tether_files[f"evidence/{name}.json"] = data.decode("utf-8")
@@ -924,9 +1136,15 @@ def test_generate_objective_evidence_writes_artifacts_manifest_and_report(
         "measured": False,
         "entries": [],
         "coverage": {
-            "declared_modules": ["parser.py"],
+            "declared_modules": [
+                "parser.py",
+                "src/tether/adapters/experimental.py",
+            ],
             "measured_modules": [],
-            "missing_modules": ["parser.py"],
+            "missing_modules": [
+                "parser.py",
+                "src/tether/adapters/experimental.py",
+            ],
         },
     }
     semantic_payload = json.loads(

@@ -14,6 +14,7 @@ closed with a nonzero exit status, and a failing gate is recorded honestly as
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import importlib
 import inspect
@@ -355,6 +356,190 @@ def _missions_pin_ok(tether_root: Path, required_model: str) -> bool:
     )
 
 
+def _class_literal_assignments(
+    class_node: ast.ClassDef,
+) -> dict[str, Any]:
+    values: dict[str, Any] = {}
+    for stmt in class_node.body:
+        if isinstance(stmt, ast.Assign):
+            for target in stmt.targets:
+                if (
+                    isinstance(target, ast.Name)
+                    and target.id in {"name", "verified"}
+                    and isinstance(stmt.value, ast.Constant)
+                ):
+                    values[target.id] = stmt.value.value
+        elif isinstance(stmt, ast.AnnAssign):
+            target = stmt.target
+            if (
+                isinstance(target, ast.Name)
+                and target.id in {"name", "verified"}
+                and isinstance(stmt.value, ast.Constant)
+            ):
+                values[target.id] = stmt.value.value
+    return values
+
+
+def _adapter_docstrings_match_registry(tether_root: Path) -> bool:
+    path = (
+        tether_root
+        / "src"
+        / "tether"
+        / "adapters"
+        / "experimental.py"
+    )
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, SyntaxError, ValueError):
+        return False
+    module_doc = ast.get_docstring(tree) or ""
+    adapter_classes: list[tuple[ast.ClassDef, bool]] = []
+    module_has_verified_true = False
+    for node in tree.body:
+        if not isinstance(node, ast.ClassDef):
+            continue
+        values = _class_literal_assignments(node)
+        name = values.get("name")
+        verified = values.get("verified")
+        if verified is True:
+            module_has_verified_true = True
+        if isinstance(name, str) and type(verified) is bool:
+            adapter_classes.append((node, verified))
+    if not adapter_classes:
+        return False
+    module_compact = re.sub(r"\s+", "", module_doc).lower()
+    if (
+        "status:experimental/unverified" in module_compact
+        and module_has_verified_true
+    ):
+        return False
+    for class_node, verified in adapter_classes:
+        class_doc = " ".join(
+            (ast.get_docstring(class_node) or "").lower().split()
+        )
+        if verified:
+            if (
+                "unverified" in class_doc
+                or "experimental / unverified" in class_doc
+                or "experimental preset" in class_doc
+            ):
+                return False
+        elif (
+            "verified preset" in class_doc
+            and "unverified" not in class_doc
+            and "experimental" not in class_doc
+        ):
+            return False
+    return True
+
+
+def _ledger_section_lines(
+    lines: list[str], heading: str
+) -> list[str] | None:
+    target = heading.strip()
+    start: int | None = None
+    for index, line in enumerate(lines):
+        if line.strip() == target:
+            start = index + 1
+            break
+    if start is None:
+        return None
+    section: list[str] = []
+    for line in lines[start:]:
+        if line.lstrip().startswith("#"):
+            break
+        section.append(line)
+    return section
+
+
+def _ledger_bullet_lines(section_lines: list[str]) -> list[str]:
+    bullet_lines: list[str] = []
+    in_bullets = False
+    for line in section_lines:
+        if line.startswith("- "):
+            in_bullets = True
+            bullet_lines.append(line)
+        elif in_bullets:
+            if not line.strip():
+                continue
+            if line[:1].isspace():
+                bullet_lines.append(line)
+            else:
+                break
+    return bullet_lines
+
+
+def _backticked_python_modules(lines: list[str]) -> list[str]:
+    text = "\n".join(lines)
+    return re.findall(r"`([^`]+\.py)`", text)
+
+
+def _normalize_tether_ledger_module(token: str) -> str:
+    value = token.strip().replace("\\", "/")
+    while value.startswith("./"):
+        value = value[2:]
+    marker = "src/tether/"
+    if marker in value:
+        return value.split(marker, 1)[1]
+    return value
+
+
+def _live_tether_module_paths(tether_root: Path) -> set[str] | None:
+    source_root = tether_root / "src" / "tether"
+    if not source_root.is_dir():
+        return None
+    try:
+        files = [
+            path
+            for path in source_root.rglob("*.py")
+            if path.is_file()
+        ]
+        return {
+            path.relative_to(source_root).as_posix()
+            for path in files
+        }
+    except OSError:
+        return None
+
+
+def _ledger_inventory_matches_tree(
+    tether_root: Path, qed_root: Path
+) -> bool:
+    ledger_path = tether_root / "TWO_REPO_OBJECTIVE_LEDGER.md"
+    try:
+        lines = ledger_path.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError):
+        return False
+    tether_section = _ledger_section_lines(
+        lines, "### 1.1 Tether core modules"
+    )
+    qed_section = _ledger_section_lines(
+        lines, "### 1.2 QED core modules"
+    )
+    if tether_section is None or qed_section is None:
+        return False
+    listed_tether = {
+        _normalize_tether_ledger_module(token)
+        for token in _backticked_python_modules(
+            _ledger_bullet_lines(tether_section)
+        )
+    }
+    live_tether = _live_tether_module_paths(tether_root)
+    if live_tether is None or listed_tether != live_tether:
+        return False
+    for token in _backticked_python_modules(
+        _ledger_bullet_lines(qed_section)
+    ):
+        module = token.strip().replace("\\", "/")
+        while module.startswith("./"):
+            module = module[2:]
+        if "/" in module or not module.endswith(".py"):
+            return False
+        if not (qed_root / module).is_file():
+            return False
+    return True
+
+
 def build_claims_audit(
     tether_root: Path,
     qed_root: Path,
@@ -390,6 +575,23 @@ def build_claims_audit(
                 f"{required_model} and current_missions is nonempty"
             ),
             "stale": not _missions_pin_ok(tether_root, required_model),
+        },
+        {
+            "claim": (
+                "adapter docstrings in "
+                "src/tether/adapters/experimental.py match the "
+                "verified registry"
+            ),
+            "stale": not _adapter_docstrings_match_registry(tether_root),
+        },
+        {
+            "claim": (
+                "TWO_REPO_OBJECTIVE_LEDGER.md ledger inventory matches "
+                "the live tether source tree and QED core modules"
+            ),
+            "stale": not _ledger_inventory_matches_tree(
+                tether_root, qed_root
+            ),
         },
     ]
     return {"schema": "claims-audit/v1", "claims": claims}
