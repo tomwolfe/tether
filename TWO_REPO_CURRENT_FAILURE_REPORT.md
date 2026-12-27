@@ -3,6 +3,56 @@
 **Status: NOT CLOSED. The bounded stopping rule is NOT met.**
 Bounded universe: only `tether/` and `QED/` cloned from their own Git repositories with no sibling repositories and no prior `.tether` state; no unrestricted global minimality is claimed.
 
+## Current pass update (Phases A exit, B, and C partial, 2026-12-27)
+
+This section is the current failure report for this pass; all text below the horizontal marker is superseded historical material retained only for audit.
+
+### Live state and final gate
+- Pre-report-commit live HEADs: Tether `f52714b1ab9c1a907cbb5a702243447527255e2d`, QED `18fac2625af290c843ba72b8995f778aaf481b5c`; both trees clean before this report mission. This report mission advances only Tether documentation/mission-accounting HEAD.
+- Fresh-clone gate: Tether clone of `f52714b` ran `1546 passed, 47 skipped` (256.16s), `ruff check src tests` All checks passed, `mypy src/tether` Success (25 source files); QED clone of `18fac26` ran `674 passed` (66.41s) and `test_tether_invariants.py` `1 passed` (real Lean, axiom audit clean, 0.38s). Both clones were created without sibling repositories or prior `.tether` state.
+- Model pin on every mission send/review: `opencode-go/deepseek-v4.1-flash` via `scripts/opencode_tty.py`, `required_model` set, `OPENCODE_MODEL` set, `OPENCODE_TTY_TIMEOUT` at least the verification timeout.
+
+### Objective vector before vs after
+| # | Component | Before (Phase A1 report) | After |
+|---|---|---|---|
+| 1 | `false_green_count` | 0 current | **0 current** (failed/contaminated attempts preserved, cleaned, never cited) |
+| 2 | `semantic_mismatch_count` | null | **0 on the 270-case public QED corpus; null for sealed** (sealed evaluation not run) |
+| 3 | `unreproducible_gate_count` | not re-gated | **0 at the fresh-clone gate at `f52714b`/`18fac26`** |
+| 4 | `surviving_non_equivalent_mutants` | null (`measured:false`, missing cli only; 2775 rows) | **A3 snapshot measured 3123 = 3090 survived + 33 timeout + 70 equivalent (3193 rows; cli.py 1212 generated/794 killed/418 survived/0 timeout, rate 0.6551); not current-closure valid because 2 QED reports (parser.py, agentic_pipeline.py) are stale after Phase B module changes** |
+| 5 | `stale_or_contradictory_claims` | 0 current | **3 stale artifacts** (QED parser.py and agentic_pipeline.py mutation reports no longer match live module bytes; evidence/mutation_registry.json is not live-refreshable and kernel entries lag the refreshed kernel report) |
+| 6 | `sibling_repo_dependencies` | 0 | **0** |
+| 7 | `human_rescue_events` | 0 current (19 historical) | **0 current pass** (historical 19 disclosed separately) |
+| 8 | `utility_deficit` | null | **null** (public QED floor met: 270/270, 30/30 on all 9 shapes incl derivative_ode, 20/20 malformed and 13/13 unknown-macro rejected; Tether public corpus floor not measured; sealed evaluation 0/3 rotations) |
+| 9 | `median_sends_to_success` | 3.0 | **3.0** (prior value; all new successful current missions used 2 sends) |
+| 10 | `core_lines_of_code` | 14,845 (`<= 14,886`) | **15,930 (1,044 over the 14,886 ceiling)**; extended total complexity **109,011** (over 102,676 ceiling) pending Phase D deletion subtraction |
+
+### What actually landed this pass
+- **Phase A3 cli.py canonical measurement COMPLETED:** missions `two-repo-21a-cli-shard-001` (session `af18f4c2490d`), `21b` (`9f692f74568c`), `21c` (`1d24afa8fb4e`), `21d` (`98fe250f22c6`), final merge `21e` (`e4232353d56e`) measured all 1212 operator-v2 mutants over the 11-file canonical suite with fastest-first execution and atomic resumable cache: **1212 generated, 794 killed, 418 survived, 0 timeout, kill rate 0.6551**. Mission `21f` (session `87fff951d7d1`) refreshed live evidence: registry `measured:true`, `missing_modules:[]`, 3193 rows = 3090 survived + 33 timeout + 70 equivalent. A3 exit criteria met (missing_modules empty, component 4 numeric at that snapshot).
+- **Phase A4 timeout adjudication:** mission `two-repo-22a-timeout-adjudication` (session `f6f0b5276e9d`) recorded `evidence/timeout_adjudication.json` covering all 33 timeout rows as honest unresolved (counted_as_killed 0).
+- **Phase B derivative_ode consequence semantics:** mission `qed-27a-ode-parser-consequence` (session `2ea8c0215b81`) made `ast_to_lean(ODE)` None, added fail-closed `ode_to_lean_consequence` with state application `(state t)`, hypothesis `HasDerivAt state rhs t`, goal `deriv state t = rhs`, and binder-collision rejection for `dODE/dt = 1 / ODE` and `dA/dt = 1 / A + hA`. Mission `qed-27b-derivative-ode-pipeline` (session `c15bf5af3dba`) generated ODE consequence theorems, emitted `hypotheses` binding, rejected any hypothesis identical to the goal, tried `exact hODE.deriv`, and passed a real-Lean proof of `dA_1/dt = -k * A_1` with no unbound `dA_1/dt`.
+- **Phase B semantic oracle comparison:** mission `qed-27d-oracle-semantic-comparison-redo` (session `149917f9d17f`) compares the Lean-elaborated `#check` statement against expected binders/types/coercions/hypotheses using a precedence-aware expression normalizer (rejecting `-x ^ 2` vs `(-x)^2` confusion and arrow-nesting binder shifts) and fails closed in tactic and final gates.
+- **Phase B AST-only inference:** mission `qed-27e-ast-only-inference` (session `d7ac21fe6520`) replaced text-regex `is_ode`/`involves_derivative` and non-strict parse paths in type/tactic inference with strict AST parsing; parser derivative helpers are AST-based.
+- **Phase B kernel/QED invariant differential binding:** missions `two-repo-22b-kernel-pure-decisions-expand` (session `0ec13ba77b82`) added pure wall/send/usage budget and oscillation-repeat decisions to `kernel.py`; `22c` (session `a58da438c36e`) remeasured kernel.py at new HEAD: 105 generated, 62 killed, 43 survived, 0 timeout, rate 0.5905; `qed-28a-tether-invariants-kernel-expansion` (session `19396275303b`) added 4 axiom-clean Lean defs and 4 equivalence theorems to `TetherInvariants.lean`; `22e` (session `d53fb0994a1f`) added real Lean differential Python-vs-Lean tests over deterministic grids.
+- **Phase C aggregate-only evaluators:** missions `qed-28b-aggregate-holdout-evaluator` (session `8ddd795cf153`) and `two-repo-22f-tether-aggregate-holdout-evaluator` (session `108738bef955`) landed aggregate-only evaluators (no case leakage, per-shape/per-class totals, semantic_mismatch_count, detection/rollback/success rates, median sends) with fake-pipeline/runner tests.
+- **Public QED measurement (operator-run, public seed only; not the sealed seed):** generated a 270-case public corpus (30 per declared shape across 9 shapes + 96 semantic/adversarial cases) and ran `evaluate_holdout.py` with the real Lean pipeline: all 9 shapes 30/30 verified including derivative_ode; utility_verified 270/270; semantic_mismatch_count 0; malformed 20/20 rejected; unknown_macro 13/13 rejected. Public QED floor is met. Public Tether floor and sealed rotation 1 were not run because the Tether public floor is unmet/unmeasured.
+- **QED full-gate repair:** mission `qed-29a-qed-full-gate-fixes` (session `4ff899a72f67`) updated three tests for Phase B semantics/no-Mathlib bare clones without weakening verification; QED full clone is green.
+- **Failed/stopped missions this pass (all preserved, none cited as evidence; partial working-tree artifacts were removed):** `qed-27c-oracle-semantic-comparison` session `4436b3073a50` (review rejected: unary-minus precedence and arrow-type canonicalization defects; fixed by 27d); `two-repo-22d-kernel-lean-differential-tests` session `995efa542cbc` (verification failed: clean-room lacked QED sibling; fixed by 22e using declared clean_room_copy `../QED`).
+
+### Modules closed / kill rates
+- No module reached exhaustive closure. New canonical measurements this pass: `src/tether/cli.py` 794 killed / 418 survived / 0 timeout of 1212 (rate 0.6551); `src/tether/kernel.py` recomputed 62 killed / 43 survived / 0 timeout of 105 (rate 0.5905). QED parser.py (50 survived/12 timeout of 1579) and agentic_pipeline.py (898 survived/8 timeout of 2224) reports are now stale by module SHA after Phase B and require Phase E remeasurement. The 33 timeout rows remain timeout, never counted as killed.
+
+### Residual gaps (honest, fail-closed)
+- **Phase C incomplete:** Tether public fault corpus floor (>=40 genuine missions, >=6 classes, >=75% success, median sends <=3, 100% hard-fault detection and rollback) has no live fault runner/measurement yet; sealed QED/Tether rotation 1 not run (0/3 rotations); `semantic_mismatch_count` and `utility_deficit` remain null for sealed evaluation.
+- **Mutation evidence stale after Phase B:** QED `parser.py` and `agentic_pipeline.py` must be canonically remeasured in Phase E; `evidence/mutation_registry.json` cannot be regenerated by the fail-closed generator until those reports are refreshed (and kernel registry entries are stale as well). Component 5 is 3 stale artifacts, not zero.
+- **Phase D not started:** no pipeline split (`agentic_pipeline.py` into pure tactic selection / isolated Lean invocation / isolated audit), no thin `cli.py`, no deletion subtraction; core LOC 15,930 exceeds 14,886 by 1,044 and extended total complexity 109,011 exceeds 102,676 by 6,335.
+- **Phase E/F not started:** Tier-0 survivor closure not performed; 3090+ survived rows plus 33 timeouts remain; no adversarial saturation passes.
+- **Next smallest mission:** implement a genuine Tether public fault-runner measurer over the 45-case public fault matrix or reduce the public corpus floor only by stronger generator-backed mission classes, then measure the Tether public floor; separately remeasure QED `parser.py` and `agentic_pipeline.py` (Phase E) and perform Phase D subtraction split to restore the LOC ceilings. Sealed rotation 1 must wait until the public floors and evaluators are green. Stopping rule NOT met; `NOT CLOSED` banner preserved.
+
+# Bounded Two-Repository Failure Report - Tether / QED
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+Bounded universe: only `tether/` and `QED/` cloned from their own Git repositories with no sibling repositories and no prior `.tether` state; no unrestricted global minimality is claimed.
+
 ## Current pass update (Phases 0 and A partial, 2026-12-27)
 
 This section is the current failure report for this pass; all text below the horizontal marker is superseded historical material retained only for audit.

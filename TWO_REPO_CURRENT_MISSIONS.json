@@ -141,7 +141,20 @@
     "two-repo-21b-cli-shard-002",
     "two-repo-21c-cli-shard-003",
     "two-repo-21d-cli-shard-004",
-    "two-repo-21e-cli-final-merge"
+    "two-repo-21e-cli-final-merge",
+    "two-repo-21f-phase-a3-evidence-refresh",
+    "two-repo-22a-timeout-adjudication",
+    "two-repo-22b-kernel-pure-decisions-expand",
+    "two-repo-22c-remeasure-kernel-phaseb",
+    "two-repo-22e-kernel-lean-differential-tests-redo",
+    "two-repo-22f-tether-aggregate-holdout-evaluator",
+    "qed-27a-ode-parser-consequence",
+    "qed-27b-derivative-ode-pipeline",
+    "qed-27d-oracle-semantic-comparison-redo",
+    "qed-27e-ast-only-inference",
+    "qed-28a-tether-invariants-kernel-expansion",
+    "qed-28b-aggregate-holdout-evaluator",
+    "qed-29a-qed-full-gate-fixes"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
