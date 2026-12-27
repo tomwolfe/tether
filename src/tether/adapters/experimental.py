@@ -1,11 +1,13 @@
-"""Experimental adapters for opencode and pi.
+"""Adapter presets for opencode and pi.
 
-STATUS: EXPERIMENTAL / UNVERIFIED.
+`OpencodeAdapter` is the verified opencode preset (promoted per
+docs/ADAPTERS.md). `PiAdapter` remains experimental/unverified.
 
-Tether makes no claims about the exact CLI flags of `opencode` or `pi`.
-These adapters are thin presets over CommandAdapter with conservative,
-documented assumptions. If the default command template does not match your
-installed CLI version, override it in tether.yaml, e.g.:
+Tether makes no claims about the exact CLI flags of `opencode` or `pi`
+beyond the verified/documented command shapes. These adapters are thin presets
+over CommandAdapter with conservative, documented assumptions. If the default
+command template does not match your installed CLI version, override it in
+tether.yaml, e.g.:
 
     adapters:
       opencode:
@@ -22,13 +24,14 @@ from tether.adapters.command import CommandAdapter, shutil_which
 
 
 class OpencodeAdapter(CommandAdapter):
-    """EXPERIMENTAL preset for the `opencode` CLI.
+    """Verified preset for the `opencode` CLI (promoted per docs/ADAPTERS.md).
 
     Command shape verified against `opencode --help` (installed 2026-08):
     `opencode run [message..]` runs opencode with a message non-interactively.
     The default command pins a model because bare `opencode run` fails with a
     server error on some installations; override `command` in tether.yaml if
-    your default model differs.
+    your default model differs. The shipped command and wrapper pass no
+    `--auto`; override with `--auto` only alongside `sandbox_mode: enforce`.
     """
 
     name = "opencode"
@@ -46,10 +49,10 @@ class OpencodeAdapter(CommandAdapter):
             # gate flaky. scripts/opencode_tty.py runs the CLI under
             # `script -q /dev/null` (PTY) and sanitizes the prompt to ASCII
             # first. The model pin is preserved: every agent step must use
-            # opencode-go/deepseek-v4.1-flash. The `--auto` pairing
-            # note below still applies -- the wrapper passes no --auto, and
-            # the safety that gives up at the model layer is held by the
-            # project's own write sandbox (`sandbox_mode: enforce`).
+            # opencode-go/deepseek-v4.1-flash. The wrapper command does not
+            # pass --auto; any project overriding the command to add --auto
+            # must keep `sandbox_mode: enforce`, because the safety given up
+            # at the model layer is held by the project's own write sandbox.
             "python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash",
             "{prompt}",
         ]}

@@ -1673,18 +1673,21 @@ def test_auto_rollback_config_resolution(tmp_path):
 # `--auto` at the model layer is only safe while the auditable sandbox holds.
 #
 # The opencode CLI gates its own file access and, run non-interactively,
-# auto-rejects anything outside the project directory. For a multi-repo
-# mission that meant the reviewer could not look at the sibling repositories
-# the mission is explicitly scoped to, and the tri-repo gate failed its review
+# auto-rejects anything outside the project directory. The shipped preset
+# passes no `--auto` (scripts/opencode_tty.py runs `opencode run -m <model>`
+# without it), so that auto-rejection is the default. For a multi-repo mission
+# that meant the reviewer could not look at the sibling repositories the
+# mission is explicitly scoped to, and the tri-repo gate failed its review
 # layer three separate times with "no valid review verdict found in reviewer
 # output" while its other eight gates were green. Scoping the review prompt
 # reduced that to roughly 1 run in 3 -- mitigation, not enforcement.
 #
-# So the preset carries `--auto`, and the safety it gives up at the model layer
-# is held by this project's own write sandbox. That trade is only sound while
-# the sandbox enforces, which makes the pairing an invariant rather than a
-# convention: `--auto` without an enforcing sandbox means nothing constrains
-# where the agent writes.
+# A project that overrides the command to add `--auto` trades away that
+# model-layer refusal, and the safety it gives up must then be held by this
+# project's own write sandbox. That trade is only sound while the sandbox
+# enforces, which makes the pairing an invariant rather than a convention:
+# `--auto` without an enforcing sandbox means nothing constrains where the
+# agent writes.
 
 
 def test_opencode_preset_auto_approves_in_scope_reads():
@@ -1692,11 +1695,13 @@ def test_opencode_preset_auto_approves_in_scope_reads():
     # layer to a refusal that has nothing to do with the change under review:
     # `opencode run` drops the message without a PTY and drops non-ASCII
     # prompts when non-interactive. scripts/opencode_tty.py holds both
-    # (PTY via `script`, ASCII sanitization).
+    # (PTY via `script`, ASCII sanitization) and passes no --auto: the shipped
+    # preset relies on the CLI auto-rejecting out-of-project reads.
     from tether.adapters.experimental import OpencodeAdapter
 
     cmd = OpencodeAdapter().settings["command"]
     assert cmd[0:2] == ["python3", "scripts/opencode_tty.py"]
+    assert "--auto" not in cmd
     # The pinned model must survive the change; only the invocation moved.
     # This pin exists to catch an ACCIDENTAL model change, so it has to move
     # with a deliberate one -- and it must still name a model, so that a
@@ -1707,8 +1712,10 @@ def test_opencode_preset_auto_approves_in_scope_reads():
 
 def test_shipped_project_configs_enforce_the_sandbox():
     # The invariant. QED pins the adapter command in its own tether.yaml;
-    # Tether's dogfooding missions run from the repo root. Both must enforce,
-    # because both now run the preset with --auto.
+    # Tether's dogfooding missions run from the repo root. Both must enforce:
+    # a project overriding the opencode command with --auto relies on the
+    # write sandbox as its permission layer (the shipped preset itself passes
+    # no --auto).
     from tether.config import resolve_config
 
     roots = [Path(__file__).resolve().parent.parent,
@@ -1722,8 +1729,8 @@ def test_shipped_project_configs_enforce_the_sandbox():
         mode = resolve_config(root).sandbox_mode
         assert mode == "enforce", (
             f"{root}/tether.yaml has sandbox_mode={mode!r} while the opencode "
-            f"preset runs with --auto; the model-side approval would then be "
-            f"the only permission layer, and it is not auditable")
+            f"command may run with --auto; the model-side approval would then "
+            f"be the only permission layer, and it is not auditable")
     assert checked >= 1, "expected at least one shipped tether.yaml to check"
 
 
@@ -1781,7 +1788,7 @@ def test_opencode_command_is_identical_wherever_it_is_pinned():
         # Only the TOP-LEVEL adapters block overrides anything: the resolver
         # reads it as a mission override, and one mission nests a second
         # `adapters:` under `mission:` where it is inert (load_mission
-        # reports adapters={}), so it cannot opt out of --auto.
+        # reports adapters={}), so it cannot opt out of the wrapper contract.
         adapters = load_mission(path).adapters or {}
         pinned = (adapters.get("opencode") or {}).get("command")
         if pinned is None:

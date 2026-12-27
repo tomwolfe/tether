@@ -179,25 +179,30 @@ Thin presets over CommandAdapter. The command shapes were checked against the
 
 - opencode: `["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]`
   (scripts/opencode_tty.py runs `opencode run -m opencode-go/deepseek-v4.1-flash` under a PTY via `script -q /dev/null` and sanitizes the prompt to ASCII; the `-m` model pin avoids a server error some
-  installations hit on bare `opencode run`)
+  installations hit on bare `opencode run`; the wrapper passes no `--auto`)
 - pi: `["pi", "--print", "{prompt}"]` (`--print` = non-interactive mode)
 
 **`--auto` and `sandbox_mode` are a pair; neither is safe alone.** The opencode
 CLI gates its own file access, and run non-interactively it auto-rejects
-anything outside the project directory. For a multi-repo mission that means the
+anything outside the project directory. The shipped preset passes no `--auto`
+and `scripts/opencode_tty.py` runs `opencode run -m <model>` without it, so
+that auto-rejection is the default. For a multi-repo mission that means the
 reviewer cannot read the sibling repositories the mission is explicitly scoped
 to — observed three times as `no valid review verdict found in reviewer
 output`, on runs whose other eight gates were green. Instructing the model to
 prefer a different tool reduced that to roughly 1 run in 3, which is
 mitigation rather than enforcement.
 
-So permission handling lives in the adapter's configuration, and the safety
-`--auto` gives up at the model layer is held by Tether's own write sandbox.
-**Any project using this preset should set `sandbox_mode: enforce`**, which
-also widens detection by unioning the filesystem-manifest diff into the
-changed-file set, so a write to a gitignored path is caught instead of passing
-unnoticed. Under the default `warn` that class of write is invisible to the
-sandbox gate. `tests/test_safety.py` pins the pairing.
+A user who overrides the command with `--auto` for multi-repo work must pair
+it with `sandbox_mode: enforce`: `--auto` stops the CLI's auto-rejection at
+the model layer, so the safety it gives up must be held by Tether's own write
+sandbox. **Any project using this preset should set `sandbox_mode: enforce`**,
+and the shipped configs in this repository enforce; `enforce` also widens
+detection by unioning the filesystem-manifest diff into the changed-file set,
+so a write to a gitignored path is caught instead of passing unnoticed. Under
+the default `warn` that class of write is invisible to the sandbox gate.
+`tests/test_safety.py` pins the pairing and that the shipped preset command
+passes no `--auto`.
 
 End-to-end behavior (provider/model setup, exit codes, session handling) is
 **not** exercised by Tether's tests. opencode's real-world behavior has

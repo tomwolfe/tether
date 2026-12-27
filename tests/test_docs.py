@@ -221,6 +221,42 @@ def test_adapters_doc_preset_commands_match_code():
         assert f'"{part}"' in pi_line, part
 
 
+def test_adapters_opencode_preset_truth_matches_wrapper_and_doc():
+    """Phase 0 stale-claim reconciliation: the shipped opencode preset is
+    verified and passes no --auto; ADAPTERS.md and the experimental module
+    docstring must state that status and wrapper contract truthfully."""
+    import tether.adapters.experimental as experimental
+    from tether.adapters.experimental import OpencodeAdapter, PiAdapter
+
+    cmd = OpencodeAdapter().settings["command"]
+    assert OpencodeAdapter.verified is True
+    assert PiAdapter.verified is False
+    assert "--auto" not in cmd
+
+    doc = (REPO_ROOT / "docs" / "ADAPTERS.md").read_text(encoding="utf-8")
+    section = doc.split("## OpencodeAdapter / PiAdapter", 1)[1] \
+                 .split("\n## ", 1)[0]
+    opencode_line = next(line for line in section.splitlines()
+                         if line.startswith("- opencode:"))
+    for part in cmd:
+        assert f'"{part}"' in opencode_line, part
+    assert '"--auto"' not in opencode_line
+    assert "passes no `--auto`" in section
+    assert "auto-rejects" in section
+    assert "--auto` stops the CLI's auto-rejection" in section
+    assert "sandbox_mode: enforce" in section
+    assert "shipped configs in this repository enforce" in section
+    assert "permission handling lives in the adapter's configuration" \
+        not in section
+
+    module_doc = experimental.__doc__ or ""
+    assert "STATUS: EXPERIMENTAL / UNVERIFIED" not in module_doc
+    assert "EXPERIMENTAL / UNVERIFIED" not in module_doc
+    assert "OpencodeAdapter" in module_doc and "verified" in module_doc
+    assert "PiAdapter" in module_doc
+    assert "experimental/unverified" in module_doc
+
+
 def test_clean_room_copy_doc_exclusions_match_implementation():
     """The README clean-room 'carries into the room' list must claim exactly
     the exclusions materialize_clean_room enforces (.git/.tether tops,

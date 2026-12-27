@@ -21,7 +21,7 @@ core inventory is exactly the actual Python modules present under
 `tether/src/tether/`; an entry that does not exist in that tree is a
 phantom/stale claim and must not be listed as core.
 
-- `__init__.py`, `__main__.py`, `_oscillation_fixture.py`
+- `__init__.py`, `__main__.py`
 - `audit.py`, `autoprobes.py`, `cleanroom.py`, `cli.py`,
   `config.py`, `context_files.py`, `describe.py`,
   `git_safety.py`, `kernel.py`, `manifest.py`, `mission.py`, `models.py`,
@@ -41,10 +41,11 @@ collectors/report generators, `tools/verify_*` domain verifiers,
 by core two-repository gates.
 
 Phase 0 inventory correction note: section 1.1 was corrected from the live
-tree (26 modules under `tether/src/tether/`), including `kernel.py` and
-`review_policy.py` and excluding previously deleted legacy modules.
-Canonical-suite, module-coverage, and historical baseline rows for deleted
-modules are historical only.
+tree (25 modules under `tether/src/tether/`), including `kernel.py` and
+`review_policy.py` and excluding previously deleted legacy modules. The
+deleted `_oscillation_fixture.py` fixture is historical only and is not a
+live module. Canonical-suite, module-coverage, and historical baseline rows
+for deleted modules are historical only.
 
 ### 1.2 QED core modules
 
