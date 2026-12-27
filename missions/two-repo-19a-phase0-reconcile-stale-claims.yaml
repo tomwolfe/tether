@@ -1,0 +1,112 @@
+mission:
+  name: two-repo-19a-phase0-reconcile-stale-claims
+  goal: |
+    Phase 0 stale-claim reconciliation (do not commit). Fix the three live
+    contradictions without weakening any test, gate, floor, or doc claim:
+
+    1. src/tether/adapters/experimental.py: the module docstring currently
+       says "STATUS: EXPERIMENTAL / UNVERIFIED." and treats both presets as
+       unverified while OpencodeAdapter.verified is True (promoted per
+       docs/ADAPTERS.md). Rewrite the module docstring and the
+       OpencodeAdapter class docstring to state the truthful status:
+       OpencodeAdapter is the verified opencode preset; PiAdapter remains
+       experimental/unverified. Also fix the in-command comment that says
+       "the `--auto` pairing note below still applies -- the wrapper passes no
+       --auto"; state clearly that the wrapper command does not pass --auto
+       and that any project overriding the command to add --auto must keep
+       sandbox_mode: enforce.
+
+    2. docs/ADAPTERS.md: the OpencodeAdapter/PiAdapter section currently
+       claims the preset carries `--auto` ("So permission handling lives in
+       the adapter's configuration", etc.) while the actual shipped command is
+       ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash",
+       "{prompt}"] and scripts/opencode_tty.py runs `opencode run -m <model>`
+       with NO --auto. Rewrite that section so the documented mechanism is
+       exact: the preset passes no --auto; the CLI auto-rejects out-of-project
+       reads non-interactively; a user who overrides the command with --auto
+       for multi-repo work must pair it with sandbox_mode: enforce, and the
+       shipped configs in this repository enforce. Keep the `- opencode:`
+       line containing every exact command part (required by
+       test_adapters_doc_preset_commands_match_code). Do not remove truthful
+       security guidance or claim --auto is passed by the preset.
+
+    3. tests/test_safety.py: update the stale comments in the `--auto`
+       invariant block (around lines 1673-1790) that say "So the preset
+       carries --auto" / "both now run the preset with --auto" to describe
+       the actual wrapper contract, and add an assertion in
+       test_opencode_preset_auto_approves_in_scope_reads (or a new focused
+       test) that the shipped OpencodeAdapter command does NOT contain
+       "--auto". Keep all existing assertions and the shipped-config
+       sandbox_mode enforce invariant intact.
+
+    4. TWO_REPO_OBJECTIVE_LEDGER.md section 1.1: remove the phantom
+       `_oscillation_fixture.py` entry from the live finite Tether core
+       inventory list so the bullet list is exactly the actual Python modules
+       under tether/src/tether/ (26 modules including adapters/ and kernel.py).
+       Keep/update the Phase 0 inventory correction note to record that the
+       deleted fixture is historical only and not a live module.
+
+    5. tests/test_docs.py: add a focused documentation-truth assertion that
+       the ADAPTERS.md opencode/preset section states the wrapper passes no
+       `--auto` and matches the actual OpencodeAdapter command (which has no
+       `--auto`), and that the experimental.py module docstring no longer
+       carries the blanket "EXPERIMENTAL / UNVERIFIED" status contradicting
+       OpencodeAdapter.verified=True. Do not weaken existing tests.
+constraints:
+  - "Only modify src/tether/adapters/experimental.py, docs/ADAPTERS.md, tests/test_safety.py, TWO_REPO_OBJECTIVE_LEDGER.md, tests/test_docs.py; do not commit; do not touch missions/evidence."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - src/tether/adapters/experimental.py
+  - docs/ADAPTERS.md
+  - tests/test_safety.py
+  - TWO_REPO_OBJECTIVE_LEDGER.md
+  - tests/test_docs.py
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_docs.py -q -p no:cacheprovider"
+    - "python3 -m pytest tests/test_safety.py -q -p no:cacheprovider"
+    - "ruff check src tests"
+  probes:
+    - command: "python3 -m pytest tests/test_docs.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1500
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 1000
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 1000
