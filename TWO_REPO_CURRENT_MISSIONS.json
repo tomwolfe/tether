@@ -136,7 +136,12 @@
     "two-repo-19b-phase0-stale-contradiction-checks",
     "two-repo-19d-measure-kernel-main-redo",
     "two-repo-20c-measure-experimental-redo3",
-    "two-repo-20d-phase-a-evidence-refresh-redo"
+    "two-repo-20d-phase-a-evidence-refresh-redo",
+    "two-repo-21a-cli-shard-001",
+    "two-repo-21b-cli-shard-002",
+    "two-repo-21c-cli-shard-003",
+    "two-repo-21d-cli-shard-004",
+    "two-repo-21e-cli-final-merge"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",

@@ -1,6 +1,6 @@
 {
   "schema": "mutation-registry/v1",
-  "measured": false,
+  "measured": true,
   "entries": [
     {
       "file": "agentic_pipeline.py",
@@ -9868,6 +9868,2514 @@
       "status": "survived"
     },
     {
+      "file": "src/tether/cli.py",
+      "site": "1:0",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1:0",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "35:23",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "36:34",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "37:32",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "64:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "64:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "69:53",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "70:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "72:15",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "83:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "83:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "86:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "86:29",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "89:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "89:17",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "94:75",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "96:32",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "98:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "98:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "104:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "104:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "104:68",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "104:101",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "106:40",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "112:29",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "125:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "128:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "128:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "132:40",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "141:51",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "147:43",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "147:61",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "150:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "150:17",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "150:45",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "151:33",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "152:45",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "158:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "158:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "165:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "165:44",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "168:30",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "169:8",
+      "operator": "exception_handler",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "170:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "170:39",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "170:48",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "170:59",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "172:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "172:18",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "172:25",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "172:29",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "172:31",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "172:40",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "172:44",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "172:46",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "172:57",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "172:61",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "172:63",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "172:78",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "172:82",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "174:27",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "174:31",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "174:40",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "174:44",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "174:50",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "174:54",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "174:61",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "174:65",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "179:41",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "181:47",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "183:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "183:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "189:45",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "191:86",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "192:29",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "196:17",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "198:28",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "199:31",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "200:29",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "200:57",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "200:61",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "202:35",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "202:67",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "203:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "205:35",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "206:50",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "213:41",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "216:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "218:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "218:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "235:50",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "236:66",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "237:75",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "240:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "241:75",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "244:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "247:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "252:32",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "255:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "255:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "256:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "260:4",
+      "operator": "exception_handler",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "261:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "261:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "261:48",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "262:30",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "267:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "269:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "269:26",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "271:8",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "272:8",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "282:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "282:45",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "294:4",
+      "operator": "exception_handler",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "295:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "295:31",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "296:30",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "298:18",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "299:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "299:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "299:45",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "299:74",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "300:30",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "315:35",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "316:34",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "319:25",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "319:68",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "320:54",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "321:34",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "328:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "328:17",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "328:46",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "330:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "332:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "333:12",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "347:47",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "351:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "356:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "359:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "359:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "362:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "364:4",
+      "operator": "exception_handler",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "365:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "365:44",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "384:52",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "386:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "386:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "402:24",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "409:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "409:29",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "410:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "414:29",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "417:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "417:17",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "421:7",
+      "operator": "boundary_shift",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "421:25",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "422:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "422:41",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "423:57",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "425:15",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "425:43",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "425:46",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "426:24",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "426:27",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "426:37",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "426:40",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "427:24",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "427:27",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "427:37",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "427:40",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "434:36",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "434:43",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "435:40",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "435:52",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "436:45",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "437:8",
+      "operator": "exception_handler",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "438:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "438:22",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "439:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "445:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "445:11",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "448:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "449:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "450:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "450:17",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "450:49",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "452:19",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "458:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "462:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "464:16",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "464:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "464:36",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "466:23",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "466:38",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "466:61",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "467:8",
+      "operator": "exception_handler",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "468:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "468:19",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "468:34",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "471:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "471:8",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "473:46",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "474:8",
+      "operator": "exception_handler",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "475:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "475:39",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "478:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "478:29",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "479:8",
+      "operator": "exception_handler",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "480:12",
+      "operator": "break_return",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "480:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "480:38",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "482:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "483:8",
+      "operator": "exception_handler",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "485:8",
+      "operator": "break_return",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "489:28",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "492:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "492:24",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "492:26",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "492:39",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "494:26",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "494:28",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "494:41",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "501:15",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "501:68",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "507:11",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "515:15",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "517:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "520:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "520:15",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "522:57",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "523:29",
+      "operator": "negate_compare",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "523:50",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "523:22",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "523:57",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "523:60",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "524:40",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "525:30",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "526:22",
+      "operator": "negate_compare",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "526:43",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "526:14",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "527:33",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "533:47",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "536:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "536:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "541:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "541:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "541:47",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "541:82",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "542:30",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "546:32",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "551:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "551:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "574:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "574:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "579:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "579:19",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "589:44",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "590:56",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "591:12",
+      "operator": "exception_handler",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "593:29",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "593:33",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "593:48",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "593:52",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "598:47",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "601:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "601:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "606:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "606:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "606:47",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "606:82",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "607:30",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "610:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "610:17",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "610:37",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "611:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "611:17",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "611:37",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "612:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "612:17",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "612:37",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "613:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "613:17",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "613:37",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "614:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "614:17",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "614:37",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "617:60",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "618:23",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "619:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "619:17",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "619:46",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "620:22",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "621:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "621:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "622:25",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "623:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "623:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "624:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "624:17",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "624:38",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "628:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "628:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "652:30",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "654:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "654:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "662:21",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "662:43",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "662:60",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "685:40",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "686:32",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "686:58",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "687:42",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "688:34",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "690:41",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "695:52",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "707:48",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "724:72",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "725:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "725:56",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "728:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "728:31",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "733:36",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "740:53",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "740:59",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "743:21",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "743:60",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "748:70",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "760:11",
+      "operator": "boundary_shift",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "760:20",
+      "operator": "arithmetic",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "760:20",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "762:11",
+      "operator": "boundary_shift",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "762:20",
+      "operator": "arithmetic",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "764:8",
+      "operator": "break_return",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "764:15",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "775:78",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "786:70",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "787:35",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "788:62",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "810:27",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "824:53",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "829:44",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "834:48",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "837:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "838:12",
+      "operator": "arithmetic",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "838:12",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "840:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "840:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "840:37",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "840:51",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "846:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "846:19",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "848:25",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "851:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "857:18",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "890:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "890:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "894:14",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "894:40",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "895:11",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "902:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "906:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "909:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "909:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "916:32",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "916:56",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "921:31",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "926:36",
+      "operator": "boundary_shift",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "929:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "929:19",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "931:11",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "938:39",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "943:18",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "943:29",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "943:42",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "948:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "948:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "956:15",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "967:47",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "970:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "974:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "974:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "986:59",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "987:8",
+      "operator": "exception_handler",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "993:63",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1004:59",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1005:8",
+      "operator": "exception_handler",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1011:17",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1013:12",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1013:26",
+      "operator": "slice_index",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1016:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1016:22",
+      "operator": "slice_index",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1017:24",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1020:57",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1025:47",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1029:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1033:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1033:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1044:23",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1044:31",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1045:30",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1048:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1048:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1048:47",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1048:82",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1049:30",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1057:47",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1061:13",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1064:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1064:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1069:8",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1069:21",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1069:56",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1070:30",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1076:55",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1076:73",
+      "operator": "flip_bool",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1094:15",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/cli.py",
+      "site": "1095:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
       "file": "src/tether/config.py",
       "site": "1:0",
       "operator": "statement_deletion",
@@ -16772,6 +19280,7 @@
       "src/tether/audit.py",
       "src/tether/autoprobes.py",
       "src/tether/cleanroom.py",
+      "src/tether/cli.py",
       "src/tether/config.py",
       "src/tether/context_files.py",
       "src/tether/describe.py",
@@ -16787,8 +19296,6 @@
       "src/tether/untracked_helper.py",
       "src/tether/verification.py"
     ],
-    "missing_modules": [
-      "src/tether/cli.py"
-    ]
+    "missing_modules": []
   }
 }
