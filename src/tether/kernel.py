@@ -52,6 +52,34 @@ def oscillation_count(previous: int, next: int) -> int:
     return previous + next
 
 
+def wall_budget_breached(wall_seconds: float, max_wall: Any) -> bool:
+    """True iff a wall-clock ceiling is configured and reached."""
+    return max_wall is not None and wall_seconds >= float(max_wall)
+
+
+def send_budget_breached(
+    send_count: int, max_sends: Any, include_sends: bool
+) -> bool:
+    """True iff send counts are enforced, limited, and at/over the cap."""
+    return (
+        bool(include_sends)
+        and max_sends is not None
+        and send_count >= max_sends
+    )
+
+
+def usage_budget_breached(observed: float, ceiling: float) -> bool:
+    """True iff an observed usage metric has reached its ceiling."""
+    return observed >= ceiling
+
+
+def oscillation_repeated(count: int) -> bool:
+    """True iff a failure signature has repeated at least twice."""
+    if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+        raise ValueError("oscillation count must be a nonnegative int")
+    return count >= 2
+
+
 def kill_rate_denominator(killed: int, survived: int) -> int:
     """Kill-rate denominator: timeouts are excluded, killed+survived only."""
     if killed < 0 or survived < 0:

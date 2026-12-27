@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import random
+from types import SimpleNamespace
 
 import tether.review_policy as review_policy
 from tether import kernel
@@ -110,6 +111,85 @@ def test_review_policy_aliases_and_verdict_parsing() -> None:
         "request_changes",
         "- patch.diff is empty",
     )
+
+
+def _budget(**overrides):
+    values = {
+        "max_wall_seconds": None,
+        "max_sends": None,
+        "max_usage": None,
+    }
+    values.update(overrides)
+    return SimpleNamespace(**values)
+
+
+def test_wall_and_send_budget_breach_match_review_policy() -> None:
+    wall_limits = (None, 0, 0.5, 1, 2.5, 10)
+    wall_observations = (0, 0.25, 0.5, 0.99, 1, 2.5, 9.99, 10, 10.5)
+    for max_wall in wall_limits:
+        budget = _budget(max_wall_seconds=max_wall)
+        for wall_seconds in wall_observations:
+            expected = (
+                review_policy._budget_breach(
+                    budget, {}, wall_seconds, 0, False
+                )
+                is not None
+            )
+            actual = kernel.wall_budget_breached(wall_seconds, max_wall)
+            assert actual is expected
+
+    send_limits = (None, 0, 1, 2, 5, 10)
+    send_counts = (0, 1, 2, 5, 10, 11)
+    for max_sends in send_limits:
+        budget = _budget(max_sends=max_sends)
+        for include_sends in (False, True):
+            for send_count in send_counts:
+                expected = (
+                    review_policy._budget_breach(
+                        budget,
+                        {},
+                        0.0,
+                        send_count,
+                        include_sends,
+                    )
+                    is not None
+                )
+                actual = kernel.send_budget_breached(
+                    send_count, max_sends, include_sends
+                )
+                assert actual is expected
+
+
+def test_usage_budget_breach_matches_review_policy_when_metric_present() -> None:
+    ceilings = (0, 0.5, 1, 10, 100)
+    observations = (0, 0.25, 0.5, 1, 9.99, 10, 100, 101.5)
+    for ceiling in ceilings:
+        budget = _budget(max_usage={"tokens": ceiling})
+        for observed in observations:
+            expected = (
+                review_policy._budget_breach(
+                    budget, {"tokens": observed}, 0.0, 0, False
+                )
+                is not None
+            )
+            actual = kernel.usage_budget_breached(observed, ceiling)
+            assert actual is expected
+
+
+def test_oscillation_repeated_matches_detector_and_rejects_bad_counts() -> None:
+    detector = review_policy._OscillationDetector()
+    assert kernel.oscillation_repeated(0) is False
+    for count in range(1, 8):
+        expected = detector.record("same-signature")
+        actual = kernel.oscillation_repeated(count)
+        assert actual is expected
+        assert actual is (count >= 2)
+    assert detector.record("other-signature") is False
+
+    for bad_count in (-1, -5, 1.5, "2", None, True):
+        _assert_value_error(
+            lambda bad_count=bad_count: kernel.oscillation_repeated(bad_count)
+        )
 
 
 def test_objective_vector_order_values_and_missing_components() -> None:
