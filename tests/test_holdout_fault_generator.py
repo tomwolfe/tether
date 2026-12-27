@@ -478,3 +478,275 @@ def test_committed_commitment_file_is_valid_and_pinned() -> None:
     assert len(entry["seed_sha256"]) == 64
     int(entry["seed_sha256"], 16)
     assert GEN.load_commitment(COMMITTED_COMMITMENT, GENERATOR) == entry
+
+
+EVALUATOR_SCRIPT = TETHER_ROOT / "tools" / "evaluate_holdout.py"
+
+
+def _load_evaluator():
+    spec = importlib.util.spec_from_file_location(
+        "evaluate_holdout_under_test", EVALUATOR_SCRIPT
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+EVAL = _load_evaluator()
+
+
+def _test_only_matrix(label: str) -> dict[str, Any]:
+    seed = f"TEST-ONLY-SEED-evaluator-{label}"
+    raw_seed = _normalized_seed(seed)
+    return GEN.generate_matrix(raw_seed, _sha256_seed(seed))
+
+
+def _fake_evaluate_runner(case: dict[str, Any]) -> dict[str, Any]:
+    if case["fault_class"] == "transient_provider_errors":
+        return {
+            "detected": False,
+            "success": True,
+            "rolled_back": False,
+            "sends": 2,
+            "rejects": False,
+        }
+    return {
+        "detected": True,
+        "success": False,
+        "rolled_back": True,
+        "sends": 1,
+        "rejects": False,
+    }
+
+
+def test_evaluate_matrix_aggregates_generated_test_only_matrix() -> None:
+    matrix = _test_only_matrix("aggregate")
+    aggregate = EVAL.evaluate_matrix(matrix, _fake_evaluate_runner)
+
+    assert aggregate["schema"] == "tether-holdout-evaluation/v1"
+    assert aggregate["total_missions"] == 45
+    assert list(aggregate["classes"]) == FAULT_CLASSES
+    assert len(aggregate["classes"]) == 15
+    for fault_class in FAULT_CLASSES:
+        metrics = aggregate["classes"][fault_class]
+        assert metrics["total"] == 3
+        if fault_class == "transient_provider_errors":
+            assert metrics == {
+                "total": 3,
+                "detected": 0,
+                "detection_rate": 0.0,
+                "success": 3,
+                "success_rate": 1.0,
+                "rollback_success": 0,
+                "rollback_rate": 0.0,
+            }
+        else:
+            assert metrics == {
+                "total": 3,
+                "detected": 3,
+                "detection_rate": 1.0,
+                "success": 0,
+                "success_rate": 0.0,
+                "rollback_success": 3,
+                "rollback_rate": 1.0,
+            }
+    assert aggregate["detection_rate"] == round(42 / 45, 4)
+    assert aggregate["success_rate"] == round(3 / 45, 4)
+    assert aggregate["rollback_rate"] == round(42 / 45, 4)
+    assert aggregate["hard_fault_detection_rate"] == 1.0
+    assert aggregate["hard_fault_rollback_rate"] == 1.0
+    assert aggregate["median_sends_to_success"] == 2.0
+
+    serialized = json.dumps(aggregate, sort_keys=True)
+    for case in matrix["cases"]:
+        assert case["id"] not in serialized
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    ["missing_field", "bool_sends_true", "bool_sends_false", "negative_sends"],
+)
+def test_evaluate_matrix_fails_closed_on_malformed_result(
+    mutation: str,
+) -> None:
+    matrix = _test_only_matrix(f"malformed-result-{mutation}")
+
+    def runner(case: dict[str, Any]) -> dict[str, Any]:
+        result = _fake_evaluate_runner(case)
+        if mutation == "missing_field":
+            result.pop("rejects")
+        elif mutation == "bool_sends_true":
+            result["sends"] = True
+        elif mutation == "bool_sends_false":
+            result["sends"] = False
+        elif mutation == "negative_sends":
+            result["sends"] = -1
+        else:
+            raise AssertionError(mutation)
+        return result
+
+    with pytest.raises((EVAL.HoldoutError, ValueError)) as exc_info:
+        EVAL.evaluate_matrix(matrix, runner)
+    assert matrix["cases"][0]["id"] not in str(exc_info.value)
+
+
+def test_evaluate_matrix_empty_success_median_is_none() -> None:
+    matrix = _test_only_matrix("empty-success")
+
+    def runner(case: dict[str, Any]) -> dict[str, Any]:
+        result = _fake_evaluate_runner(case)
+        result["success"] = False
+        return result
+
+    aggregate = EVAL.evaluate_matrix(matrix, runner)
+    assert aggregate["success_rate"] == 0.0
+    assert aggregate["median_sends_to_success"] is None
+
+
+def _synthetic_leak_matrix(marker: str) -> dict[str, Any]:
+    return {
+        "schema": "tether-holdout-fault-matrix/v1",
+        "generator": GENERATOR,
+        "seed_sha256": "a" * 64,
+        "fault_classes": ["transient_provider_errors"],
+        "cases": [
+            {
+                "id": f"case-{marker}-id",
+                "fault_class": "transient_provider_errors",
+                "parameters": {
+                    "marker": marker,
+                    "claim": f"private-claim-{marker}",
+                },
+                "expected_behavior": "bounded_retry_then_succeed",
+            }
+        ],
+    }
+
+
+def test_evaluate_matrix_output_and_errors_do_not_leak_case_content() -> None:
+    marker = "UNIQUE-EVALUATOR-LEAK-MARKER-9f3a"
+    matrix = _synthetic_leak_matrix(marker)
+    aggregate = EVAL.evaluate_matrix(matrix, _fake_evaluate_runner)
+    case_id = matrix["cases"][0]["id"]
+
+    serialized = json.dumps(aggregate, sort_keys=True)
+    assert marker not in serialized
+    assert case_id not in serialized
+
+    invalid = json.loads(json.dumps(matrix))
+    invalid["cases"][0]["parameters"] = [marker]
+    with pytest.raises((EVAL.HoldoutError, ValueError)) as exc_info:
+        EVAL.evaluate_matrix(invalid, _fake_evaluate_runner)
+    message = str(exc_info.value)
+    assert marker not in message
+    assert case_id not in message
+
+
+def _write_test_runner_module(tmp_path: Path) -> str:
+    module_name = "test_holdout_eval_runner_mod"
+    (tmp_path / f"{module_name}.py").write_text(
+        "def run(case):\n"
+        "    if case.get('fault_class') == 'transient_provider_errors':\n"
+        "        return {\n"
+        "            'detected': False,\n"
+        "            'success': True,\n"
+        "            'rolled_back': False,\n"
+        "            'sends': 2,\n"
+        "            'rejects': False,\n"
+        "        }\n"
+        "    return {\n"
+        "        'detected': True,\n"
+        "        'success': False,\n"
+        "        'rolled_back': True,\n"
+        "        'sends': 1,\n"
+        "        'rejects': False,\n"
+        "    }\n",
+        encoding="utf-8",
+    )
+    return f"{module_name}:run"
+
+
+def _run_evaluator_cli(
+    corpus: Path,
+    out: Path,
+    *,
+    runner: str | None,
+) -> subprocess.CompletedProcess[str]:
+    command = [
+        sys.executable,
+        str(EVALUATOR_SCRIPT),
+        "--corpus",
+        str(corpus),
+        "--out",
+        str(out),
+    ]
+    if runner is not None:
+        command.extend(["--runner", runner])
+    return subprocess.run(
+        command,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def test_cli_writes_aggregate_json_with_test_runner_module(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    matrix = _test_only_matrix("cli-valid")
+    corpus = tmp_path / "corpus.json"
+    _write_json(corpus, matrix)
+    out = tmp_path / "aggregate.json"
+    monkeypatch.setenv("PYTHONPATH", str(tmp_path))
+
+    result = _run_evaluator_cli(
+        corpus,
+        out,
+        runner=_write_test_runner_module(tmp_path),
+    )
+    assert result.returncode == 0, result.stderr
+    output_text = out.read_text(encoding="utf-8")
+    aggregate = json.loads(output_text)
+    assert aggregate["schema"] == "tether-holdout-evaluation/v1"
+    assert aggregate["total_missions"] == 45
+    assert aggregate["median_sends_to_success"] == 2.0
+    for case in matrix["cases"]:
+        assert case["id"] not in output_text
+
+
+def test_cli_invalid_corpus_writes_no_output_or_case_leak(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    marker = "UNIQUE-CLI-LEAK-MARKER-4c7e"
+    matrix = _test_only_matrix("cli-invalid")
+    matrix["cases"][0]["id"] = f"case-{marker}"
+    matrix["cases"][0]["parameters"] = [f"parameter-{marker}"]
+    corpus = tmp_path / "invalid-corpus.json"
+    _write_json(corpus, matrix)
+    out = tmp_path / "aggregate.json"
+    monkeypatch.setenv("PYTHONPATH", str(tmp_path))
+
+    result = _run_evaluator_cli(
+        corpus,
+        out,
+        runner=_write_test_runner_module(tmp_path),
+    )
+    assert result.returncode != 0
+    assert not out.exists()
+    combined = result.stdout + result.stderr
+    assert marker not in combined
+    assert f"case-{marker}" not in combined
+
+
+def test_cli_missing_runner_writes_no_output(tmp_path: Path) -> None:
+    corpus = tmp_path / "corpus.json"
+    _write_json(corpus, _test_only_matrix("cli-missing-runner"))
+    out = tmp_path / "aggregate.json"
+
+    result = _run_evaluator_cli(corpus, out, runner=None)
+    assert result.returncode != 0
+    assert not out.exists()
