@@ -135,7 +135,8 @@
     "two-repo-19a-phase0-reconcile-stale-claims",
     "two-repo-19b-phase0-stale-contradiction-checks",
     "two-repo-19d-measure-kernel-main-redo",
-    "two-repo-20c-measure-experimental-redo3"
+    "two-repo-20c-measure-experimental-redo3",
+    "two-repo-20d-phase-a-evidence-refresh-redo"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
