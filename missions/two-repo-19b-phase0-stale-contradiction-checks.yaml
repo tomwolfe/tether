@@ -1,0 +1,120 @@
+mission:
+  name: two-repo-19b-phase0-stale-contradiction-checks
+  goal: |
+    Phase 0 stale-checker expansion (do not commit). Expand
+    scripts/generate_objective_evidence.py build_claims_audit(tether_root,
+    qed_root, required_model) so it also detects the two stale-claim classes
+    from Phase 0 while preserving the existing claims-audit/v1 schema,
+    signature, and the three existing config-pin claims:
+
+    1. Adapter docstring-vs-registry contradiction check:
+       Inspect tether_root/src/tether/adapters/experimental.py with ast (do
+       not import it). Find adapter classes that assign literal `name` (str)
+       and `verified` (bool). Extract the module docstring and each class
+       docstring. Add a claim whose `stale` is True when:
+         - the file is missing or unparseable, or has no such adapter class;
+         - the module docstring carries a blanket "STATUS: EXPERIMENTAL /
+           UNVERIFIED" (case/whitespace-insensitive) while any class in the
+           module has verified=True;
+         - a verified=True class docstring says "unverified" or
+           "experimental / unverified" / "experimental preset" (case-
+           insensitive), contradicting its verified flag;
+         - a verified=False class docstring claims it is a "verified preset"
+           (case-insensitive) without an unverified/experimental qualifier.
+       The claim text must name "adapter docstrings" and "verified registry"
+       (or equivalent clear wording) so tests can locate it stably. Return
+       stale=True for any contradiction (fail-closed on missing file).
+
+    2. Ledger-inventory-vs-tree contradiction check:
+       Read tether_root/TWO_REPO_OBJECTIVE_LEDGER.md and parse the bullet
+       entries under `### 1.1 Tether core modules` (only the bulleted module
+       list lines before the "Supporting executable tools" paragraph) by
+       extracting backticked tokens ending in `.py`; normalize paths
+       relative to src/tether/. Compare that exact set to the live set of
+       every `*.py` file under tether_root/src/tether/ (POSIX relative paths,
+       including adapters/). Also parse the bullet module entries under
+       `### 1.2 QED core modules` and check every listed QED module exists
+       as a root .py file in qed_root. Add a claim naming "ledger inventory"
+       and "tree" whose `stale` is True when the ledger is missing/unreadable,
+       either section is missing, any listed Tether module is absent from the
+       tree (phantom entry), any live Tether module is unlisted, or any
+       listed QED core module is absent from qed_root. Keep the existing
+       correction-note prose out of the bullet extraction (only lines
+       starting with `- ` inside each section's bullet block count).
+
+    Tests:
+    - In tests/test_objective_evidence_generator.py update _write_pin_files
+      (and add focused helpers) to create a consistent minimal source tree +
+      ledger so the existing clean test still asserts all claims stale False:
+      tether_root/src/tether/adapters/experimental.py with a verified
+      OpencodeAdapter whose module/class docstrings are truthful and an
+      unverified PiAdapter marked experimental; a
+      TWO_REPO_OBJECTIVE_LEDGER.md whose 1.1 bullet list lists exactly the
+      fixture modules; qed_root/parser.py plus a 1.2 bullet list listing
+      parser.py. Add tests: blanket EXPERIMENTAL/UNVERIFIED module docstring
+      with verified=True class is stale; verified=True class docstring saying
+      unverified is stale; verified=False class docstring claiming verified
+      preset is stale; phantom module listed in Ledger 1.1 is stale; unlisted
+      live module is stale; missing QED ledger module is stale; missing ledger
+      is stale. Keep all existing tests passing.
+    - In tests/test_evidence_live_wiring.py update _base_tether_files and
+      _base_qed_files to include consistent minimal
+      TWO_REPO_OBJECTIVE_LEDGER.md, src/tether/adapters/experimental.py, and
+      QED parser.py content so generated evidence's claims_audit stays clean
+      (0 stale claims) in existing fixtures; keep existing tests passing.
+constraints:
+  - "Only modify scripts/generate_objective_evidence.py, tests/test_objective_evidence_generator.py, tests/test_evidence_live_wiring.py; do not commit; do not touch other files/evidence."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - scripts/generate_objective_evidence.py
+  - tests/test_objective_evidence_generator.py
+  - tests/test_evidence_live_wiring.py
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_objective_evidence_generator.py tests/test_evidence_live_wiring.py -q -p no:cacheprovider"
+    - "python3 -m pytest tests/test_docs.py tests/test_two_repo_report.py -q -p no:cacheprovider"
+    - "ruff check scripts/generate_objective_evidence.py tests/test_objective_evidence_generator.py tests/test_evidence_live_wiring.py"
+  probes:
+    - command: "python3 -m pytest tests/test_objective_evidence_generator.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 900
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1500
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 1000
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "900"
+    timeout_seconds: 1000
