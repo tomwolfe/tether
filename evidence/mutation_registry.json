@@ -6196,12 +6196,6 @@
       "status": "survived"
     },
     {
-      "file": "src/tether/__main__.py",
-      "site": "3:0",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
       "file": "src/tether/adapters/__init__.py",
       "site": "1:0",
       "operator": "statement_deletion",
@@ -7457,133 +7451,121 @@
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "1:0",
+      "site": "27:4",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "1:0",
+      "site": "27:4",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "25:4",
+      "site": "41:4",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "25:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/adapters/experimental.py",
-      "site": "38:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/adapters/experimental.py",
-      "site": "41:40",
+      "site": "44:40",
       "operator": "constant_perturbation",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "60:24",
+      "site": "63:24",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "61:12",
+      "site": "64:12",
       "operator": "break_return",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "61:19",
+      "site": "64:19",
       "operator": "flip_bool",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "61:26",
+      "site": "64:26",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "62:15",
+      "site": "65:15",
       "operator": "flip_bool",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "62:21",
+      "site": "65:21",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "66:4",
+      "site": "69:4",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "66:4",
+      "site": "69:4",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "78:40",
+      "site": "81:40",
       "operator": "constant_perturbation",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "80:8",
+      "site": "83:8",
       "operator": "statement_deletion",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "84:24",
+      "site": "87:24",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "85:12",
+      "site": "88:12",
       "operator": "break_return",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "85:19",
+      "site": "88:19",
       "operator": "flip_bool",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "85:26",
+      "site": "88:26",
       "operator": "string_literal",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "86:15",
+      "site": "89:15",
       "operator": "flip_bool",
       "status": "survived"
     },
     {
       "file": "src/tether/adapters/experimental.py",
-      "site": "86:21",
+      "site": "89:21",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -11922,6 +11904,210 @@
     {
       "file": "src/tether/git_safety.py",
       "site": "674:19",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "1:0",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "1:0",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "21:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "22:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "23:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "24:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "25:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "26:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "27:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "28:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "29:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "30:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "35:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "35:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "36:22",
+      "operator": "boundary_shift",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "36:37",
+      "operator": "constant_perturbation",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "42:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "42:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "44:25",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "49:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "49:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "51:25",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "52:11",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "56:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "56:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "58:25",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "59:11",
+      "operator": "swap_operands",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "63:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "63:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "69:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "69:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "74:4",
+      "operator": "statement_deletion",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "74:4",
+      "operator": "string_literal",
+      "status": "survived"
+    },
+    {
+      "file": "src/tether/kernel.py",
+      "site": "77:27",
       "operator": "string_literal",
       "status": "survived"
     },
@@ -16590,6 +16776,7 @@
       "src/tether/context_files.py",
       "src/tether/describe.py",
       "src/tether/git_safety.py",
+      "src/tether/kernel.py",
       "src/tether/manifest.py",
       "src/tether/mission.py",
       "src/tether/models.py",
@@ -16601,8 +16788,7 @@
       "src/tether/verification.py"
     ],
     "missing_modules": [
-      "src/tether/cli.py",
-      "src/tether/kernel.py"
+      "src/tether/cli.py"
     ]
   }
 }
