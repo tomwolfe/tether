@@ -1,0 +1,75 @@
+mission:
+  name: two-repo-21e-cli-final-merge
+  goal: |
+    Phase A3 final canonical report assembly for Tether src/tether/cli.py
+    (do not commit). All 1212 operator-v2 mutant results are cached in the
+    committed shard cache.
+
+    Run ONLY this single command once from the tether repo root, in the
+    foreground, and WAIT for it to finish (clean-clone baseline + cache-hit
+    report assembly):
+
+    python3 tools/enumerate_mutations.py --repo-label tether --target src/tether/cli.py --suite tests/test_scrub.py --suite tests/test_cli_session_lookup.py --suite tests/test_adapters_describe.py --suite tests/test_docs.py --suite tests/test_ops_pipeline.py --suite tests/test_mutation.py --suite tests/test_budgets.py --suite tests/test_adapters_cli.py --suite tests/test_core.py --suite tests/test_safety.py --suite tests/test_review_gate.py --execution-order tests/test_docs.py --execution-order tests/test_ops_pipeline.py --execution-order tests/test_mutation.py --execution-order tests/test_scrub.py --execution-order tests/test_cli_session_lookup.py --execution-order tests/test_adapters_describe.py --execution-order tests/test_budgets.py --execution-order tests/test_adapters_cli.py --execution-order tests/test_core.py --execution-order tests/test_safety.py --execution-order tests/test_review_gate.py --workers 15 --timeout-seconds 240 --out-dir evidence/mutation_reports --cache-dir evidence/mutation_shards/tether_src_tether_cli_py/cache --require-cache-complete
+
+    Do not run it in the background and do not create pid files, polling
+    loops, symlinks, or retry wrappers. Do NOT run generate_objective_evidence.py.
+    Do not hand-edit the report, cache, or any evidence. Do not modify source,
+    tests, canonical maps, other evidence, or anything else. Timeout stays its
+    own class, never counted as killed. If it fails, report failure honestly
+    and do not fabricate files.
+constraints:
+  - "Only regenerate evidence/mutation_reports/tether_src_tether_cli_py.json with the exact command; do not modify source, tests, canonical maps, cache, other evidence, or any file outside allowed_paths; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; do not access ../QED."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - evidence/mutation_reports/tether_src_tether_cli_py.json
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/**
+  - src/tether/verification.py
+  - tools/enumerate_mutations.py
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json,hashlib; from pathlib import Path; d=json.load(open('evidence/mutation_reports/tether_src_tether_cli_py.json')); c=json.load(open('evidence/canonical_suites.json'))['suites']['tether']['src/tether/cli.py']; assert d['schema']=='mutation-measurement/v1' and d['repo']=='tether' and d['module']=='src/tether/cli.py'; assert d['suites']==['tests/'+s for s in c]; assert d['generated']==1212 and d['generated']==d['killed']+d['survived']+d['timeout']; assert len(d['survivors'])==d['survived']+d['timeout']; assert d['module_sha256']==hashlib.sha256(Path('src/tether/cli.py').read_bytes()).hexdigest(); assert d['required_model']=='opencode-go/deepseek-v4.1-flash'; print('CLI CANONICAL REPORT OK', d['generated'], d['killed'], d['survived'], d['timeout'], d['kill_rate'])\""
+    - "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1800
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1400"
+    timeout_seconds: 1500
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1400"
+    timeout_seconds: 1500
