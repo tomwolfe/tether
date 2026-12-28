@@ -2,14 +2,14 @@
   "schema": "mutation-measurement/v1",
   "repo": "tether",
   "module": "src/tether/adapters/experimental.py",
-  "head": "5c2e4f819a12285c52bce660f95af07b1501e8bc",
+  "head": "3748b9cbfde823a7c6b26f00b6662c51c79f9767",
   "required_model": "opencode-go/deepseek-v4.1-flash",
-  "module_sha256": "8184a703ec02c354b1d5301f685d43902e0781243f4417935e8bb2215196eb94",
-  "generated": 45,
-  "killed": 25,
-  "survived": 20,
+  "module_sha256": "18ee7c27eb2effb8d774d4f4988fb5cbe380e792725bc15177e1d9ed4253cf38",
+  "generated": 24,
+  "killed": 14,
+  "survived": 10,
   "timeout": 0,
-  "kill_rate": 0.5556,
+  "kill_rate": 0.5833,
   "survivors": [
     {
       "site": "27:4",
@@ -60,82 +60,32 @@
       "site": "65:21",
       "operator": "string_literal",
       "status": "survived"
-    },
-    {
-      "site": "69:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "69:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "81:40",
-      "operator": "constant_perturbation",
-      "status": "survived"
-    },
-    {
-      "site": "83:8",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "87:24",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "88:12",
-      "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "88:19",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "88:26",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "89:15",
-      "operator": "flip_bool",
-      "status": "survived"
-    },
-    {
-      "site": "89:21",
-      "operator": "string_literal",
-      "status": "survived"
     }
   ],
   "per_operator": {
     "statement_deletion": {
-      "killed": 9,
-      "survived": 4,
+      "killed": 5,
+      "survived": 2,
       "timeout": 0
     },
     "string_literal": {
-      "killed": 12,
-      "survived": 8,
+      "killed": 7,
+      "survived": 4,
       "timeout": 0
     },
     "flip_bool": {
-      "killed": 2,
-      "survived": 4,
+      "killed": 1,
+      "survived": 2,
       "timeout": 0
     },
     "constant_perturbation": {
       "killed": 0,
-      "survived": 2,
+      "survived": 1,
       "timeout": 0
     },
     "break_return": {
-      "killed": 2,
-      "survived": 2,
+      "killed": 1,
+      "survived": 1,
       "timeout": 0
     }
   },
@@ -174,5 +124,5 @@
   ],
   "workers": 15,
   "timeout_seconds": 400,
-  "line_count": 89
+  "line_count": 65
 }
