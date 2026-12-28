@@ -1,0 +1,69 @@
+mission:
+  name: two-repo-34b-refresh-mutation-registry
+  goal: |
+    Phase E refresh the generated objective evidence artifacts from the now-fresh
+    canonical mutation reports and pruned equivalence registry (do not commit).
+    Run ONLY this command once from the tether repo root, foreground, wait:
+
+    python3 scripts/generate_objective_evidence.py --write-evidence-artifacts --tether-root . --qed-root ../QED
+
+    Do not run any other mutating command, do not hand-edit artifacts, do not commit.
+constraints:
+  - "Only evidence/mutation_registry.json, evidence/semantic_closure.json, evidence/utility_corpus.json may change via the exact command; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - evidence/mutation_registry.json
+  - evidence/semantic_closure.json
+  - evidence/utility_corpus.json
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/.git/**
+  - ../QED/parser_equivalents.json
+verification:
+  clean_room: true
+  clean_room_copy:
+    - ../QED
+  commands:
+    - "python3 -c \"import json,hashlib; from pathlib import Path; b=Path('evidence/mutation_registry.json').read_bytes(); assert hashlib.sha256(b).hexdigest()=='7f09b206f1e2193c3296de272a73242db95f2d56eb76c9398f9f9788052fed86', hashlib.sha256(b).hexdigest(); d=json.loads(b); assert d['schema']=='mutation-registry/v1' and d['measured'] is True; assert len(d['entries'])==3708; assert d['coverage']['missing_modules']==[]; assert len(d['coverage']['declared_modules'])==29 and len(d['coverage']['measured_modules'])==29; import collections; c=collections.Counter(e['status'] for e in d['entries']); assert c=={'survived':3301,'timeout':352,'equivalent':55}, c; print('MUTATION REGISTRY REFRESHED OK', len(d['entries']))\""
+    - "python3 -m pytest tests/test_objective_evidence_generator.py tests/test_evidence_live_wiring.py tests/test_two_repo_report.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_objective_evidence_generator.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1200
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 700
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 700
