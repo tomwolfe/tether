@@ -157,7 +157,14 @@
     "qed-29a-qed-full-gate-fixes",
     "two-repo-24a-phase-d-delete-pi-preset",
     "two-repo-24b-phase-d-delete-smoke",
-    "two-repo-24f-remeasure-describe"
+    "two-repo-24f-remeasure-describe",
+    "two-repo-25a-remeasure-adapters-init",
+    "two-repo-25b-remeasure-adapters-experimental",
+    "two-repo-25c-remeasure-cli-shard-001",
+    "two-repo-25d-remeasure-cli-shard-002",
+    "two-repo-25e-remeasure-cli-shard-003",
+    "two-repo-25f-remeasure-cli-shard-004",
+    "two-repo-25g-remeasure-cli-final-merge"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
