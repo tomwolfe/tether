@@ -74,17 +74,7 @@ Each adapter declares the settings keys it knows (e.g. `command`, `timeout_secon
 
 The generic command adapter's optional `usage_patterns` setting extracts usage/cost telemetry from the agent's own output: a list of `{metric, regex}` entries, each searched over the combined stdout+stderr of every send; on a match, capture group 1 (or the whole match without groups) is recorded as the metric's value (float when numeric, else string) alongside the usual `elapsed_seconds`/`exit_code`, flows into `report["usage"]`, and is totaled by `tether sessions stats`.
 
-### Smoke-testing an adapter
-
-Before wiring an adapter into a real mission, verify it end-to-end without touching your project:
-
-```bash
-tether adapters smoke mock                          # any registered name works
-tether adapters smoke command                       # the adapter configured in tether.yaml above
-tether adapters smoke opencode --prompt "Say hi"
-```
-
-`smoke` builds the named adapter from project config, reports whether it is available, then sends a trivial prompt (default: `Reply with the single word OK`) **inside a temporary directory** — your git tree and files are never touched and no audit sessions are created. It prints availability, status, exit code, an output excerpt, and elapsed time; the exit code is 0 only if the adapter was available and its run completed successfully.
+### Inspecting adapters
 
 The `opencode` preset is **verified** (live-probed plus multiple recorded real missions — docs/ADAPTERS.md).
 
@@ -125,7 +115,7 @@ The `mission:` block accepts ONLY `name` and `goal` — exactly the keys the par
 
 ### Missions without verification commands
 
-If neither the mission nor project config resolves any verification commands, the run still proceeds and can report success (smoke missions legitimately declare none), but Tether logs a prominent warning — "mission declares no verification commands; success will not exercise any checks" — and records it in `report["next_steps"]`, so a command-less success is never silent (dogfood-25).
+If neither the mission nor project config resolves any verification commands, the run still proceeds and can report success (missions that legitimately declare none), but Tether logs a prominent warning — "mission declares no verification commands; success will not exercise any checks" — and records it in `report["next_steps"]`, so a command-less success is never silent (dogfood-25).
 
 ## Context files (mission contracts)
 

@@ -34,7 +34,6 @@
       "src/tether/orchestrator.py": 98.4,
       "src/tether/reliability.py": 100.0,
       "src/tether/review_policy.py": 95.4,
-      "src/tether/smoke.py": 100.0,
       "src/tether/untracked_helper.py": 100.0,
       "src/tether/verification.py": 94.8
     }

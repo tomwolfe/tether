@@ -10,7 +10,7 @@ Session audit trails live under `.tether/sessions/`.
 | Mission | File | Session | Result |
 |---|---|---|---|
 | Graceful KeyboardInterrupt handling | `dogfood-01-interrupt.yaml` | `a557a43e03b6` | success (1 verification attempt) |
-| `tether adapters smoke <name>` | `dogfood-02-smoke.yaml` | `399dafad1c14` | success (1 attempt) |
+| Adapter smoke probe (`tether adapters smoke`, historical — command later deleted) | `dogfood-02-smoke.yaml` | `399dafad1c14` | success (1 attempt) |
 | Adapter settings validation (`known_settings`, warnings, `--strict`) | `dogfood-03-validation.yaml` | `9a38cabf369d` | success (recovery loop: verify attempt 1 failed, attempt 2 passed) |
 | Strict exit-code + unregistered-name fixes | `dogfood-04-strict-exit-code.yaml` | `ac8bacf5493f` | success |
 | Clean-room verification (`verification.clean_room`) | `dogfood-23-clean-room-verification.yaml` | `7e73b94228a2` | success (2 verification attempts: assertions failed on attempt 1, recovery fixed; review APPROVE) [evidence: real opencode adapter] |
@@ -21,8 +21,8 @@ Session audit trails live under `.tether/sessions/`.
    because the user's default opencode model was unresolvable
    (`ProviderModelNotFoundError`). Diagnosis took one
    `opencode run --print-logs`; fix was pinning `-m <model>` in adapter
-   config — exactly what `adapters smoke` now surfaces without wasting a
-   full mission.
+   config — the kind of misconfiguration a trivial adapter probe surfaces
+   without wasting a full mission.
 2. **Dirty-tree abort fired on our own mission files** — working as designed,
    and it enforced committing mission files before running them.
 3. **Recovery loop worked for real** in mission 3: the agent's first pass

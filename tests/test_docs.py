@@ -4,11 +4,18 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_architecture_module_map_lists_agent_tooling_modules():
+def test_architecture_module_map_lists_only_existing_modules():
+    import re
+
     text = (REPO_ROOT / "docs" / "ARCHITECTURE.md").read_text(encoding="utf-8")
     module_map = text.split("## Module map", 1)[1].split("```", 2)[1]
-    for module in ("smoke.py",):
-        assert module in module_map, module
+    assert "smoke.py" not in module_map
+    source_roots = (REPO_ROOT / "src" / "tether",
+                    REPO_ROOT / "src" / "tether" / "adapters")
+    listed = set(re.findall(r"\b([A-Za-z_][A-Za-z0-9_]*\.py)\b", module_map))
+    assert listed
+    for module in listed:
+        assert any((root / module).is_file() for root in source_roots), module
 
 
 def test_readme_non_git_limitation_states_fingerprint_truth():
@@ -186,11 +193,15 @@ def test_review_gate_documented_defaults_match_spec():
     assert REVIEWER_CREDIBILITY_FAILURE == "reviewer credibility check failed"
 
 
-def test_smoke_default_prompt_matches_docs():
-    from tether.smoke import DEFAULT_PROMPT
-    assert DEFAULT_PROMPT == "Reply with the single word OK"
+def test_docs_do_not_claim_deleted_smoke_command():
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    assert "`Reply with the single word OK`" in readme
+    adapters_doc = (REPO_ROOT / "docs" / "ADAPTERS.md").read_text(
+        encoding="utf-8")
+    arch = (REPO_ROOT / "docs" / "ARCHITECTURE.md").read_text(encoding="utf-8")
+    for text in (readme, adapters_doc, arch):
+        assert "adapters smoke" not in text
+        assert "smoke.py" not in text
+    assert "Reply with the single word OK" not in readme
 
 
 def test_run_exit_codes_match_docs():
@@ -431,7 +442,8 @@ def test_documented_cli_commands_exist_in_click_app():
                  "rollback", "report", "diff", "logs", "adapters",
                  "sessions"):
         assert name in root.commands, name
-    assert {"list", "smoke"} <= set(_click_app(adapters_app).commands)
+    assert {"list", "describe"} <= set(_click_app(adapters_app).commands)
+    assert "smoke" not in _click_app(adapters_app).commands
     assert {"list", "show", "stats", "clean", "scrub"} \
         <= set(_click_app(sessions_app).commands)
 

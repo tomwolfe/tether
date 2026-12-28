@@ -34,7 +34,6 @@ src/tether/
   manifest.py      Best-effort file manifests for non-git change visibility
   reliability.py   Transient-failure classifier + bounded send retries (dogfood-31)
   audit.py         Session directories, events.jsonl, report.json, secret redaction
-  smoke.py         One-trivial-prompt adapter probe inside a throwaway directory
   orchestrator.py  The core loop (adapter-agnostic): change capture, auto rollback
   cli.py           Typer CLI
 ```

@@ -63,8 +63,9 @@ recorded in `report["review"]["reviewers"]`.
 when all of the following hold:
 
 1. **Live probe**: a trivial prompt sent through the adapter's real CLI
-   (the `tether adapters smoke <name>` run) completes successfully. Stub
-   executables are never sufficient evidence.
+   (for example, running its configured command directly in a throwaway
+   directory) completes successfully. Stub executables are never
+   sufficient evidence.
 2. **Demonstrated real-mission behavior**: at least one recorded Tether
    mission ran end-to-end through the adapter against a real project
    (`completed` agent state, verification passed), showing behavior beyond
@@ -238,8 +239,8 @@ promotion record above).
 2. Set `name`, `verified` and the five capability flags honestly.
 3. Register it: `tether.adapters.register("myname", MyClass)` (or add to `_REGISTRY` in `src/tether/adapters/__init__.py`).
 4. Optionally add a preset class in `experimental.py` with documented assumptions.
-5. Verify behavior: `tether adapters smoke myname` must pass, and a real
-   mission must demonstrate behavior, before `verified` may be claimed
-   (see promotion criteria above).
+5. Verify behavior: a live probe through the adapter's real CLI must pass,
+   and a real mission must demonstrate behavior, before `verified` may be
+   claimed (see promotion criteria above).
 
 No changes to the core loop are needed or allowed for agent-specific behavior.
