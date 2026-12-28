@@ -1,0 +1,86 @@
+mission:
+  name: two-repo-24a-phase-d-delete-pi-preset
+  goal: |
+    Phase D subtraction (do not commit): delete the unverified `pi` adapter
+    preset completely (delete, do not compress/comment out).
+
+    1. src/tether/adapters/experimental.py: remove PiAdapter class and every
+       pi reference from module/class docs; keep OpencodeAdapter behavior and
+       command unchanged.
+    2. src/tether/adapters/__init__.py: remove PiAdapter import and "pi"
+       registry entry; keep other adapters/unknown-adapter errors intact.
+    3. tests: update test_adapters_cli.py, test_adapters_describe.py and
+       test_docs.py to remove the deleted pi-specific expectations and replace
+       them with assertions that the `pi` preset is no longer registered /
+       resolves as an unknown adapter (fail-closed), while preserving all
+       opencode/mock/command assertions and docs-truth checks. Do not weaken
+       unrelated tests.
+    4. docs/README: remove pi rows/paragraphs from docs/ADAPTERS.md and
+       README.md; update capability table and preset section to describe only
+       opencode (verified) as the shipped experimental.py preset. Keep the
+       exact opencode command documented and all truthful security notes.
+    5. TWO_REPO_OBJECTIVE_LEDGER.md: update adapter-state text (section 1.6)
+       and non-goals/unverified-adapter wording to remove the deleted pi preset
+       without weakening any gate/floor/condition.
+constraints:
+  - "Only modify src/tether/adapters/experimental.py, src/tether/adapters/__init__.py, tests/test_adapters_cli.py, tests/test_adapters_describe.py, tests/test_docs.py, docs/ADAPTERS.md, README.md, TWO_REPO_OBJECTIVE_LEDGER.md; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; do not access ../QED."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - src/tether/adapters/experimental.py
+  - src/tether/adapters/__init__.py
+  - tests/test_adapters_cli.py
+  - tests/test_adapters_describe.py
+  - tests/test_docs.py
+  - docs/ADAPTERS.md
+  - README.md
+  - TWO_REPO_OBJECTIVE_LEDGER.md
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_adapters_cli.py tests/test_adapters_describe.py tests/test_docs.py tests/test_safety.py -q -p no:cacheprovider"
+    - "ruff check src tests"
+    - "python3 -c \"import sys; sys.path.insert(0,'src'); import tether.adapters as A; assert 'pi' not in A._REGISTRY; assert 'opencode' in A._REGISTRY; print('PI REMOVED OK')\""
+  probes:
+    - command: "python3 -m pytest tests/test_adapters_cli.py tests/test_adapters_describe.py tests/test_docs.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1500
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1000"
+    timeout_seconds: 1100
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1000"
+    timeout_seconds: 1100
