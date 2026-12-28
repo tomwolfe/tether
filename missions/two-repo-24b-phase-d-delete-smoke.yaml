@@ -1,0 +1,101 @@
+mission:
+  name: two-repo-24b-phase-d-delete-smoke
+  goal: |
+    Phase D subtraction (do not commit): delete the `tether adapters smoke`
+    feature completely (delete, do not compress).
+
+    1. Delete src/tether/smoke.py.
+    2. src/tether/cli.py: remove `from tether import smoke` and the
+       `adapters_app.command("smoke")` command. Preserve all other CLI
+       commands/flags. Update `describe.py` docstrings that reference
+       `tether adapters smoke` to describe the current `adapters describe`
+       resolution path without claiming smoke exists.
+    3. Tests: in tests/test_adapters_cli.py delete the smoke-only tests and
+       replace with one test asserting the `adapters` command no longer has a
+       `smoke` subcommand and invoking `adapters smoke` fails; keep all other
+       adapter CLI tests unchanged. In tests/test_docs.py remove smoke-specific
+       expectations (module map smoke.py entry, DEFAULT_PROMPT doc test,
+       adapters subcommands smoke expectation) and replace with assertions
+       that docs accurately describe only existing commands/modules.
+    4. Docs: update README.md, docs/ADAPTERS.md, docs/ARCHITECTURE.md current
+       instructions/table/module map to remove the deleted smoke feature and
+       command; keep truthful security/promotion guidance without claiming a
+       smoke command exists. Update docs/DOGFOODING.md only where it presents
+       smoke as a current command (mark historical references as historical
+       if retained).
+    5. Ledger/evidence: remove smoke.py from Ledger 1.1 live core bullet list
+       (so inventory matches tree), remove its row from
+       evidence/canonical_suites.json and evidence/module_coverage.json, and
+       delete evidence/mutation_reports/tether_src_tether_smoke_py.json and
+       evidence/mutation_shards/tether_src_tether_smoke_py if present. Do not
+       weaken any floor/gate/condition.
+constraints:
+  - "Only modify/delete: src/tether/smoke.py, src/tether/cli.py, src/tether/describe.py, tests/test_adapters_cli.py, tests/test_docs.py, tests/test_adapters_describe.py, tests/test_safety.py, README.md, docs/ADAPTERS.md, docs/ARCHITECTURE.md, docs/DOGFOODING.md, TWO_REPO_OBJECTIVE_LEDGER.md, evidence/canonical_suites.json, evidence/module_coverage.json, evidence/mutation_reports/tether_src_tether_smoke_py.json, evidence/mutation_shards/tether_src_tether_smoke_py/**; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; do not access ../QED."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - src/tether/smoke.py
+  - src/tether/cli.py
+  - src/tether/describe.py
+  - tests/test_adapters_cli.py
+  - tests/test_docs.py
+  - tests/test_adapters_describe.py
+  - tests/test_safety.py
+  - README.md
+  - docs/ADAPTERS.md
+  - docs/ARCHITECTURE.md
+  - docs/DOGFOODING.md
+  - TWO_REPO_OBJECTIVE_LEDGER.md
+  - evidence/canonical_suites.json
+  - evidence/module_coverage.json
+  - evidence/mutation_reports/tether_src_tether_smoke_py.json
+  - evidence/mutation_shards/tether_src_tether_smoke_py/**
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_adapters_cli.py tests/test_adapters_describe.py tests/test_docs.py tests/test_safety.py -q -p no:cacheprovider"
+    - "ruff check src tests"
+    - "python3 -c \"import sys, pathlib, json; from pathlib import Path; sys.path.insert(0,'src'); assert not Path('src/tether/smoke.py').exists(); import tether.cli as C; cmds=set(C.adapters_app.registered_commands) if False else {c.name for c in C.adapters_app.registered_commands}; assert 'smoke' not in cmds, cmds; c=json.load(open('evidence/canonical_suites.json'))['suites']['tether']; assert 'src/tether/smoke.py' not in c; m=json.load(open('evidence/module_coverage.json'))['line_coverage_percent']['tether']; assert 'src/tether/smoke.py' not in m; print('SMOKE REMOVED OK')\""
+  probes:
+    - command: "python3 -m pytest tests/test_adapters_cli.py tests/test_docs.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1500
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1000"
+    timeout_seconds: 1100
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1000"
+    timeout_seconds: 1100
