@@ -2,9 +2,9 @@
   "schema": "mutation-measurement/v1",
   "repo": "tether",
   "module": "src/tether/describe.py",
-  "head": "fc930303413163246cf90d3855c8aaa9b0625dbe",
+  "head": "32239183cbcc8497f203445a596c3f22c946a154",
   "required_model": "opencode-go/deepseek-v4.1-flash",
-  "module_sha256": "1b3e24231f850375b3f47a7d432b9b6f1a443cfb1a87040b72185351827bcae5",
+  "module_sha256": "b2cf734feb3333db53f205c55254b814e80bc94b1b14c6ac910ce122eae4fd44",
   "generated": 18,
   "killed": 18,
   "survived": 0,
@@ -42,6 +42,6 @@
     "tests/test_review_gate.py"
   ],
   "workers": 15,
-  "timeout_seconds": 167,
+  "timeout_seconds": 120,
   "line_count": 48
 }
