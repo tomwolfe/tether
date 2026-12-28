@@ -119,7 +119,7 @@ Declared expression grammar (consume whole input or fail closed):
 
 - Adapter states: `completed`, `failed`, `cancelled`, `unavailable`; model
   resolution is from configured command/env; adapters are `mock`,
-  `command`, `opencode`, `pi` with `verified` capability metadata (mock is
+  `command`, `opencode` with `verified` capability metadata (mock is
   never closure evidence; unverified adapters are not claimed).
 - Failure classes: `model_pin_violation`, verification command failure,
   artifact failure, assertion/probe failure, review rejection or malformed
@@ -168,7 +168,7 @@ gitignored helper artifacts are not current evidence.
   the auditable Git/filesystem/session/manifest boundary.
 - No arbitrary LaTeX and no arbitrary Lean theorem proving; only the declared
   grammar/macros and tactic shapes are claimed.
-- Unverified adapters (including `pi` and any unverified preset) are not
+- Unverified adapters (including any unverified preset) are not
   claimed as supported closure adapters.
 - Downstream domain correctness outside `tether/` and `QED/` (e.g.
   ProjectAurelius, VeriTrial, DRIFT, Emergentia or other siblings) is out of

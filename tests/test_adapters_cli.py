@@ -6,9 +6,9 @@ import sys
 import pytest
 from typer.testing import CliRunner
 
-from tether.adapters import check_adapter_settings, resolve_adapter
+from tether.adapters import adapter_names, check_adapter_settings, resolve_adapter
 from tether.adapters.command import CommandAdapter
-from tether.adapters.experimental import OpencodeAdapter, PiAdapter
+from tether.adapters.experimental import OpencodeAdapter
 from tether.adapters.mock import MockAdapter
 from tether.cli import EXIT_CANCELLED, EXIT_FAILED, EXIT_SANDBOX_VIOLATION, \
     EXIT_SUCCESS, app
@@ -35,7 +35,9 @@ def test_adapters_list():
     result = runner.invoke(app, ["adapters", "list"])
     assert result.exit_code == 0
     assert "mock" in result.output and "verified" in result.output
-    assert "opencode" in result.output and "experimental" in result.output
+    assert "opencode" in result.output and "verified" in result.output
+    assert not any(line.startswith("pi ")
+                   for line in result.output.splitlines())
 
 
 def test_mock_adapter_scenarios(tmp_path):
@@ -207,7 +209,6 @@ def test_known_settings_attributes():
     assert MockAdapter.known_settings == frozenset({"scenario"})
     # presets inherit the generic command adapter's settings
     assert OpencodeAdapter.known_settings == CommandAdapter.known_settings
-    assert PiAdapter.known_settings == CommandAdapter.known_settings
 
 
 # ------------------------- dogfood-20: usage/cost telemetry
@@ -373,7 +374,7 @@ def test_check_adapter_settings_strict_raises():
         check_adapter_settings({"mock": {"scnario": "success"}}, strict=True)
 
 
-def test_experimental_adapters_are_unverified_presets():
+def test_opencode_preset_is_verified_and_pi_is_unknown():
     oc = OpencodeAdapter()
     # Promoted 2026-08-22 (docs/ADAPTERS.md): certified + multiple real
     # missions (dogfood-14/16/17/18).
@@ -389,12 +390,13 @@ def test_experimental_adapters_are_unverified_presets():
     ]
     ok, _ = oc.is_available()
     assert isinstance(ok, bool)
-    pi = PiAdapter()
-    assert pi.verified is False
-    assert pi.command == ["pi", "--print", "{prompt}"]
     # config override works
     custom = OpencodeAdapter({"command": ["opencode", "--custom"]})
     assert custom.command == ["opencode", "--custom"]
+    # The unverified pi preset was deleted: fail closed, never resolve it.
+    assert "pi" not in adapter_names()
+    with pytest.raises(ValueError, match="Unknown adapter 'pi'"):
+        resolve_adapter("pi")
 
 
 def test_cli_init_and_validate(tmp_path, monkeypatch):

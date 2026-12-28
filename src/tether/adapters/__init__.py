@@ -6,7 +6,7 @@ from typing import Any, Dict, List, Optional
 
 from tether.adapters.base import AgentAdapter
 from tether.adapters.command import CommandAdapter
-from tether.adapters.experimental import OpencodeAdapter, PiAdapter
+from tether.adapters.experimental import OpencodeAdapter
 from tether.adapters.mock import MockAdapter
 
 log = logging.getLogger("tether.adapters")
@@ -15,7 +15,6 @@ _REGISTRY: Dict[str, type[AgentAdapter]] = {
     "mock": MockAdapter,
     "command": CommandAdapter,
     "opencode": OpencodeAdapter,
-    "pi": PiAdapter,
 }
 
 

@@ -210,15 +210,13 @@ def test_run_exit_codes_match_docs():
 
 
 def test_adapters_doc_preset_commands_match_code():
-    from tether.adapters.experimental import OpencodeAdapter, PiAdapter
+    from tether.adapters.experimental import OpencodeAdapter
     doc = (REPO_ROOT / "docs" / "ADAPTERS.md").read_text(encoding="utf-8")
     lines = doc.splitlines()
     opencode_line = next(line for line in lines if line.startswith("- opencode:"))
-    pi_line = next(line for line in lines if line.startswith("- pi:"))
     for part in OpencodeAdapter().command:
         assert f'"{part}"' in opencode_line, part
-    for part in PiAdapter().command:
-        assert f'"{part}"' in pi_line, part
+    assert not any(line.startswith("- pi:") for line in lines)
 
 
 def test_adapters_opencode_preset_truth_matches_wrapper_and_doc():
@@ -226,15 +224,14 @@ def test_adapters_opencode_preset_truth_matches_wrapper_and_doc():
     verified and passes no --auto; ADAPTERS.md and the experimental module
     docstring must state that status and wrapper contract truthfully."""
     import tether.adapters.experimental as experimental
-    from tether.adapters.experimental import OpencodeAdapter, PiAdapter
+    from tether.adapters.experimental import OpencodeAdapter
 
     cmd = OpencodeAdapter().settings["command"]
     assert OpencodeAdapter.verified is True
-    assert PiAdapter.verified is False
     assert "--auto" not in cmd
 
     doc = (REPO_ROOT / "docs" / "ADAPTERS.md").read_text(encoding="utf-8")
-    section = doc.split("## OpencodeAdapter / PiAdapter", 1)[1] \
+    section = doc.split("## OpencodeAdapter", 1)[1] \
                  .split("\n## ", 1)[0]
     opencode_line = next(line for line in section.splitlines()
                          if line.startswith("- opencode:"))
@@ -253,8 +250,9 @@ def test_adapters_opencode_preset_truth_matches_wrapper_and_doc():
     assert "STATUS: EXPERIMENTAL / UNVERIFIED" not in module_doc
     assert "EXPERIMENTAL / UNVERIFIED" not in module_doc
     assert "OpencodeAdapter" in module_doc and "verified" in module_doc
-    assert "PiAdapter" in module_doc
-    assert "experimental/unverified" in module_doc
+    assert "PiAdapter" not in module_doc
+    assert "experimental/unverified" not in module_doc
+    assert not hasattr(experimental, "PiAdapter")
 
 
 def test_clean_room_copy_doc_exclusions_match_implementation():
@@ -574,17 +572,17 @@ def test_adapters_capability_table_matches_classes():
         assert cell.rstrip("*") in ("yes", "no", "opt-in"), cell
         return cell.rstrip("*") != "no"
 
+    from tether.adapters import adapter_names
     from tether.adapters.command import CommandAdapter
-    from tether.adapters.experimental import OpencodeAdapter, PiAdapter
+    from tether.adapters.experimental import OpencodeAdapter
     from tether.adapters.mock import MockAdapter
     classes = {
         "mock": MockAdapter,
         "command": CommandAdapter,
         "opencode": OpencodeAdapter,
-        "pi": PiAdapter,
     }
     maturity = {"mock": "verified", "command": "verified",
-                "opencode": "verified", "pi": "experimental"}
+                "opencode": "verified"}
     for name, cls in classes.items():
         cells = row(name)
         assert flag(cells[1]) == cls.supports_cancel, name
@@ -594,6 +592,8 @@ def test_adapters_capability_table_matches_classes():
         assert flag(cells[5]) == cls.one_shot, name
         assert cells[6] == maturity[name], name
         assert cls.verified == (maturity[name] == "verified"), name
+    assert "pi" not in adapter_names()
+    assert not any(line.startswith("| pi |") for line in table.splitlines())
 
 
 def test_command_adapter_env_vars_and_spawn_flags_documented():

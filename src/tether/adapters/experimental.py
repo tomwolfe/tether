@@ -1,10 +1,10 @@
-"""Adapter presets for opencode and pi.
+"""Adapter preset for opencode.
 
 `OpencodeAdapter` is the verified opencode preset (promoted per
-docs/ADAPTERS.md). `PiAdapter` remains experimental/unverified.
+docs/ADAPTERS.md).
 
-Tether makes no claims about the exact CLI flags of `opencode` or `pi`
-beyond the verified/documented command shapes. These adapters are thin presets
+Tether makes no claims about the exact CLI flags of `opencode`
+beyond the verified/documented command shape. This adapter is a thin preset
 over CommandAdapter with conservative, documented assumptions. If the default
 command template does not match your installed CLI version, override it in
 tether.yaml, e.g.:
@@ -13,7 +13,7 @@ tether.yaml, e.g.:
       opencode:
         command: ["opencode", "run", "{prompt}"]
 
-Both adapters fully support dry-run because dry-run is enforced by the
+This adapter fully supports dry-run because dry-run is enforced by the
 orchestration core before any adapter call is made.
 """
 from __future__ import annotations
@@ -62,28 +62,4 @@ class OpencodeAdapter(CommandAdapter):
     def is_available(self) -> tuple[bool, str]:
         if shutil_which("opencode") is None:
             return False, "binary not found on PATH: opencode"
-        return True, ""
-
-
-class PiAdapter(CommandAdapter):
-    """EXPERIMENTAL preset for the `pi` CLI.
-
-    Command shape verified against `pi --help` (installed 2026-08):
-    `--print, -p` enables non-interactive mode ("process prompt and exit").
-    End-to-end behavior is NOT exercised by Tether's tests, so this adapter
-    remains marked experimental/unverified.
-    """
-
-    name = "pi"
-    verified = False
-
-    def __init__(self, settings: Optional[Dict[str, Any]] = None,
-                 default_timeout: int = 1800) -> None:
-        merged: Dict[str, Any] = {"command": ["pi", "--print", "{prompt}"]}
-        merged.update(settings or {})
-        super().__init__(merged, default_timeout)
-
-    def is_available(self) -> tuple[bool, str]:
-        if shutil_which("pi") is None:
-            return False, "binary not found on PATH: pi"
         return True, ""

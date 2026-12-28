@@ -1,6 +1,6 @@
 # Tether
 
-Tether is a local CLI orchestration layer that makes autonomous coding agents more reliable. It wraps any coding agent (opencode, pi, aider, claude-code, or an arbitrary CLI) in a structured control loop:
+Tether is a local CLI orchestration layer that makes autonomous coding agents more reliable. It wraps any coding agent (opencode, aider, claude-code, or an arbitrary CLI) in a structured control loop:
 
 **Mission Contract → Planning → Execution → Verification → Recovery → Rollback/Audit**
 
@@ -86,7 +86,7 @@ tether adapters smoke opencode --prompt "Say hi"
 
 `smoke` builds the named adapter from project config, reports whether it is available, then sends a trivial prompt (default: `Reply with the single word OK`) **inside a temporary directory** — your git tree and files are never touched and no audit sessions are created. It prints availability, status, exit code, an output excerpt, and elapsed time; the exit code is 0 only if the adapter was available and its run completed successfully.
 
-The `opencode` preset is **verified** (live-probed plus multiple recorded real missions — docs/ADAPTERS.md); `pi` remains experimental/unverified — see docs/ADAPTERS.md.
+The `opencode` preset is **verified** (live-probed plus multiple recorded real missions — docs/ADAPTERS.md).
 
 For a machine-readable snapshot without running anything, `tether adapters describe <name>` resolves the name against your project config and prints exactly one indented JSON object to stdout: instance name, adapter class, `verified` flag, capability booleans (`cancel`, `process_tree_kill`, `usage`, `streaming`, `one_shot`), and sorted known settings — e.g. `tether adapters describe mock` reports `"verified": true`, `"one_shot": true`, and `"known_settings": ["scenario"]`. An unknown or unresolvable name prints `unknown adapter: <name>` to stderr and exits with code 2.
 
@@ -355,7 +355,7 @@ Verification passing is not the same as the change being correct. Missions can o
 
 Two options tune who reviews and what a rejection does:
 
-- **Independent reviewer** — `review.adapter: <name>` routes the review through a different adapter than the worker (e.g. `review: {enabled: true, adapter: pi}` while the mission runs on `opencode`). The named adapter is resolved from the same registry/`adapters` config and its availability is checked up front: an unavailable or unknown reviewer aborts before any agent runs. When `review.adapter` is unset, the gate stays self-review on the mission's own adapter.
+- **Independent reviewer** — `review.adapter: <name>` routes the review through a different adapter than the worker (e.g. `review: {enabled: true, adapter: command}` while the mission runs on `opencode`). The named adapter is resolved from the same registry/`adapters` config and its availability is checked up front: an unavailable or unknown reviewer aborts before any agent runs. When `review.adapter` is unset, the gate stays self-review on the mission's own adapter.
 - **Bounded retry** — `retry_on_rejection: true` makes a required rejection route back into the normal recovery machinery instead of failing immediately: the worker gets one more repair prompt carrying the goal, the review reason, and the captured change excerpt; verification and the review gate then run again. These extra attempts draw from the same bounded `recovery.max_attempts` budget; when it is exhausted, the mission fails with the last review reason in `next_steps`. Default `false`: a rejection fails immediately.
 - **Full context** — `review.context: full` embeds the ENTIRE captured change artifact (up to 64 KiB) into the reviewer prompt instead of the default bounded ~4KB excerpt, and instructs the reviewer to cite specific hunks/lines when raising concerns. Default `"excerpt"` keeps today's behavior byte-for-byte; both modes parse the verdict with the same fail-safe last-marker rule.
 - **Credibility probe** — `review.credibility_probe: <command>` validates an independent reviewer BEFORE its verdict is trusted (dogfood-24 meta-trust). The command runs shell-free (`shell=False`, tokenized with shlex) in the project directory with the reviewer's full raw response piped to stdin; exit code 0 marks the reviewer credible and the normal verdict parsing proceeds, while ANY other outcome — nonzero exit, crash, or timeout — forces `verdict: request_changes` with reason exactly `"reviewer credibility check failed"`. The probe can never turn a rejection into an approval; it only ever rejects. The outcome is recorded in a `reviewer_credibility` audit event when configured.
@@ -375,7 +375,7 @@ lint/type gates:
 .venv/bin/python -m mypy src/tether
 ```
 
-Tests use only temp directories, git temp repos with local identity, and the MockAdapter. No network, no opencode/pi required.
+Tests use only temp directories, git temp repos with local identity, and the MockAdapter. No network, no opencode required.
 
 ## Current limitations
 
@@ -386,6 +386,5 @@ Tests use only temp directories, git temp repos with local identity, and the Moc
 - `budget.max_usage` caps are only enforceable for metrics the adapter actually reports: a metric the adapter never reports cannot trigger its cap (it never false-triggers either). `max_wall_seconds` and `max_sends` always enforce.
 - Mutation testing (dogfood-22) is Python-only (stdlib `ast` operators over changed `.py` files) and advisory by default: without `fail_below` a low kill rate is logged and recorded but never fails an attempt. It measures the strength of the declared verification, not change correctness directly — a high kill rate is evidence, not proof.
 - Clean-room verification (dogfood-23) narrows but does **not** eliminate the false-green surface: it excludes gitignored and outside-project paths from the room, but content carried through the tracked diff itself (or through non-gitignored untracked files, or copied `clean_room_copy` trees) is still agent-controlled and still executes during verification.
-- the `pi` preset is an unverified assumption; override its command template in config (opencode is verified).
 - The review gate is a heuristic single-pass judgment of the captured diff, not proof of correctness; without `review.adapter` configured it reviews with the same adapter as the worker (self-review), and `retry_on_rejection` recovery is bounded by `recovery.max_attempts`, not guaranteed to converge.
 - Ctrl-C during adapter interaction is handled gracefully: the adapter's `cancel()` terminates the running command tree best-effort, the report is finalized with status `cancelled` (CLI exit code 2), and the rollback hint is printed — but a second interrupt or one outside the agent loop still aborts hard.

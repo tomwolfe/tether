@@ -36,10 +36,8 @@ Built-ins (`tether adapters list` shows these as the CAPABILITIES column):
 | mock | no | no | no | no | yes | verified |
 | command | yes | yes | no | opt-in | yes | verified |
 | opencode | yes* | yes* | no | opt-in* | yes | verified |
-| pi | yes* | yes* | no | opt-in* | yes | experimental |
 
-\* inherited from the generic command plumbing; it is the presets'
-*agent-level* behavior that remains unverified. Streaming is **opt-in**: it
+\* inherited from the generic command plumbing. Streaming is **opt-in**: it
 means the adapter CAN deliver output chunks to an installed
 `stream_callback`, not that sends became interactive (see CommandAdapter
 below).
@@ -75,9 +73,7 @@ when all of the following hold:
    match observed behavior.
 
 Until then an adapter stays `experimental`. A passing live probe alone is not
-sufficient evidence. pi remains `experimental` today: its command
-shape was checked against `--help` output, but neither a live probe
-nor a real mission has been recorded for it. opencode met all three criteria
+sufficient evidence. opencode met all three criteria
 on 2026-08-22 and is promoted accordingly (record below).
 
 ### Promotion record: opencode verified=true (2026-08-22)
@@ -172,15 +168,14 @@ the fd is released, so nothing accumulates beyond the set of still-living
 stragglers. All of these claims are pinned by the acceptance tests in
 `tests/test_reader_straggler.py`.
 
-## OpencodeAdapter / PiAdapter — thin CommandAdapter presets
+## OpencodeAdapter — thin CommandAdapter preset
 
-Thin presets over CommandAdapter. The command shapes were checked against the
-`--help` output of locally installed CLIs (2026-08):
+Thin preset over CommandAdapter. The command shape was checked against the
+`--help` output of a locally installed CLI (2026-08):
 
 - opencode: `["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]`
   (scripts/opencode_tty.py runs `opencode run -m opencode-go/deepseek-v4.1-flash` under a PTY via `script -q /dev/null` and sanitizes the prompt to ASCII; the `-m` model pin avoids a server error some
   installations hit on bare `opencode run`; the wrapper passes no `--auto`)
-- pi: `["pi", "--print", "{prompt}"]` (`--print` = non-interactive mode)
 
 **`--auto` and `sandbox_mode` are a pair; neither is safe alone.** The opencode
 CLI gates its own file access, and run non-interactively it auto-rejects
@@ -207,7 +202,7 @@ passes no `--auto`.
 End-to-end behavior (provider/model setup, exit codes, session handling) is
 **not** exercised by Tether's tests. opencode's real-world behavior has
 additionally been demonstrated outside the test suite — a live probe plus a
-full real mission (see the promotion record above); pi remains unverified.
+full real mission (see the promotion record above).
 Override the command template in `tether.yaml` if your version differs:
 
 ```yaml
@@ -216,7 +211,7 @@ adapters:
     command: ["opencode", "run", "--your-actual-flag", "{prompt}"]
 ```
 
-Both fail cleanly when the binary is missing; the maturity each one reports in
+It fails cleanly when the binary is missing; the maturity it reports in
 `tether adapters list` reflects its static class tag (see capability table and
 promotion record above).
 

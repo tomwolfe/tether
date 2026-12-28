@@ -57,6 +57,17 @@ def test_describe_adapter_raises_valueerror_for_unresolvable_name():
         describe_adapter("no-such-adapter", {})
 
 
+def test_describe_pi_is_unknown_after_preset_deletion(tmp_path):
+    assert "pi" not in registry.adapter_names()
+    with pytest.raises(ValueError, match="Unknown adapter 'pi'"):
+        describe_adapter("pi", {})
+    r = runner.invoke(app, ["adapters", "describe", "pi",
+                            "--project-dir", str(tmp_path)])
+    assert r.exit_code == 2
+    assert "unknown adapter: pi" in r.stderr
+    assert r.stdout == ""
+
+
 # ---------------------------------------------------------------------------
 # Field-level teeth. `mock` is a degenerate subject: every capability is False
 # except one_shot, it declares a single setting, and it is verified. Each test
@@ -129,15 +140,18 @@ def test_known_settings_are_sorted_not_frozenset_order():
     assert describe_adapter("command", {})["known_settings"] == settings
 
 
-def test_verified_flag_is_read_from_the_adapter_not_hardcoded():
+def test_verified_flag_is_read_from_the_adapter_not_hardcoded(monkeypatch):
     # mock and opencode are both verified, so only an unverified adapter
     # distinguishes "read the flag" from "return True".
-    assert describe_adapter("pi", {})["verified"] is False
+    _register(monkeypatch, "unverified-stub", verified=False)
+    assert describe_adapter("unverified-stub", {})["verified"] is False
     assert describe_adapter("mock", {})["verified"] is True
+    assert describe_adapter("opencode", {})["verified"] is True
 
 
-def test_verified_false_reaches_the_command_line(tmp_path):
-    r = runner.invoke(app, ["adapters", "describe", "pi",
+def test_verified_false_reaches_the_command_line(tmp_path, monkeypatch):
+    _register(monkeypatch, "unverified-stub", verified=False)
+    r = runner.invoke(app, ["adapters", "describe", "unverified-stub",
                             "--project-dir", str(tmp_path)])
     assert r.exit_code == 0, r.output
     assert json.loads(r.stdout)["verified"] is False
@@ -259,14 +273,14 @@ def test_describe_never_runs_or_probes_the_adapter(tmp_path, monkeypatch):
 
 def test_describe_never_probes_availability_of_a_real_adapter(
         tmp_path, monkeypatch):
-    # `pi` is unavailable in most environments; that must not matter.
+    # `opencode` is unavailable in most environments; that must not matter.
     unavailable = []
-    monkeypatch.setattr(registry._REGISTRY["pi"], "is_available",
+    monkeypatch.setattr(registry._REGISTRY["opencode"], "is_available",
                         lambda self: unavailable.append(True) or (False, "no"))
-    r = runner.invoke(app, ["adapters", "describe", "pi",
+    r = runner.invoke(app, ["adapters", "describe", "opencode",
                             "--project-dir", str(tmp_path)])
     assert r.exit_code == 0, r.output
-    assert json.loads(r.stdout)["name"] == "pi"
+    assert json.loads(r.stdout)["name"] == "opencode"
     assert unavailable == []
 
 
