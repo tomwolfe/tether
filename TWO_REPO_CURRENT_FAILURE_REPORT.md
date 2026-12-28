@@ -3,6 +3,45 @@
 **Status: NOT CLOSED. The bounded stopping rule is NOT met.**
 Bounded universe: only `tether/` and `QED/` cloned from their own Git repositories with no sibling repositories and no prior `.tether` state; no unrestricted global minimality is claimed.
 
+## Current pass update (Phase D partial, 2026-12-28)
+
+This section is the current failure report for this pass; the 2026-12-27 sections below remain detailed evidence for earlier Phase A/B/C work and are superseded for live state.
+
+### Live state and final gate
+- Pre-report-commit live HEADs: Tether `66bd3f33687c2777d8859270afc2b4c092c75979`, QED `18fac2625af290c843ba72b8995f778aaf481b5c`; both trees clean.
+- Fresh-clone gate at `66bd3f3`/`18fac26` (only `tether/` and `QED/`, no siblings, no prior `.tether`): Tether `1543 passed, 47 skipped` (256.45s), `ruff check src tests` All checks passed, `mypy src/tether` Success (24 source files); QED `674 passed` (66.52s), real-Lean `test_tether_invariants.py` `1 passed`.
+- Model pin on every mission send/review: `opencode-go/deepseek-v4.1-flash` via `scripts/opencode_tty.py`.
+
+### Objective vector after Phase D partial
+| # | Component | Value |
+|---|---|---|
+| 1 | `false_green_count` | 0 current |
+| 2 | `semantic_mismatch_count` | 0 public QED / null sealed |
+| 3 | `unreproducible_gate_count` | 0 at `66bd3f3`/`18fac26` |
+| 4 | `surviving_non_equivalent_mutants` | A3 snapshot 3123, stale for 6 changed core modules pending Phase E remeasurement |
+| 5 | `stale_or_contradictory_claims` | 7 stale artifacts: mutation reports for QED `parser.py`, `agentic_pipeline.py`, Tether `adapters/__init__.py`, `adapters/experimental.py`, `cli.py`, `describe.py`, plus stale `evidence/mutation_registry.json` |
+| 6 | `sibling_repo_dependencies` | 0 |
+| 7 | `human_rescue_events` | 0 current (19 historical) |
+| 8 | `utility_deficit` | null (public QED floor met; Tether public floor unmeasured/stopped; sealed rotations 0/3) |
+| 9 | `median_sends_to_success` | 3.0 |
+| 10 | `core_lines_of_code` | 15,796 (still 910 over 14,886); extended total complexity 109,804 (over 102,676); reduced from 15,930 / 109,011 by Phase D deletions |
+
+### What landed this pass
+- **Phase C QED public measurement:** operator-run aggregate evaluator over 270 public QED utility statements + 96 adversarial cases (public seed only): all 9 shapes 30/30 verified including derivative_ode; semantic_mismatch_count 0; malformed 20/20 and unknown_macro 13/13 rejected.
+- **Phase C aggregate evaluators:** `qed-28b-aggregate-holdout-evaluator` (session `8ddd795cf153`) and `two-repo-22f-tether-aggregate-holdout-evaluator` (session `108738bef955`) landed with fake-pipeline/runner tests.
+- **Phase D subtraction landed:** mission `two-repo-24a-phase-d-delete-pi-preset` (session `8e0fa4f38b2b`, commit `ec3e0cb`) deleted the unverified `pi` adapter preset and all references/docs/tests/ledger entries; mission `two-repo-24b-phase-d-delete-smoke` (session `36a6fa84c1ba`, commit `9b2b679`) deleted the `tether adapters smoke` feature, module, CLI command, tests/docs/ledger/evidence map rows and its mutation report. Core LOC reduced 15,930 -> 15,796; total complexity 109,011 -> 109,804 at current HEAD including auditable mission records.
+
+### Failed/stopped lines (preserved, never cited as evidence; partial artifacts removed)
+- `two-repo-23a-public-tether-fault-runner` session `e53c77045951` and `two-repo-23b-public-tether-fault-runner-redo` session `f479d6c1c78b`: review rejected extra fifth `rejects` key and incomplete real-sandbox enforcement; same root cause twice, line stopped. Partial `tools/run_holdout_faults.py` removed.
+- `two-repo-23c-report-addendum` session `a6b7b91b6fee`: review rejected report addendum layout; no report changed.
+- `two-repo-24c-phase-d-delete-context-files` session `14bc25abc690` and `two-repo-24d-phase-d-delete-context-files-redo` session `8b8aca27f18a`: review rejected unrelated `Mission`/`__getattr__` alias added to `models.py` (same root cause twice); context_files deletion line stopped and partial changes reverted, so `src/tether/context_files.py` remains.
+
+### Residual gaps
+- **Phase C:** Tether public fault floor still unmeasured after stopped runner line; sealed rotations remain 0/3; utility_deficit null.
+- **Phase D:** `context_files`, `reliability`, and `autoprobes` still present; core LOC still 910 over ceiling; QED `agentic_pipeline.py` split/amendment and thin `cli.py` not performed.
+- **Phase E/F:** QED parser/pipeline and changed Tether reports need canonical remeasurement (6 stale module reports + stale registry); exhaustive Tier-0 survivor closure and two adversarial saturation passes not started.
+- **Next smallest mission:** delete `src/tether/reliability.py` or `src/tether/context_files.py` as a fresh independent mission without model aliases (reliability.py is 156 lines; context_files 147 lines), then `autoprobes.py`, until core LOC <= 14,886; then QED pipeline split and Phase E remeasurement. Stopping rule NOT met; `NOT CLOSED` banner preserved.
+
 ## Current pass update (Phases A exit, B, and C partial, 2026-12-27)
 
 This section is the current failure report for this pass; all text below the horizontal marker is superseded historical material retained only for audit.

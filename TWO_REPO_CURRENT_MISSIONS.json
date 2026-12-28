@@ -154,7 +154,9 @@
     "qed-27e-ast-only-inference",
     "qed-28a-tether-invariants-kernel-expansion",
     "qed-28b-aggregate-holdout-evaluator",
-    "qed-29a-qed-full-gate-fixes"
+    "qed-29a-qed-full-gate-fixes",
+    "two-repo-24a-phase-d-delete-pi-preset",
+    "two-repo-24b-phase-d-delete-smoke"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
