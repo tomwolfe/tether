@@ -1,0 +1,74 @@
+mission:
+  name: qed-33e-remeasure-pipeline-shard-011
+  goal: |
+    Phase E canonical QED agentic_pipeline.py remeasurement after Phase B
+    pipeline changes, resumable cache shard 011 (do not commit).
+
+    Run ONLY this single command once from the tether repo root, in the
+    foreground, and WAIT for it to finish:
+
+    python3 tools/enumerate_mutations.py --repo-root ../QED --repo-label QED --target agentic_pipeline.py --suite test_adversarial_binder_order.py --suite test_adversarial_digit_suffixed_identifier.py --suite test_adversarial_implicit_multiplication.py --suite test_adversarial_nat_truncation.py --suite test_adversarial_symbolic_denominator.py --suite test_adversarial_unknown_macro_fail_closed.py --suite test_pipeline.py --suite test_semantic_binding.py --execution-order test_pipeline.py --execution-order test_semantic_binding.py --execution-order test_adversarial_binder_order.py --execution-order test_adversarial_digit_suffixed_identifier.py --execution-order test_adversarial_implicit_multiplication.py --execution-order test_adversarial_nat_truncation.py --execution-order test_adversarial_symbolic_denominator.py --execution-order test_adversarial_unknown_macro_fail_closed.py --workers 15 --timeout-seconds 240 --out-dir evidence/mutation_reports --cache-dir evidence/mutation_shards/QED_agentic_pipeline_py/cache_v2 --max-new-mutants 300 --no-report --status-out evidence/mutation_shards/QED_agentic_pipeline_py/status-v2-011.json
+
+    Do NOT run any other mutating command, do NOT run generate_objective_evidence.py,
+    do NOT edit any source, test, report, registry, missions file, cache or
+    status file by hand, and do NOT run it in the background. Do not create
+    pid files, polling loops, symlinks, or retry wrappers. If the command
+    fails, report failure honestly and do not fabricate files. Timeout stays
+    its own class, never counted as killed.
+constraints:
+  - "Only create/update files under evidence/mutation_shards/QED_agentic_pipeline_py/ via the exact command; do not modify source, tests, canonical maps, reports, other evidence, or anything else; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - evidence/mutation_shards/QED_agentic_pipeline_py/**
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/.git/**
+  - ../QED/agentic_pipeline.py
+verification:
+  clean_room: true
+  clean_room_copy:
+    - ../QED
+  commands:
+    - "python3 -c \"import json,pathlib,hashlib,sys; sys.path.insert(0,'src'); import tether.verification as v; s=json.load(open('evidence/mutation_shards/QED_agentic_pipeline_py/status-v2-011.json')); assert s['schema']=='mutation-cache-progress/v1' and s['repo']=='QED' and s['module']=='agentic_pipeline.py'; t=open('../QED/agentic_pipeline.py').read(); seed=int.from_bytes(hashlib.sha256(b'agentic_pipeline.py').digest()[:8],'big'); total=len(v.generate_mutants(t,list(v.MUTATION_OPERATORS),seed=seed,max_mutants=10**9)); assert s['total']==total and total==3361, (s['total'],total); assert s['cached_before']==3000, s; assert s['new_executed']==300, s; assert s['cached_after']==3300; assert s['remaining']==61; assert s['completed'] is False; n=len(list(pathlib.Path('evidence/mutation_shards/QED_agentic_pipeline_py/cache_v2').glob('*.json'))); assert n==s['cached_after'], (n,s['cached_after']); print('QED PIPELINE SHARD 011 OK', s)\""
+    - "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 7200
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "6800"
+    timeout_seconds: 6900
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "6800"
+    timeout_seconds: 6900
