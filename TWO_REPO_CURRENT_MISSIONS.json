@@ -156,7 +156,8 @@
     "qed-28b-aggregate-holdout-evaluator",
     "qed-29a-qed-full-gate-fixes",
     "two-repo-24a-phase-d-delete-pi-preset",
-    "two-repo-24b-phase-d-delete-smoke"
+    "two-repo-24b-phase-d-delete-smoke",
+    "two-repo-24f-remeasure-describe"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
