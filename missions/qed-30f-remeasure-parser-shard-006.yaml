@@ -1,0 +1,74 @@
+mission:
+  name: qed-30f-remeasure-parser-shard-006
+  goal: |
+    Phase E canonical QED parser.py remeasurement after Phase B parser changes,
+    resumable cache shard 006 (do not commit).
+
+    Run ONLY this single command once from the tether repo root, in the
+    foreground, and WAIT for it to finish:
+
+    python3 tools/enumerate_mutations.py --repo-root ../QED --repo-label QED --target parser.py --suite test_adversarial_binder_order.py --suite test_adversarial_digit_suffixed_identifier.py --suite test_adversarial_implicit_multiplication.py --suite test_adversarial_nat_truncation.py --suite test_adversarial_symbolic_denominator.py --suite test_adversarial_unknown_macro_fail_closed.py --suite test_axiom_audit.py --suite test_claim_binding_termination.py --suite test_holdout_generator.py --suite test_parser_mutation.py --suite test_parser_termination.py --suite test_pipeline.py --suite test_semantic_binding.py --suite test_semantic_closure.py --suite test_tether_invariants.py --execution-order test_pipeline.py --execution-order test_parser_mutation.py --execution-order test_parser_termination.py --execution-order test_semantic_binding.py --execution-order test_semantic_closure.py --execution-order test_holdout_generator.py --execution-order test_adversarial_binder_order.py --execution-order test_adversarial_digit_suffixed_identifier.py --execution-order test_adversarial_implicit_multiplication.py --execution-order test_adversarial_nat_truncation.py --execution-order test_adversarial_symbolic_denominator.py --execution-order test_adversarial_unknown_macro_fail_closed.py --execution-order test_axiom_audit.py --execution-order test_claim_binding_termination.py --execution-order test_tether_invariants.py --workers 15 --timeout-seconds 207 --out-dir evidence/mutation_reports --cache-dir evidence/mutation_shards/QED_parser_py/cache --max-new-mutants 300 --no-report --status-out evidence/mutation_shards/QED_parser_py/status-006.json
+
+    Do NOT run any other mutating command, do NOT run generate_objective_evidence.py,
+    do NOT edit any source, test, report, registry, missions file, cache or
+    status file by hand, and do NOT run it in the background. Do not create
+    pid files, polling loops, symlinks, or retry wrappers. If the command
+    fails, report failure honestly and do not fabricate files. Timeout stays
+    its own class, never counted as killed.
+constraints:
+  - "Only create/update files under evidence/mutation_shards/QED_parser_py/ via the exact command; do not modify source, tests, canonical maps, reports, other evidence, or anything else; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - evidence/mutation_shards/QED_parser_py/**
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/.git/**
+  - ../QED/parser.py
+verification:
+  clean_room: true
+  clean_room_copy:
+    - ../QED
+  commands:
+    - "python3 -c \"import json,pathlib,hashlib,sys; sys.path.insert(0,'src'); import tether.verification as v; s=json.load(open('evidence/mutation_shards/QED_parser_py/status-006.json')); assert s['schema']=='mutation-cache-progress/v1' and s['repo']=='QED' and s['module']=='parser.py'; t=open('../QED/parser.py').read(); seed=int.from_bytes(hashlib.sha256(b'parser.py').digest()[:8],'big'); total=len(v.generate_mutants(t,list(v.MUTATION_OPERATORS),seed=seed,max_mutants=10**9)); assert s['total']==total and total==1684, (s['total'],total); assert s['cached_before']==1500, s; assert s['new_executed']==184, s; assert s['cached_after']==1684; assert s['remaining']==0; assert s['completed'] is True; n=len(list(pathlib.Path('evidence/mutation_shards/QED_parser_py/cache').glob('*.json'))); assert n==s['cached_after'], (n,s['cached_after']); print('QED PARSER SHARD 006 OK', s)\""
+    - "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 3600
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "3200"
+    timeout_seconds: 3300
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "3200"
+    timeout_seconds: 3300
