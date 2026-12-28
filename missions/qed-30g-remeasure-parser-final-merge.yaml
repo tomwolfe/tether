@@ -1,0 +1,75 @@
+mission:
+  name: qed-30g-remeasure-parser-final-merge
+  goal: |
+    Phase E canonical QED parser.py remeasurement final merge from complete
+    cache (do not commit).
+
+    Run ONLY this single command once from the tether repo root, in the
+    foreground, and WAIT for it to finish:
+
+    python3 tools/enumerate_mutations.py --repo-root ../QED --repo-label QED --target parser.py --suite test_adversarial_binder_order.py --suite test_adversarial_digit_suffixed_identifier.py --suite test_adversarial_implicit_multiplication.py --suite test_adversarial_nat_truncation.py --suite test_adversarial_symbolic_denominator.py --suite test_adversarial_unknown_macro_fail_closed.py --suite test_axiom_audit.py --suite test_claim_binding_termination.py --suite test_holdout_generator.py --suite test_parser_mutation.py --suite test_parser_termination.py --suite test_pipeline.py --suite test_semantic_binding.py --suite test_semantic_closure.py --suite test_tether_invariants.py --execution-order test_pipeline.py --execution-order test_parser_mutation.py --execution-order test_parser_termination.py --execution-order test_semantic_binding.py --execution-order test_semantic_closure.py --execution-order test_holdout_generator.py --execution-order test_adversarial_binder_order.py --execution-order test_adversarial_digit_suffixed_identifier.py --execution-order test_adversarial_implicit_multiplication.py --execution-order test_adversarial_nat_truncation.py --execution-order test_adversarial_symbolic_denominator.py --execution-order test_adversarial_unknown_macro_fail_closed.py --execution-order test_axiom_audit.py --execution-order test_claim_binding_termination.py --execution-order test_tether_invariants.py --workers 15 --timeout-seconds 207 --out-dir evidence/mutation_reports --cache-dir evidence/mutation_shards/QED_parser_py/cache --require-cache-complete
+
+    Do NOT run any other mutating command, do NOT run generate_objective_evidence.py,
+    do NOT edit any source, test, report, registry, missions file, cache or
+    status file by hand, and do NOT run it in the background. Do not create
+    pid files, polling loops, symlinks, or retry wrappers. If the command
+    fails, report failure honestly and do not fabricate files. Timeout stays
+    its own class, never counted as killed.
+constraints:
+  - "Only create/update evidence/mutation_reports/QED_parser_py.json via the exact command; do not modify source, tests, canonical maps, other reports, cache, or anything else; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - evidence/mutation_reports/QED_parser_py.json
+  - evidence/mutation_shards/QED_parser_py/**
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/.git/**
+  - ../QED/parser.py
+verification:
+  clean_room: true
+  clean_room_copy:
+    - ../QED
+  commands:
+    - "python3 -c \"import json,hashlib; from pathlib import Path; d=json.load(open('evidence/mutation_reports/QED_parser_py.json')); assert d['schema']=='mutation-measurement/v1' and d['repo']=='QED' and d['module']=='parser.py'; assert d['suites']==['test_adversarial_binder_order.py','test_adversarial_digit_suffixed_identifier.py','test_adversarial_implicit_multiplication.py','test_adversarial_nat_truncation.py','test_adversarial_symbolic_denominator.py','test_adversarial_unknown_macro_fail_closed.py','test_axiom_audit.py','test_claim_binding_termination.py','test_holdout_generator.py','test_parser_mutation.py','test_parser_termination.py','test_pipeline.py','test_semantic_binding.py','test_semantic_closure.py','test_tether_invariants.py']; assert d['generated']==1684, d['generated']; assert d['generated']==d['killed']+d['survived']+d['timeout']; assert d['timeout']>=0; assert d['module_sha256']==hashlib.sha256(Path('../QED/parser.py').read_bytes()).hexdigest(); assert d['required_model']=='opencode-go/deepseek-v4.1-flash'; print('QED PARSER REPORT OK', d['generated'], d['killed'], d['survived'], d['timeout'], d['kill_rate'])\""
+    - "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 1800
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
+    timeout_seconds: 1300
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
+    timeout_seconds: 1300
