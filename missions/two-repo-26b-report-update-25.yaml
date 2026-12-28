@@ -1,0 +1,105 @@
+mission:
+  name: two-repo-26b-report-update-25
+  goal: |
+    Update mission accounting and the top current report section (do not commit).
+    1. Append the following mission names (in order, if absent) to TWO_REPO_CURRENT_MISSIONS.json current_missions, preserving all fields/order, valid JSON indent=2 trailing newline: ["two-repo-25a-remeasure-adapters-init", "two-repo-25b-remeasure-adapters-experimental", "two-repo-25c-remeasure-cli-shard-001", "two-repo-25d-remeasure-cli-shard-002", "two-repo-25e-remeasure-cli-shard-003", "two-repo-25f-remeasure-cli-shard-004", "two-repo-25g-remeasure-cli-final-merge"].
+    2. In TWO_REPO_CURRENT_FAILURE_REPORT.md replace the existing top section starting with "## Current pass update (Phase D partial + Phase E describe remeasure, 2026-12-28)" up to (not including) the next "\n\n## " section with the exact block below (ASCII characters only, ASCII hyphens); preserve every byte before and after unchanged, do not append anything, do not commit. Final file must match verified exact hash.
+    --- BEGIN EXACT BLOCK ---
+    ## Current pass update (Phase D partial + Phase E Tether remeasurement, 2026-12-28)
+
+    This section is the current failure report for this pass; the 2026-12-27 and prior 2026-12-28 sections below remain detailed evidence and are superseded for live state.
+
+    ### Live state and final gate
+    - Pre-report-commit live HEADs: Tether `8938d0357e17b860e7275350d73b70c6c50c6f62`, QED `18fac2625af290c843ba72b8995f778aaf481b5c`; both trees clean.
+    - Fresh-clone gate at Tether `66bd3f3` (identical code/tests tree; only evidence/mission accounting changed since) and QED `18fac26`: Tether `1543 passed, 47 skipped`, `ruff check src tests` All checks passed, `mypy src/tether` Success (24 source files); QED `674 passed`, real-Lean `test_tether_invariants.py` `1 passed`.
+    - Model pin on every mission send/review: `opencode-go/deepseek-v4.1-flash` via `scripts/opencode_tty.py`.
+
+    ### Objective vector
+    | # | Component | Value |
+    |---|---|---|
+    | 1 | `false_green_count` | 0 current |
+    | 2 | `semantic_mismatch_count` | 0 public QED / null sealed |
+    | 3 | `unreproducible_gate_count` | 0 at the fresh-clone gate above |
+    | 4 | `surviving_non_equivalent_mutants` | 3,109 summed survivors across current canonical reports (2,161 across the 27 fresh reports; 948 survivors remain in the 2 stale QED reports pending remeasurement) |
+    | 5 | `stale_or_contradictory_claims` | 3 stale artifacts: mutation reports for QED `parser.py`, `agentic_pipeline.py`, plus stale `evidence/mutation_registry.json` (all Tether changed-module reports are fresh: `describe.py`, `adapters/__init__.py`, `adapters/experimental.py`, `cli.py`) |
+    | 6 | `sibling_repo_dependencies` | 0 |
+    | 7 | `human_rescue_events` | 0 current (19 historical) |
+    | 8 | `utility_deficit` | null (public QED floor met; Tether public floor stopped/unmeasured; sealed rotations 0/3) |
+    | 9 | `median_sends_to_success` | 3.0 |
+    | 10 | `core_lines_of_code` | 15,796 (over 14,886 ceiling); extended total complexity 111,241 (over 102,676 ceiling) |
+
+    ### What landed
+    - **Phase D subtraction:** `two-repo-24a-phase-d-delete-pi-preset` (session `8e0fa4f38b2b`) deleted the unverified `pi` adapter preset; `two-repo-24b-phase-d-delete-smoke` (session `36a6fa84c1ba`) deleted the `adapters smoke` feature, module, CLI command, tests/docs/ledger/evidence map rows and report.
+    - **Phase E Tether changed-module remeasurement (canonical, post-deletion):**
+      - `src/tether/describe.py`: `two-repo-24f-remeasure-describe` (session `2f4ab6695f50`): **18 generated, 18 killed, 0 survived, 0 timeout, kill rate 1.0**.
+      - `src/tether/adapters/__init__.py`: `two-repo-25a-remeasure-adapters-init` (session `46e3e51c6c29`): **74 generated, 35 killed, 39 survived, 0 timeout, kill rate 0.473**.
+      - `src/tether/adapters/experimental.py`: `two-repo-25b-remeasure-adapters-experimental` (session `4917ef1c64c9`): **24 generated, 14 killed, 10 survived, 0 timeout, kill rate 0.5833**.
+      - `src/tether/cli.py`: `two-repo-25c`-`25g` (shards 001-004 sessions `d765e1e10141`, `f6f95a532cb8`, `ae0aa1edfb73`, `8d5a9f38b44b`; final merge session `3f3c15d18c4d`): **1,155 generated, 754 killed, 401 survived, 0 timeout, kill rate 0.6528**.
+    - **Phase C public QED floor** remains met: 270/270 public utility proofs across all 9 shapes including derivative_ode, semantic_mismatch_count 0, malformed 20/20 rejected, unknown_macro 13/13 rejected. Aggregate-only evaluators landed for QED and Tether with fake-pipeline/runner tests.
+
+    ### Failed/stopped lines (preserved, never cited as evidence; partial artifacts removed)
+    - `two-repo-23a-public-tether-fault-runner` (`e53c77045951`) / `23b` (`f479d6c1c78b`): same root cause twice (extra `rejects` key; incomplete real-sandbox branch); Tether public fault-runner line stopped.
+    - `two-repo-23c-report-addendum` (`a6b7b91b6fee`): report addendum rejected; no change.
+    - `two-repo-24c-phase-d-delete-context-files` (`14bc25abc690`) / `24d` (`8b8aca27f18a`): same root cause twice (unrelated `Mission`/`__getattr__` alias added in models.py); context_files deletion line stopped and reverted, file remains.
+    - `two-repo-24h` (`1b9a78afe854`), `24i` (`f0fe0725c677`), `24j` (`2fd41f5124c4`), `24k` (`d0a99644b8f0`): autoprobes deletion line failed on malformed verification command/clean-room sibling/prerequisite lock/review rejection (a `missions/` allowlist exemption left historical `verification.auto_probes` silently accepted); line stopped and all partial changes reverted, `src/tether/autoprobes.py` remains.
+    - `two-repo-26a-report-update-25` (`cecde66f3afc`): report update rejected on exact-block typography (non-ASCII dashes); superseded by `26b` using ASCII hyphens only.
+
+    ### Residual gaps
+    - **Phase C:** Tether public fault floor still unmeasured; sealed evaluation rotations remain 0/3; utility_deficit null.
+    - **Phase D:** `reliability.py`, `autoprobes.py`, and `context_files.py` still present; core LOC 15,796 is 910 over the 14,886 ceiling; QED `agentic_pipeline.py` split/amendment and thin `cli.py` not performed.
+    - **Phase E/F:** 2 stale QED module mutation reports (`parser.py`, `agentic_pipeline.py`; 948 surviving mutants across them) plus stale `evidence/mutation_registry.json` require remeasurement; exhaustive Tier-0 survivor closure and two adversarial saturation passes not started.
+    - **Next mission:** canonical remeasurement of QED `parser.py` and `agentic_pipeline.py` (fresh sharded caches for current module SHAs), then refresh `mutation_registry.json` and update objective evidence/report. Stopping rule NOT met; `NOT CLOSED` banner preserved.
+    --- END EXACT BLOCK ---
+constraints:
+  - "Only modify TWO_REPO_CURRENT_MISSIONS.json and TWO_REPO_CURRENT_FAILURE_REPORT.md; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - TWO_REPO_CURRENT_MISSIONS.json
+  - TWO_REPO_CURRENT_FAILURE_REPORT.md
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json,hashlib; from pathlib import Path; m=json.load(open('TWO_REPO_CURRENT_MISSIONS.json')); cur=m['current_missions']; want=['two-repo-25a-remeasure-adapters-init', 'two-repo-25b-remeasure-adapters-experimental', 'two-repo-25c-remeasure-cli-shard-001', 'two-repo-25d-remeasure-cli-shard-002', 'two-repo-25e-remeasure-cli-shard-003', 'two-repo-25f-remeasure-cli-shard-004', 'two-repo-25g-remeasure-cli-final-merge']; assert all(x in cur for x in want), [x for x in want if x not in cur]; t=Path('TWO_REPO_CURRENT_FAILURE_REPORT.md').read_text(); assert t.startswith('# Bounded Two-Repository Failure Report - Tether / QED'); assert 'Status: NOT CLOSED' in t[:600]; assert hashlib.sha256(t.encode()).hexdigest()=='bbbc961c908b6a9e64c8d8bc6884db9134b34cffb6688832e81835c64bc64560'; print('REPORT UPDATE OK')\""
+  probes:
+    - command: "python3 -c \"from pathlib import Path; print('Tether remeasurement' in Path('TWO_REPO_CURRENT_FAILURE_REPORT.md').read_text()[:5000])\""
+      contains: "True"
+  timeout_seconds: 300
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 900
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 700
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "600"
+    timeout_seconds: 700
