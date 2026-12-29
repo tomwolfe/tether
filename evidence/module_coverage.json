@@ -26,10 +26,8 @@
       "src/tether/context_files.py": 90.6,
       "src/tether/describe.py": 100.0,
       "src/tether/git_safety.py": 86.5,
-      "src/tether/kernel.py": 85.0,
       "src/tether/manifest.py": 95.7,
       "src/tether/reliability.py": 100.0,
-      "src/tether/review_policy.py": 95.4,
       "src/tether/untracked_helper.py": 100.0,
       "src/tether/verification.py": 94.8
     }
