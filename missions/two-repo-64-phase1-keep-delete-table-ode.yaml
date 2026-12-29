@@ -1,0 +1,82 @@
+{
+  "mission": {
+    "name": "two-repo-64-phase1-keep-delete-table-ode",
+    "goal": "Add the Phase 1 keep/delete table and explicit ODE decision. Deterministic command mission with exactly two commands; do not commit, do not edit other files, and run both commands in order. Command 1 stores the compressed payload; command 2 appends the second half, decodes and executes it (writes the table, regenerates the mission index, updates the mission manifest, and removes the superseded failed mission YAML), then deletes the payload.\n\n    python3 -c \"open('TWO_REPO_PHASE1_PAYLOAD.b64','wb').write(b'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')\"\n\n    python3 -c \"import base64,zlib; from pathlib import Path; p=Path('TWO_REPO_PHASE1_PAYLOAD.b64'); p.write_bytes(p.read_bytes()+b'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'); exec(zlib.decompress(base64.b64decode(p.read_bytes())).decode()); p.unlink()\"\n"
+  },
+  "constraints": [
+    "Only perform the two exact commands in allowed_paths; they may create/delete TWO_REPO_PHASE1_PAYLOAD.b64 and delete missions/two-repo-63-phase1-keep-delete-table-ode.yaml; do not commit.",
+    "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+  ],
+  "git_state_guard": true,
+  "sandbox_mode": "enforce",
+  "require_change": true,
+  "allowed_paths": [
+    "TWO_REPO_PHASE1_KEEP_DELETE.md",
+    "MISSIONS_INDEX.md",
+    "TWO_REPO_CURRENT_MISSIONS.json",
+    "TWO_REPO_PHASE1_PAYLOAD.b64",
+    "missions/two-repo-63-phase1-keep-delete-table-ode.yaml",
+    ".ruff_cache/**",
+    ".pytest_cache/**",
+    ".mypy_cache/**",
+    "**/__pycache__/**"
+  ],
+  "forbidden_paths": [
+    ".git/**",
+    ".tether/**",
+    "../.tether-operator/**",
+    "/Users/tom/Documents/apps/.tether-operator/**",
+    "../QED/**"
+  ],
+  "verification": {
+    "clean_room": true,
+    "commands": [
+      "python3 -c \"from pathlib import Path; import json; t=Path('TWO_REPO_PHASE1_KEEP_DELETE.md').read_text(); assert 'derivative_ode' in t and 'KEEP' in t; assert 'context_files.py` | delete' in t; assert 'scripts/audit_system_state.py` | delete' in t; assert 'core 14,736' in t; idx=Path('MISSIONS_INDEX.md').read_text(); assert 'Retained mission YAML files: 164.' in idx; assert len(list(Path('missions').glob('*.yaml')))==164; assert not Path('missions/two-repo-63-phase1-keep-delete-table-ode.yaml').exists(); assert 'two-repo-64-phase1-keep-delete-table-ode' in json.load(open('TWO_REPO_CURRENT_MISSIONS.json'))['current_missions']; print('PHASE1 TABLE OK')\"",
+      "python3 -m pytest tests/test_docs.py tests/test_complexity_accounting.py -q -p no:cacheprovider"
+    ],
+    "timeout_seconds": 600
+  },
+  "review": {
+    "enabled": true,
+    "required": true,
+    "adapter": "command",
+    "retry_on_rejection": false
+  },
+  "recovery": {
+    "max_attempts": 1
+  },
+  "budget": {
+    "max_wall_seconds": 1200,
+    "max_sends": 4
+  },
+  "adapter": "opencode",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "adapters": {
+    "opencode": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    },
+    "command": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    }
+  }
+}
