@@ -103,3 +103,11 @@ Tether presentation/analytics commands and `describe.py`; Batch C deletes the
 subtraction mission must record core LOC delta, extended complexity delta,
 mission count delta, and utility impact; no floor, test, sandbox, review, or
 model pin is weakened.
+
+## Accepted Batch A result (computed live)
+
+- Baseline before product changes: core 14,736; extended total 87,399.
+- Live after accepted QED quarantine deletion (commit b42f680) and this accounting cleanup: core 14735; extended total 87289.
+- Delta vs baseline: core -1; extended total -110.
+- Utility impact: none for declared QED shapes or Tether core gates; deleted QED artifacts were quarantined downstream/demo/check material. No floor, test bar, sandbox, review, or model pin was weakened.
+- Remaining core gap vs <=13,700: 1035 lines; Batch B/C/D remain planned.
