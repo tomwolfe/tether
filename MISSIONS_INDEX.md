@@ -5,7 +5,7 @@ current pass mission files are retained. Superseded redo missions, failed attemp
 historical portfolio missions, and quarantine-era mission YAML files were deleted
 to meet the amended Phase 0 mission-count cap (reduced by at least half).
 
-Retained mission YAML files: 155. Deleted superseded mission YAML files: 195.
+Retained mission YAML files: 157.
 
 | Mission | Path | Basis |
 |---|---|---|
@@ -159,8 +159,10 @@ Retained mission YAML files: 155. Deleted superseded mission YAML files: 195.
 | `two-repo-36a-add-untracked-helper-tests` | `missions/two-repo-36a-add-untracked-helper-tests.yaml` | current closure evidence |
 | `two-repo-36b-remeasure-untracked-helper` | `missions/two-repo-36b-remeasure-untracked-helper.yaml` | current closure evidence |
 | `two-repo-36c-refresh-mutation-registry` | `missions/two-repo-36c-refresh-mutation-registry.yaml` | current closure evidence |
-| `two-repo-40-phase0-amended-objective` | `missions/two-repo-40-phase0-amended-objective.yaml` | current pass mission file |
-| `two-repo-43-phase1-delete-autoprobes-final` | `missions/two-repo-43-phase1-delete-autoprobes-final.yaml` | current pass mission file |
-| `two-repo-44-phase1c-phase6-mechanical-cleanup` | `missions/two-repo-44-phase1c-phase6-mechanical-cleanup.yaml` | current pass mission file |
-| `two-repo-45-phase1c-phase6-mechanical-cleanup-redo` | `missions/two-repo-45-phase1c-phase6-mechanical-cleanup-redo.yaml` | current pass mission file |
-| `two-repo-46-phase1c-phase6-mechanical-cleanup-final` | `missions/two-repo-46-phase1c-phase6-mechanical-cleanup-final.yaml` | current pass mission file |
+| `two-repo-40-phase0-amended-objective` | `missions/two-repo-40-phase0-amended-objective.yaml` | current closure evidence |
+| `two-repo-43-phase1-delete-autoprobes-final` | `missions/two-repo-43-phase1-delete-autoprobes-final.yaml` | current closure evidence |
+| `two-repo-46-phase1c-phase6-mechanical-cleanup-final` | `missions/two-repo-46-phase1c-phase6-mechanical-cleanup-final.yaml` | current closure evidence |
+| `two-repo-47-phase1d-test-tier-markers` | `missions/two-repo-47-phase1d-test-tier-markers.yaml` | current closure evidence |
+| `two-repo-48-phase01-report-update` | `missions/two-repo-48-phase01-report-update.yaml` | current pass mission file |
+| `two-repo-51-phase6-evidence-refresh-final` | `missions/two-repo-51-phase6-evidence-refresh-final.yaml` | current closure evidence |
+| `two-repo-52-phase6-report-update` | `missions/two-repo-52-phase6-report-update.yaml` | current pass mission file |

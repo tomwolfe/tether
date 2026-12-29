@@ -198,7 +198,8 @@
     "two-repo-43-phase1-delete-autoprobes-final",
     "two-repo-46-phase1c-phase6-mechanical-cleanup-final",
     "two-repo-47-phase1d-test-tier-markers",
-    "qed-36-phase1-docs-and-compression"
+    "qed-36-phase1-docs-and-compression",
+    "two-repo-51-phase6-evidence-refresh-final"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
