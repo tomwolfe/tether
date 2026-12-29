@@ -190,7 +190,10 @@
     "two-repo-34c-refresh-timeout-adjudication",
     "qed-35a3-add-axiom-audit-tests-command",
     "qed-35b-remeasure-axiom-audit",
-    "two-repo-35c-refresh-mutation-registry"
+    "two-repo-35c-refresh-mutation-registry",
+    "two-repo-36a-add-untracked-helper-tests",
+    "two-repo-36b-remeasure-untracked-helper",
+    "two-repo-36c-refresh-mutation-registry"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
