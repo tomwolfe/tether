@@ -14,6 +14,8 @@
     "src/tether/cli.py",
     "src/tether/describe.py",
     "src/tether/context_files.py",
+    "src/tether/adapters/__init__.py",
+    "src/tether/adapters/base.py",
     "src/tether/orchestrator.py",
     "src/tether/models.py",
     "src/tether/mission.py",
