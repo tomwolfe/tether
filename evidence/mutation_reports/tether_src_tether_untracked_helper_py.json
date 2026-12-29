@@ -2,45 +2,24 @@
   "schema": "mutation-measurement/v1",
   "repo": "tether",
   "module": "src/tether/untracked_helper.py",
-  "head": "2e452e70f669dad58ed6969339dd6a2f2a8834df",
+  "head": "e7eca5d2b19be840b3fd39c774ffb4322fe95182",
   "required_model": "opencode-go/deepseek-v4.1-flash",
   "module_sha256": "df04f112b0f002325d6a6cdbca8403ea6e7938256d2791454e9ebbde3c526f81",
   "generated": 6,
-  "killed": 2,
-  "survived": 4,
+  "killed": 6,
+  "survived": 0,
   "timeout": 0,
-  "kill_rate": 0.3333,
-  "survivors": [
-    {
-      "site": "1:0",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "1:0",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "9:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "site": "9:4",
-      "operator": "string_literal",
-      "status": "survived"
-    }
-  ],
+  "kill_rate": 1.0,
+  "survivors": [],
   "per_operator": {
     "statement_deletion": {
-      "killed": 0,
-      "survived": 2,
+      "killed": 2,
+      "survived": 0,
       "timeout": 0
     },
     "string_literal": {
-      "killed": 0,
-      "survived": 2,
+      "killed": 2,
+      "survived": 0,
       "timeout": 0
     },
     "break_return": {
