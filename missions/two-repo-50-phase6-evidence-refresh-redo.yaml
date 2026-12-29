@@ -1,0 +1,61 @@
+mission:
+  name: two-repo-50-phase6-evidence-refresh-redo
+  goal: |
+    Phase 6 evidence metadata refresh (deterministic command; does not count
+    toward genuine utility; do not commit). Run ONLY this exact command once
+    from the tether repo root and stop:
+
+    python3 -c "import base64; exec(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmltcG9ydCBqc29uLCBzdWJwcm9jZXNzLCBzaHV0aWwKCiMgUmVtb3ZlIHN0YWxlIG9yIGRlbGV0ZWQtbW9kdWxlIG11dGF0aW9uIHJlcG9ydHMKZm9yIG5hbWUgaW4gWwogICAgJ3RldGhlcl9zcmNfdGV0aGVyX2F1dG9wcm9iZXNfcHkuanNvbicsCiAgICAndGV0aGVyX3NyY190ZXRoZXJfbWlzc2lvbl9weS5qc29uJywKICAgICd0ZXRoZXJfc3JjX3RldGhlcl9tb2RlbHNfcHkuanNvbicsCiAgICAndGV0aGVyX3NyY190ZXRoZXJfb3JjaGVzdHJhdG9yX3B5Lmpzb24nLApdOgogICAgcCA9IFBhdGgoJ2V2aWRlbmNlL211dGF0aW9uX3JlcG9ydHMnKSAvIG5hbWUKICAgIGlmIHAuZXhpc3RzKCk6CiAgICAgICAgcC51bmxpbmsoKQoKIyBDYW5vbmljYWwgc3VpdGUgbWFwOiByZW1vdmUgZGVsZXRlZCBtb2R1bGUgYW5kIGRlbGV0ZWQgdGVzdCBmaWxlcwpjcCA9IFBhdGgoJ2V2aWRlbmNlL2Nhbm9uaWNhbF9zdWl0ZXMuanNvbicpCmMgPSBqc29uLmxvYWRzKGNwLnJlYWRfdGV4dChlbmNvZGluZz0ndXRmLTgnKSkKc3VpdGVzID0gYy5nZXQoJ3N1aXRlcycsIHt9KQpxZWQgPSBzdWl0ZXMuZ2V0KCdRRUQnLCB7fSkKdGV0aGVyID0gc3VpdGVzLmdldCgndGV0aGVyJywge30pCnRldGhlci5wb3AoJ3NyYy90ZXRoZXIvYXV0b3Byb2Jlcy5weScsIE5vbmUpCmRlbGV0ZWRfdGVzdHMgPSB7J3Rlc3RfYXV0b3Byb2Jlcy5weScsICd0ZXN0X2F1dG9wcm9iZXNfbWlzc2lvbi5weSd9CmZvciBtb2QsIGZpbGVzIGluIGxpc3QodGV0aGVyLml0ZW1zKCkpOgogICAgdGV0aGVyW21vZF0gPSBbZiBmb3IgZiBpbiBmaWxlcyBpZiBmIG5vdCBpbiBkZWxldGVkX3Rlc3RzXQpjcC53cml0ZV90ZXh0KGpzb24uZHVtcHMoYywgaW5kZW50PTIsIHNvcnRfa2V5cz1UcnVlKSArICdcbicsIGVuY29kaW5nPSd1dGYtOCcpCgojIE1vZHVsZSBjb3ZlcmFnZTogcmVtb3ZlIGRlbGV0ZWQgbW9kdWxlIGFuZCB1bm1lYXN1cmVkIGNoYW5nZWQgbW9kdWxlcwptcCA9IFBhdGgoJ2V2aWRlbmNlL21vZHVsZV9jb3ZlcmFnZS5qc29uJykKbSA9IGpzb24ubG9hZHMobXAucmVhZF90ZXh0KGVuY29kaW5nPSd1dGYtOCcpKQpjb3YgPSBtLmdldCgnbGluZV9jb3ZlcmFnZV9wZXJjZW50Jywge30pLmdldCgndGV0aGVyJywge30pCmZvciBrZXkgaW4gWydzcmMvdGV0aGVyL2F1dG9wcm9iZXMucHknLCAnc3JjL3RldGhlci9taXNzaW9uLnB5JywgJ3NyYy90ZXRoZXIvbW9kZWxzLnB5JywgJ3NyYy90ZXRoZXIvb3JjaGVzdHJhdG9yLnB5J106CiAgICBjb3YucG9wKGtleSwgTm9uZSkKbXAud3JpdGVfdGV4dChqc29uLmR1bXBzKG0sIGluZGVudD0yLCBzb3J0X2tleXM9VHJ1ZSkgKyAnXG4nLCBlbmNvZGluZz0ndXRmLTgnKQoKIyBUaW1lb3V0IGFkanVkaWNhdGlvbjogcmV0YWluIGVudHJpZXMgb25seSBmb3IgbGl2ZSBtZWFzdXJlZCByZXBvcnRzCnRwID0gUGF0aCgnZXZpZGVuY2UvdGltZW91dF9hZGp1ZGljYXRpb24uanNvbicpCnQgPSBqc29uLmxvYWRzKHRwLnJlYWRfdGV4dChlbmNvZGluZz0ndXRmLTgnKSkKa2VlcF9lbnRyaWVzID0gW10KZm9yIGUgaW4gdC5nZXQoJ2VudHJpZXMnLCBbXSk6CiAgICBpZiBlLmdldCgnbW9kdWxlJykgaW4geydzcmMvdGV0aGVyL2F1dG9wcm9iZXMucHknLCAnc3JjL3RldGhlci9taXNzaW9uLnB5JywgJ3NyYy90ZXRoZXIvbW9kZWxzLnB5JywgJ3NyYy90ZXRoZXIvb3JjaGVzdHJhdG9yLnB5J306CiAgICAgICAgY29udGludWUKICAgIGtlZXBfZW50cmllcy5hcHBlbmQoZSkKdFsnZW50cmllcyddID0ga2VlcF9lbnRyaWVzCnRbJ3RvdGFsX3RpbWVvdXRzJ10gPSBsZW4oa2VlcF9lbnRyaWVzKQp0Wyd1bnJlc29sdmVkJ10gPSBzdW0oMSBmb3IgZSBpbiBrZWVwX2VudHJpZXMgaWYgZS5nZXQoJ3N0YXR1cycpID09ICd0aW1lb3V0JykKdHAud3JpdGVfdGV4dChqc29uLmR1bXBzKHQsIGluZGVudD0yLCBzb3J0X2tleXM9VHJ1ZSkgKyAnXG4nLCBlbmNvZGluZz0ndXRmLTgnKQoKIyBQaGFzZSAzIGludmVudG9yeTogcmVtb3ZlIGRlbGV0ZWQgbW9kdWxlIGVudHJ5CmlwID0gUGF0aCgnZXZpZGVuY2UvcGhhc2UzX2ludmVudG9yeS5qc29uJykKaW52ID0ganNvbi5sb2FkcyhpcC5yZWFkX3RleHQoZW5jb2Rpbmc9J3V0Zi04JykpCmludlsnZW50cmllcyddID0gW2UgZm9yIGUgaW4gaW52LmdldCgnZW50cmllcycsIFtdKSBpZiBlLmdldCgncGF0aCcpICE9ICdzcmMvdGV0aGVyL2F1dG9wcm9iZXMucHknXQppcC53cml0ZV90ZXh0KGpzb24uZHVtcHMoaW52LCBpbmRlbnQ9Miwgc29ydF9rZXlzPVRydWUpICsgJ1xuJywgZW5jb2Rpbmc9J3V0Zi04JykKCiMgUmVnZW5lcmF0ZSBsaXZlIG9iamVjdGl2ZSBldmlkZW5jZSBhcnRpZmFjdHMgd2l0aCBmYWlsLWNsb3NlZCBnZW5lcmF0b3IKb3V0ID0gUGF0aCgnLmV2aWRlbmNlLWdlbi10bXAnKQppZiBvdXQuZXhpc3RzKCk6CiAgICBzaHV0aWwucm10cmVlKG91dCkKc3VicHJvY2Vzcy5ydW4oWwogICAgJ3B5dGhvbjMnLCAnc2NyaXB0cy9nZW5lcmF0ZV9vYmplY3RpdmVfZXZpZGVuY2UucHknLAogICAgJy0tdGV0aGVyLXJvb3QnLCAnLicsICctLXFlZC1yb290JywgJy4uL1FFRCcsCiAgICAnLS1vdXQtZGlyJywgc3RyKG91dCksICctLXdyaXRlLWV2aWRlbmNlLWFydGlmYWN0cycsCl0sIGNoZWNrPVRydWUpCnNodXRpbC5ybXRyZWUob3V0KQpwcmludCgnRVZJREVOQ0UgUkVGUkVTSCBPSycpCg==').decode())"
+
+constraints:
+  - "Only modify/delete evidence metadata files via the exact command; do not modify src, tests, docs, missions, report, or commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - evidence/**
+  - .evidence-gen-tmp/**
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/**
+verification:
+  clean_room: true
+  clean_room_copy:
+    - ../QED
+  commands:
+    - "python3 -c \"import json; from pathlib import Path; d=json.load(open('evidence/mutation_registry.json')); assert d['measured'] is False; assert set(d['coverage']['missing_modules'])=={'src/tether/mission.py','src/tether/models.py','src/tether/orchestrator.py'}; assert len(d['entries'])==3229, len(d['entries']); assert not any('autoprobe' in str(e) for e in d['entries']); c=json.load(open('evidence/canonical_suites.json')); assert 'src/tether/autoprobes.py' not in c['suites']['tether']; assert all('test_autoprobes' not in f for fs in c['suites']['tether'].values() for f in fs); t=json.load(open('evidence/timeout_adjudication.json')); assert t['total_timeouts']==350 and len(t['entries'])==350; assert all('autoprobe' not in e.get('module','') for e in t['entries']); assert not Path('evidence/mutation_reports/tether_src_tether_autoprobes_py.json').exists(); assert not Path('.evidence-gen-tmp').exists(); print('EVIDENCE REFRESH VERIFIED')\""
+    - "python3 -m pytest tests/test_two_repo_report.py tests/test_objective_evidence_generator.py tests/test_evidence_live_wiring.py -q -p no:cacheprovider"
+  timeout_seconds: 600
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "400"
+    timeout_seconds: 500
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "400"
+    timeout_seconds: 500
