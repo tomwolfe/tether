@@ -1,0 +1,57 @@
+mission:
+  name: two-repo-58-phase3-kernel-docstring
+  goal: |
+    Phase 3 stale-claim fix (deterministic command; do not commit). Run ONLY
+    this exact command once from the tether repo root and stop:
+
+    python3 -c "import base64; exec(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnAgPSBQYXRoKCdzcmMvdGV0aGVyL2tlcm5lbC5weScpCnMgPSBwLnJlYWRfdGV4dChlbmNvZGluZz0ndXRmLTgnKQpvbGQgPSAnVGhlIHNpeCBkZWNpc2lvbiBmYW1pbGllcyBhcmUgcmUtZXhwb3J0ZWQgb3IgaW1wbGVtZW50ZWRcbmZyb20gdGhlIHNoaXBwZWQgcmV2aWV3L3ZlcmlmaWNhdGlvbiBsb2dpYyBzbyB0ZXN0cyBhbmQgUUVEIExlYW4gc3BlY3MgYmluZFxudGhlIGV4YWN0IGJlaGF2aW9yIHVzZWQgYnkgdGhlIG9yY2hlc3RyYXRvciBhbmQgdG9vbHMuJwpuZXcgPSAnSXQgaXMgdGhlIHNpbmdsZSBpbXBsZW1lbnRhdGlvbiBvZiB2ZXJkaWN0IHBhcnNpbmcsIGJ1ZGdldCBicmVhY2gsIHJldHJ5XG5ib3VuZHMsIG9zY2lsbGF0aW9uIGRldGVjdGlvbiwga2lsbC1yYXRlIGFyaXRobWV0aWMsIGFuZCByZWxhdGVkIHB1cmUgaGVscGVyc1xuY2FsbGVkIGJ5IHNoaXBwZWQgb3JjaGVzdHJhdG9yLCByZXZpZXcsIGFuZCB2ZXJpZmljYXRpb24gbG9naWMgc28gdGVzdHMgYW5kXG5RRUQgTGVhbiBzcGVjcyBiaW5kIHRoZSBleGFjdCBiZWhhdmlvciB1c2VkIGJ5IHNoaXBwZWQgY29kZS4nCmFzc2VydCBvbGQgaW4gcwpwLndyaXRlX3RleHQocy5yZXBsYWNlKG9sZCwgbmV3KSwgZW5jb2Rpbmc9J3V0Zi04JykKcHJpbnQoJ0tFUk5FTCBET0NTVFJJTkcgRklYRUQnKQo=').decode())"
+
+constraints:
+  - "Only modify src/tether/kernel.py docstring via the exact command; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - src/tether/kernel.py
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -m pytest tests/test_kernel_properties.py -q -p no:cacheprovider"
+    - "ruff check src/tether/kernel.py"
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 600
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "400"
+    timeout_seconds: 500
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "400"
+    timeout_seconds: 500
