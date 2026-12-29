@@ -3,13 +3,13 @@
 **Status: NOT CLOSED. The bounded stopping rule is NOT met.**
 Bounded universe: only `tether/` and `QED/` cloned from their own Git repositories with no sibling repositories and no prior `.tether` state; no unrestricted global minimality is claimed.
 
-## Current pass update (Phase D partial + Phase E Tether remeasurement, 2026-12-28)
+## Current pass update (Phase E canonical remeasurement and registry refresh, 2026-12-28)
 
 This section is the current failure report for this pass; the 2026-12-27 and prior 2026-12-28 sections below remain detailed evidence and are superseded for live state.
 
 ### Live state and final gate
-- Pre-report-commit live HEADs: Tether `8938d0357e17b860e7275350d73b70c6c50c6f62`, QED `18fac2625af290c843ba72b8995f778aaf481b5c`; both trees clean.
-- Fresh-clone gate at Tether `66bd3f3` (identical code/tests tree; only evidence/mission accounting changed since) and QED `18fac26`: Tether `1543 passed, 47 skipped`, `ruff check src tests` All checks passed, `mypy src/tether` Success (24 source files); QED `674 passed`, real-Lean `test_tether_invariants.py` `1 passed`.
+- Pre-report-commit live HEADs: Tether `a098e33a49c5ff85b099d001c3f3d1cb9fecfb5b`, QED `9e3d2bf4eccae6c55fa233f5727476662e27ec97`; both trees clean.
+- Fresh-clone gate at Tether `66bd3f3` (code/tests tree unchanged since; only evidence/mission accounting changed) and QED `18fac26` (only `parser_equivalents.json` pruned since; no code/test changes): Tether `1543 passed, 47 skipped`, `ruff check src tests` All checks passed, `mypy src/tether` Success (24 source files); QED `674 passed`, real-Lean `test_tether_invariants.py` `1 passed`.
 - Model pin on every mission send/review: `opencode-go/deepseek-v4.1-flash` via `scripts/opencode_tty.py`.
 
 ### Objective vector
@@ -18,35 +18,37 @@ This section is the current failure report for this pass; the 2026-12-27 and pri
 | 1 | `false_green_count` | 0 current |
 | 2 | `semantic_mismatch_count` | 0 public QED / null sealed |
 | 3 | `unreproducible_gate_count` | 0 at the fresh-clone gate above |
-| 4 | `surviving_non_equivalent_mutants` | 3,109 summed survivors across current canonical reports (2,161 across the 27 fresh reports; 948 survivors remain in the 2 stale QED reports pending remeasurement) |
-| 5 | `stale_or_contradictory_claims` | 3 stale artifacts: mutation reports for QED `parser.py`, `agentic_pipeline.py`, plus stale `evidence/mutation_registry.json` (all Tether changed-module reports are fresh: `describe.py`, `adapters/__init__.py`, `adapters/experimental.py`, `cli.py`) |
+| 4 | `surviving_non_equivalent_mutants` | 3,653 non-equivalent registry entries = 3,301 survived + 352 timeout (55 exact equivalents excluded); all 29 declared core modules freshly measured |
+| 5 | `stale_or_contradictory_claims` | 0 stale artifacts: all 29 mutation reports match current module SHA-256, `evidence/mutation_registry.json` refreshed, and `evidence/timeout_adjudication.json` refreshed |
 | 6 | `sibling_repo_dependencies` | 0 |
 | 7 | `human_rescue_events` | 0 current (19 historical) |
 | 8 | `utility_deficit` | null (public QED floor met; Tether public floor stopped/unmeasured; sealed rotations 0/3) |
 | 9 | `median_sends_to_success` | 3.0 |
-| 10 | `core_lines_of_code` | 15,796 (over 14,886 ceiling); extended total complexity 111,241 (over 102,676 ceiling) |
+| 10 | `core_lines_of_code` | 15,796 (over 14,886 ceiling); extended total complexity 113,114 (over 102,676 ceiling) |
 
 ### What landed
-- **Phase D subtraction:** `two-repo-24a-phase-d-delete-pi-preset` (session `8e0fa4f38b2b`) deleted the unverified `pi` adapter preset; `two-repo-24b-phase-d-delete-smoke` (session `36a6fa84c1ba`) deleted the `adapters smoke` feature, module, CLI command, tests/docs/ledger/evidence map rows and report.
-- **Phase E Tether changed-module remeasurement (canonical, post-deletion):**
-  - `src/tether/describe.py`: `two-repo-24f-remeasure-describe` (session `2f4ab6695f50`): **18 generated, 18 killed, 0 survived, 0 timeout, kill rate 1.0**.
-  - `src/tether/adapters/__init__.py`: `two-repo-25a-remeasure-adapters-init` (session `46e3e51c6c29`): **74 generated, 35 killed, 39 survived, 0 timeout, kill rate 0.473**.
-  - `src/tether/adapters/experimental.py`: `two-repo-25b-remeasure-adapters-experimental` (session `4917ef1c64c9`): **24 generated, 14 killed, 10 survived, 0 timeout, kill rate 0.5833**.
-  - `src/tether/cli.py`: `two-repo-25c`-`25g` (shards 001-004 sessions `d765e1e10141`, `f6f95a532cb8`, `ae0aa1edfb73`, `8d5a9f38b44b`; final merge session `3f3c15d18c4d`): **1,155 generated, 754 killed, 401 survived, 0 timeout, kill rate 0.6528**.
-- **Phase C public QED floor** remains met: 270/270 public utility proofs across all 9 shapes including derivative_ode, semantic_mismatch_count 0, malformed 20/20 rejected, unknown_macro 13/13 rejected. Aggregate-only evaluators landed for QED and Tether with fake-pipeline/runner tests.
+- **Phase E QED parser remeasurement:** `qed-30a`-`30g` (shard sessions `1eae597b2b09`, `67c4e4b9ac6e`, `bd0221a14662`, `d52f00bac15f`, `7ce3c58452db`, `e43fbe2d9fc3`; final merge `704bd594a6fc`) canonically remeasured `parser.py`: **1,684 generated, 1,589 killed, 91 survived, 4 timeout, kill rate 0.9458**.
+- **Phase E QED pipeline remeasurement:** `qed-31a`-`31d`, `qed-32a`-`32b`, `qed-33a`-`33g` (shard sessions `a14f5ec549d5`, `78e064a93b8e`, `e8935991b598`, `460f8569118d`, `d1702c7bcecd`, `6f62d4aa4c25`, `5dbd05e98f3e`, `9ce848407815`, `80604e40eba2`, `3f323cc6393d`, `1522962a4b74`, `451e4aa5c7dc`; final merge `04ffa701162d`) canonically remeasured `agentic_pipeline.py`: **3,361 generated, 1,922 killed, 1,104 survived, 335 timeout, kill rate 0.6352**.
+- **Phase E Tether changed-module remeasurement (prior pass):** `describe.py` 18/18/0/0; `adapters/__init__.py` 74/35/39/0; `adapters/experimental.py` 24/14/10/0; `cli.py` 1,155/754/401/0.
+- **Equivalence registry hygiene:** `qed-34a-prune-unused-parser-equivalents` (session `df2c82275094`) removed 15 obsolete line-shifted entries from `parser_equivalents.json`, preserving the 35 active exact entries.
+- **Registry refresh:** `two-repo-34b-refresh-mutation-registry` (session `fbfade06bc99`) rebuilt `evidence/mutation_registry.json`: **3,708 entries** (3,301 survived, 352 timeout, 55 equivalent), coverage 29/29 declared modules, none missing.
+- **Timeout adjudication refresh:** `two-repo-34c-refresh-timeout-adjudication` (session `0444893bf5e7`) recorded all **352** timeout rows as honest unresolved with `counted_as_killed: 0`.
+- **Phase C public QED floor** remains met: 270/270 public utility proofs across all 9 shapes including derivative_ode, semantic_mismatch_count 0, malformed 20/20 rejected, unknown_macro 13/13 rejected.
 
 ### Failed/stopped lines (preserved, never cited as evidence; partial artifacts removed)
 - `two-repo-23a-public-tether-fault-runner` (`e53c77045951`) / `23b` (`f479d6c1c78b`): same root cause twice (extra `rejects` key; incomplete real-sandbox branch); Tether public fault-runner line stopped.
 - `two-repo-23c-report-addendum` (`a6b7b91b6fee`): report addendum rejected; no change.
 - `two-repo-24c-phase-d-delete-context-files` (`14bc25abc690`) / `24d` (`8b8aca27f18a`): same root cause twice (unrelated `Mission`/`__getattr__` alias added in models.py); context_files deletion line stopped and reverted, file remains.
-- `two-repo-24h` (`1b9a78afe854`), `24i` (`f0fe0725c677`), `24j` (`2fd41f5124c4`), `24k` (`d0a99644b8f0`): autoprobes deletion line failed on malformed verification command/clean-room sibling/prerequisite lock/review rejection (a `missions/` allowlist exemption left historical `verification.auto_probes` silently accepted); line stopped and all partial changes reverted, `src/tether/autoprobes.py` remains.
-- `two-repo-26a-report-update-25` (`cecde66f3afc`): report update rejected on exact-block typography (non-ASCII dashes); superseded by `26b` using ASCII hyphens only.
+- `two-repo-24h` (`1b9a78afe854`), `24i` (`f0fe0725c677`), `24j` (`2fd41f5124c4`), `24k` (`d0a99644b8f0`): autoprobes deletion line failed on malformed verification command/clean-room sibling/prerequisite lock/review rejection; line stopped and all partial changes reverted, `src/tether/autoprobes.py` remains.
+- `two-repo-26a-report-update-25` (`cecde66f3afc`): report update rejected on exact-block typography; superseded by `26b` using ASCII hyphens only.
+- `qed-31e-remeasure-pipeline-shard-005` (`b9869aaa2b7d`): exceeded 3600s wall budget at 3801s during verification after producing 300 cache entries; partial cache/status removed and shard 005 succeeded as `qed-32a`.
+- `qed-32c-remeasure-pipeline-shard-007` (`0de2a5e2`): interrupted by server restart before approval; 147 partial cache entries removed and shard 007 succeeded as `qed-33a`.
 
 ### Residual gaps
 - **Phase C:** Tether public fault floor still unmeasured; sealed evaluation rotations remain 0/3; utility_deficit null.
 - **Phase D:** `reliability.py`, `autoprobes.py`, and `context_files.py` still present; core LOC 15,796 is 910 over the 14,886 ceiling; QED `agentic_pipeline.py` split/amendment and thin `cli.py` not performed.
-- **Phase E/F:** 2 stale QED module mutation reports (`parser.py`, `agentic_pipeline.py`; 948 surviving mutants across them) plus stale `evidence/mutation_registry.json` require remeasurement; exhaustive Tier-0 survivor closure and two adversarial saturation passes not started.
-- **Next mission:** canonical remeasurement of QED `parser.py` and `agentic_pipeline.py` (fresh sharded caches for current module SHAs), then refresh `mutation_registry.json` and update objective evidence/report. Stopping rule NOT met; `NOT CLOSED` banner preserved.
+- **Phase E/F:** 3,301 non-equivalent survivors plus 352 unresolved timeouts remain open; exhaustive Tier-0 survivor closure and two adversarial saturation passes not started.
+- **Next mission:** continue Phase D subtraction (safe deletions without unrelated aliases) or Phase E Tier-0 survivor closure; stopping rule NOT met and `NOT CLOSED` banner preserved.
 
 ## Current pass update (Phases A exit, B, and C partial, 2026-12-27)
 
