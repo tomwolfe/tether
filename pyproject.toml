@@ -26,6 +26,11 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "fast: pure unit tests that do not invoke Lean or external services",
+    "integration: filesystem, git, subprocess, or local-tool integration tests",
+    "live: tests requiring external services, live agents, or a real Lean toolchain",
+]
 
 [tool.ruff.lint]
 # Keep the lint gate stable across ruff versions: pycodestyle errors and
