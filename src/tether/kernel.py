@@ -1,9 +1,10 @@
 """Pure Tether decision kernel for property-based and Lean differential tests.
 
 No function here performs I/O, reads configuration, spawns processes, or
-mutates its inputs. The six decision families are re-exported or implemented
-from the shipped review/verification logic so tests and QED Lean specs bind
-the exact behavior used by the orchestrator and tools.
+mutates its inputs. It is the single implementation of verdict parsing, budget breach, retry
+bounds, oscillation detection, kill-rate arithmetic, and related pure helpers
+called by shipped orchestrator, review, and verification logic so tests and
+QED Lean specs bind the exact behavior used by shipped code.
 """
 from __future__ import annotations
 
