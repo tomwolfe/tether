@@ -2,14 +2,14 @@
   "schema": "mutation-measurement/v1",
   "repo": "QED",
   "module": "axiom_audit.py",
-  "head": "17513b32be021cafcc12849d3b90844c5103552f",
+  "head": "b377496fa672d659732b9c52ab643fc02fbc7e63",
   "required_model": "opencode-go/deepseek-v4.1-flash",
   "module_sha256": "931166c40ff35239128315f5a10f3da2c7911b45ec76a0ddb65ca17a120ed911",
   "generated": 347,
-  "killed": 337,
-  "survived": 10,
+  "killed": 339,
+  "survived": 8,
   "timeout": 0,
-  "kill_rate": 0.9712,
+  "kill_rate": 0.9769,
   "survivors": [
     {
       "site": "80:8",
@@ -19,11 +19,6 @@
     {
       "site": "80:8",
       "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "site": "86:22",
-      "operator": "swap_operands",
       "status": "survived"
     },
     {
@@ -39,11 +34,6 @@
     {
       "site": "147:8",
       "operator": "break_return",
-      "status": "survived"
-    },
-    {
-      "site": "262:21",
-      "operator": "swap_operands",
       "status": "survived"
     },
     {
@@ -79,8 +69,8 @@
       "timeout": 0
     },
     "swap_operands": {
-      "killed": 20,
-      "survived": 3,
+      "killed": 22,
+      "survived": 1,
       "timeout": 0
     },
     "break_return": {
