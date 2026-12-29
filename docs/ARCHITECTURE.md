@@ -21,7 +21,7 @@ src/tether/
                    force kill (SIGKILL / taskkill /T /F) after a short grace
                    period. The active subprocess is tracked per session so
                    cancel(session) can reap in-flight work.
-    experimental.py OpencodeAdapter, PiAdapter (thin presets over CommandAdapter)
+    experimental.py OpencodeAdapter (verified preset over CommandAdapter)
     __init__.py    Registry: resolve_adapter(name, settings)
   verification.py  Runs declared commands safely (shell=False, timeouts, cwd)
   cleanroom.py     Clean-room materializer (dogfood-23): throwaway checkout of

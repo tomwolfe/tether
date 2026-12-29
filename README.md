@@ -1,6 +1,6 @@
 # Tether
 
-Tether is a local CLI orchestration layer that makes autonomous coding agents more reliable. It wraps any coding agent (opencode, aider, claude-code, or an arbitrary CLI) in a structured control loop:
+Tether is a local CLI orchestration layer that makes autonomous coding agents more reliable. It wraps any coding agent through the verified opencode preset or an arbitrary CLI command adapter in a structured control loop:
 
 **Mission Contract → Planning → Execution → Verification → Recovery → Rollback/Audit**
 

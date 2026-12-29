@@ -18,3 +18,5 @@ build/
 # content-addressed by the merkle root, not by commit); gitignore keeps them
 # out of `git status` so the ledger's dirty flag reports source changes only.
 output/
+
+evidence/mutation_shards/
