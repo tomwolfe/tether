@@ -52,7 +52,10 @@
       "ruff check src tests scripts tools",
       "mypy src/tether"
     ],
-    "timeout_seconds": 900
+    "timeout_seconds": 900,
+    "clean_room_copy": [
+      "../QED"
+    ]
   },
   "review": {
     "enabled": true,
