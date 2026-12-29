@@ -1,0 +1,71 @@
+mission:
+  name: two-repo-46-phase1c-phase6-mechanical-cleanup-final
+  goal: |
+    Phase 1c and Phase 6 mechanical cleanup mission (deterministic command, does
+    not count toward genuine utility; do not commit). Run these three exact
+    commands ONCE each, in order, from the tether repo root, then stop:
+
+    python3 -c "import base64; exec(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmltcG9ydCBqc29uCnJvb3QgPSBQYXRoKCcuJykKY3VyID0gc2V0KGpzb24ubG9hZHMoUGF0aCgnVFdPX1JFUE9fQ1VSUkVOVF9NSVNTSU9OUy5qc29uJykucmVhZF90ZXh0KGVuY29kaW5nPSd1dGYtOCcpKVsnY3VycmVudF9taXNzaW9ucyddKQprZWVwX2V4dHJhID0geydkb2dmb29kLTE0LXJlYWwtYWRhcHRlci1hbmQtb3BlcmF0aW9uYWwtaW50ZWxsaWdlbmNlJywnZG9nZm9vZC0yMS1idWRnZXQtZ3VhcmRyYWlscycsJ2RvZ2Zvb2QtNDAtY2xlYW5yb29tLWtpbGxyYXRlLWNsb3N1cmUnfQptaXNzaW9ucyA9IFBhdGgoJ21pc3Npb25zJykKa2VwdCwgZGVsZXRlZCA9IFtdLCBbXQpmb3IgcCBpbiBzb3J0ZWQobWlzc2lvbnMuZ2xvYignKi55YW1sJykpOgogICAga2VlcCA9IHAuc3RlbSBpbiBjdXIgb3IgcC5zdGVtIGluIGtlZXBfZXh0cmEgb3IgKHAuc3RlbS5zdGFydHN3aXRoKCd0d28tcmVwby00JykgYW5kIG5vdCBwLnN0ZW0uc3RhcnRzd2l0aCgndHdvLXJlcG8tNDEtJykgYW5kIG5vdCBwLnN0ZW0uc3RhcnRzd2l0aCgndHdvLXJlcG8tNDItJykpCiAgICBpZiBrZWVwOgogICAgICAgIGtlcHQuYXBwZW5kKHApCiAgICBlbHNlOgogICAgICAgIGRlbGV0ZWQuYXBwZW5kKHAubmFtZSkKICAgICAgICBwLnVubGluaygpCmxpbmVzID0gWycjIFRldGhlciBNaXNzaW9uIEluZGV4JywnJywnQ3VycmVudCBjbG9zdXJlIG1pc3Npb25zIHBsdXMgdGhlIG1pc3Npb24gZmlsZXMgcGlubmVkIGJ5IHJlcG9zaXRvcnkgdGVzdHMgYW5kIHRoZScsJ2N1cnJlbnQgcGFzcyBtaXNzaW9uIGZpbGVzIGFyZSByZXRhaW5lZC4gU3VwZXJzZWRlZCByZWRvIG1pc3Npb25zLCBmYWlsZWQgYXR0ZW1wdHMsJywnaGlzdG9yaWNhbCBwb3J0Zm9saW8gbWlzc2lvbnMsIGFuZCBxdWFyYW50aW5lLWVyYSBtaXNzaW9uIFlBTUwgZmlsZXMgd2VyZSBkZWxldGVkJywndG8gbWVldCB0aGUgYW1lbmRlZCBQaGFzZSAwIG1pc3Npb24tY291bnQgY2FwIChyZWR1Y2VkIGJ5IGF0IGxlYXN0IGhhbGYpLicsJycsZidSZXRhaW5lZCBtaXNzaW9uIFlBTUwgZmlsZXM6IHtsZW4oa2VwdCl9LiBEZWxldGVkIHN1cGVyc2VkZWQgbWlzc2lvbiBZQU1MIGZpbGVzOiB7bGVuKGRlbGV0ZWQpfS4nLCcnLCd8IE1pc3Npb24gfCBQYXRoIHwgQmFzaXMgfCcsJ3wtLS18LS0tfC0tLXwnXQpmb3IgcCBpbiBrZXB0OgogICAgYmFzaXMgPSAnY3VycmVudCBjbG9zdXJlIGV2aWRlbmNlJyBpZiBwLnN0ZW0gaW4gY3VyIGVsc2UgKCdkb2N1bWVudGF0aW9uIHRydXRoIHRlc3QgcGluJyBpZiBwLnN0ZW0gaW4ga2VlcF9leHRyYSBlbHNlICdjdXJyZW50IHBhc3MgbWlzc2lvbiBmaWxlJykKICAgIGxpbmVzLmFwcGVuZChmJ3wgYHtwLnN0ZW19YCB8IGBtaXNzaW9ucy97cC5uYW1lfWAgfCB7YmFzaXN9IHwnKQpQYXRoKCdNSVNTSU9OU19JTkRFWC5tZCcpLndyaXRlX3RleHQoJ1xuJy5qb2luKGxpbmVzKSArICdcbicsIGVuY29kaW5nPSd1dGYtOCcpCnByaW50KCdNSVNTSU9OUyBDTEVBTkVEJywgbGVuKGtlcHQpLCBsZW4oZGVsZXRlZCkpCg==').decode())"
+
+    python3 -c "import base64; exec(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnNoYXJkcyA9IFBhdGgoJ2V2aWRlbmNlL211dGF0aW9uX3NoYXJkcycpCmlmIHNoYXJkcy5leGlzdHMoKToKICAgIGZvciBwIGluIHNvcnRlZChzaGFyZHMucmdsb2IoJyonKSwgcmV2ZXJzZT1UcnVlKToKICAgICAgICBpZiBwLmlzX2ZpbGUoKSBvciBwLmlzX3N5bWxpbmsoKToKICAgICAgICAgICAgcC51bmxpbmsoKQogICAgICAgIGVsaWYgcC5pc19kaXIoKToKICAgICAgICAgICAgcC5ybWRpcigpCiAgICBzaGFyZHMucm1kaXIoKQpnaV9wYXRoID0gUGF0aCgnLmdpdGlnbm9yZScpCmdpID0gZ2lfcGF0aC5yZWFkX3RleHQoZW5jb2Rpbmc9J3V0Zi04JykKaWYgJ2V2aWRlbmNlL211dGF0aW9uX3NoYXJkcy8nIG5vdCBpbiBnaToKICAgIGlmIG5vdCBnaS5lbmRzd2l0aCgnXG4nKToKICAgICAgICBnaSArPSAnXG4nCiAgICBnaSArPSAnXG5ldmlkZW5jZS9tdXRhdGlvbl9zaGFyZHMvXG4nCiAgICBnaV9wYXRoLndyaXRlX3RleHQoZ2ksIGVuY29kaW5nPSd1dGYtOCcpCnByaW50KCdTSEFSRFMgQ0xFQU5FRCcpCg==').decode())"
+
+    python3 -c "import base64; exec(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmFyY2ggPSBQYXRoKCdkb2NzL0FSQ0hJVEVDVFVSRS5tZCcpCmEgPSBhcmNoLnJlYWRfdGV4dChlbmNvZGluZz0ndXRmLTgnKQphMiA9IGEucmVwbGFjZSgnICAgIGV4cGVyaW1lbnRhbC5weSBPcGVuY29kZUFkYXB0ZXIsIFBpQWRhcHRlciAodGhpbiBwcmVzZXRzIG92ZXIgQ29tbWFuZEFkYXB0ZXIpJywnICAgIGV4cGVyaW1lbnRhbC5weSBPcGVuY29kZUFkYXB0ZXIgKHZlcmlmaWVkIHByZXNldCBvdmVyIENvbW1hbmRBZGFwdGVyKScpCmFzc2VydCBhMiAhPSBhCmFyY2gud3JpdGVfdGV4dChhMiwgZW5jb2Rpbmc9J3V0Zi04JykKcmVhZG1lID0gUGF0aCgnUkVBRE1FLm1kJykKciA9IHJlYWRtZS5yZWFkX3RleHQoZW5jb2Rpbmc9J3V0Zi04JykKcjIgPSByLnJlcGxhY2UoJ0l0IHdyYXBzIGFueSBjb2RpbmcgYWdlbnQgKG9wZW5jb2RlLCBhaWRlciwgY2xhdWRlLWNvZGUsIG9yIGFuIGFyYml0cmFyeSBDTEkpIGluIGEgc3RydWN0dXJlZCBjb250cm9sIGxvb3A6JywnSXQgd3JhcHMgYW55IGNvZGluZyBhZ2VudCB0aHJvdWdoIHRoZSB2ZXJpZmllZCBvcGVuY29kZSBwcmVzZXQgb3IgYW4gYXJiaXRyYXJ5IENMSSBjb21tYW5kIGFkYXB0ZXIgaW4gYSBzdHJ1Y3R1cmVkIGNvbnRyb2wgbG9vcDonKQphc3NlcnQgcjIgIT0gcgpyZWFkbWUud3JpdGVfdGV4dChyMiwgZW5jb2Rpbmc9J3V0Zi04JykKcHJpbnQoJ0RPQ1MgRklYRUQnKQo=').decode())"
+
+    They fix stale README/ARCHITECTURE claims, delete superseded mission YAML
+    files while retaining current tether closure missions and test-pinned
+    missions, write MISSIONS_INDEX.md, delete regenerable
+    evidence/mutation_shards cache files, and gitignore that cache directory.
+constraints:
+  - "Only modify README.md, docs/ARCHITECTURE.md, .gitignore, MISSIONS_INDEX.md, missions/*.yaml, and delete evidence/mutation_shards/** via the exact commands; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - README.md
+  - docs/ARCHITECTURE.md
+  - .gitignore
+  - MISSIONS_INDEX.md
+  - missions/**
+  - evidence/mutation_shards/**
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import json; from pathlib import Path; from tether.mission import load_mission; assert 'verified opencode preset or an arbitrary CLI command adapter' in Path('README.md').read_text(); a=Path('docs/ARCHITECTURE.md').read_text(); assert 'PiAdapter' not in a; assert not Path('evidence/mutation_shards').exists(); assert 'evidence/mutation_shards/' in Path('.gitignore').read_text(); assert Path('MISSIONS_INDEX.md').exists(); cur=set(json.load(open('TWO_REPO_CURRENT_MISSIONS.json'))['current_missions']); files=list(Path('missions').glob('*.yaml')); assert all((Path('missions')/(n+'.yaml')).exists() for n in cur if not n.startswith(('qed-','two-repo-04c'))); assert len(files) <= 160, len(files); [load_mission(p) for p in files]; print('CLEANUP OK', len(files))\""
+    - "python3 -m pytest tests/test_docs.py tests/test_core.py tests/test_safety.py tests/test_complexity_accounting.py -q -p no:cacheprovider"
+  timeout_seconds: 600
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "400"
+    timeout_seconds: 500
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "400"
+    timeout_seconds: 500
