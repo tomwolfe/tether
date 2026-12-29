@@ -68,6 +68,7 @@ This section is the current failure report for this pass; all sections below rem
 - `two-repo-45` session `d941214100bf`: 4019-char deterministic command hit PTY line truncation before docs edits. Reverted; superseded by split commands in 46.
 - `two-repo-49` session `4090b77efe14`: review rejected canonical-suite refresh because script filtered bare Tether test basenames with root `Path.exists()`, producing empty suites. Reverted; fixed in 51.
 - `two-repo-50` session `ea3816a74eea`: deterministic refresh hit 400s wrapper timeout during objective-evidence generator after partial edits. Reverted; rerun with 1200s budget succeeded as mission 51.
+- `two-repo-59` session `caa115a3f706`: report-update mission failed clean-room verification on exact-hash assertions even though the captured patch reproduced the same hashes locally; partial changes reverted and rerun with content assertions succeeded as mission 60.
 
 ### Residual gaps (honest, fail-closed)
 - **Phase 2 not started:** QED `agentic_pipeline.py` (3,610 lines) not split into statement binding/type inference/tactic policy/Lean invocation; `test_pipeline.py` not split into fast non-Lean tests; binding duplication against `claim_binding.py`/`axiom_audit.py` not removed; parser shape predicates not pruned; QED parser/claim_binding/artifact_guard/pipeline not remeasured. QED parser kill rate 0.9458 < Tier-0 0.95; agentic_pipeline 0.6352 far below bar.
