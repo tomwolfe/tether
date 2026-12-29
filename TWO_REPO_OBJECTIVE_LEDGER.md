@@ -533,3 +533,43 @@ Phase 3 subtraction note (mission two-repo-11b, session 46d18d211764): the Tier-
 Baseline-gate note (mission two-repo-14d): the deleted test_conformance.py was removed from the canonical suite sets in evidence/canonical_suites.json after Phase 3 feature deletion, and tools/enumerate_mutations.py now fails closed (writing no report) when the clean-clone HEAD baseline suite fails or reports no passing tests.
 
 Canonical-map cleanup note (mission two-repo-17c): the canonical suite map was amended by adding `src/tether/kernel.py` (`test_kernel_properties.py`) and `src/tether/__main__.py` (`test_main_entry.py`), and the contradictory unmeasured fixture `src/tether/_oscillation_fixture.py` was deleted together with `tests/test_oscillation_fixture.py`. Baseline table rows for deleted modules remain historical baseline records only; existing frozen rows and floors are unchanged.
+
+## Ledger v4 amendment - Phase 0 amended objective (tiered mutation bars, complexity caps, evidence and mission compression)
+
+**Status:** appended by genuine mission `two-repo-40-phase0-amended-objective` (session `SESSION_PLACEHOLDER`, review approve). This amendment is the Phase 0 authoritative objective for the current pass. It strengthens all complexity, evidence, mission, and Lean-binding rules. It does not lower or waive any hard constraint (`false_green_count`, `semantic_mismatch_count`, `unreproducible_gate_count`, `stale_or_contradictory_claims`, `sibling_repo_dependencies`, `human_rescue_events` remain zero), the sealed utility floors and utility bar in section C, the operator-v2 full-enumeration rule in 4.2, the Lean-elaborated semantic oracle rule in 4.3, salvage counting in 4.4, wrapper fail-closed rules in 4.5, fail-closed reporting in 4.6, or model-pin/sandbox/clean-room/review requirements in 1.3 and 4.5.
+
+### A. Objective priority order (authoritative for this pass)
+
+Minimize in this lexicographic order:
+
+1. `false_green_count` and `semantic_mismatch_count`.
+2. `unreproducible_gate_count`.
+3. sealed utility floors (section C), with `utility_deficit` reported as a required component.
+4. total tracked complexity.
+5. risk-weighted Tier-0 surviving mutants.
+6. median sends and cost.
+
+All existing objective components remain reported with their original definitions; the order above is the amended optimization priority and does not remove any component.
+
+### B. Tiered mutation bars
+
+Full operator-v2 enumeration over every declared core module remains required; sampled mutation is still not accepted. Mutants are killed by behavioral tests only. String-literal and docstring mutants are advisory unless the text is itself the contract. Timeouts remain their own class and are never counted as killed. A surviving mutant may be reclassified as equivalent only with an individual technical equivalence argument naming file, site, operator, and why behavior is unchanged; no blanket suppression or category suppression is permitted.
+
+Closure bars by tier:
+
+- **Tier 0** (`verification`, `git_safety`, `cleanroom`, `audit`, `review_policy`, `mission`/`models`, `adapters/command`, QED `parser`, `claim_binding`, `axiom_audit`, `artifact_guard`, and the statement-binding path): kill rate >= 0.95, zero non-equivalent survivors in enumerated critical functions, and zero timeouts.
+- **Tier 1** (orchestrator decision logic, `config`, `reliability`, `context_files`, QED type inference, and tactic policy): kill rate >= 0.90.
+- **Tier 2** (CLI presentation, `describe`, adapter registry, `mock`, experimental preset, and sessions analytics): kill rate >= 0.80.
+
+This tiered bar is the mutation-closure criterion for the amended pass and replaces only the exhaustive-100%-kill reading of stopping-rule item 3; full enumeration, per-entry equivalence discipline, the zero-timeout requirement, and every other stopping-rule item remain in force.
+
+### C. Complexity caps (by deletion, not compression)
+
+- Tether + QED declared core modules: `core_lines_of_code` <= 13,700, achieved by deletion (this supersedes the 14,886 ceiling with a stricter cap; moving code between files or compressing formatting does not count as reduction).
+- Test LOC must not net-increase across this pass relative to the baseline at the start of the pass; new behavioral tests must be offset by consolidation or deletion of superseded tests.
+- Tracked evidence files in tether and QED combined must be fewer than 500: summaries plus hashes only; regenerable caches and shards must be gitignored and regenerable.
+- Tracked mission files in tether and QED combined must be reduced by at least half relative to baseline by deleting superseded redo missions, keeping the final mission per line plus an index.
+
+### D. Lean binding
+
+A Lean theorem not bound to shipped code by statement hash, source hash, and axiom audit is illustrative only, must be labeled as such, and is not closure evidence. `TetherInvariants.lean` may be extended only for shipped functions actually called by shipped code, with Python property tests differentially checking the Lean definitions.
