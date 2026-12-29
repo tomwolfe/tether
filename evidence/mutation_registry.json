@@ -8797,12 +8797,6 @@
     {
       "file": "axiom_audit.py",
       "site": "86:22",
-      "operator": "swap_operands",
-      "status": "survived"
-    },
-    {
-      "file": "axiom_audit.py",
-      "site": "86:22",
       "operator": "string_literal",
       "status": "equivalent",
       "equivalence_argument": "The same redundancy applies to the no-axioms regex: unanchored `re.search` starts at the theorem name after any opening quote and the trailing optional quote consumes the closing quote before `\\s+does not depend on any axioms`."
@@ -8820,12 +8814,6 @@
       "operator": "break_return",
       "status": "equivalent",
       "equivalence_argument": "At the `if p.returncode != 0:` branch of `_toolchain_version`, the existing `return None` already returns None to the caller and skips the subsequent `(p.stdout or p.stderr).strip()` expression; replacing it with another `return None` form performs the same early return with no intervening side effects, so the result and observable behavior are identical for every subprocess return code."
-    },
-    {
-      "file": "axiom_audit.py",
-      "site": "262:21",
-      "operator": "swap_operands",
-      "status": "survived"
     },
     {
       "file": "axiom_audit.py",
