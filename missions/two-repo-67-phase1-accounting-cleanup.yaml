@@ -1,0 +1,81 @@
+{
+  "mission": {
+    "name": "two-repo-67-phase1-accounting-cleanup",
+    "goal": "Perform two short deterministic commands (no commit) to repair Phase 1 accounting: command 1 deletes the rejected failed mission YAML two-repo-66, adds qed-39 and this mission to the manifest, and regenerates the Tether mission index; command 2 appends a computed live Batch A result section to TWO_REPO_PHASE1_KEEP_DELETE.md. Run both commands exactly in order and stop.\n\n    python3 -c \"from pathlib import Path\\nimport json\\np=Path('missions/two-repo-66-phase1-subtract-account.yaml')\\nif p.exists(): p.unlink()\\nmp=Path('TWO_REPO_CURRENT_MISSIONS.json')\\nd=json.loads(mp.read_text(encoding='utf-8'))\\nfor n in ('qed-39-phase1-delete-quarantine', 'two-repo-67-phase1-accounting-cleanup'):\\n    if n not in d['current_missions']: d['current_missions'].append(n)\\nmp.write_text(json.dumps(d, indent=2)+'\\\\n', encoding='utf-8')\\nfiles=sorted(Path('missions').glob('*.yaml'))\\ncur=set(d['current_missions'])\\nL=['# Tether Mission Index','','Current closure missions plus the mission files pinned by repository tests and the','current pass mission files are retained. Superseded redo missions, failed attempts,','historical portfolio missions, and quarantine-era mission YAML files were deleted','to meet the amended Phase 6 mission-count cap (reduced by at least half).','',f'Retained mission YAML files: {len(files)}.','','| Mission | Path | Basis |','|---|---|---|']\\nfor f in files:\\n    b='current closure evidence' if f.stem in cur else 'current pass mission file'\\n    L.append(f'| `{f.stem}` | `missions/{f.name}` | {b} |')\\nPath('MISSIONS_INDEX.md').write_text('\\\\n'.join(L)+'\\\\n', encoding='utf-8')\\nprint('INDEX+MANIFEST OK', len(files))\"\n\n    python3 -c \"import sys\\nfrom pathlib import Path\\nsys.path.insert(0,'scripts')\\nfrom complexity_accounting import compute_complexity_accounting\\na=compute_complexity_accounting(Path('.'), Path('../QED'))\\ndoc=Path('TWO_REPO_PHASE1_KEEP_DELETE.md')\\nt=doc.read_text(encoding='utf-8')\\nif '## Accepted Batch A result (computed live)' not in t:\\n    c=a['categories']\\n    s=('\\\\n\\\\n## Accepted Batch A result (computed live)\\\\n\\\\n'\\n       '- Baseline before product changes: core 14,736; extended total 87,399.\\\\n'\\n       f\\\"- Live after accepted QED quarantine deletion (commit b42f680) and this accounting cleanup: core {a['core_lines_of_code']}; extended total {a['total_lines']}.\\\\n\\\"\\n       f\\\"- Delta vs baseline: core {a['core_lines_of_code']-14736}; extended total {a['total_lines']-87399}.\\\\n\\\"\\n       '- Utility impact: none for declared QED shapes or Tether core gates; deleted QED artifacts were quarantined downstream/demo/check material. No floor, test bar, sandbox, review, or model pin was weakened.\\\\n'\\n       f\\\"- Remaining core gap vs <=13,700: {a['core_lines_of_code']-13700} lines; Batch B/C/D remain planned.\\\\n\\\")\\n    doc.write_text(t.rstrip('\\\\n')+s, encoding='utf-8')\\nprint('TABLE ACCOUNTING OK', a['core_lines_of_code'], a['total_lines'])\"\n"
+  },
+  "constraints": [
+    "Only modify the files via the two exact commands; do not commit.",
+    "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+  ],
+  "git_state_guard": true,
+  "sandbox_mode": "enforce",
+  "require_change": true,
+  "allowed_paths": [
+    "missions/two-repo-66-phase1-subtract-account.yaml",
+    "TWO_REPO_CURRENT_MISSIONS.json",
+    "MISSIONS_INDEX.md",
+    "TWO_REPO_PHASE1_KEEP_DELETE.md",
+    ".ruff_cache/**",
+    ".pytest_cache/**",
+    ".mypy_cache/**",
+    "**/__pycache__/**"
+  ],
+  "forbidden_paths": [
+    ".git/**",
+    ".tether/**",
+    "../.tether-operator/**",
+    "/Users/tom/Documents/apps/.tether-operator/**",
+    "../QED/**"
+  ],
+  "verification": {
+    "clean_room": true,
+    "commands": [
+      "python3 -c \"from pathlib import Path; import json; assert not Path('missions/two-repo-66-phase1-subtract-account.yaml').exists(); idx=Path('MISSIONS_INDEX.md').read_text(); assert 'Retained mission YAML files: 165.' in idx; assert len(list(Path('missions').glob('*.yaml')))==165; d=json.load(open('TWO_REPO_CURRENT_MISSIONS.json'))['current_missions']; assert 'qed-39-phase1-delete-quarantine' in d and 'two-repo-67-phase1-accounting-cleanup' in d and 'two-repo-66-phase1-subtract-account' not in d; t=Path('TWO_REPO_PHASE1_KEEP_DELETE.md').read_text(); assert 'Accepted Batch A result (computed live)' in t and 'Utility impact: none' in t; print('ACCOUNTING CLEANUP OK')\"",
+      "python3 -m pytest tests/test_docs.py tests/test_complexity_accounting.py -q -p no:cacheprovider"
+    ],
+    "timeout_seconds": 600
+  },
+  "review": {
+    "enabled": true,
+    "required": true,
+    "adapter": "command",
+    "retry_on_rejection": false
+  },
+  "recovery": {
+    "max_attempts": 1
+  },
+  "budget": {
+    "max_wall_seconds": 1200,
+    "max_sends": 4
+  },
+  "adapter": "opencode",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "adapters": {
+    "opencode": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    },
+    "command": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    }
+  }
+}
