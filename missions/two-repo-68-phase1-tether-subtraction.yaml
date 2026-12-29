@@ -28,6 +28,7 @@
     "tests/test_orchestrator_survivor_closure_batch2.py",
     "tests/test_ops_pipeline.py",
     "tests/test_mutation.py",
+    "tests/test_recovery_integrity.py",
     "tests/test_scrub.py",
     "tests/test_adapters_describe.py",
     "tests/test_docs.py",
