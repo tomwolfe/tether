@@ -3,9 +3,9 @@
 Current closure missions plus the mission files pinned by repository tests and the
 current pass mission files are retained. Superseded redo missions, failed attempts,
 historical portfolio missions, and quarantine-era mission YAML files were deleted
-to meet the amended Phase 0 mission-count cap (reduced by at least half).
+to meet the amended Phase 6 mission-count cap (reduced by at least half).
 
-Retained mission YAML files: 157.
+Retained mission YAML files: 162.
 
 | Mission | Path | Basis |
 |---|---|---|
@@ -166,3 +166,8 @@ Retained mission YAML files: 157.
 | `two-repo-48-phase01-report-update` | `missions/two-repo-48-phase01-report-update.yaml` | current pass mission file |
 | `two-repo-51-phase6-evidence-refresh-final` | `missions/two-repo-51-phase6-evidence-refresh-final.yaml` | current closure evidence |
 | `two-repo-52-phase6-report-update` | `missions/two-repo-52-phase6-report-update.yaml` | current pass mission file |
+| `two-repo-53-phase3-kernel-wiring` | `missions/two-repo-53-phase3-kernel-wiring.yaml` | current closure evidence |
+| `two-repo-55-phase3b-tether-lean-differential-update` | `missions/two-repo-55-phase3b-tether-lean-differential-update.yaml` | current closure evidence |
+| `two-repo-56-phase3-evidence-refresh` | `missions/two-repo-56-phase3-evidence-refresh.yaml` | current closure evidence |
+| `two-repo-58-phase3-kernel-docstring` | `missions/two-repo-58-phase3-kernel-docstring.yaml` | current closure evidence |
+| `two-repo-60-phase3-report-update-final` | `missions/two-repo-60-phase3-report-update-final.yaml` | current pass mission file |

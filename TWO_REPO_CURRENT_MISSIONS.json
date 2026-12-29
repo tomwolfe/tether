@@ -199,7 +199,13 @@
     "two-repo-46-phase1c-phase6-mechanical-cleanup-final",
     "two-repo-47-phase1d-test-tier-markers",
     "qed-36-phase1-docs-and-compression",
-    "two-repo-51-phase6-evidence-refresh-final"
+    "two-repo-51-phase6-evidence-refresh-final",
+    "two-repo-53-phase3-kernel-wiring",
+    "two-repo-55-phase3b-tether-lean-differential-update",
+    "two-repo-56-phase3-evidence-refresh",
+    "two-repo-58-phase3-kernel-docstring",
+    "qed-37-phase3b-lean-shipped-binding",
+    "qed-38-phase3-index-update"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
