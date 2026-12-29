@@ -193,7 +193,12 @@
     "two-repo-35c-refresh-mutation-registry",
     "two-repo-36a-add-untracked-helper-tests",
     "two-repo-36b-remeasure-untracked-helper",
-    "two-repo-36c-refresh-mutation-registry"
+    "two-repo-36c-refresh-mutation-registry",
+    "two-repo-40-phase0-amended-objective",
+    "two-repo-43-phase1-delete-autoprobes-final",
+    "two-repo-46-phase1c-phase6-mechanical-cleanup-final",
+    "two-repo-47-phase1d-test-tier-markers",
+    "qed-36-phase1-docs-and-compression"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
