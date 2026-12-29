@@ -1,0 +1,63 @@
+mission:
+  name: two-repo-52-phase6-report-update
+  goal: |
+    Phase 6 evidence/report update (deterministic command; does not count toward
+    genuine utility; do not commit). Run ONLY this exact command once from the
+    tether repo root and stop:
+
+    python3 -c "import base64; exec(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmltcG9ydCBqc29uCmJsb2NrID0gUGF0aCgnUEhBU0VfUkVQT1JUX0JMT0NLLm1kJykucmVhZF90ZXh0KGVuY29kaW5nPSd1dGYtOCcpCnJwID0gUGF0aCgnVFdPX1JFUE9fQ1VSUkVOVF9GQUlMVVJFX1JFUE9SVC5tZCcpCnIgPSBycC5yZWFkX3RleHQoZW5jb2Rpbmc9J3V0Zi04JykKc3RhcnQgPSByLmluZGV4KCcjIyBDdXJyZW50IHBhc3MgdXBkYXRlJykKZW5kID0gci5pbmRleCgnXG4jIyBDdXJyZW50IHBhc3MgdXBkYXRlJywgc3RhcnQgKyA1KQpycC53cml0ZV90ZXh0KHJbOnN0YXJ0XSArIGJsb2NrICsgcltlbmQrMTpdLCBlbmNvZGluZz0ndXRmLTgnKQptcCA9IFBhdGgoJ1RXT19SRVBPX0NVUlJFTlRfTUlTU0lPTlMuanNvbicpCm0gPSBqc29uLmxvYWRzKG1wLnJlYWRfdGV4dChlbmNvZGluZz0ndXRmLTgnKSkKaWYgJ3R3by1yZXBvLTUxLXBoYXNlNi1ldmlkZW5jZS1yZWZyZXNoLWZpbmFsJyBub3QgaW4gbVsnY3VycmVudF9taXNzaW9ucyddOgogICAgbVsnY3VycmVudF9taXNzaW9ucyddLmFwcGVuZCgndHdvLXJlcG8tNTEtcGhhc2U2LWV2aWRlbmNlLXJlZnJlc2gtZmluYWwnKQptcC53cml0ZV90ZXh0KGpzb24uZHVtcHMobSwgaW5kZW50PTIpICsgJ1xuJywgZW5jb2Rpbmc9J3V0Zi04JykKZm9yIG5hbWUgaW4gWyd0d28tcmVwby00OS1waGFzZTYtZXZpZGVuY2UtcmVmcmVzaC55YW1sJywgJ3R3by1yZXBvLTUwLXBoYXNlNi1ldmlkZW5jZS1yZWZyZXNoLXJlZG8ueWFtbCddOgogICAgcCA9IFBhdGgoJ21pc3Npb25zJykgLyBuYW1lCiAgICBpZiBwLmV4aXN0cygpOgogICAgICAgIHAudW5saW5rKCkKY3VyID0gc2V0KG1bJ2N1cnJlbnRfbWlzc2lvbnMnXSkKZXh0cmEgPSB7J2RvZ2Zvb2QtMTQtcmVhbC1hZGFwdGVyLWFuZC1vcGVyYXRpb25hbC1pbnRlbGxpZ2VuY2UnLCdkb2dmb29kLTIxLWJ1ZGdldC1ndWFyZHJhaWxzJywnZG9nZm9vZC00MC1jbGVhbnJvb20ta2lsbHJhdGUtY2xvc3VyZSd9CmZpbGVzID0gc29ydGVkKFBhdGgoJ21pc3Npb25zJykuZ2xvYignKi55YW1sJykpCmxpbmVzID0gWycjIFRldGhlciBNaXNzaW9uIEluZGV4JywnJywnQ3VycmVudCBjbG9zdXJlIG1pc3Npb25zIHBsdXMgdGhlIG1pc3Npb24gZmlsZXMgcGlubmVkIGJ5IHJlcG9zaXRvcnkgdGVzdHMgYW5kIHRoZScsJ2N1cnJlbnQgcGFzcyBtaXNzaW9uIGZpbGVzIGFyZSByZXRhaW5lZC4gU3VwZXJzZWRlZCByZWRvIG1pc3Npb25zLCBmYWlsZWQgYXR0ZW1wdHMsJywnaGlzdG9yaWNhbCBwb3J0Zm9saW8gbWlzc2lvbnMsIGFuZCBxdWFyYW50aW5lLWVyYSBtaXNzaW9uIFlBTUwgZmlsZXMgd2VyZSBkZWxldGVkJywndG8gbWVldCB0aGUgYW1lbmRlZCBQaGFzZSAwIG1pc3Npb24tY291bnQgY2FwIChyZWR1Y2VkIGJ5IGF0IGxlYXN0IGhhbGYpLicsJycsZidSZXRhaW5lZCBtaXNzaW9uIFlBTUwgZmlsZXM6IHtsZW4oZmlsZXMpfS4nLCcnLCd8IE1pc3Npb24gfCBQYXRoIHwgQmFzaXMgfCcsJ3wtLS18LS0tfC0tLXwnXQpmb3IgcCBpbiBmaWxlczoKICAgIGJhc2lzID0gJ2N1cnJlbnQgY2xvc3VyZSBldmlkZW5jZScgaWYgcC5zdGVtIGluIGN1ciBlbHNlICgnZG9jdW1lbnRhdGlvbiB0cnV0aCB0ZXN0IHBpbicgaWYgcC5zdGVtIGluIGV4dHJhIGVsc2UgJ2N1cnJlbnQgcGFzcyBtaXNzaW9uIGZpbGUnKQogICAgbGluZXMuYXBwZW5kKGYnfCBge3Auc3RlbX1gIHwgYG1pc3Npb25zL3twLm5hbWV9YCB8IHtiYXNpc30gfCcpClBhdGgoJ01JU1NJT05TX0lOREVYLm1kJykud3JpdGVfdGV4dCgnXG4nLmpvaW4obGluZXMpICsgJ1xuJywgZW5jb2Rpbmc9J3V0Zi04JykKUGF0aCgnUEhBU0VfUkVQT1JUX0JMT0NLLm1kJykudW5saW5rKCkKcHJpbnQoJ1JFUE9SVDIgVVBEQVRFIE9LJykK').decode())"
+
+constraints:
+  - "Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md, TWO_REPO_CURRENT_MISSIONS.json, MISSIONS_INDEX.md, delete PHASE_REPORT_BLOCK.md and missions 49/50 YAML via the exact command; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - TWO_REPO_CURRENT_FAILURE_REPORT.md
+  - TWO_REPO_CURRENT_MISSIONS.json
+  - MISSIONS_INDEX.md
+  - PHASE_REPORT_BLOCK.md
+  - missions/two-repo-49-phase6-evidence-refresh.yaml
+  - missions/two-repo-50-phase6-evidence-refresh-redo.yaml
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"import hashlib,json; from pathlib import Path; assert hashlib.sha256(Path('TWO_REPO_CURRENT_FAILURE_REPORT.md').read_bytes()).hexdigest()=='40e0384536b38d7043c697a951ba307deabd4716f0ae1f6297e080bfa8192806'; assert hashlib.sha256(Path('TWO_REPO_CURRENT_MISSIONS.json').read_bytes()).hexdigest()=='98a865e756f8f0a4e0fb793ea3d57c92ca88cfdf51e3bdc97e03330248759fdb'; assert hashlib.sha256(Path('MISSIONS_INDEX.md').read_bytes()).hexdigest()=='6e850d1eba64a07b95f444d18673fe17329c44fcf7308f0ccf9f23fed184f689'; assert not Path('PHASE_REPORT_BLOCK.md').exists(); assert not Path('missions/two-repo-49-phase6-evidence-refresh.yaml').exists(); assert not Path('missions/two-repo-50-phase6-evidence-refresh-redo.yaml').exists(); t=Path('TWO_REPO_CURRENT_FAILURE_REPORT.md').read_text(); assert 'Status: NOT CLOSED' in t[:600] and 'stale_or_contradictory_claims' in t and '**0**' in t; d=json.load(open('TWO_REPO_CURRENT_MISSIONS.json')); assert 'two-repo-51-phase6-evidence-refresh-final' in d['current_missions']; print('REPORT2 VERIFIED')\""
+    - "python3 -m pytest tests/test_two_repo_report.py tests/test_docs.py tests/test_complexity_accounting.py -q -p no:cacheprovider"
+  timeout_seconds: 600
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "400"
+    timeout_seconds: 500
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "400"
+    timeout_seconds: 500
