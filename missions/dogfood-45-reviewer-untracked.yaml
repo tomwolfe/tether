@@ -49,13 +49,6 @@ verification:
     enabled: true
     fail_below: 0.5
     max_mutants: 12
-  auto_probes:
-    enabled: true
-    # The `--adapter` CLI override only replaces the top-level agent adapter;
-    # auto_probes.adapter is a separate field and stayed on `mock`, so the
-    # synthesized-probe tier silently ran against the fake adapter and failed
-    # with "no fenced yaml block found". Pin the real model here.
-    adapter: opencode
 adapters:
   opencode:
     command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]

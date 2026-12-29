@@ -26,7 +26,6 @@ from tether.models import (
     AgentState,
     AssertionResult,
     AssertionSpec,
-    AutoProbesSpec,
     BudgetSpec,
     CheckpointInfo,
     MissionContract,
@@ -152,8 +151,6 @@ class _ScriptedAdapter(AgentAdapter):
         if session.session_id.endswith("-review"):
             return AgentState(status="completed",
                               logs="REVIEW: APPROVE\nlooks good")
-        if session.session_id.endswith("-auto-probes"):
-            return AgentState(status="completed", logs="")
         if len(self.prompts) == 1:
             return AgentState(status="completed", logs="plan text")
         return AgentState(status="completed", logs="done")
@@ -838,116 +835,6 @@ def _review_excerpt(prompt: str) -> str:
     return prompt[start:end]
 
 
-def test_synthesize_auto_probes_artifacts_prompt_failures_and_events(
-        tmp_path, monkeypatch, caplog):
-    project = tmp_path / "proj"
-    project.mkdir()
-    reviewer = _ScriptedAdapter(name="rev")
-
-    def handler(prompt, session, adapter):
-        return AgentState(status="completed", logs="YAML")
-
-    reviewer.handler = handler
-    orch = Orchestrator(_ScriptedAdapter(), TetherConfig(
-        audit_dir=".tether/sessions"), project, session_id="sess",
-        reviewer=reviewer)
-    captured = {}
-
-    def fake_build(goal, artifact_name, excerpt, max_probes=6):
-        captured.update(goal=goal, artifact=artifact_name,
-                        excerpt=excerpt, max_probes=max_probes)
-        return "SYNTH-PROMPT"
-
-    monkeypatch.setattr(orch_mod, "build_synthesis_prompt", fake_build)
-    monkeypatch.setattr(
-        orch_mod, "parse_generated_probes",
-        lambda logs, max_probes: [])
-    mission = _mission(goal="GOAL-X")
-    audit = _audit(project, "autoghA1")
-    (audit.dir / "patch.diff").write_bytes(b"DIFF\xff")
-    (audit.dir / "untracked.txt").write_bytes(b"UNTRACKED\xff")
-    specs, info = orch._synthesize_auto_probes(
-        audit, mission, CheckpointInfo(is_git_repo=True),
-        AutoProbesSpec(enabled=True, max_probes=3))
-    assert specs == []
-    assert captured == {
-        "goal": "GOAL-X", "artifact": "patch.diff",
-        "excerpt": "--- patch.diff ---\nDIFF\ufffd\n\n"
-                   "--- untracked.txt ---\nUNTRACKED\ufffd",
-        "max_probes": 3,
-    }
-    assert info == {"enabled": True, "adapter": "rev",
-                    "status": "synthesized", "count": 0, "probes": []}
-
-    audit_missing = _audit(project, "autoghB2")
-    captured.clear()
-    specs2, _ = orch._synthesize_auto_probes(
-        audit_missing, mission, CheckpointInfo(is_git_repo=True),
-        AutoProbesSpec(enabled=True))
-    assert specs2 == [] and captured["excerpt"] == ""
-
-    # Unresolvable named generator logs a warning and records a failed event.
-    monkeypatch.undo()
-
-    def bad_resolve(*args, **kwargs):
-        raise ValueError("unknown adapter")
-
-    monkeypatch.setattr(orch_mod, "resolve_adapter", bad_resolve)
-    caplog.clear()
-    audit_resolve = _audit(project, "autofailA")
-    with caplog.at_level("WARNING", logger="tether"):
-        specs3, info3 = orch._synthesize_auto_probes(
-            audit_resolve, mission, CheckpointInfo(is_git_repo=False),
-            AutoProbesSpec(enabled=True, adapter="nope"))
-    assert specs3 == [] and info3["status"] == "failed"
-    assert "Probe generator 'nope' cannot be resolved:" in caplog.text
-    events3 = [json.loads(line) for line in
-               (audit_resolve.dir / "events.jsonl").read_text(
-                   encoding="utf-8").splitlines()]
-    assert events3[-1]["kind"] == "auto_probes"
-    assert events3[-1]["status"] == "failed"
-
-    # Interaction failure logs and records failed status.
-    broken = _ScriptedAdapter(name="rev")
-
-    def no_start(project_dir, session_id):
-        raise RuntimeError("spawn failed")
-
-    broken.start_session = no_start
-    orchid = Orchestrator(_ScriptedAdapter(), TetherConfig(
-        audit_dir=".tether/sessions"), project, session_id="sess",
-        reviewer=broken)
-    caplog.clear()
-    audit_send = _audit(project, "autofailB")
-    with caplog.at_level("WARNING", logger="tether"):
-        specs4, info4 = orchid._synthesize_auto_probes(
-            audit_send, mission, CheckpointInfo(is_git_repo=False),
-            AutoProbesSpec(enabled=True))
-    assert specs4 == [] and info4["status"] == "failed"
-    assert "Probe-synthesis interaction failed (rev)" in caplog.text
-    events4 = [json.loads(line) for line in
-               (audit_send.dir / "events.jsonl").read_text(
-                   encoding="utf-8").splitlines()]
-    assert events4[-1]["kind"] == "auto_probes"
-    assert events4[-1]["status"] == "failed"
-
-    # Malformed YAML output records a failed event too.
-    malformed = _ScriptedAdapter(name="rev")
-    malformed.handler = lambda p, s, a: AgentState(
-        status="completed", logs="not valid yaml")
-    orchbad = Orchestrator(_ScriptedAdapter(), TetherConfig(
-        audit_dir=".tether/sessions"), project, session_id="sess",
-        reviewer=malformed)
-    audit_bad = _audit(project, "autofailC")
-    specs5, info5 = orchbad._synthesize_auto_probes(
-        audit_bad, mission, CheckpointInfo(is_git_repo=False),
-        AutoProbesSpec(enabled=True))
-    assert specs5 == [] and "probe synthesis failed" in info5["reason"]
-    events5 = [json.loads(line) for line in
-               (audit_bad.dir / "events.jsonl").read_text(
-                   encoding="utf-8").splitlines()]
-    assert events5[-1]["kind"] == "auto_probes"
-    assert events5[-1]["status"] == "failed"
 
 
 def test_consult_reviewer_logs_and_credibility_reason_literal(
@@ -1971,7 +1858,7 @@ def test_run_pre_existing_untracked_preserved_on_auto_rollback(tmp_path):
 
 
 # --------------------------------------------------------------------------
-# run() error paths, next steps, logging, cleanup, tiers and teeth
+# run() error paths, next steps, logging, cleanup, and verification tiers
 # --------------------------------------------------------------------------
 
 
@@ -2170,7 +2057,7 @@ def test_run_internal_error_logs_orchestration_error(
     assert adapter.prompts == []
 
 
-def test_run_verification_tier_warning_logs_and_auto_probe_failure(
+def test_run_verification_tier_warning_logs(
         tmp_path, monkeypatch, caplog):
     base = tmp_path / "proj"
     base.mkdir()
@@ -2221,99 +2108,7 @@ def test_run_verification_tier_warning_logs_and_auto_probe_failure(
     assert "verification probes failed:" in log_c
     assert "MISSING" in log_c
 
-    auto_project = tmp_path / "autoproj"
-    auto_project.mkdir()
-    monkeypatch.setattr(
-        orch_mod, "parse_generated_probes",
-        lambda logs, max_probes: [ProbeSpec(
-            command=f"{sys.executable} -c 'print(\"AUTO-OUT\")'",
-            contains="AUTO-MISS")])
-    count = {"n": 0}
 
-    def auto_handler(prompt, session, adapter):
-        if session.session_id.endswith("-auto-probes"):
-            return AgentState(status="completed", logs="yaml")
-        count["n"] += 1
-        if count["n"] == 1:
-            return AgentState(status="completed", logs="plan")
-        (Path(session.project_dir) / "calc.py").write_text(
-            "x = 1\n", encoding="utf-8")
-        return AgentState(status="completed", logs="execute")
-
-    auto_adapter = _ScriptedAdapter(auto_handler)
-    auto_mission = _mission(
-        name="autofail",
-        verification=VerificationSpec(
-            commands=[PASS_CMD],
-            auto_probes=AutoProbesSpec(enabled=True)),
-        recovery=RecoverySpec(max_attempts=1))
-    auto_orch = Orchestrator(auto_adapter, TetherConfig(
-        audit_dir=".tether/sessions"), auto_project,
-        session_id="autofailD1")
-    caplog.clear()
-    with caplog.at_level("WARNING", logger="tether"):
-        auto_report = auto_orch.run(auto_mission)
-    assert auto_report["status"] == "failed"
-    assert auto_report["auto_probes"]["status"] == "synthesized"
-    assert "verification probes failed:" in caplog.text
-    assert "AUTO-MISS" in caplog.text
-    assert any("AUTO-MISS" in s for s in auto_report["next_steps"])
-
-
-def test_run_teeth_gate_logs_and_json_format(
-        tmp_path, monkeypatch, caplog):
-    project = tmp_path / "proj"
-    project.mkdir()
-    count = {"n": 0}
-
-    def handler(prompt, session, adapter):
-        if session.session_id.endswith("-auto-probes"):
-            return AgentState(status="completed", logs="yaml")
-        count["n"] += 1
-        if count["n"] == 1:
-            return AgentState(status="completed", logs="plan")
-        (Path(session.project_dir) / "calc.py").write_text(
-            "x = 1\n", encoding="utf-8")
-        return AgentState(status="completed", logs="execute")
-
-    proof_cmd = f"{sys.executable} -c 'print(\"OK\")'"
-    monkeypatch.setattr(
-        orch_mod, "parse_generated_probes",
-        lambda logs, max_probes: [ProbeSpec(command=proof_cmd,
-                                            contains="OK")])
-    mutant = MutantResult(file="calc.py", operator="flip_bool",
-                          site="1:0", status="survived")
-
-    def fake_mut(spec, targets, target, run_suite, timeout_seconds=600,
-                 collect_results=None, **kwargs):
-        if run_suite is not None and targets == ["calc.py"] and \
-                spec.min_teeth_rate is None if hasattr(
-                    spec, "min_teeth_rate") else True:
-            pass
-        if collect_results is not None:
-            collect_results.append(mutant)
-        return MutationSummary(total=1, survived=1, kill_rate=0.0)
-
-    monkeypatch.setattr(orch_mod, "run_mutation_testing", fake_mut)
-    adapter = _ScriptedAdapter(handler)
-    mission = _mission(
-        name="teeth",
-        verification=VerificationSpec(
-            commands=[PASS_CMD],
-            auto_probes=AutoProbesSpec(enabled=True, max_mutants=3,
-                                       min_teeth_rate=0.5)),
-        recovery=RecoverySpec(max_attempts=1))
-    orch = Orchestrator(adapter, TetherConfig(
-        audit_dir=".tether/sessions"), project, session_id="teethA0001")
-    with caplog.at_level("INFO", logger="tether"):
-        report = orch.run(mission)
-    assert report["status"] == "failed"
-    assert "generated probes lack teeth" in caplog.text
-    assert report["auto_probes"]["teeth"]["survived"] == 1
-    audit_dir = Path(report["audit_dir"])
-    saved = (audit_dir / "verification" / "autoprobes-teeth.json").read_text(
-        encoding="utf-8")
-    assert saved == json.dumps([mutant.model_dump()], indent=2, default=str)
 
 
 # --------------------------------------------------------------------------
@@ -2828,94 +2623,8 @@ def test_run_agent_reported_failure_reason_and_forensic_helpers(
     assert "Per-attempt patch capture failed: patch disk" in caplog.text
 
 
-def test_auto_probes_transient_retry_step_name(tmp_path, monkeypatch):
-    project = tmp_path / "proj"
-    project.mkdir()
-    calls = {"n": 0}
-
-    def handler(prompt, session, adapter):
-        calls["n"] += 1
-        if calls["n"] == 1:
-            return AgentState(status="failed", error="rate_limit",
-                              logs="")
-        return AgentState(status="completed", logs="YAML")
-
-    reviewer = _ScriptedAdapter(handler, name="rev")
-    orch = Orchestrator(_ScriptedAdapter(), TetherConfig(
-        audit_dir=".tether/sessions",
-        retries=RetriesSpec(max_transient_retries=1,
-                            transient_backoff_seconds=0)),
-        project, session_id="autoretA1", reviewer=reviewer)
-    monkeypatch.setattr(
-        orch_mod, "build_synthesis_prompt",
-        lambda goal, artifact, excerpt, max_probes=6: "P")
-    monkeypatch.setattr(
-        orch_mod, "parse_generated_probes",
-        lambda logs, max_probes: [])
-    audit = _audit(project, "autoretB1")
-    specs, info = orch._synthesize_auto_probes(
-        audit, _mission(goal="G"), CheckpointInfo(is_git_repo=False),
-        AutoProbesSpec(enabled=True))
-    assert specs == [] and info["status"] == "synthesized"
-    events = [json.loads(line) for line in
-              (audit.dir / "events.jsonl").read_text(
-                  encoding="utf-8").splitlines()]
-    steps = [e["step"] for e in events if e["kind"] == "transient_retry"]
-    assert steps == ["auto-probes"]
 
 
-def test_run_teeth_detail_write_failure_is_logged_and_swallowed(
-        tmp_path, monkeypatch, caplog):
-    project = tmp_path / "proj"
-    project.mkdir()
-    count = {"n": 0}
-
-    def handler(prompt, session, adapter):
-        if session.session_id.endswith("-auto-probes"):
-            return AgentState(status="completed", logs="yaml")
-        count["n"] += 1
-        if count["n"] == 1:
-            return AgentState(status="completed", logs="plan")
-        (Path(session.project_dir) / "calc.py").write_text(
-            "x = 1\n", encoding="utf-8")
-        return AgentState(status="completed", logs="execute")
-
-    proof_cmd = f"{sys.executable} -c 'print(\"OK\")'"
-    monkeypatch.setattr(
-        orch_mod, "parse_generated_probes",
-        lambda logs, max_probes: [ProbeSpec(command=proof_cmd,
-                                            contains="OK")])
-    mutant = MutantResult(file="calc.py", operator="flip_bool",
-                          site="1:0", status="survived")
-    monkeypatch.setattr(
-        orch_mod, "run_mutation_testing",
-        lambda spec, targets, target, run_suite, timeout_seconds=600,
-        collect_results=None, **kw: (
-            collect_results.append(mutant) if collect_results is not None
-            else None) or MutationSummary(total=1, survived=1,
-                                          kill_rate=0.0))
-    orig_write_text = Path.write_text
-
-    def selective_write(self, data, *args, **kwargs):
-        if self.name == "autoprobes-teeth.json":
-            raise OSError("teeth disk")
-        return orig_write_text(self, data, *args, **kwargs)
-
-    monkeypatch.setattr(Path, "write_text", selective_write)
-    adapter = _ScriptedAdapter(handler)
-    mission = _mission(
-        name="teethfail",
-        verification=VerificationSpec(
-            commands=[PASS_CMD],
-            auto_probes=AutoProbesSpec(enabled=True, max_mutants=3,
-                                       min_teeth_rate=0.5)),
-        recovery=RecoverySpec(max_attempts=1))
-    orch = Orchestrator(adapter, TetherConfig(
-        audit_dir=".tether/sessions"), project, session_id="teethB0001")
-    with caplog.at_level("DEBUG", logger="tether"):
-        report = orch.run(mission)
-    assert report["status"] == "failed"
-    assert "Teeth detail capture failed: teeth disk" in caplog.text
 
 
 def test_run_final_workspace_heads_exception_falls_back_and_loop_error(

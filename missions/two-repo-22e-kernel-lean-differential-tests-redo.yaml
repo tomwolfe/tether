@@ -60,8 +60,6 @@ verification:
     - command: "python3 -m pytest tests/test_qed_tether_invariants.py -q -p no:cacheprovider"
       contains: "passed"
   timeout_seconds: 300
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

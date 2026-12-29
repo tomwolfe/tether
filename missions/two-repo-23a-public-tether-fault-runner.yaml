@@ -84,8 +84,6 @@ verification:
     - command: "python3 -c \"import sys; sys.path.insert(0,'tools'); sys.path.insert(0,'src'); import run_holdout_faults as R; print(callable(R.run_case))\""
       contains: "True"
   timeout_seconds: 1200
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

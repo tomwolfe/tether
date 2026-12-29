@@ -239,118 +239,20 @@ by docs-truth pins in `tests/test_docs.py` — including the rule that all
 This mission itself ran under the guard it extended (session
 `585a762fa949`, success attempt 1, adversarial review APPROVE).
 
-## Auto-generated verification probes (dogfood-43)
-
-Boundary broken: every prior verification layer — commands, artifacts,
-assertions, probes, mutation, clean-room, review — shared one assumption:
-verification content is authored by a human BEFORE the run, guessing at
-write-time where behavior matters. Nothing adapted verification to what
-the agent actually did. Why this breaks the local maximum: the single-
-agent loop was maximally hardened around fixed-at-authoring checks, so
-the next strength gain could not come from polishing any existing tier;
-it had to come from making verification diff-adaptive while keeping the
-hardened fail-safe posture intact.
-
-Design shipped: `verification.auto_probes` (`src/tether/autoprobes.py`,
-wired through models/loader/orchestrator). After the initial capture and
-before any human-authored verification runs, Tether consults a generator
-adapter on a fresh `-auto-probes` session with a prompt built from the
-mission goal plus the bounded captured change (`patch.diff` AND
-`untracked.txt` — a plain git diff misses untracked contents). The
-response parses fail-safe (ANSI stripped first per the dogfood-40 lesson,
-LAST fenced yaml block wins, strict per-entry validation, 2000-char
-command cap, `max_probes` cap default 6). Salvage is per entry: a
-malformed entry is dropped and its valid siblings are kept, and only a
-response left with no valid probe at all is rejected — the mission then
-falls back to exactly today's battery. A single-quote-nested shell scalar
-is REPAIRED (quote-count parity) rather than dropped, which is different
-from a genuinely unparsable entry.
-Accepted specs run as a new ladder tier after the human probes; the TEETH
-gate then mutation-tests them against the change — changed `.py` files
-are mutated with the built-in seeded operators and ONLY the generated
-probes re-run per mutant — so pristine-tree passage (guaranteed by the
-tier above) makes the measured kill share pure probe strength. Below
-`min_teeth_rate` the attempt fails and recovery receives the surviving
-mutant sites; unset rate / no runnable mutants / failed synthesis are
-advisory. Detail persists in `verification/autoprobes-teeth.json` plus an
-`auto_probe_teeth` event per measured attempt; `report["auto_probes"]`
-records synthesis status, accepted specs, and latest teeth. Key absent =
-byte-identical behavior (pinned).
-
-Proof (red -> green, in-session): unit contract
-`tests/test_autoprobes.py` (30 cases: prompt shape incl. the dogfood-28
-marker-self-match warning, parser happy paths/fail-safe matrix/bounds/
-truncation/ANSI, teeth summarizer semantics, and REAL mutant measurement —
-a behavioral probe kills both mutants of a fixture function while a
-toothless constant-output probe kills none) and integration contract
-`tests/test_autoprobes_mission.py` (10 cases: loader accept/reject matrix,
-off-by-default full inertness, live synthesis over a scripted adapter with
-prompt-evidence assertions, tier execution visible in report
-verification_results, garbage-synthesis advisory fallback with no teeth
-run, toothless-probe gate failure routed into recovery and failing the
-mission after exhausted attempts, non-.py-change n/a advisory pass,
-dry-run never synthesizes). Both suites failed before their targets
-existed and pass after; full suite 704 green, ruff + mypy clean.
-
-Live fire: `missions/dogfood-43-auto-generated-probes.yaml` ran WITH
-`auto_probes.enabled` in its own contract (policy: self-hosting runs
-prove their own features) — the first dogfood mission whose verification
-is partly synthesized at runtime and mutation-tested mid-mission.
-Session `2c80babff1cd`: SUCCESS on attempt 2 (3 sends, 38.3 min) —
-verification green on attempt 1, adversarial review REJECTED, repair
-round routed via `retry_on_rejection`, attempt 2 re-verified green and
-review APPROVED with a substantive reason; `git_state_guard: true`
-zero false trips. Payload (`tether adapters describe`) confirmed
-post-run: 712 tests / ruff / mypy clean, exit-2 unknown-name path live.
-
-Two genuine field findings (dogfood-44 hardening targets):
-
-1. **Synthesis parser vs real-model YAML.** The real opencode generator
-   echoed the prompt's own fenced TEMPLATE block first (harmless — the
-   LAST-fence-wins rule skipped it) and emitted its final block using
-   shell-style nested single quotes (`print('UNKNOWN_'+'GAUNTLET')`)
-   inside a YAML single-quoted scalar, which is invalid YAML. The strict
-   parser rejected the whole response, status "failed" with the yaml
-   error as reason, and the mission fell back to the human-authored
-   battery — the fail-safe posture working exactly as designed, but zero
-   generated probes survived contact with a real model. Candidates:
-   output-format discipline in the synthesis prompt (no template echo,
-   prefer double-quoted scalars, forbid shell-quote nesting), per-entry
-   salvage instead of all-or-nothing rejection, or both.
-
-2. **Reviewer evidence starvation for untracked files.** Attempt 1 was
-   fully green yet correctly rejected: `patch.diff` is
-   `git diff --binary <original_head>` (commit-vs-worktree) and carries
-   NO untracked file contents, so the full-context reviewer saw
-   `cli.py` import `tether.describe` without ever seeing
-   `describe.py` — an import of nothing reads as an undemonstrable
-   change. Verification/clean-room see untracked files (untracked.txt +
-   materializer copy); the review gate does not. Recovery resolved it by
-   staging the new files (staged bytes ARE captured), but the gate's
-   evidence should not depend on the agent knowing that: candidate fix
-   is a bounded untracked-contents appendix in the review context,
-    mirroring the clean-room rules.
-
 ## Quantitative gates + reviewer untracked fix (dogfood-44/45)
 
-Dogfood-44 raised the quantitative floor: `auto_probes.min_teeth_rate` 0.5 → 0.7
-and `verification.mutation.fail_below` from advisory (`None`) to mandatory 0.5.
-The prior parser was all-or-nothing — one malformed probe entry (single-quote
-nesting, empty command) rejected the whole synthesis → teeth 0 → any gate
-vacuously failed or was bypassed. Fix: `src/tether/autoprobes.py` per-entry
-salvage (skip invalid entries, keep valid; fail only if zero valid remain).
-Mission `dogfood-44-quantitative-gates.yaml` (`auto_probes.enabled: true`,
-`min_teeth_rate: 0.7`, `mutation.fail_below: 0.5`, `git_state_guard: true`)
-FAILs before the fix (salvaged:0) and PASSes after (salvaged:1). Pin:
-`tests/test_autoprobes.py::test_parse_salvages_valid_probes_from_mixed_response`.
+Dogfood-44 raised the quantitative floor: `verification.mutation.fail_below`
+from advisory (`None`) to mandatory 0.5. Mission
+`dogfood-44-quantitative-gates.yaml` (`mutation.fail_below: 0.5`,
+`git_state_guard: true`) pins the gate.
 
-Dogfood-45 closed finding #2: `orchestrator._run_review_gate` now appends
-bounded untracked file contents (up to half the review budget) after the
-`patch.diff` excerpt, so new files are reviewable even when unstaged. Before,
-a new-file-only change was review-starved. Mission
-`dogfood-45-reviewer-untracked.yaml` creates an untracked helper and asserts
-review sees it. Both missions run with `git_state_guard: true` and
-`auto_probes.enabled: true` (0.7 teeth, 0.5 mutation).
+Dogfood-45 closed reviewer evidence starvation for untracked files:
+`orchestrator._run_review_gate` now appends bounded untracked file contents
+(up to half the review budget) after the `patch.diff` excerpt, so new files
+are reviewable even when unstaged. Before, a new-file-only change was
+review-starved. Mission `dogfood-45-reviewer-untracked.yaml` creates an
+untracked helper and asserts review sees it. Both missions run with
+`git_state_guard: true`.
 
 ## Git-state guard expansion (dogfood-46)
 

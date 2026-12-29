@@ -78,7 +78,6 @@ verification:
       - ../ProjectAurelius/src/aurelius/agent/selection.py
       - ../ProjectAurelius/src/aurelius/agent/mutation/engine.py
       - ../ProjectAurelius/src/aurelius/scoring/oracle/gc.py
-  auto_probes: {enabled: false}
 review:
   enabled: true
   required: true

@@ -57,8 +57,6 @@ verification:
     - "ruff check src tests"
     - "mypy src/tether"
   timeout_seconds: 1200
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

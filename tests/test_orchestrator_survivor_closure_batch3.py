@@ -7,7 +7,6 @@ and command calls.  They do not read source text, ASTs, or mutation metadata.
 from __future__ import annotations
 
 import json
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -19,15 +18,8 @@ from tether.adapters.base import AgentAdapter, SessionInfo
 from tether.audit import AuditTrail
 from tether.models import (
     AgentState,
-    ArtifactResult,
-    AssertionResult,
-    AssertionSpec,
-    AutoProbesSpec,
     CheckpointInfo,
     MissionContract,
-    MutantResult,
-    MutationSummary,
-    ProbeSpec,
     RecoverySpec,
     ReviewSpec,
     TetherConfig,
@@ -39,7 +31,6 @@ from tether.orchestrator import (
     _submodule_shas,
     find_incomplete_sessions,
 )
-from tether.verification import ProbeResult
 
 PASS_CMD = f"{sys.executable} -c 'pass'"
 
@@ -146,7 +137,7 @@ def test_accessible_public_and_helper_docstrings_are_present():
         "_sibling_state_violations", "_gate_and_capture",
         "_save_attempt_patch", "_forensic_context",
         "_drop_workspace_prefix_duplicates", "_mutation_targets",
-        "_run_mutation_check", "_synthesize_auto_probes",
+        "_run_mutation_check",
         "_consult_reviewer", "_run_review_gate", "_auto_rollback", "run",
     ]
     for name in methods:
@@ -381,42 +372,10 @@ def test_review_gate_workspace_property_failure_and_invalid_utf8_sibling(
 
 
 # --------------------------------------------------------------------------
-# auto-probe failure events, model pin gating, dry-run recovery
+# model pin gating, dry-run recovery
 # --------------------------------------------------------------------------
 
 
-def test_auto_probe_failure_paths_emit_failed_audit_events(tmp_path):
-    project = tmp_path / "proj"
-    project.mkdir()
-    spec = AutoProbesSpec(enabled=True)
-    cp = CheckpointInfo(is_git_repo=False)
-
-    broken = _Adapter(name="broken")
-    broken.start_session = (
-        lambda project_dir, session_id: (_ for _ in ()).throw(
-            RuntimeError("spawn failed")))
-    orch1 = _orch(project, session_id="probeS1", reviewer=broken)
-    audit1 = _audit(project, "probeS1")
-    specs1, info1 = orch1._synthesize_auto_probes(
-        audit1, _mission(), cp, spec)
-    assert specs1 == [] and info1["status"] == "failed"
-    events1 = _events(audit1)
-    assert events1[-1]["kind"] == "auto_probes"
-    assert events1[-1]["status"] == "failed"
-    assert events1[-1]["adapter"] == "broken"
-
-    failed = _Adapter(
-        lambda p, s, a: AgentState(status="failed", logs=""),
-        name="badgen")
-    orch2 = _orch(project, session_id="probeS2", reviewer=failed)
-    audit2 = _audit(project, "probeS2")
-    specs2, info2 = orch2._synthesize_auto_probes(
-        audit2, _mission(), cp, spec)
-    assert specs2 == []
-    assert info2["reason"] == "synthesis send returned failed"
-    events2 = _events(audit2)
-    assert events2[-1]["kind"] == "auto_probes"
-    assert events2[-1]["status"] == "failed"
 
 
 def test_disabled_review_is_not_included_in_required_model_pin(
@@ -484,131 +443,8 @@ def test_dry_run_recovery_logs_marker_and_completed_state_reaches_success(
 
 
 # --------------------------------------------------------------------------
-# recovery stale resets and reset warning message
+# recovery reset warning message
 # --------------------------------------------------------------------------
-
-
-def _run_stale_recovery(tmp_path, monkeypatch, *, auto_fail,
-                        trim_audit=False):
-    label = "autofail" if auto_fail else "teethfail"
-    project = tmp_path / label
-    project.mkdir()
-    _patch_checkpoint(monkeypatch, project)
-    if trim_audit:
-        class _TrimVerificationAudit(AuditTrail):
-            def __init__(self, *args, **kwargs):
-                super().__init__(*args, **kwargs)
-                shutil.rmtree(self.dir / "verification")
-
-        monkeypatch.setattr(orch_mod, "AuditTrail", _TrimVerificationAudit)
-    monkeypatch.setattr(orch_mod, "changed_files_since",
-                        lambda *a, **k: ["a.py"])
-    monkeypatch.setattr(
-        orch_mod, "run_verification",
-        lambda *a, **k: [VerificationResult(
-            command="vcmd", passed=True, exit_code=0)])
-    monkeypatch.setattr(
-        orch_mod, "check_artifacts",
-        lambda *a, **k: [ArtifactResult(
-            pattern="a.txt", matched_files=["a.txt"], passed=True)])
-    monkeypatch.setattr(
-        orch_mod, "check_assertions",
-        lambda *a, **k: [AssertionResult(
-            path="a.txt", matched_files=["a.txt"], passed=True)])
-    probes = []
-
-    def fake_probes(specs, target, **kwargs):
-        results = []
-        for spec in specs:
-            probes.append(spec.command)
-            if auto_fail and spec.command == "apcmd":
-                results.append(ProbeResult(
-                    command=spec.command, passed=False,
-                    detail="AUTO-STALE-MARKER"))
-            else:
-                results.append(ProbeResult(
-                    command=spec.command, passed=True))
-        return results
-
-    monkeypatch.setattr(orch_mod, "run_probes", fake_probes)
-    monkeypatch.setattr(
-        orch_mod, "run_mutation_testing",
-        lambda spec, targets, target, run_suite, timeout_seconds=600,
-        collect_results=None, **kw: (
-            collect_results.append(MutantResult(
-                file="a.py", operator="flip_bool", site="1:0",
-                status="survived")) if collect_results is not None else None
-        ) or MutationSummary(total=1, survived=1, kill_rate=0.0))
-    monkeypatch.setattr(
-        orch_mod, "summarize_teeth",
-        lambda summary, mutants, rate: (False, "TEETH-STALE-MARKER"))
-    monkeypatch.setattr(
-        Orchestrator, "_synthesize_auto_probes",
-        lambda self, audit, mission, cp, spec: (
-            [ProbeSpec(command="apcmd", contains="ok")],
-            {"enabled": True, "adapter": "rev", "status": "synthesized",
-             "count": 1, "probes": [
-                 {"command": "apcmd", "contains": "ok",
-                  "matches": None}]}))
-
-    sent = {"n": 0}
-
-    def handler(prompt, session, adapter):
-        sent["n"] += 1
-        if sent["n"] == 3:
-            return AgentState(status="failed", logs="",
-                              error="repair failed")
-        return AgentState(status="completed", logs="ok")
-
-    adapter = _Adapter(handler)
-    mission = _mission(
-        verification=VerificationSpec(
-            commands=["vcmd"], artifacts=["a.txt"],
-            assertions=[AssertionSpec(path="a.txt", contains="x")],
-            probes=[ProbeSpec(command="pcmd", contains="ok")],
-            auto_probes=AutoProbesSpec(
-                enabled=True, max_mutants=1, min_teeth_rate=0.5)),
-        recovery=RecoverySpec(max_attempts=2))
-    orch = _orch(project, adapter=adapter, session_id=f"stale{label}1")
-    report = orch.run(mission)
-    return report, probes
-
-
-def test_recovery_resets_stale_tier_results_and_teeth_output(
-        tmp_path, monkeypatch):
-    report, _ = _run_stale_recovery(tmp_path, monkeypatch, auto_fail=False)
-    assert report["status"] == "failed"
-    assert len(report["recovery_attempts"]) == 1
-    assert [r.get("command") for r in report["verification_results"]] == [
-        "vcmd"]
-    assert all("TEETH-STALE-MARKER" not in s
-               for s in report["next_steps"])
-    assert "Verification failed after 2 attempts" in report["next_steps"][-1]
-
-
-def test_recovery_resets_stale_auto_probe_results_and_output(
-        tmp_path, monkeypatch):
-    report, probes = _run_stale_recovery(tmp_path, monkeypatch, auto_fail=True)
-    assert report["status"] == "failed"
-    assert "pcmd" in probes and "apcmd" in probes
-    assert [r.get("command") for r in report["verification_results"]] == [
-        "vcmd"]
-    assert all("AUTO-STALE-MARKER" not in s
-               for s in report["next_steps"])
-    assert "Verification failed after 2 attempts" in report["next_steps"][-1]
-
-
-def test_teeth_detail_file_recreates_verification_directory(
-        tmp_path, monkeypatch):
-    report, _ = _run_stale_recovery(
-        tmp_path, monkeypatch, auto_fail=False, trim_audit=True)
-    teeth_file = Path(report["audit_dir"]) / "verification" / \
-        "autoprobes-teeth.json"
-    assert teeth_file.exists()
-    saved = json.loads(teeth_file.read_text(encoding="utf-8"))
-    assert saved == [MutantResult(
-        file="a.py", operator="flip_bool", site="1:0",
-        status="survived").model_dump()]
 
 
 def test_recovery_reset_failure_with_empty_message_warns_exact_blank(

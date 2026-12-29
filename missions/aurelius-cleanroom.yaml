@@ -39,8 +39,6 @@ verification:
     - command: python3 tools/record_aurelius_cleanroom_hashes.py --out /tmp/aurelius_cleanroom_hashes.json
       contains: "CLEANROOM HASHES RECORDED"
   timeout_seconds: 1800
-auto_probes:
-  enabled: false
 review:
   enabled: true
   required: true

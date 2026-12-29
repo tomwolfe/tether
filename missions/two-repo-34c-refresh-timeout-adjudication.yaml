@@ -63,8 +63,6 @@ verification:
     - command: "python3 -c \"import json; d=json.load(open('evidence/timeout_adjudication.json')); print(d['total_timeouts'], d['counted_as_killed'])\""
       contains: "352 0"
   timeout_seconds: 300
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

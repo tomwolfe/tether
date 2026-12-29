@@ -76,8 +76,6 @@ verification:
     - command: "python3 -m pytest tests/test_review_policy.py -q -p no:cacheprovider"
       contains: "passed"
   timeout_seconds: 1200
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

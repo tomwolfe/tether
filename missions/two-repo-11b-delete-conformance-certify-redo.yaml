@@ -55,8 +55,6 @@ verification:
   - command: python3 -m pytest tests/test_docs.py tests/test_adapters_cli.py -q -p no:cacheprovider
     contains: passed
   timeout_seconds: 1800
-  auto_probes:
-    enabled: false
   clean_room_copy:
   - ../QED
 review:

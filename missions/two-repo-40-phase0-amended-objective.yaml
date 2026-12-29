@@ -31,8 +31,6 @@ verification:
   commands:
     - "python3 -c \"import hashlib; from pathlib import Path; t=Path('TWO_REPO_OBJECTIVE_LEDGER.md').read_text(encoding='utf-8'); assert hashlib.sha256(t.encode()).hexdigest()=='e6b35f39b8befab18d765edc4acd9ed7fce1c6abb03829965dc8f1224b939796', hashlib.sha256(t.encode()).hexdigest(); assert 'Ledger v4 amendment - Phase 0 amended objective' in t; assert 'Tier 0' in t and 'core_lines_of_code' in t and '13,700' in t; assert t.startswith('# Bounded Two-Repository Objective Ledger'); print('LEDGER AMENDMENT OK')\""
   timeout_seconds: 300
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

@@ -24,7 +24,6 @@ verification:
     max_mutants: 4
     baseline_targets:
       - "../ProjectAurelius/benchmark_unified.py"
-  auto_probes: {enabled: false}
 review:
   enabled: true
   required: true

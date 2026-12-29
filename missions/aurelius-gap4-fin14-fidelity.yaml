@@ -55,7 +55,6 @@ verification:
     enabled: true
     fail_below: 1.0
     max_mutants: 2
-  auto_probes: {enabled: false}
 review:
   enabled: true
   required: true

@@ -103,12 +103,6 @@ verification:
       contains: '"verified": true'
     - command: ".venv/bin/tether adapters describe definitely-not-real"
       matches: "unknown adapter: definitely-not-real"
-  auto_probes:
-    enabled: true
-    adapter: opencode
-    max_probes: 5
-    min_teeth_rate: 0.5
-    max_mutants: 12
 
 recovery:
   max_attempts: 4

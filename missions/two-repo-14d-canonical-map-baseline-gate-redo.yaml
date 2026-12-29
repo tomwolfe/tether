@@ -44,8 +44,6 @@ verification:
   - command: python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider
     contains: passed
   timeout_seconds: 900
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

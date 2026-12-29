@@ -78,6 +78,16 @@ def test_mission_block_unknown_key_rejected(tmp_path):
     assert "bogus_key" in str(excinfo.value)
 
 
+def test_verification_unknown_key_auto_probes_rejected(tmp_path):
+    with pytest.raises(MissionError) as excinfo:
+        _write_mission(
+            tmp_path,
+            "mission:\n  name: m\n  goal: g\nverification:\n"
+            "  auto_probes:\n    enabled: true\n")
+    message = str(excinfo.value)
+    assert "auto_probes" in message and "unknown" in message.lower()
+
+
 def test_mission_block_misnested_verification_rejected(tmp_path):
     # The dogfood-25 incident shape: a contract block indented under
     # 'mission:' used to validate OK and run with all defaults.

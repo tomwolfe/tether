@@ -106,34 +106,6 @@ verification:
       contains: "indent-ok"
     - command: ".venv/bin/python -c \"from tether.autoprobes import parse_generated_probes\nr = r\\\"\\\"\\\"```yaml\nprobes:\n  - command:'echo a'\n    contains:'a'\n  - command: 'echo b'\n    contains: 'b'\n```\\\"\\\"\\\"\nspecs = parse_generated_probes(r)\ngot = [s.command for s in specs]\nwant = ['echo a', 'echo b']\nprint(\\\"shape-ok\\\" if got == want else \\\"shape-bad:\\\" + repr(got))\""
       contains: "shape-ok"
-  auto_probes:
-    enabled: true
-    # The `--adapter` CLI override only replaces the top-level agent adapter;
-    # auto_probes.adapter is a separate field and stayed on `mock`, so the
-    # synthesized-probe tier silently ran against the fake adapter and failed
-    # with "no fenced yaml block found". Pin the real model here.
-    adapter: opencode
-    # These two are the caps the generated-probe tier actually applies. They
-    # used to live under `adapters.opencode`, which is a free-form settings
-    # mapping for the ADAPTER: the adapter layer warns "unknown setting" for
-    # them and the tier never saw them, so they were inert.
-    max_probes: 5
-    max_mutants: 12
-    # min_teeth_rate stays UNSET (advisory) on purpose, and the number it
-    # would have to clear is recorded here rather than guessed:
-    #   - measured against this very change, with the real synthesizer, the
-    #     generated probes kill 4 of 20 mutants of the changed files -- 20%
-    #     teeth, not 70%. The changed test file is a mutation target too, and
-    #     its mutants are invisible to behavioral probes, which caps the rate
-    #     before the probes' own reach is counted.
-    #   - a binding rate of 0.7 (or even dogfood-43's 0.5) would therefore
-    #     fail this mission on the SYNTHESIZER's probe quality, not on the
-    #     change -- a failed attempt burns a recovery round for a number no
-    #     edit of the parser can move.
-    # The binding quantitative gate for this mission is the mutation_killrate
-    # command above: it measures the declared battery against real mutants
-    # and fails the attempt below 0.8.
-    min_teeth_rate: null
 adapters:
   opencode:
     command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]

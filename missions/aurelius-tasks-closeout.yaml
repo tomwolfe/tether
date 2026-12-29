@@ -38,7 +38,6 @@ verification:
       - ../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py
       - ../ProjectAurelius/src/aurelius/scoring/oracle/delta_correction.py
       - ../ProjectAurelius/scripts/export_aurelius_to_qed.py
-  auto_probes: {enabled: false}
 review:
   enabled: true
   required: true

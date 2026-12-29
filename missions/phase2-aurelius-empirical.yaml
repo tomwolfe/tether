@@ -39,8 +39,6 @@ verification:
     max_mutants: 1
     baseline_targets:
       - "../ProjectAurelius/src/aurelius/kernel_signature.py"
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

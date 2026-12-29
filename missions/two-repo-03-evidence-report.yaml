@@ -133,8 +133,6 @@ verification:
     max_mutants: 4
     baseline_targets:
       - "scripts/two_repo_report.py"
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

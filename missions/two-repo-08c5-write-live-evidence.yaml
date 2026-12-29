@@ -40,8 +40,6 @@ verification:
     - command: "python3 -m pytest tests/test_objective_evidence_generator.py -q -p no:cacheprovider"
       contains: "passed"
   timeout_seconds: 1800
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

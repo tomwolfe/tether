@@ -56,8 +56,6 @@ verification:
       - "../Emergentia/scripts/export_emergentia_to_qed.py"
       - "../Emergentia/tests/test_export_matches_simulator.py"
     equivalent: []
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

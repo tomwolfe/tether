@@ -21,7 +21,6 @@ verification:
   timeout_seconds: 3600
   mutation:
     enabled: false
-  auto_probes: {enabled: false}
 review:
   enabled: true
   required: true

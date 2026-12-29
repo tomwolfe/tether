@@ -71,8 +71,6 @@ verification:
     - command: "python3 -c \"assert 'NOT CLOSED' in open('TWO_REPO_CURRENT_FAILURE_REPORT.md').read(); print('passed')\""
       contains: "passed"
   timeout_seconds: 120
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

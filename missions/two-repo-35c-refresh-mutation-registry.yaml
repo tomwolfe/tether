@@ -37,8 +37,6 @@ verification:
     - command: "python3 -c \"import json; d=json.load(open('evidence/mutation_registry.json')); print(len(d['entries']))\""
       contains: "3706"
   timeout_seconds: 300
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

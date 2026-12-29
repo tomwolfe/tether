@@ -97,8 +97,6 @@ verification:
     - command: "python3 -m pytest tests/test_docs.py tests/test_two_repo_report.py tests/test_model_pin.py -q -p no:cacheprovider"
       contains: "passed"
   timeout_seconds: 600
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

@@ -27,7 +27,6 @@ from tether.models import (
     AgentState,
     AssertionResult,
     AssertionSpec,
-    AutoProbesSpec,
     BudgetSpec,
     CheckpointInfo,
     MissionContract,
@@ -154,8 +153,6 @@ class _ScriptedAdapter(AgentAdapter):
         if session.session_id.endswith("-review"):
             return AgentState(status="completed",
                               logs="REVIEW: APPROVE\nlooks good")
-        if session.session_id.endswith("-auto-probes"):
-            return AgentState(status="completed", logs="")
         if len(self.prompts) == 1:
             return AgentState(status="completed", logs="plan text")
         return AgentState(status="completed", logs="done")
@@ -538,7 +535,6 @@ def test_effective_resolution_prefers_mission_over_config_and_falls_back():
             assertions=[AssertionSpec(path="cfg.py", contains="c")],
             probes=[ProbeSpec(command="cfg-probe", contains="c")],
             mutation=MutationSpec(enabled=True, max_mutants=2),
-            auto_probes=AutoProbesSpec(enabled=True, max_probes=2),
             clean_room=True,
             clean_room_copy=[".venv"],
         ),
@@ -554,7 +550,6 @@ def test_effective_resolution_prefers_mission_over_config_and_falls_back():
             assertions=[AssertionSpec(path="m.py", contains="m")],
             probes=[ProbeSpec(command="m-probe", contains="m")],
             mutation=MutationSpec(enabled=True, max_mutants=4),
-            auto_probes=AutoProbesSpec(enabled=True, max_probes=4),
             clean_room=False,
             clean_room_copy=["lib"],
         ),
@@ -567,7 +562,6 @@ def test_effective_resolution_prefers_mission_over_config_and_falls_back():
     assert orch._effective_verification_assertions(mission)[0].path == "m.py"
     assert orch._effective_verification_probes(mission)[0].command == "m-probe"
     assert orch._effective_verification_mutation(mission).max_mutants == 4
-    assert orch._effective_verification_auto_probes(mission).max_probes == 4
     assert orch._effective_verification_clean_room(mission) is False
     assert orch._effective_verification_clean_room_copy(mission) == ["lib"]
 
@@ -580,7 +574,6 @@ def test_effective_resolution_prefers_mission_over_config_and_falls_back():
     assert orch._effective_verification_assertions(fallback)[0].path == "cfg.py"
     assert orch._effective_verification_probes(fallback)[0].command == "cfg-probe"
     assert orch._effective_verification_mutation(fallback).max_mutants == 2
-    assert orch._effective_verification_auto_probes(fallback).max_probes == 2
     assert orch._effective_verification_clean_room(fallback) is True
     assert orch._effective_verification_clean_room_copy(fallback) == [".venv"]
 
@@ -1358,173 +1351,10 @@ def test_run_mutation_check_baseline_source_and_suite_failures(
     assert calls == ["verify", "assert", "probe"]
 
 
-def test_synthesize_auto_probes_success_uses_reviewer_and_captured_artifacts(
-        tmp_path, monkeypatch):
-    project = tmp_path / "proj"
-    project.mkdir()
-    audit = _audit(project)
-    (audit.dir / "patch.diff").write_text("DIFFTEXT", encoding="utf-8")
-    (audit.dir / "untracked.txt").write_text("NEWFILE", encoding="utf-8")
-    probe = ProbeSpec(command="true", contains="ok")
-    parsed = {}
-
-    def fake_parse(logs, max_probes):
-        parsed.update(logs=logs, max_probes=max_probes)
-        return [probe]
-
-    monkeypatch.setattr(orch_mod, "parse_generated_probes", fake_parse)
-    reviewer = _ScriptedAdapter(
-        lambda prompt, session, adapter: AgentState(
-            status="completed", logs="YAML-DOC"),
-        name="reviewer-x")
-
-    def handler(prompt, session, adapter):
-        return AgentState(status="completed", logs="YAML-DOC")
-
-    reviewer.handler = handler
-    orch = Orchestrator(_ScriptedAdapter(), TetherConfig(
-        audit_dir=".tether/sessions"),
-        project, session_id="sess", reviewer=reviewer)
-    mission = _mission(goal="GOAL-TEXT")
-    specs, info = orch._synthesize_auto_probes(
-        audit, mission, CheckpointInfo(is_git_repo=True),
-        AutoProbesSpec(enabled=True, max_probes=3))
-    assert specs == [probe]
-    assert info == {
-        "enabled": True,
-        "adapter": "reviewer-x",
-        "status": "synthesized",
-        "count": 1,
-        "probes": [probe.model_dump()],
-    }
-    assert parsed == {"logs": "YAML-DOC", "max_probes": 3}
-    assert reviewer.started_with == [(str(project), "sess-auto-probes")]
-    prompt = reviewer.prompts[0][1]
-    assert "GOAL-TEXT" in prompt and "DIFFTEXT" in prompt
-    assert "NEWFILE" in prompt and "3 probes" in prompt
-    prompt_files = list((audit.dir / "prompts").glob("*-auto-probes.txt"))
-    response_files = list((audit.dir / "responses").glob(
-        "*-auto-probes.json"))
-    assert prompt_files and prompt_files[-1].read_text(
-        encoding="utf-8") == prompt
-    assert response_files
-    assert json.loads(response_files[-1].read_text(
-        encoding="utf-8"))["logs"] == "YAML-DOC"
-    events = [json.loads(line) for line in
-              (audit.dir / "events.jsonl").read_text(
-                  encoding="utf-8").splitlines()]
-    event = [e for e in events if e["kind"] == "auto_probes"][-1]
-    assert event["status"] == "synthesized"
-    assert event["adapter"] == "reviewer-x"
 
 
-def test_synthesize_auto_probes_resolves_named_adapter_and_non_git_artifact(
-        tmp_path, monkeypatch):
-    project = tmp_path / "proj"
-    project.mkdir()
-    audit = _audit(project)
-    (audit.dir / "manifest_diff.json").write_text("MANIFEST-DATA",
-                                                  encoding="utf-8")
-    probe = ProbeSpec(command="true", contains="ok")
-    monkeypatch.setattr(orch_mod, "parse_generated_probes",
-                        lambda logs, max_probes: [probe])
-    resolved = _ScriptedAdapter(name="gen")
-    resolved.handler = lambda prompt, session, adapter: AgentState(
-        status="completed", logs="yaml")
-    seen = {}
-    config = TetherConfig(audit_dir=".tether/sessions",
-                          adapters={"custom": {"cmd": "x"}},
-                          command_timeout_seconds=9)
-    orch = Orchestrator(_ScriptedAdapter(), config, project, session_id="s")
-
-    def fake_resolve(name, adapters, default_timeout=None):
-        seen.update(name=name, adapters=adapters, default_timeout=default_timeout)
-        return resolved
-
-    monkeypatch.setattr(orch_mod, "resolve_adapter", fake_resolve)
-    specs, info = orch._synthesize_auto_probes(
-        audit, _mission(), CheckpointInfo(is_git_repo=False),
-        AutoProbesSpec(enabled=True, adapter="custom", max_probes=2))
-    assert specs == [probe]
-    assert info["adapter"] == "gen" and info["status"] == "synthesized"
-    assert seen == {"name": "custom", "adapters": {"custom": {"cmd": "x"}},
-                    "default_timeout": 9}
-    prompt = resolved.prompts[0][1]
-    assert "Captured change (manifest_diff.json):" in prompt
-    assert "MANIFEST-DATA" in prompt
-    assert "untracked" not in prompt
 
 
-def test_synthesize_auto_probes_failure_modes_fail_safe(tmp_path,
-                                                        monkeypatch):
-    project = tmp_path / "proj"
-    project.mkdir()
-    orch = Orchestrator(_ScriptedAdapter(), TetherConfig(
-        audit_dir=".tether/sessions"), project, session_id="sess")
-
-    # Unresolvable adapter.
-    monkeypatch.setattr(orch_mod, "resolve_adapter",
-                        lambda *a, **k: (_ for _ in ()).throw(
-                            ValueError("unknown adapter")))
-    audit1 = AuditTrail(project, ".tether/sessions", "m", "s1")
-    specs, info = orch._synthesize_auto_probes(
-        audit1, _mission(), CheckpointInfo(is_git_repo=False),
-        AutoProbesSpec(enabled=True, adapter="nope"))
-    assert specs == []
-    assert info["status"] == "failed"
-    assert info["adapter"] == "nope"
-    assert "failed to resolve" in info["reason"]
-    events1 = [json.loads(line) for line in
-               (audit1.dir / "events.jsonl").read_text(
-                   encoding="utf-8").splitlines()]
-    assert events1[-1]["kind"] == "auto_probes"
-    assert events1[-1]["status"] == "failed"
-
-    # start_session / send interaction failure.
-    broken = _ScriptedAdapter(name="broken")
-
-    def raise_start(project_dir, session_id):
-        raise RuntimeError("spawn failed")
-
-    broken.start_session = raise_start
-    orch_broken = Orchestrator(_ScriptedAdapter(), TetherConfig(
-        audit_dir=".tether/sessions"), project, session_id="sess",
-        reviewer=broken)
-    audit2 = AuditTrail(project, ".tether/sessions", "m", "s2")
-    specs, info = orch_broken._synthesize_auto_probes(
-        audit2, _mission(), CheckpointInfo(is_git_repo=False),
-        AutoProbesSpec(enabled=True))
-    assert specs == [] and info["status"] == "failed"
-    assert "synthesis send failed" in info["reason"]
-
-    # Non-completed state.
-    failed_reviewer = _ScriptedAdapter(name="failed")
-    failed_reviewer.handler = lambda p, s, a: AgentState(
-        status="failed", logs="nope")
-    orch_failed = Orchestrator(_ScriptedAdapter(), TetherConfig(
-        audit_dir=".tether/sessions"), project, session_id="sess",
-        reviewer=failed_reviewer)
-    audit3 = AuditTrail(project, ".tether/sessions", "m", "s3")
-    specs, info = orch_failed._synthesize_auto_probes(
-        audit3, _mission(), CheckpointInfo(is_git_repo=False),
-        AutoProbesSpec(enabled=True))
-    assert specs == [] and info["status"] == "failed"
-    assert info["reason"] == "synthesis send returned failed"
-    assert list((audit3.dir / "responses").glob("*-auto-probes.json"))
-
-    # Malformed synthesis output.
-    malformed = _ScriptedAdapter(name="malformed")
-    malformed.handler = lambda p, s, a: AgentState(
-        status="completed", logs="not yaml")
-    orch_bad = Orchestrator(_ScriptedAdapter(), TetherConfig(
-        audit_dir=".tether/sessions"), project, session_id="sess",
-        reviewer=malformed)
-    audit4 = AuditTrail(project, ".tether/sessions", "m", "s4")
-    specs, info = orch_bad._synthesize_auto_probes(
-        audit4, _mission(), CheckpointInfo(is_git_repo=False),
-        AutoProbesSpec(enabled=True))
-    assert specs == [] and info["status"] == "failed"
-    assert "probe synthesis failed" in info["reason"]
 
 
 # --------------------------------------------------------------------------
@@ -2429,7 +2259,6 @@ def test_run_dry_run_skips_all_tiers_and_records_skip_events(tmp_path):
             artifacts=["missing.txt"],
             assertions=[AssertionSpec(path="*.py", contains="x")],
             probes=[ProbeSpec(command="nonexistent-cmd", contains="x")],
-            auto_probes=AutoProbesSpec(enabled=True),
             mutation=MutationSpec(enabled=True),
             clean_room=True,
         ),
@@ -2450,9 +2279,6 @@ def test_run_dry_run_skips_all_tiers_and_records_skip_events(tmp_path):
     assert report["review"] == {
         "enabled": True, "adapter": "dry-adapter",
         "verdict": "skipped", "reason": "dry-run"}
-    assert report["auto_probes"] == {
-        "enabled": True, "adapter": "", "status": "skipped",
-        "reason": "dry-run", "probes": []}
     assert report["mutation"]["total"] == 0
     assert report["changed_files"] == []
     assert report["checkpoint_info"]["is_git_repo"] is False
@@ -2464,8 +2290,6 @@ def test_run_dry_run_skips_all_tiers_and_records_skip_events(tmp_path):
     clean = [e for e in events if e["kind"] == "clean_room"][-1]
     assert clean == {**clean, "enabled": True, "status": "skipped",
                      "reason": "dry-run"}
-    auto = [e for e in events if e["kind"] == "auto_probes"][-1]
-    assert auto["status"] == "skipped" and auto["reason"] == "dry-run"
     review = [e for e in events if e["kind"] == "review"][-1]
     assert review["verdict"] == "skipped" and review["reason"] == "dry-run"
     mutation = [e for e in events if e["kind"] == "mutation"][-1]
@@ -3191,16 +3015,14 @@ def test_run_clean_room_failures_are_fail_closed(tmp_path, monkeypatch):
 
 
 # --------------------------------------------------------------------------
-# auto-probes, teeth gate, mutation meta-check, runtime failure paths
+# mutation meta-check, runtime failure paths
 # --------------------------------------------------------------------------
 
 
-def _write_on_execute_adapter(files: dict[str, str], *, auto_probe_logs="yaml"):
+def _write_on_execute_adapter(files: dict[str, str]):
     count = {"n": 0}
 
     def handler(prompt, session, adapter):
-        if session.session_id.endswith("-auto-probes"):
-            return AgentState(status="completed", logs=auto_probe_logs)
         count["n"] += 1
         if count["n"] == 1:
             return AgentState(status="completed", logs="plan")
@@ -3213,131 +3035,8 @@ def _write_on_execute_adapter(files: dict[str, str], *, auto_probe_logs="yaml"):
     return _ScriptedAdapter(handler)
 
 
-def test_run_auto_probes_skipped_without_change_and_failure_fallback(
-        tmp_path):
-    project = tmp_path / "proj"
-    project.mkdir()
-    adapter = _ScriptedAdapter()
-    mission = _mission(verification=VerificationSpec(
-        commands=[PASS_CMD], auto_probes=AutoProbesSpec(enabled=True)))
-    orch = Orchestrator(adapter, TetherConfig(audit_dir=".tether/sessions"),
-                        project, session_id="autonochange1")
-    report = orch.run(mission)
-    assert report["status"] == "success"
-    assert report["auto_probes"] == {
-        "enabled": True, "adapter": "", "status": "skipped",
-        "reason": "no change captured", "probes": []}
-    assert len(adapter.sessions) == 1
-    assert not any(s.session_id.endswith("-auto-probes")
-                   for s in adapter.sessions)
-    events = _events(project, report)
-    auto = [e for e in events if e["kind"] == "auto_probes"][-1]
-    assert auto["status"] == "skipped"
-    assert auto["reason"] == "no change captured"
-
-    project2 = tmp_path / "proj2"
-    project2.mkdir()
-    adapter2 = _write_on_execute_adapter(
-        {"calc.py": "def f():\n    return 1\n"},
-        auto_probe_logs="not a valid yaml probe response")
-    orch2 = Orchestrator(adapter2, TetherConfig(audit_dir=".tether/sessions"),
-                         project2, session_id="autofail0001")
-    report2 = orch2.run(mission)
-    assert report2["status"] == "success"
-    assert report2["auto_probes"]["status"] == "failed"
-    assert "probe synthesis failed" in report2["auto_probes"]["reason"]
-    assert len(adapter2.sessions) == 2
-    assert any(s.session_id.endswith("-auto-probes")
-               for s in adapter2.sessions)
-    events2 = _events(project2, report2)
-    auto2 = [e for e in events2 if e["kind"] == "auto_probes"][-1]
-    assert auto2["status"] == "failed"
-    audit_dir = Path(report2["audit_dir"])
-    assert list((audit_dir / "responses").glob("*-auto-probes.json"))
-    assert list((audit_dir / "prompts").glob("*-auto-probes.txt"))
 
 
-@pytest.mark.parametrize("killed,survived,kill_rate,expected_status", [
-    (2, 0, 1.0, "success"),
-    (0, 2, 0.0, "failed"),
-])
-def test_run_auto_probes_teeth_gate_persists_and_gates(
-        tmp_path, monkeypatch, killed, survived, kill_rate,
-        expected_status):
-    project = tmp_path / "proj"
-    project.mkdir()
-    adapter = _write_on_execute_adapter({"calc.py": "x = 1\n"})
-    probe_cmd = f"{sys.executable} -c 'print(\"PROBE-OK\")'"
-    monkeypatch.setattr(
-        orch_mod, "parse_generated_probes",
-        lambda logs, max_probes: [ProbeSpec(command=probe_cmd,
-                                            contains="PROBE-OK")])
-    mutants = [
-        MutantResult(file="calc.py", operator="flip_bool",
-                     site=f"1:{idx}", status="killed" if idx < killed
-                     else "survived")
-        for idx in range(killed + survived)
-    ]
-    calls = []
-
-    def fake_run_mutation(spec, targets, target, run_suite,
-                          timeout_seconds=600, collect_results=None,
-                          **kwargs):
-        suite = run_suite()
-        calls.append({"spec": spec, "targets": list(targets),
-                      "target": target, "suite": suite,
-                      "timeout": timeout_seconds})
-        if collect_results is not None:
-            collect_results.extend(mutants)
-        return MutationSummary(total=2, killed=killed, survived=survived,
-                               kill_rate=kill_rate)
-
-    monkeypatch.setattr(orch_mod, "run_mutation_testing",
-                        fake_run_mutation)
-    mission = _mission(
-        verification=VerificationSpec(
-            commands=[PASS_CMD], timeout_seconds=11,
-            auto_probes=AutoProbesSpec(
-                enabled=True, min_teeth_rate=0.5, max_mutants=3,
-                max_probes=2)),
-        recovery=RecoverySpec(max_attempts=1))
-    orch = Orchestrator(adapter, TetherConfig(audit_dir=".tether/sessions"),
-                        project, session_id="teeth0001")
-    report = orch.run(mission)
-    assert report["status"] == expected_status
-    assert len(calls) == 1
-    call = calls[0]
-    assert call["spec"].enabled is True
-    assert call["spec"].max_mutants == 3
-    assert call["spec"].fail_below is None
-    assert call["targets"] == ["calc.py"]
-    assert call["target"] == project
-    assert call["timeout"] == 11
-    assert call["suite"] == (True, "")
-    teeth = report["auto_probes"]["teeth"]
-    assert teeth["total"] == 2 and teeth["killed"] == killed
-    assert teeth["survived"] == survived
-    assert len(report["verification_results"]) == 2
-    audit_dir = Path(report["audit_dir"])
-    payload = json.loads(
-        (audit_dir / "verification" / "autoprobes-teeth.json").read_text(
-            encoding="utf-8"))
-    assert len(payload) == 2
-    assert [row["status"] for row in payload] == [m.status for m in mutants]
-    events = _events(project, report)
-    teeth_events = [e for e in events if e["kind"] == "auto_probe_teeth"]
-    assert len(teeth_events) == 1
-    te = teeth_events[0]
-    assert te["attempt"] == 1 and te["targets"] == ["calc.py"]
-    assert te["min_teeth_rate"] == 0.5
-    assert te["passed"] is (expected_status == "success")
-    if expected_status == "failed":
-        assert any("generated probes lack teeth" in s
-                   for s in report["next_steps"])
-        assert any("Verification failed after 1 attempts" in s
-                   for s in report["next_steps"])
-    else:
-        assert not any("teeth" in s for s in report["next_steps"])
 
 
 @pytest.mark.parametrize("fail_below,expected_status", [
@@ -3554,7 +3253,7 @@ def test_run_final_report_fields_usage_plan_truncation_and_manifest_diff(
     assert report["checkpoint_info"]["is_git_repo"] is False
     assert report["started_at"] and report["finished_at"]
     for absent in ("review", "git_state_violations", "budget_exceeded",
-                   "mutation", "auto_probes", "auto_rollback"):
+                   "mutation", "auto_rollback"):
         assert absent not in report
     audit_dir = Path(report["audit_dir"])
     saved = json.loads((audit_dir / "report.json").read_text(

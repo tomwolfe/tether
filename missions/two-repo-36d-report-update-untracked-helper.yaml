@@ -79,8 +79,6 @@ verification:
     - command: "python3 -c \"from pathlib import Path; print('untracked_helper' in Path('TWO_REPO_CURRENT_FAILURE_REPORT.md').read_text()[:7000])\""
       contains: "True"
   timeout_seconds: 300
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true

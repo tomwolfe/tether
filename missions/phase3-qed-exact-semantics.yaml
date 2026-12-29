@@ -47,8 +47,6 @@ verification:
       - "../ProjectAurelius/src/aurelius/kernel_signature.py"
       - "../ProjectAurelius/src/aurelius/scoring/oracle/reduction.py"
       - "../VeriTrial/scripts/verify_formal_gate.py"
-  auto_probes:
-    enabled: false
 review:
   enabled: true
   required: true
