@@ -1,0 +1,60 @@
+mission:
+  name: two-repo-62-phase5a-failure-report-update
+  goal: |
+    Record stopped Tether public fault-runner line (deterministic command; do
+    not commit). Run ONLY this exact command once from the tether repo root and
+    stop:
+
+    python3 -c "import base64; exec(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnJwID0gUGF0aCgnVFdPX1JFUE9fQ1VSUkVOVF9GQUlMVVJFX1JFUE9SVC5tZCcpCnQgPSBycC5yZWFkX3RleHQoZW5jb2Rpbmc9J3V0Zi04JykKb2xkMSA9ICdiYXNlbGluZSA0MzcgWUFNTHMgLT4gMjA4IGF0IHByZS1yZXBvcnQgSEVBRCAoVGV0aGVyIDE2MSwgUUVEIDQ3OyA1Mi40JSByZWR1Y3Rpb24pOyByZXBvcnQgbWlzc2lvbiBhZGRzIGl0cyBvd24sIGxlYXZpbmcgMjA5IFlBTUxzIChUZXRoZXIgMTYyLCBRRUQgNDc7IDUyLjIlIHJlZHVjdGlvbiwgY2FwIDw9MjE4KS4nCm5ldzEgPSAnYmFzZWxpbmUgNDM3IFlBTUxzIC0+IDIxMCBhdCBwcmUtcmVwb3J0IEhFQUQgKFRldGhlciAxNjMsIFFFRCA0NzsgNTEuOSUgcmVkdWN0aW9uKTsgcmVwb3J0IG1pc3Npb24gcmVwbGFjZXMgZmFpbGVkIG1pc3Npb24gNjEgd2l0aCBpdHMgb3duLCBsZWF2aW5nIDIxMCBZQU1McyAoVGV0aGVyIDE2MywgUUVEIDQ3OyA1MS45JSByZWR1Y3Rpb24sIGNhcCA8PTIxOCkuJwphc3NlcnQgb2xkMSBpbiB0CnQgPSB0LnJlcGxhY2Uob2xkMSwgbmV3MSkKdCA9IHQucmVwbGFjZSgnbWlzc2lvbiBZQU1MIDIwOSAoY2FwIG1ldCknLCAnbWlzc2lvbiBZQU1MIDIxMCAoY2FwIG1ldCknKQpvbGQyID0gJy0gYHR3by1yZXBvLTU5YCBzZXNzaW9uIGBjYWExMTVhM2Y3MDZgOiByZXBvcnQtdXBkYXRlIG1pc3Npb24gZmFpbGVkIGNsZWFuLXJvb20gdmVyaWZpY2F0aW9uIG9uIGV4YWN0LWhhc2ggYXNzZXJ0aW9ucyBldmVuIHRob3VnaCB0aGUgY2FwdHVyZWQgcGF0Y2ggcmVwcm9kdWNlZCB0aGUgc2FtZSBoYXNoZXMgbG9jYWxseTsgcGFydGlhbCBjaGFuZ2VzIHJldmVydGVkIGFuZCByZXJ1biB3aXRoIGNvbnRlbnQgYXNzZXJ0aW9ucyBzdWNjZWVkZWQgYXMgbWlzc2lvbiA2MC4nCm5ldzIgPSBvbGQyICsgJ1xuLSBgdHdvLXJlcG8tNjFgIHNlc3Npb24gYDM1MTIxOTA3MWE5MmA6IFBoYXNlIDVhIHB1YmxpYyBUZXRoZXIgZmF1bHQgcnVubmVyIGF0dGVtcHQgcmVqZWN0ZWQgYnkgcmV2aWV3IGJlY2F1c2Ugc2FuZGJveC1lc2NhcGUgY2FzZXMgcmVwb3J0ZWQgc3ludGhldGljIHJlcG8tcmVsYXRpdmUgYWxpYXNlcyBpbnN0ZWFkIG9mIHRoZSBkZWNsYXJlZCBlc2NhcGUgcGF0aCwgYW5kIGBfQ2FzZVJlc3VsdGAgc3RpbGwgZXhwb3NlZCBhIHZpcnR1YWwgYHJlamVjdHNgIGtleSB2aWEgY3VzdG9tIG1hcHBpbmcgbWV0aG9kcy4gUGFydGlhbCBmaWxlIHJlbW92ZWQ7IGNvbWJpbmVkIHdpdGggMjNhLzIzYiB0aGlzIGlzIHRoZSB0aGlyZCBzYW1lLWZhbWlseSBmYWlsdXJlLCBzbyB0aGUgVGV0aGVyIHB1YmxpYyBmYXVsdC1ydW5uZXIgbGluZSBzdG9wcyBoZXJlIHBlciB0aGUgc3RvcHBpbmcgcnVsZTsgcHVibGljIGZsb29yIHJlbWFpbnMgdW5tZWFzdXJlZC4nCmFzc2VydCBvbGQyIGluIHQKdCA9IHQucmVwbGFjZShvbGQyLCBuZXcyKQpvbGQzID0gJy0gKipQaGFzZSA1IG5vdCBzdGFydGVkOioqIFRldGhlciBwdWJsaWMgZmF1bHQgZmxvb3IgcmVtYWlucyB1bm1lYXN1cmVkIChsaW5lIHN0b3BwZWQgYXQgMjNhLzIzYik7IHNlYWxlZCByb3RhdGlvbnMgMC8zOycKbmV3MyA9ICctICoqUGhhc2UgNSBub3Qgc3RhcnRlZDoqKiBUZXRoZXIgcHVibGljIGZhdWx0IHJ1bm5lciBsaW5lIHN0b3BwZWQgYWZ0ZXIgdGhpcmQgc2FtZS1mYW1pbHkgZmFpbHVyZSB0d28tcmVwby02MSAocGFydGlhbCByZXZlcnRlZDsgbm8gcHVibGljIGZsb29yIG1lYXN1cmVkKTsgc2VhbGVkIHJvdGF0aW9ucyAwLzM7Jwphc3NlcnQgb2xkMyBpbiB0CnQgPSB0LnJlcGxhY2Uob2xkMywgbmV3MykKcnAud3JpdGVfdGV4dCh0LCBlbmNvZGluZz0ndXRmLTgnKQpvbGRtID0gUGF0aCgnbWlzc2lvbnMvdHdvLXJlcG8tNjEtcGhhc2U1YS10ZXRoZXItcHVibGljLWZhdWx0LXJ1bm5lci55YW1sJykKaWYgb2xkbS5leGlzdHMoKTogb2xkbS51bmxpbmsoKQpjdXIgPSBzZXQoX19pbXBvcnRfXygnanNvbicpLmxvYWQob3BlbignVFdPX1JFUE9fQ1VSUkVOVF9NSVNTSU9OUy5qc29uJykpWydjdXJyZW50X21pc3Npb25zJ10pCmV4dHJhID0geydkb2dmb29kLTE0LXJlYWwtYWRhcHRlci1hbmQtb3BlcmF0aW9uYWwtaW50ZWxsaWdlbmNlJywnZG9nZm9vZC0yMS1idWRnZXQtZ3VhcmRyYWlscycsJ2RvZ2Zvb2QtNDAtY2xlYW5yb29tLWtpbGxyYXRlLWNsb3N1cmUnfQpmaWxlcyA9IHNvcnRlZChQYXRoKCdtaXNzaW9ucycpLmdsb2IoJyoueWFtbCcpKQpsaW5lcyA9IFsnIyBUZXRoZXIgTWlzc2lvbiBJbmRleCcsJycsJ0N1cnJlbnQgY2xvc3VyZSBtaXNzaW9ucyBwbHVzIHRoZSBtaXNzaW9uIGZpbGVzIHBpbm5lZCBieSByZXBvc2l0b3J5IHRlc3RzIGFuZCB0aGUnLCdjdXJyZW50IHBhc3MgbWlzc2lvbiBmaWxlcyBhcmUgcmV0YWluZWQuIFN1cGVyc2VkZWQgcmVkbyBtaXNzaW9ucywgZmFpbGVkIGF0dGVtcHRzLCcsJ2hpc3RvcmljYWwgcG9ydGZvbGlvIG1pc3Npb25zLCBhbmQgcXVhcmFudGluZS1lcmEgbWlzc2lvbiBZQU1MIGZpbGVzIHdlcmUgZGVsZXRlZCcsJ3RvIG1lZXQgdGhlIGFtZW5kZWQgUGhhc2UgNiBtaXNzaW9uLWNvdW50IGNhcCAocmVkdWNlZCBieSBhdCBsZWFzdCBoYWxmKS4nLCcnLGYnUmV0YWluZWQgbWlzc2lvbiBZQU1MIGZpbGVzOiB7bGVuKGZpbGVzKX0uJywnJywnfCBNaXNzaW9uIHwgUGF0aCB8IEJhc2lzIHwnLCd8LS0tfC0tLXwtLS18J10KZm9yIHAgaW4gZmlsZXM6CiAgICBiYXNpcyA9ICdjdXJyZW50IGNsb3N1cmUgZXZpZGVuY2UnIGlmIHAuc3RlbSBpbiBjdXIgZWxzZSAoJ2RvY3VtZW50YXRpb24gdHJ1dGggdGVzdCBwaW4nIGlmIHAuc3RlbSBpbiBleHRyYSBlbHNlICdjdXJyZW50IHBhc3MgbWlzc2lvbiBmaWxlJykKICAgIGxpbmVzLmFwcGVuZChmJ3wgYHtwLnN0ZW19YCB8IGBtaXNzaW9ucy97cC5uYW1lfWAgfCB7YmFzaXN9IHwnKQpQYXRoKCdNSVNTSU9OU19JTkRFWC5tZCcpLndyaXRlX3RleHQoJ1xuJy5qb2luKGxpbmVzKSArICdcbicsIGVuY29kaW5nPSd1dGYtOCcpCnByaW50KCdQSEFTRTUgRkFJTFVSRSBSRVBPUlQgVVBEQVRFRCcsIGxlbihmaWxlcykpCg==').decode())"
+
+constraints:
+  - "Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md, MISSIONS_INDEX.md, and delete missions/two-repo-61-phase5a-tether-public-fault-runner.yaml via the exact command; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - TWO_REPO_CURRENT_FAILURE_REPORT.md
+  - MISSIONS_INDEX.md
+  - missions/two-repo-61-phase5a-tether-public-fault-runner.yaml
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"from pathlib import Path; t=Path('TWO_REPO_CURRENT_FAILURE_REPORT.md').read_text(); assert 'Status: NOT CLOSED' in t[:600]; assert 'two-repo-61' in t and 'public fault-runner line stops' in t; assert 'leaving 210 YAMLs' in t and 'mission YAML 210' in t; assert not Path('missions/two-repo-61-phase5a-tether-public-fault-runner.yaml').exists(); idx=Path('MISSIONS_INDEX.md').read_text(); assert 'two-repo-62-phase5a-failure-report-update' in idx and 'Retained mission YAML files: 163.' in idx; assert len(list(Path('missions').glob('*.yaml')))==163; print('PHASE5 FAILURE RECORD OK')\""
+    - "python3 -m pytest tests/test_two_repo_report.py tests/test_docs.py tests/test_complexity_accounting.py -q -p no:cacheprovider"
+  timeout_seconds: 600
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "400"
+    timeout_seconds: 500
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "400"
+    timeout_seconds: 500
