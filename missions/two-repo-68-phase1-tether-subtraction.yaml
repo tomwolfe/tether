@@ -1,0 +1,100 @@
+{
+  "mission": {
+    "name": "two-repo-68-phase1-tether-subtraction",
+    "goal": "Delete the unjustified Tether presentation/analytics and context-files features for Phase 1 subtraction. Deterministic three-command mission: command 1 removes CLI doctor/adapters/sessions/stat commands, describe.py, context_files.py, their orchestrator/model/mission wiring, the unused redact_secret_value helper, and the QED method _execute_with_initial_code? NO -- command 1 only Tether core edits; commands 2 and 3 remove only the tests/docs tied to deleted Tether features and update docs. Run all three commands in order; do not commit.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\"\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\"\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\"\n"
+  },
+  "constraints": [
+    "Only modify allowed Tether files via the exact two commands; do not commit.",
+    "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+  ],
+  "git_state_guard": true,
+  "sandbox_mode": "enforce",
+  "require_change": true,
+  "allowed_paths": [
+    "src/tether/cli.py",
+    "src/tether/describe.py",
+    "src/tether/context_files.py",
+    "src/tether/orchestrator.py",
+    "src/tether/models.py",
+    "src/tether/mission.py",
+    "src/tether/audit.py",
+    "tests/test_core.py",
+    "tests/test_adapters_cli.py",
+    "tests/test_safety.py",
+    "tests/test_budgets.py",
+    "tests/test_orchestrator_survivor_closure.py",
+    "tests/test_orchestrator_survivor_closure_batch2.py",
+    "tests/test_ops_pipeline.py",
+    "tests/test_mutation.py",
+    "tests/test_scrub.py",
+    "tests/test_adapters_describe.py",
+    "tests/test_docs.py",
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "docs/SECURITY.md",
+    ".ruff_cache/**",
+    ".pytest_cache/**",
+    ".mypy_cache/**",
+    "**/__pycache__/**"
+  ],
+  "forbidden_paths": [
+    ".git/**",
+    ".tether/**",
+    "../.tether-operator/**",
+    "/Users/tom/Documents/apps/.tether-operator/**",
+    "../QED/**"
+  ],
+  "verification": {
+    "clean_room": true,
+    "commands": [
+      "python3 -c \"from pathlib import Path; assert not Path('src/tether/describe.py').exists(); assert not Path('src/tether/context_files.py').exists(); t=Path('src/tether/cli.py').read_text(); assert 'def doctor' not in t and 'def sessions_stats' not in t and 'sessions_app' not in t and 'adapters_app' not in t; assert not Path('tests/test_scrub.py').exists(); assert not Path('tests/test_adapters_describe.py').exists(); print('BATCH BCD TETHER OK')\"",
+      "python3 -m pytest -q -p no:cacheprovider",
+      "ruff check src tests scripts tools",
+      "mypy src/tether"
+    ],
+    "timeout_seconds": 900
+  },
+  "review": {
+    "enabled": true,
+    "required": true,
+    "adapter": "command",
+    "retry_on_rejection": false
+  },
+  "recovery": {
+    "max_attempts": 1
+  },
+  "budget": {
+    "max_wall_seconds": 1800,
+    "max_sends": 4
+  },
+  "adapter": "opencode",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "adapters": {
+    "opencode": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "900"
+      },
+      "timeout_seconds": 900
+    },
+    "command": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "900"
+      },
+      "timeout_seconds": 900
+    }
+  }
+}
