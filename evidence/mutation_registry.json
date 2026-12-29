@@ -20752,30 +20752,6 @@
       "status": "survived"
     },
     {
-      "file": "src/tether/untracked_helper.py",
-      "site": "1:0",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/untracked_helper.py",
-      "site": "1:0",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/untracked_helper.py",
-      "site": "9:4",
-      "operator": "statement_deletion",
-      "status": "survived"
-    },
-    {
-      "file": "src/tether/untracked_helper.py",
-      "site": "9:4",
-      "operator": "string_literal",
-      "status": "survived"
-    },
-    {
       "file": "src/tether/verification.py",
       "site": "1:0",
       "operator": "statement_deletion",
