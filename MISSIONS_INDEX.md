@@ -5,7 +5,7 @@ current pass mission files are retained. Superseded redo missions, failed attemp
 historical portfolio missions, and quarantine-era mission YAML files were deleted
 to meet the amended Phase 6 mission-count cap (reduced by at least half).
 
-Retained mission YAML files: 162.
+Retained mission YAML files: 163.
 
 | Mission | Path | Basis |
 |---|---|---|
@@ -171,3 +171,4 @@ Retained mission YAML files: 162.
 | `two-repo-56-phase3-evidence-refresh` | `missions/two-repo-56-phase3-evidence-refresh.yaml` | current closure evidence |
 | `two-repo-58-phase3-kernel-docstring` | `missions/two-repo-58-phase3-kernel-docstring.yaml` | current closure evidence |
 | `two-repo-60-phase3-report-update-final` | `missions/two-repo-60-phase3-report-update-final.yaml` | current pass mission file |
+| `two-repo-62-phase5a-failure-report-update` | `missions/two-repo-62-phase5a-failure-report-update.yaml` | current pass mission file |
