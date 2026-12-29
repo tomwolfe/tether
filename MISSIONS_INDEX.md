@@ -5,13 +5,13 @@ current pass mission files are retained. Superseded redo missions, failed attemp
 historical portfolio missions, and quarantine-era mission YAML files were deleted
 to meet the amended Phase 6 mission-count cap (reduced by at least half).
 
-Retained mission YAML files: 163.
+Retained mission YAML files: 164.
 
 | Mission | Path | Basis |
 |---|---|---|
-| `dogfood-14-real-adapter-and-operational-intelligence` | `missions/dogfood-14-real-adapter-and-operational-intelligence.yaml` | documentation truth test pin |
-| `dogfood-21-budget-guardrails` | `missions/dogfood-21-budget-guardrails.yaml` | documentation truth test pin |
-| `dogfood-40-cleanroom-killrate-closure` | `missions/dogfood-40-cleanroom-killrate-closure.yaml` | documentation truth test pin |
+| `dogfood-14-real-adapter-and-operational-intelligence` | `missions/dogfood-14-real-adapter-and-operational-intelligence.yaml` | current pass mission file |
+| `dogfood-21-budget-guardrails` | `missions/dogfood-21-budget-guardrails.yaml` | current pass mission file |
+| `dogfood-40-cleanroom-killrate-closure` | `missions/dogfood-40-cleanroom-killrate-closure.yaml` | current pass mission file |
 | `qed-30a-remeasure-parser-shard-001` | `missions/qed-30a-remeasure-parser-shard-001.yaml` | current closure evidence |
 | `qed-30b-remeasure-parser-shard-002` | `missions/qed-30b-remeasure-parser-shard-002.yaml` | current closure evidence |
 | `qed-30c-remeasure-parser-shard-003` | `missions/qed-30c-remeasure-parser-shard-003.yaml` | current closure evidence |
@@ -172,3 +172,4 @@ Retained mission YAML files: 163.
 | `two-repo-58-phase3-kernel-docstring` | `missions/two-repo-58-phase3-kernel-docstring.yaml` | current closure evidence |
 | `two-repo-60-phase3-report-update-final` | `missions/two-repo-60-phase3-report-update-final.yaml` | current pass mission file |
 | `two-repo-62-phase5a-failure-report-update` | `missions/two-repo-62-phase5a-failure-report-update.yaml` | current pass mission file |
+| `two-repo-65-phase1-keep-delete-table-ode` | `missions/two-repo-65-phase1-keep-delete-table-ode.yaml` | current closure evidence |

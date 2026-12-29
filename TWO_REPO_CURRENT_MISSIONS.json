@@ -205,7 +205,8 @@
     "two-repo-56-phase3-evidence-refresh",
     "two-repo-58-phase3-kernel-docstring",
     "qed-37-phase3b-lean-shipped-binding",
-    "qed-38-phase3-index-update"
+    "qed-38-phase3-index-update",
+    "two-repo-65-phase1-keep-delete-table-ode"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
