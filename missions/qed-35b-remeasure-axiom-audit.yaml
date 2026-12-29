@@ -1,0 +1,70 @@
+mission:
+  name: qed-35b-remeasure-axiom-audit
+  goal: |
+    Phase E canonical QED axiom_audit.py remeasurement after adding survivor
+    regression tests (do not commit). Run ONLY this single command once from the
+    tether repo root in the foreground and wait:
+
+    python3 tools/enumerate_mutations.py --repo-root ../QED --repo-label QED --target axiom_audit.py --suite test_axiom_audit.py --suite test_tether_invariants.py --workers 15 --timeout-seconds 96 --out-dir evidence/mutation_reports --cache-dir evidence/mutation_shards/QED_axiom_audit_py/cache
+
+    Do not run generate_objective_evidence.py; do not edit report/cache/source/tests
+    by hand; no background/polling/wrappers/symlinks. Timeout stays own class,
+    never counted killed.
+constraints:
+  - "Only create/update evidence/mutation_reports/QED_axiom_audit_py.json and evidence/mutation_shards/QED_axiom_audit_py/** via the exact command; do not commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - evidence/mutation_reports/QED_axiom_audit_py.json
+  - evidence/mutation_shards/QED_axiom_audit_py/**
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/.git/**
+  - ../QED/axiom_audit.py
+verification:
+  clean_room: true
+  clean_room_copy:
+    - ../QED
+  commands:
+    - "python3 -c \"import json,hashlib; from pathlib import Path; d=json.load(open('evidence/mutation_reports/QED_axiom_audit_py.json')); assert d['schema']=='mutation-measurement/v1' and d['repo']=='QED' and d['module']=='axiom_audit.py'; assert d['suites']==['test_axiom_audit.py','test_tether_invariants.py']; assert d['generated']==347, d['generated']; assert d['generated']==d['killed']+d['survived']+d['timeout']; assert d['timeout']>=0; assert d['module_sha256']==hashlib.sha256(Path('../QED/axiom_audit.py').read_bytes()).hexdigest(); assert d['required_model']=='opencode-go/deepseek-v4.1-flash'; print('AXIOM AUDIT REPORT OK', d['generated'], d['killed'], d['survived'], d['timeout'], d['kill_rate'])\""
+    - "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+  probes:
+    - command: "python3 -m pytest tests/test_enumerate_mutations.py -q -p no:cacheprovider"
+      contains: "passed"
+  timeout_seconds: 600
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "2000"
+    timeout_seconds: 2100
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "2000"
+    timeout_seconds: 2100
