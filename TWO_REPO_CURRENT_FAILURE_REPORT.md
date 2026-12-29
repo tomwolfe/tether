@@ -3,13 +3,13 @@
 **Status: NOT CLOSED. The bounded stopping rule is NOT met.**
 Bounded universe: only `tether/` and `QED/` cloned from their own Git repositories with no sibling repositories and no prior `.tether` state; no unrestricted global minimality is claimed.
 
-## Current pass update (Phase E canonical remeasurement and registry refresh, 2026-12-28)
+## Current pass update (Phase E remeasurement, survivor closure start, and registry refresh, 2026-12-28)
 
 This section is the current failure report for this pass; the 2026-12-27 and prior 2026-12-28 sections below remain detailed evidence and are superseded for live state.
 
 ### Live state and final gate
-- Pre-report-commit live HEADs: Tether `a098e33a49c5ff85b099d001c3f3d1cb9fecfb5b`, QED `9e3d2bf4eccae6c55fa233f5727476662e27ec97`; both trees clean.
-- Fresh-clone gate at Tether `66bd3f3` (code/tests tree unchanged since; only evidence/mission accounting changed) and QED `18fac26` (only `parser_equivalents.json` pruned since; no code/test changes): Tether `1543 passed, 47 skipped`, `ruff check src tests` All checks passed, `mypy src/tether` Success (24 source files); QED `674 passed`, real-Lean `test_tether_invariants.py` `1 passed`.
+- Pre-report-commit live HEADs: Tether `d3a5a0b0bad7d380293fdf0c30c881ca7882e4a8`, QED `b377496fa672d659732b9c52ab643fc02fbc7e63`; both trees clean.
+- Fresh-clone gate at Tether `c835074` (only evidence/mission accounting changed since) and QED `9e3d2bf` (only one regression test appended to `test_axiom_audit.py` since): Tether `1543 passed, 47 skipped`, `ruff check src tests` All checks passed, `mypy src/tether` Success (24 source files); QED `674 passed`, real-Lean `test_tether_invariants.py` `1 passed`. The new `test_axiom_audit.py` passed in the `qed-35b` verification clean room.
 - Model pin on every mission send/review: `opencode-go/deepseek-v4.1-flash` via `scripts/opencode_tty.py`.
 
 ### Objective vector
@@ -18,21 +18,19 @@ This section is the current failure report for this pass; the 2026-12-27 and pri
 | 1 | `false_green_count` | 0 current |
 | 2 | `semantic_mismatch_count` | 0 public QED / null sealed |
 | 3 | `unreproducible_gate_count` | 0 at the fresh-clone gate above |
-| 4 | `surviving_non_equivalent_mutants` | 3,653 non-equivalent registry entries = 3,301 survived + 352 timeout (55 exact equivalents excluded); all 29 declared core modules freshly measured |
+| 4 | `surviving_non_equivalent_mutants` | 3,651 non-equivalent registry entries = 3,299 survived + 352 timeout (55 exact equivalents excluded); all 29 declared core modules freshly measured; QED `axiom_audit.py` now has 0 non-equivalent survivors (8 documented equivalents only) |
 | 5 | `stale_or_contradictory_claims` | 0 stale artifacts: all 29 mutation reports match current module SHA-256, `evidence/mutation_registry.json` refreshed, and `evidence/timeout_adjudication.json` refreshed |
 | 6 | `sibling_repo_dependencies` | 0 |
 | 7 | `human_rescue_events` | 0 current (19 historical) |
 | 8 | `utility_deficit` | null (public QED floor met; Tether public floor stopped/unmeasured; sealed rotations 0/3) |
 | 9 | `median_sends_to_success` | 3.0 |
-| 10 | `core_lines_of_code` | 15,796 (over 14,886 ceiling); extended total complexity 113,114 (over 102,676 ceiling) |
+| 10 | `core_lines_of_code` | 15,796 (over 14,886 ceiling); extended total complexity 113,636 (over 102,676 ceiling) |
 
 ### What landed
-- **Phase E QED parser remeasurement:** `qed-30a`-`30g` (shard sessions `1eae597b2b09`, `67c4e4b9ac6e`, `bd0221a14662`, `d52f00bac15f`, `7ce3c58452db`, `e43fbe2d9fc3`; final merge `704bd594a6fc`) canonically remeasured `parser.py`: **1,684 generated, 1,589 killed, 91 survived, 4 timeout, kill rate 0.9458**.
-- **Phase E QED pipeline remeasurement:** `qed-31a`-`31d`, `qed-32a`-`32b`, `qed-33a`-`33g` (shard sessions `a14f5ec549d5`, `78e064a93b8e`, `e8935991b598`, `460f8569118d`, `d1702c7bcecd`, `6f62d4aa4c25`, `5dbd05e98f3e`, `9ce848407815`, `80604e40eba2`, `3f323cc6393d`, `1522962a4b74`, `451e4aa5c7dc`; final merge `04ffa701162d`) canonically remeasured `agentic_pipeline.py`: **3,361 generated, 1,922 killed, 1,104 survived, 335 timeout, kill rate 0.6352**.
-- **Phase E Tether changed-module remeasurement (prior pass):** `describe.py` 18/18/0/0; `adapters/__init__.py` 74/35/39/0; `adapters/experimental.py` 24/14/10/0; `cli.py` 1,155/754/401/0.
-- **Equivalence registry hygiene:** `qed-34a-prune-unused-parser-equivalents` (session `df2c82275094`) removed 15 obsolete line-shifted entries from `parser_equivalents.json`, preserving the 35 active exact entries.
-- **Registry refresh:** `two-repo-34b-refresh-mutation-registry` (session `fbfade06bc99`) rebuilt `evidence/mutation_registry.json`: **3,708 entries** (3,301 survived, 352 timeout, 55 equivalent), coverage 29/29 declared modules, none missing.
-- **Timeout adjudication refresh:** `two-repo-34c-refresh-timeout-adjudication` (session `0444893bf5e7`) recorded all **352** timeout rows as honest unresolved with `counted_as_killed: 0`.
+- **Phase E QED changed-module remeasurement:** `parser.py` 1,684 generated / 1,589 killed / 91 survived / 4 timeout (kill 0.9458) via `qed-30a`-`30g`; `agentic_pipeline.py` 3,361 generated / 1,922 killed / 1,104 survived / 335 timeout (kill 0.6352) via `qed-31a`-`31d`, `qed-32a`-`32b`, `qed-33a`-`33g`; Tether `describe.py` 18/18/0/0, `adapters/__init__.py` 74/35/39/0, `adapters/experimental.py` 24/14/10/0, `cli.py` 1,155/754/401/0.
+- **Equivalence registry and evidence refresh:** `qed-34a-prune-unused-parser-equivalents` (session `df2c82275094`) preserved 35 active parser entries and removed 15 obsolete line-shifted entries. `two-repo-34b` (session `fbfade06bc99`) rebuilt the registry; `two-repo-34c` (session `0444893bf5e7`) refreshed the 352-row timeout adjudication with `counted_as_killed: 0`.
+- **Phase E Tier-0 survivor closure started:** `qed-35a3-add-axiom-audit-tests-command` (session `c3d0752b6979`) added one focused regression test to `test_axiom_audit.py` covering doubled trailing-quote rejection and exact stdout+stderr concatenation order. `qed-35b-remeasure-axiom-audit` (session `b305c98494be`) remeasured `axiom_audit.py`: **347 generated, 339 killed, 8 survived, 0 timeout, kill rate 0.9769**; all 8 survivors are documented exact equivalents, leaving **0 non-equivalent survivors** in that module.
+- **Registry refresh:** `two-repo-35c-refresh-mutation-registry` (session `15f0e7cbcb95`) rebuilt `evidence/mutation_registry.json`: **3,706 entries** (3,299 survived, 352 timeout, 55 equivalent), coverage 29/29 declared modules, none missing.
 - **Phase C public QED floor** remains met: 270/270 public utility proofs across all 9 shapes including derivative_ode, semantic_mismatch_count 0, malformed 20/20 rejected, unknown_macro 13/13 rejected.
 
 ### Failed/stopped lines (preserved, never cited as evidence; partial artifacts removed)
@@ -43,12 +41,13 @@ This section is the current failure report for this pass; the 2026-12-27 and pri
 - `two-repo-26a-report-update-25` (`cecde66f3afc`): report update rejected on exact-block typography; superseded by `26b` using ASCII hyphens only.
 - `qed-31e-remeasure-pipeline-shard-005` (`b9869aaa2b7d`): exceeded 3600s wall budget at 3801s during verification after producing 300 cache entries; partial cache/status removed and shard 005 succeeded as `qed-32a`.
 - `qed-32c-remeasure-pipeline-shard-007` (`0de2a5e2`): interrupted by server restart before approval; 147 partial cache entries removed and shard 007 succeeded as `qed-33a`.
+- `qed-35a-add-axiom-audit-survivor-tests` (`15cf32b59102`) and `qed-35a2` (`4d0b8f0f690b`): free-form test-edit missions failed due malformed verification double quotes then 700s agent timeout with no changes; replaced by deterministic command mission `qed-35a3`.
 
 ### Residual gaps
 - **Phase C:** Tether public fault floor still unmeasured; sealed evaluation rotations remain 0/3; utility_deficit null.
 - **Phase D:** `reliability.py`, `autoprobes.py`, and `context_files.py` still present; core LOC 15,796 is 910 over the 14,886 ceiling; QED `agentic_pipeline.py` split/amendment and thin `cli.py` not performed.
-- **Phase E/F:** 3,301 non-equivalent survivors plus 352 unresolved timeouts remain open; exhaustive Tier-0 survivor closure and two adversarial saturation passes not started.
-- **Next mission:** continue Phase D subtraction (safe deletions without unrelated aliases) or Phase E Tier-0 survivor closure; stopping rule NOT met and `NOT CLOSED` banner preserved.
+- **Phase E/F:** 3,299 non-equivalent survivors plus 352 unresolved timeouts remain open across 28 modules; exhaustive Tier-0 survivor closure and two adversarial saturation passes not started.
+- **Next mission:** continue survivor closure on the next-smallest modules (`src/tether/__init__.py` 3 survivors, `src/tether/untracked_helper.py` 4 survivors) or safe Phase D subtraction; stopping rule NOT met and `NOT CLOSED` banner preserved.
 
 ## Current pass update (Phases A exit, B, and C partial, 2026-12-27)
 
