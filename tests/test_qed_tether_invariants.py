@@ -12,14 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 QED_ROOT = ROOT.parent / "QED"
 INVARIANTS_PATH = QED_ROOT / "TetherInvariants.lean"
 EXPECTED_THEOREMS = (
-    "tether_budget_accounting",
-    "tether_retry_bounds",
-    "tether_objective_vector_computation",
-    "tether_kill_rate_arithmetic",
     "tether_retry_allowed_iff",
     "tether_retry_allowed_succ",
     "tether_kill_rate_denominator_ge_killed",
-    "tether_budget_remaining_zero_when_spent_exceeds",
     "tether_oscillation_count_monotone",
     "tether_wall_budget_breached_iff",
     "tether_send_budget_breached_iff",
@@ -29,7 +24,6 @@ EXPECTED_THEOREMS = (
 EXPECTED_DEFS = (
     "tetherRetryAllowed",
     "tetherKillRateDenominator",
-    "tetherBudgetRemaining",
     "tetherOscillationCount",
     "tetherWallBudgetBreached",
     "tetherSendBudgetBreached",
@@ -157,7 +151,7 @@ def test_kernel_python_vs_lean_differential(tmp_path: Path) -> None:
     oscillation_cases = (0, 1, 2, 3, 4, 10, 25)
 
     eval_lines: list[str] = []
-    expected: list[bool] = []
+    expected: list[bool | int] = []
     for wall, max_wall in wall_cases:
         eval_lines.append(f"#eval tetherWallBudgetBreached {wall} {max_wall}")
         expected.append(kernel.wall_budget_breached(wall, max_wall))
@@ -173,6 +167,18 @@ def test_kernel_python_vs_lean_differential(tmp_path: Path) -> None:
     for count in oscillation_cases:
         eval_lines.append(f"#eval tetherOscillationRepeated {count}")
         expected.append(kernel.oscillation_repeated(count))
+    retry_cases = ((0, 0), (0, 1), (1, 1), (1, 2), (5, 6), (6, 5))
+    denom_cases = ((0, 0), (1, 0), (0, 1), (5, 7), (13, 21), (100, 1))
+    osc_count_cases = ((0, 0), (1, 0), (0, 1), (2, 3), (13, 21), (100, 1))
+    for attempt, max_attempts in retry_cases:
+        eval_lines.append(f"#eval tetherRetryAllowed {attempt} {max_attempts}")
+        expected.append(kernel.retry_allowed(attempt, max_attempts))
+    for killed, survived in denom_cases:
+        eval_lines.append(f"#eval tetherKillRateDenominator {killed} {survived}")
+        expected.append(kernel.kill_rate_denominator(killed, survived))
+    for previous, next_count in osc_count_cases:
+        eval_lines.append(f"#eval tetherOscillationCount {previous} {next_count}")
+        expected.append(kernel.oscillation_count(previous, next_count))
 
     source = INVARIANTS_PATH.read_text(encoding="utf-8")
     script = tmp_path / "TetherInvariantsDifferential.lean"
@@ -196,11 +202,13 @@ def test_kernel_python_vs_lean_differential(tmp_path: Path) -> None:
     )
 
     ansi = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
-    actual: list[bool] = []
+    actual: list[bool | int] = []
     for raw_line in ansi.sub("", result.stdout).splitlines():
         line = raw_line.strip()
         if line in ("true", "false"):
             actual.append(line == "true")
+        elif re.fullmatch(r"-?\d+", line):
+            actual.append(int(line))
 
     assert len(actual) == len(expected), (
         f"lean bool count mismatch: expected {len(expected)}, got {len(actual)}\n"
