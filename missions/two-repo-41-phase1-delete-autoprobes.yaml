@@ -1,0 +1,86 @@
+mission:
+  name: two-repo-41-phase1-delete-autoprobes
+  goal: |
+    Phase 1a substrate subtraction: delete the LLM-synthesized autoprobes
+    feature completely from Tether core (do not commit).
+    Requirements:
+    1. Delete src/tether/autoprobes.py, tests/test_autoprobes.py, and
+       tests/test_autoprobes_mission.py.
+    2. Remove AutoProbesSpec and VerificationSpec.auto_probes from
+       src/tether/models.py, all verification.auto_probes parsing/imports from
+       src/tether/mission.py, and all autoprobes imports, helper methods,
+       branches, report fields, teeth persistence, and event logging from
+       src/tether/orchestrator.py. Keep ordinary probes, mutation testing, and
+       every other verification feature working unchanged.
+    3. Remove all auto_probes/autoprobe tests and fixtures from the test suite,
+       including the auto-probe portions of
+       tests/test_orchestrator_survivor_closure.py,
+       tests/test_orchestrator_survivor_closure_batch2.py,
+       tests/test_orchestrator_survivor_closure_batch3.py, and tests/test_docs.py,
+       while preserving all unrelated tests.
+    4. Remove the auto-probes feature documentation from docs/ARCHITECTURE.md
+       and docs/DOGFOODING.md (and README.md if present) so no core docs claim
+       the feature exists. Keep unrelated docs truth tests passing.
+    5. Mission schema must reject verification.auto_probes as an unknown key.
+    Do not weaken any remaining test, gate, or verification command.
+constraints:
+  - "Only modify core src/tether, tests, docs/ARCHITECTURE.md, docs/DOGFOODING.md, README.md as needed for autoprobes deletion; do not edit mission YAML files, evidence, ledger, reports, or commit."
+  - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+  - src/tether/autoprobes.py
+  - src/tether/orchestrator.py
+  - src/tether/models.py
+  - src/tether/mission.py
+  - src/tether/config.py
+  - tests/**
+  - docs/ARCHITECTURE.md
+  - docs/DOGFOODING.md
+  - README.md
+  - .ruff_cache/**
+  - .pytest_cache/**
+  - .mypy_cache/**
+  - "**/__pycache__/**"
+forbidden_paths:
+  - .git/**
+  - .tether/**
+  - ../.tether-operator/**
+  - /Users/tom/Documents/apps/.tether-operator/**
+  - ../QED/**
+verification:
+  clean_room: true
+  commands:
+    - "python3 -c \"from pathlib import Path; bad=[]; roots=[Path('src'),Path('tests'),Path('docs'),Path('README.md')]; [bad.append(str(p)) for r in roots for p in ([r] if r.is_file() else r.rglob('*')) if p.is_file() and p.suffix in {'.py','.md'} and ('autoprobe' in p.read_text(errors='ignore').lower() or 'auto_probe' in p.read_text(errors='ignore').lower())]; assert Path('src/tether/autoprobes.py').exists() is False; assert not bad, bad; print('AUTOPROBES REMOVED')\""
+    - "python3 -m pytest -q -p no:cacheprovider"
+    - "ruff check src tests"
+    - "mypy src/tether"
+  timeout_seconds: 1200
+  auto_probes:
+    enabled: false
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 2
+budget:
+  max_wall_seconds: 2400
+  max_sends: 6
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
+    timeout_seconds: 1300
+  command:
+    command: ["python3", "scripts/opencode_tty.py", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: "1200"
+    timeout_seconds: 1300
