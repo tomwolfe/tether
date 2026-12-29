@@ -36,7 +36,20 @@ from tether.git_safety import (
     workspace_rollback,
 )
 from tether.git_safety import rollback as git_rollback
-from tether.kernel import retry_allowed
+from tether.kernel import (  # noqa: F401
+    REVIEW_APPROVE_TOKEN,
+    REVIEW_CHANGES_TOKEN,
+    REVIEW_EXCERPT_BUDGET,
+    REVIEW_FULL_CONTEXT_BUDGET,
+    REVIEW_REASON_BUDGET,
+    OscillationDetector as _OscillationDetector,
+    budget_breach as _budget_breach,
+    budget_message as _budget_message,
+    failure_signature as _failure_signature,
+    parse_review_verdict as _parse_review_verdict,
+    retry_allowed,
+    verdict_lines as _verdict_lines,
+)
 from tether.manifest import diff_manifests, snapshot_manifest
 from tether.models import (
     AgentState,
@@ -71,11 +84,7 @@ from tether.verification import (
 
 # Re-exported so existing imports and monkeypatch targets on this module hold.
 from tether.review_policy import (  # noqa: F401
-    REVIEW_APPROVE_TOKEN, REVIEW_CHANGES_TOKEN, REVIEW_EXCERPT_BUDGET,
-    REVIEW_FULL_CONTEXT_BUDGET, REVIEW_REASON_BUDGET,
-    _OscillationDetector, _adapter_log_fields, _budget_breach,
-    _budget_message, _failure_signature, _parse_review_verdict,
-    _resolved_adapter_model, _review_evidence, _verdict_lines,
+    _adapter_log_fields, _resolved_adapter_model, _review_evidence,
 )
 
 log = logging.getLogger("tether")

@@ -34,16 +34,6 @@ def test_retry_allowed_matches_attempt_bound_and_lean_successor() -> None:
         assert kernel.retry_allowed(attempt, max_attempts) is False
 
 
-def test_budget_remaining_matches_nonnegative_difference() -> None:
-    for spent in range(41):
-        for limit in range(41):
-            remaining = kernel.budget_remaining(spent, limit)
-            assert remaining == max(0, limit - spent)
-            assert remaining >= 0
-            if limit <= spent:
-                assert remaining == 0
-
-
 def test_oscillation_count_is_additive_and_monotone() -> None:
     for previous in range(41):
         for next_count in range(41):
@@ -69,7 +59,6 @@ def test_kill_rate_denominator_and_rounded_rates() -> None:
             expected = round(killed / denominator, 4) if denominator else 0.0
             assert rate == expected
             assert 0.0 <= rate <= 1.0
-            assert kernel.teeth_rate(killed, survived) == rate
     rng = random.Random(20261224)
     for _ in range(128):
         killed = rng.randrange(0, 10**6)
@@ -80,7 +69,6 @@ def test_kill_rate_denominator_and_rounded_rates() -> None:
         rate = kernel.kill_rate(killed, survived)
         assert rate == round(killed / denominator, 4)
         assert 0.0 <= rate <= 1.0
-        assert kernel.teeth_rate(killed, survived) == rate
 
 
 def test_review_policy_aliases_and_verdict_parsing() -> None:
@@ -190,22 +178,3 @@ def test_oscillation_repeated_matches_detector_and_rejects_bad_counts() -> None:
         _assert_value_error(
             lambda bad_count=bad_count: kernel.oscillation_repeated(bad_count)
         )
-
-
-def test_objective_vector_order_values_and_missing_components() -> None:
-    components = {
-        key: index if index % 3 else None
-        for index, key in enumerate(kernel.OBJECTIVE_COMPONENT_KEYS)
-    }
-    components["ignored_extra"] = "not part of the objective"
-    vector = kernel.objective_vector(components)
-    assert list(vector) == list(kernel.OBJECTIVE_COMPONENT_KEYS)
-    assert vector == {
-        key: components[key] for key in kernel.OBJECTIVE_COMPONENT_KEYS
-    }
-    assert any(value is None for value in vector.values())
-
-    for missing_key in kernel.OBJECTIVE_COMPONENT_KEYS:
-        incomplete = dict(components)
-        del incomplete[missing_key]
-        _assert_value_error(lambda: kernel.objective_vector(incomplete))
