@@ -29,23 +29,10 @@ mission:
        functions (tests/test_kernel_properties.py). Every remaining function or
        method in kernel.py must be called by shipped code (or by another shipped
        kernel function); verify by inspection.
-    4. QED/TetherInvariants.lean: remove illustrative theorems not bound to
-       shipped code (tether_budget_accounting, tether_retry_bounds,
-       tether_objective_vector_computation, tether_kill_rate_arithmetic) and
-       the deleted budget_remaining def/theorem. Keep only defs/theorems bound
-       to shipped kernel functions (retryAllowed, killRateDenominator,
-       OscillationCount, Wall/Send/Usage budget breached,
-       OscillationRepeated) and add a short header comment stating they bind
-       the shipped kernel functions. Update QED/test_tether_invariants.py and
-       Tether tests/test_qed_tether_invariants.py expected theorem/def lists,
-       and extend the differential Lean/Python test to also differentially
-       check tetherRetryAllowed, tetherKillRateDenominator, and
-       tetherOscillationCount against kernel.retry_allowed,
-       kernel.kill_rate_denominator, kernel.oscillation_count (numeric eval
-       parsing included). Keep no sorry/admit/axiom.
-    5. Do not weaken any test, gate, or verification command. Keep ASCII.
+    4. Keep ASCII and keep behavior identical; do not edit QED files in this mission.
+    Do not weaken any test, gate, or verification command. Keep ASCII.
 constraints:
-  - "Only modify src/tether/kernel.py, src/tether/review_policy.py, src/tether/orchestrator.py, tests/test_kernel_properties.py, tests/test_qed_tether_invariants.py, QED/TetherInvariants.lean (../QED/TetherInvariants.lean), and QED/test_tether_invariants.py; do not commit."
+  - "Only modify src/tether/kernel.py, src/tether/review_policy.py, src/tether/orchestrator.py, tests/test_kernel_properties.py, and tests/test_qed_tether_invariants.py only for import/list updates if needed; do not edit QED files in this mission; do not commit."
   - "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file."
 git_state_guard: true
 sandbox_mode: enforce
@@ -56,8 +43,6 @@ allowed_paths:
   - src/tether/orchestrator.py
   - tests/test_kernel_properties.py
   - tests/test_qed_tether_invariants.py
-  - ../QED/TetherInvariants.lean
-  - ../QED/test_tether_invariants.py
   - .ruff_cache/**
   - .pytest_cache/**
   - .mypy_cache/**
@@ -67,15 +52,13 @@ forbidden_paths:
   - .tether/**
   - ../.tether-operator/**
   - /Users/tom/Documents/apps/.tether-operator/**
-  - ../QED/.git/**
-  - ../QED/.tether/**
+  - ../QED/**
 verification:
   clean_room: true
   clean_room_copy:
     - ../QED
   commands:
     - "python3 -m pytest tests/test_kernel_properties.py tests/test_review_policy.py tests/test_review_gate.py tests/test_recovery_strategy.py tests/test_qed_tether_invariants.py -q -p no:cacheprovider"
-    - "python3 -c \"import subprocess,sys; r=subprocess.run([sys.executable,'-m','pytest','test_tether_invariants.py','test_axiom_audit.py','test_claim_binding_termination.py','-q','-p','no:cacheprovider'],cwd='../QED'); sys.exit(r.returncode)\""
     - "python3 -m pytest -q -p no:cacheprovider"
     - "ruff check src tests"
     - "mypy src/tether"
