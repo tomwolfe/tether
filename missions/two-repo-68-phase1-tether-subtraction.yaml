@@ -31,6 +31,7 @@
     "tests/test_docs.py",
     "README.md",
     "docs/ARCHITECTURE.md",
+    "docs/ADAPTERS.md",
     "docs/SECURITY.md",
     ".ruff_cache/**",
     ".pytest_cache/**",
