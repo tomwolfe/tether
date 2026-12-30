@@ -23,8 +23,6 @@
       "src/tether/cleanroom.py": 86.1,
       "src/tether/cli.py": 92.0,
       "src/tether/config.py": 95.7,
-      "src/tether/context_files.py": 90.6,
-      "src/tether/describe.py": 100.0,
       "src/tether/git_safety.py": 86.5,
       "src/tether/manifest.py": 95.7,
       "src/tether/reliability.py": 100.0,

@@ -12,7 +12,7 @@ This section is the current failure report for this pass; all sections below rem
 ### Live state and complexity
 - Pre-report live HEADs: Tether `f584ff23a32ff5f4311d8f4b4fb885d820ee07f9`, QED `876eca19305bf1c446e136aeeeca7011e0784018`; both clean before this report mission. This report mission advances only Tether docs/accounting and mission metadata.
 - Baseline HEADs: Tether `ec8a167`, QED `9fb8ff9`; baseline fresh-clone gate passed. Final fresh-clone gate at final HEADs still required after this report commit.
-- Core LOC: 14,736 -> **13618** (26 core files = 21 Tether + 5 QED; <=13,700 cap MET). Extended total complexity: 87,399 -> **84164** (core=13618, scripts=5449, tools=3320, tests=41848, equivalence_registries=344, mission_files=19585). Test LOC 44,200 -> 41848 (cap MET); mission files 215 before this mission -> 217 files (cap <=218 MET); tracked evidence/audit 65 (<500).
+- Core LOC: 14,736 -> **13618** (26 core files = 21 Tether + 5 QED; <=13,700 cap MET). Extended total complexity: 87,399 -> **82816** (core=13618, scripts=5449, tools=3320, tests=41848, equivalence_registries=344, mission_files=18237). Test LOC 44,200 -> 41848 (cap MET); mission files 198 files after pruning superseded mission YAMLs (cap <=218 MET); tracked evidence/audit 63 (<500).
 - Model pin: both `tether.yaml` files use `opencode-go/deepseek-v4.1-flash` via `scripts/opencode_tty.py`; cited successful sessions record that model and review approve; `OPENCODE_MODEL` exported.
 
 ### Landed Phase 0/1 work

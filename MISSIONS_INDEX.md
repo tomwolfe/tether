@@ -5,34 +5,13 @@ current pass mission files are retained. Superseded redo missions, failed attemp
 historical portfolio missions, and quarantine-era mission YAML files were deleted
 to meet the amended Phase 6 mission-count cap (reduced by at least half).
 
-Retained mission YAML files: 167.
+Retained mission YAML files: 148.
 
 | Mission | Path | Basis |
 |---|---|---|
 | `dogfood-14-real-adapter-and-operational-intelligence` | `missions/dogfood-14-real-adapter-and-operational-intelligence.yaml` | current pass mission file |
 | `dogfood-21-budget-guardrails` | `missions/dogfood-21-budget-guardrails.yaml` | current pass mission file |
 | `dogfood-40-cleanroom-killrate-closure` | `missions/dogfood-40-cleanroom-killrate-closure.yaml` | current pass mission file |
-| `qed-30a-remeasure-parser-shard-001` | `missions/qed-30a-remeasure-parser-shard-001.yaml` | current closure evidence |
-| `qed-30b-remeasure-parser-shard-002` | `missions/qed-30b-remeasure-parser-shard-002.yaml` | current closure evidence |
-| `qed-30c-remeasure-parser-shard-003` | `missions/qed-30c-remeasure-parser-shard-003.yaml` | current closure evidence |
-| `qed-30d-remeasure-parser-shard-004` | `missions/qed-30d-remeasure-parser-shard-004.yaml` | current closure evidence |
-| `qed-30e-remeasure-parser-shard-005` | `missions/qed-30e-remeasure-parser-shard-005.yaml` | current closure evidence |
-| `qed-30f-remeasure-parser-shard-006` | `missions/qed-30f-remeasure-parser-shard-006.yaml` | current closure evidence |
-| `qed-30g-remeasure-parser-final-merge` | `missions/qed-30g-remeasure-parser-final-merge.yaml` | current closure evidence |
-| `qed-31a-remeasure-pipeline-shard-001` | `missions/qed-31a-remeasure-pipeline-shard-001.yaml` | current closure evidence |
-| `qed-31b-remeasure-pipeline-shard-002` | `missions/qed-31b-remeasure-pipeline-shard-002.yaml` | current closure evidence |
-| `qed-31c-remeasure-pipeline-shard-003` | `missions/qed-31c-remeasure-pipeline-shard-003.yaml` | current closure evidence |
-| `qed-31d-remeasure-pipeline-shard-004` | `missions/qed-31d-remeasure-pipeline-shard-004.yaml` | current closure evidence |
-| `qed-32a-remeasure-pipeline-shard-005` | `missions/qed-32a-remeasure-pipeline-shard-005.yaml` | current closure evidence |
-| `qed-32b-remeasure-pipeline-shard-006` | `missions/qed-32b-remeasure-pipeline-shard-006.yaml` | current closure evidence |
-| `qed-33a-remeasure-pipeline-shard-007` | `missions/qed-33a-remeasure-pipeline-shard-007.yaml` | current closure evidence |
-| `qed-33b-remeasure-pipeline-shard-008` | `missions/qed-33b-remeasure-pipeline-shard-008.yaml` | current closure evidence |
-| `qed-33c-remeasure-pipeline-shard-009` | `missions/qed-33c-remeasure-pipeline-shard-009.yaml` | current closure evidence |
-| `qed-33d-remeasure-pipeline-shard-010` | `missions/qed-33d-remeasure-pipeline-shard-010.yaml` | current closure evidence |
-| `qed-33e-remeasure-pipeline-shard-011` | `missions/qed-33e-remeasure-pipeline-shard-011.yaml` | current closure evidence |
-| `qed-33f-remeasure-pipeline-shard-012` | `missions/qed-33f-remeasure-pipeline-shard-012.yaml` | current closure evidence |
-| `qed-33g-remeasure-pipeline-final-merge` | `missions/qed-33g-remeasure-pipeline-final-merge.yaml` | current closure evidence |
-| `qed-35b-remeasure-axiom-audit` | `missions/qed-35b-remeasure-axiom-audit.yaml` | current closure evidence |
 | `two-repo-00-phase0-ledger` | `missions/two-repo-00-phase0-ledger.yaml` | current closure evidence |
 | `two-repo-01a-wrapper-fail-closed` | `missions/two-repo-01a-wrapper-fail-closed.yaml` | current closure evidence |
 | `two-repo-01a2-wrapper-prompt-classification` | `missions/two-repo-01a2-wrapper-prompt-classification.yaml` | current closure evidence |
@@ -176,3 +155,5 @@ Retained mission YAML files: 167.
 | `two-repo-67-phase1-accounting-cleanup` | `missions/two-repo-67-phase1-accounting-cleanup.yaml` | current closure evidence |
 | `two-repo-68-phase1-tether-subtraction` | `missions/two-repo-68-phase1-tether-subtraction.yaml` | current closure evidence |
 | `two-repo-69-phase1-final-accounting` | `missions/two-repo-69-phase1-final-accounting.yaml` | current closure evidence |
+| `two-repo-70-phase2-measure-kernel` | `missions/two-repo-70-phase2-measure-kernel.yaml` | current pass mission file |
+| `two-repo-71-phase1-prune-missions-evidence` | `missions/two-repo-71-phase1-prune-missions-evidence.yaml` | current closure evidence |
