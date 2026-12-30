@@ -1,0 +1,77 @@
+{
+  "mission": {
+    "name": "two-repo-70-phase2-measure-kernel",
+    "goal": "Run canonical operator-v2 mutation measurement for the previously unmeasured core module src/tether/kernel.py against its frozen canonical suite tests/test_kernel_properties.py, writing the deterministic report under evidence/mutation_reports. Deterministic single command; do not commit.\n\n    python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/kernel.py --suite tests/test_kernel_properties.py --workers 8 --timeout-seconds 60 --out-dir evidence/mutation_reports"
+  },
+  "constraints": [
+    "Only run the measurement command and write evidence/mutation_reports/tether_src_tether_kernel_py.json; do not commit; do not modify product code/tests/docs.",
+    "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+  ],
+  "git_state_guard": true,
+  "sandbox_mode": "enforce",
+  "require_change": true,
+  "allowed_paths": [
+    "evidence/mutation_reports/tether_src_tether_kernel_py.json",
+    ".pytest_cache/**",
+    "**/__pycache__/**",
+    ".ruff_cache/**",
+    ".mypy_cache/**"
+  ],
+  "forbidden_paths": [
+    ".git/**",
+    ".tether/**",
+    "../.tether-operator/**",
+    "/Users/tom/Documents/apps/.tether-operator/**",
+    "../QED/**"
+  ],
+  "verification": {
+    "clean_room": true,
+    "commands": [
+      "python3 -c \"import json,hashlib; from pathlib import Path; p=Path('evidence/mutation_reports/tether_src_tether_kernel_py.json'); d=json.load(open(p)); h=hashlib.sha256(Path('src/tether/kernel.py').read_bytes()).hexdigest(); assert d['schema']=='mutation-measurement/v1' and d['repo']=='tether' and d['module']=='src/tether/kernel.py'; assert d['module_sha256']==h; assert d['generated']==d['killed']+d['survived']+d['timeout']; assert d['generated']==178 and d['timeout']==0; assert d['suites']==['tests/test_kernel_properties.py']; print('KERNEL MEASUREMENT OK', d['killed'], d['survived'], d['timeout'], d['kill_rate'])\""
+    ],
+    "timeout_seconds": 600
+  },
+  "review": {
+    "enabled": true,
+    "required": true,
+    "adapter": "command",
+    "retry_on_rejection": false
+  },
+  "recovery": {
+    "max_attempts": 1
+  },
+  "budget": {
+    "max_wall_seconds": 1200,
+    "max_sends": 4
+  },
+  "adapter": "opencode",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "adapters": {
+    "opencode": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    },
+    "command": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    }
+  }
+}
