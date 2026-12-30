@@ -22,8 +22,7 @@ core inventory is exactly the actual Python modules present under
 phantom/stale claim and must not be listed as core.
 
 - `__init__.py`, `__main__.py`
-- `audit.py`, `autoprobes.py`, `cleanroom.py`, `cli.py`,
-  `config.py`, `context_files.py`, `describe.py`,
+- `audit.py`, `cleanroom.py`, `cli.py`, `config.py`,
   `git_safety.py`, `kernel.py`, `manifest.py`, `mission.py`, `models.py`,
   `orchestrator.py`, `reliability.py`, `review_policy.py`,
   `untracked_helper.py`, `verification.py`
@@ -573,3 +572,15 @@ This tiered bar is the mutation-closure criterion for the amended pass and repla
 ### D. Lean binding
 
 A Lean theorem not bound to shipped code by statement hash, source hash, and axiom audit is illustrative only, must be labeled as such, and is not closure evidence. `TetherInvariants.lean` may be extended only for shipped functions actually called by shipped code, with Python property tests differentially checking the Lean definitions.
+
+### Phase 1 subtraction note 2 (Batch B/C/D)
+
+Genuine mission `two-repo-68-phase1-tether-subtraction` (session
+`565882947164`, review approve) deleted the non-gate CLI presentation/analytics
+commands (`doctor`, adapters list/describe, sessions list/show/stats/clean/scrub,
+diff, logs), `describe.py`, `context_files.py`, the unused audit scrub helpers,
+and the QED dead `_execute_with_initial_code` path with its tests. Genuine QED
+mission `qed-40-phase1-trim-dead-initial-code-path` (session `ef155bb4265e`,
+review approve) removed `_execute_with_initial_code` and its four tests. These
+are deletions only; no declared QED shape, utility floor, mutation operator,
+sandbox/review rule, or model pin was lowered.

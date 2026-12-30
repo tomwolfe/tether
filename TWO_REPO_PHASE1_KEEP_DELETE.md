@@ -111,3 +111,11 @@ model pin is weakened.
 - Delta vs baseline: core -1; extended total -110.
 - Utility impact: none for declared QED shapes or Tether core gates; deleted QED artifacts were quarantined downstream/demo/check material. No floor, test bar, sandbox, review, or model pin was weakened.
 - Remaining core gap vs <=13,700: 1035 lines; Batch B/C/D remain planned.
+
+## Accepted Batch B/C/D result (computed live)
+
+- Live after Batch B/C/D subtraction: core 13618; extended total 84164.
+- Delta vs Phase 0 baseline: core -1118; extended total -3235.
+- Categories: core=13618, scripts=5449, tools=3320, tests=41848, equivalence_registries=344, mission_files=19585.
+- Core ceiling <=13,700: MET. Test LOC cap: MET. Mission-file cap <=218: MET. Evidence/audit <500: MET.
+- Utility impact: none for declared QED shapes or Tether false-green gates; deleted Tether CLI presentation/analytics, doctor, adapters metadata, context_files, and QED dead-path code did not supply declared shape utility or false-green enforcement. No floor, test bar, sandbox, review, or model pin was weakened.

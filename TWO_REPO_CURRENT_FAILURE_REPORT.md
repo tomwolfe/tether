@@ -3,7 +3,51 @@
 **Status: NOT CLOSED. The bounded stopping rule is NOT met.**
 Bounded universe: only `tether/` and `QED/` cloned from their own Git repositories with no sibling repositories and no prior `.tether` state; no unrestricted global minimality is claimed.
 
-## Current pass update (Phase 0 amendment, Phase 1 substrate freeze, Phase 3 kernel+Lean wiring, and Phase 6 evidence/complexity compression, 2026-12-29)
+## Current pass update (Phase 0 re-baseline and Phase 1 subtraction, 2026-12-29)
+
+This section is the current failure report for this pass; all sections below remain historical evidence and are superseded for live state.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+### Live state and complexity
+- Pre-report live HEADs: Tether `f584ff23a32ff5f4311d8f4b4fb885d820ee07f9`, QED `876eca19305bf1c446e136aeeeca7011e0784018`; both clean before this report mission. This report mission advances only Tether docs/accounting and mission metadata.
+- Baseline HEADs: Tether `ec8a167`, QED `9fb8ff9`; baseline fresh-clone gate passed. Final fresh-clone gate at final HEADs still required after this report commit.
+- Core LOC: 14,736 -> **13618** (26 core files = 21 Tether + 5 QED; <=13,700 cap MET). Extended total complexity: 87,399 -> **84164** (core=13618, scripts=5449, tools=3320, tests=41848, equivalence_registries=344, mission_files=19585). Test LOC 44,200 -> 41848 (cap MET); mission files 215 before this mission -> 217 files (cap <=218 MET); tracked evidence/audit 65 (<500).
+- Model pin: both `tether.yaml` files use `opencode-go/deepseek-v4.1-flash` via `scripts/opencode_tty.py`; cited successful sessions record that model and review approve; `OPENCODE_MODEL` exported.
+
+### Landed Phase 0/1 work
+- `two-repo-65` session `363e48361194` approve commit `01558d7`: keep/delete table and explicit KEEP `derivative_ode` (non-vacuous Lean semantics; live test 3/3).
+- `qed-39` session `8f936fe0dfe2` approve commit `b42f680`: deleted 15 quarantined QED exports/scripts/checks/demo; updated scope/docs/tests.
+- `two-repo-67` session `07a86f992613` approve commit `5ae6e61`: removed rejected mission-66 YAML; recorded Batch A result; refreshed index.
+- `qed-40` session `ef155bb4265e` approve commit `be22844`: removed unused `_execute_with_initial_code` and four tests; QED suite green.
+- `two-repo-68` session `565882947164` approve commit `713189a`: deleted non-gate CLI presentation/analytics, `describe.py`, `context_files.py`, wiring and unused scrub helpers; docs/tests updated; Tether full clean-room suite, ruff, mypy green.
+- `qed-41` session `04356c30a878` approve commit `876eca1`: complete 50-row QED mission index.
+
+### Failed/rejected/stopped sessions (preserved; never closure evidence)
+- `two-repo-63` `16103e047e52` timeout; `two-repo-64` `fca919189a2d` verification failed; `two-repo-66` `4b690ee84f3b` review rejected (stale table/manifest/ledger); all reverted/superseded.
+- `two-repo-68` failed attempts: `df4efaaf0c44`, `374a0314acb2`, `9ede667bd6b0`, `5d495524b0a6`, `ab1faf65767a` (clean-room copy, stale docs, sandbox path, test wiring, stale helpers); all reverted; succeeded `565882947164`.
+- `qed-41` attempt `1dcbb4ab2d24` review rejected (index omitted qed-38); reverted; succeeded `04356c30a878`.
+
+### Live objective vector (honest, fail-closed)
+| # | Component | Value |
+|---|---|---|
+| 1 | `false_green_count` | **0** at accepted trees; failed/rejected payloads not cited |
+| 2 | `semantic_mismatch_count` | **0 public / null sealed** (sealed rotations 0/3) |
+| 3 | `unreproducible_gate_count` | **0 at baseline gate**; final fresh-clone gate at final HEADs still pending after this report commit |
+| 4 | `surviving_non_equivalent_mutants` | **null/unmeasured overall**; mutation reports for changed core modules are now stale and must be canonically remeasured; five Tether modules were already unmeasured |
+| 5 | `stale_or_contradictory_claims` | **>0** until canonical mutation evidence/registry is refreshed against the changed core modules; this report/table/ledger/index are current for Phase 1 scope |
+| 6 | `sibling_repo_dependencies` | **0** |
+| 7 | `human_rescue_events` | **0 current** (19 historical disclosed in `evidence/rescue_ledger.json`) |
+| 8 | `utility_deficit` | **null** (Tether public floor unmeasured; sealed 0/3) |
+| 9 | `median_sends_to_success` | **2.0** over successful current model-pinned approved missions |
+| 10 | `core_lines_of_code` | **13618** (<=13,700 cap MET) |
+
+### Residual gaps and next smallest mission
+- Refresh canonical operator-v2 mutation reports/registry for changed core modules (`audit`, `cli`, `mission`, `models`, `orchestrator`, `adapters/*`, QED `agentic_pipeline`, `parser`, `artifact_guard`), close five unmeasured modules, adjudicate timeouts.
+- Phases 2-7 remain open: Tether public/sealed utility floor, QED sealed 0/3, two saturation passes, final fresh-clone gate and final live-HEAD report.
+- Next smallest mission: canonical remeasurement of `cli.py`, `audit.py`, QED `agentic_pipeline.py` with frozen suites and refreshed registry; then final gate and saturation. Stopping rule NOT met; NOT CLOSED preserved.
+
+## Historical (superseded) pass update (Phase 0 amendment, Phase 1 substrate freeze, Phase 3 kernel+Lean wiring, and Phase 6 evidence/complexity compression, 2026-12-29)
 
 This section is the current failure report for this pass; all sections below remain historical evidence and are superseded for live state.
 

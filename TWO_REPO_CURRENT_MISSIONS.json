@@ -208,7 +208,11 @@
     "qed-38-phase3-index-update",
     "two-repo-65-phase1-keep-delete-table-ode",
     "qed-39-phase1-delete-quarantine",
-    "two-repo-67-phase1-accounting-cleanup"
+    "two-repo-67-phase1-accounting-cleanup",
+    "qed-40-phase1-trim-dead-initial-code-path",
+    "qed-41-phase1-index-update",
+    "two-repo-68-phase1-tether-subtraction",
+    "two-repo-69-phase1-final-accounting"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
