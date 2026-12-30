@@ -1,0 +1,77 @@
+{
+  "mission": {
+    "name": "two-repo-73-phase2-measure-qed-artifact-guard",
+    "goal": "Run canonical operator-v2 mutation measurement for QED core artifact_guard.py against its canonical 15-file suite, writing evidence/mutation_reports/QED_artifact_guard_py.json. Deterministic single command; do not commit.\n\n    python3 tools/enumerate_mutations.py --repo-root ../QED --repo-label QED --target artifact_guard.py --suite test_adversarial_binder_order.py --suite test_adversarial_digit_suffixed_identifier.py --suite test_adversarial_implicit_multiplication.py --suite test_adversarial_nat_truncation.py --suite test_adversarial_symbolic_denominator.py --suite test_adversarial_unknown_macro_fail_closed.py --suite test_axiom_audit.py --suite test_claim_binding_termination.py --suite test_holdout_generator.py --suite test_parser_mutation.py --suite test_parser_termination.py --suite test_pipeline.py --suite test_semantic_binding.py --suite test_semantic_closure.py --suite test_tether_invariants.py --workers 8 --timeout-seconds 90 --out-dir evidence/mutation_reports"
+  },
+  "constraints": [
+    "Only write evidence/mutation_reports/QED_artifact_guard_py.json; do not modify product code/tests/docs; do not modify anything under ../QED/; do not commit.",
+    "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file."
+  ],
+  "git_state_guard": true,
+  "sandbox_mode": "enforce",
+  "require_change": true,
+  "allowed_paths": [
+    "evidence/mutation_reports/QED_artifact_guard_py.json",
+    ".pytest_cache/**",
+    "**/__pycache__/**"
+  ],
+  "forbidden_paths": [
+    ".git/**",
+    ".tether/**",
+    "../.tether-operator/**",
+    "/Users/tom/Documents/apps/.tether-operator/**"
+  ],
+  "verification": {
+    "clean_room": true,
+    "clean_room_copy": [
+      "../QED"
+    ],
+    "commands": [
+      "python3 -c \"import json,hashlib; from pathlib import Path; d=json.load(open('evidence/mutation_reports/QED_artifact_guard_py.json')); h=hashlib.sha256(Path('../QED/artifact_guard.py').read_bytes()).hexdigest(); assert d['schema']=='mutation-measurement/v1' and d['repo']=='QED' and d['module']=='artifact_guard.py'; assert d['module_sha256']==h; assert d['generated']==d['killed']+d['survived']+d['timeout'] and d['generated']>=1; assert len(d['suites'])==15; print('QED ARTIFACT GUARD MEASUREMENT OK', d['generated'], d['killed'], d['survived'], d['timeout'], d['kill_rate'])\""
+    ],
+    "timeout_seconds": 600
+  },
+  "review": {
+    "enabled": true,
+    "required": true,
+    "adapter": "command",
+    "retry_on_rejection": false
+  },
+  "recovery": {
+    "max_attempts": 1
+  },
+  "budget": {
+    "max_wall_seconds": 1800,
+    "max_sends": 4
+  },
+  "adapter": "opencode",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "adapters": {
+    "opencode": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "1500"
+      },
+      "timeout_seconds": 1600
+    },
+    "command": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "1500"
+      },
+      "timeout_seconds": 1600
+    }
+  }
+}
