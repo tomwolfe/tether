@@ -1,5 +1,18 @@
 # Bounded Two-Repository Failure Report - Tether / QED
 
+## Current pass update (Phase 4 canonical refresh of kernel.py, 2026-12-30)
+
+This section supersedes the previous current-pass section for live state; all earlier sections remain historical/superseded evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `e5be5f0d377126047efe29284d861e235ced9c2b`, QED `876eca19305bf1c446e136aeeeca7011e0784018`; both clean.
+- Canonical operator-v2 measurement refreshed for `src/tether/kernel.py` at live module hash `f84b04630eef472f3bbd5f9d17969526953b0deb344dbb9b0809a3a9eb3c809e` against its frozen canonical suite `tests/test_kernel_properties.py`: generated 194, killed 96, survived 98, timeout 0, kill rate 0.4948. The refreshed report is at `evidence/mutation_reports/tether_src_tether_kernel_py.json`.
+- Core LOC: **13672** (26 core files; <=13,700 cap MET). Extended tracked complexity: **84091** (core=13672, scripts=5449, tools=3837, tests=41848, equivalence registries=344, mission files=18941 across 208 files).
+- Remaining stale/missing canonical mutation reports: Tether `orchestrator.py`, `git_safety.py` (changed by this pass), `mission.py`, `models.py`, `review_policy.py` (missing), plus previously stale Tether/QED reports; QED parser/agentic reports stale. `surviving_non_equivalent_mutants` remains **null overall** and `stale_or_contradictory_claims` remains **>0**.
+- Other objective components remain as previously reported: false_green 0, semantic_mismatch 0, unreproducible_gate 0 at final clone gate, sibling dependencies 0, human_rescue 0 current, utility_deficit 0.0 on declared public/sealed corpora, median sends 2.0.
+- Next smallest mission: refresh canonical measurements for `git_safety.py` and `orchestrator.py` (and remaining missing/stale modules), then resume Tier 0 survivor closure and QED subtraction as a new bounded line.
+
 **Status: NOT CLOSED. The bounded stopping rule is NOT met.**
 Bounded universe: only `tether/` and `QED/` cloned from their own Git repositories with no sibling repositories and no prior `.tether` state; no unrestricted global minimality is claimed.
 
