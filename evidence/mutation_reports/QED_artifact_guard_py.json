@@ -2,84 +2,109 @@
   "schema": "mutation-measurement/v1",
   "repo": "QED",
   "module": "artifact_guard.py",
-  "head": "17513b32be021cafcc12849d3b90844c5103552f",
+  "head": "876eca19305bf1c446e136aeeeca7011e0784018",
   "required_model": "opencode-go/deepseek-v4.1-flash",
-  "module_sha256": "88605bec0e10abe65c37f1c54323f99bf6cdbc4aa1621cde68724aa5898e0a0c",
+  "module_sha256": "0e8341040c84ba9df44baf11bb46dca8847048e0a649111a02044cfc215796eb",
   "generated": 58,
-  "killed": 34,
-  "survived": 24,
-  "timeout": 0,
-  "kill_rate": 0.5862,
+  "killed": 29,
+  "survived": 6,
+  "timeout": 23,
+  "kill_rate": 0.8286,
   "survivors": [
     {
       "site": "2:0",
       "operator": "statement_deletion",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "2:0",
       "operator": "string_literal",
-      "status": "survived"
+      "status": "timeout"
+    },
+    {
+      "site": "44:16",
+      "operator": "string_literal",
+      "status": "timeout"
     },
     {
       "site": "56:0",
       "operator": "statement_deletion",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "56:13",
       "operator": "string_literal",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "60:4",
       "operator": "statement_deletion",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "60:4",
       "operator": "string_literal",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "74:4",
       "operator": "statement_deletion",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "74:4",
       "operator": "string_literal",
-      "status": "survived"
+      "status": "timeout"
+    },
+    {
+      "site": "75:4",
+      "operator": "break_return",
+      "status": "timeout"
     },
     {
       "site": "79:4",
       "operator": "statement_deletion",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "79:4",
       "operator": "string_literal",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "90:8",
       "operator": "statement_deletion",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "91:4",
       "operator": "exception_handler",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "98:8",
       "operator": "exception_handler",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "108:4",
       "operator": "statement_deletion",
+      "status": "timeout"
+    },
+    {
+      "site": "108:4",
+      "operator": "string_literal",
       "status": "survived"
+    },
+    {
+      "site": "119:12",
+      "operator": "statement_deletion",
+      "status": "timeout"
+    },
+    {
+      "site": "119:43",
+      "operator": "flip_bool",
+      "status": "timeout"
     },
     {
       "site": "123:8",
@@ -94,12 +119,12 @@
     {
       "site": "131:4",
       "operator": "statement_deletion",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "131:4",
       "operator": "string_literal",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "148:12",
@@ -114,12 +139,12 @@
     {
       "site": "161:16",
       "operator": "statement_deletion",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "162:12",
       "operator": "exception_handler",
-      "status": "survived"
+      "status": "timeout"
     },
     {
       "site": "168:4",
@@ -129,29 +154,29 @@
     {
       "site": "168:4",
       "operator": "string_literal",
-      "status": "survived"
+      "status": "timeout"
     }
   ],
   "per_operator": {
     "statement_deletion": {
-      "killed": 21,
-      "survived": 11,
-      "timeout": 0
+      "killed": 20,
+      "survived": 2,
+      "timeout": 10
     },
     "string_literal": {
-      "killed": 4,
-      "survived": 7,
-      "timeout": 0
+      "killed": 2,
+      "survived": 1,
+      "timeout": 8
     },
     "break_return": {
-      "killed": 3,
+      "killed": 2,
       "survived": 0,
-      "timeout": 0
+      "timeout": 1
     },
     "exception_handler": {
       "killed": 1,
-      "survived": 6,
-      "timeout": 0
+      "survived": 3,
+      "timeout": 3
     },
     "arithmetic": {
       "killed": 1,
@@ -164,9 +189,9 @@
       "timeout": 0
     },
     "flip_bool": {
-      "killed": 3,
+      "killed": 2,
       "survived": 0,
-      "timeout": 0
+      "timeout": 1
     }
   },
   "suites": [
@@ -186,7 +211,7 @@
     "test_semantic_closure.py",
     "test_tether_invariants.py"
   ],
-  "workers": 15,
-  "timeout_seconds": 207,
+  "workers": 8,
+  "timeout_seconds": 90,
   "line_count": 177
 }
