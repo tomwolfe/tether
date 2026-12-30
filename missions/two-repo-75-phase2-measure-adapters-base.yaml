@@ -1,0 +1,75 @@
+{
+  "mission": {
+    "name": "two-repo-75-phase2-measure-adapters-base",
+    "goal": "Run canonical operator-v2 mutation measurement for Tether adapters/base.py against its canonical suites (timeout 120, workers 8), writing evidence/mutation_reports/tether_src_tether_adapters_base_py.json. Deterministic single command; do not commit.\n\n    python3 tools/enumerate_mutations.py --repo-root . --repo-label tether --target src/tether/adapters/base.py --suite tests/test_review_policy.py --suite tests/test_cli_session_lookup.py --suite tests/test_orchestrator_survivor_closure_batch3.py --suite tests/test_redaction_lists.py --suite tests/test_model_pin.py --suite tests/test_docs.py --suite tests/test_orchestrator_mutation_pins.py --suite tests/test_ops_pipeline.py --suite tests/test_two_repo_review_context.py --suite tests/test_transient.py --suite tests/test_workspace.py --suite tests/test_mutation.py --suite tests/test_recovery_integrity.py --suite tests/test_multirepo_capture.py --suite tests/test_budgets.py --suite tests/test_adapters_cli.py --suite tests/test_antigaming_fault_injection.py --suite tests/test_recovery_strategy.py --suite tests/test_orchestrator_survivor_closure_batch2.py --suite tests/test_core.py --suite tests/test_two_repo_holdout_faults.py --suite tests/test_cleanroom.py --suite tests/test_orchestrator_survivor_closure.py --suite tests/test_git_state_guard.py --suite tests/test_safety.py --suite tests/test_review_gate.py --suite tests/test_adapter_harness.py --suite tests/test_reader_straggler.py --workers 8 --timeout-seconds 120 --out-dir evidence/mutation_reports"
+  },
+  "constraints": [
+    "Only write evidence/mutation_reports/tether_src_tether_adapters_base_py.json; do not modify product code/tests/docs; do not modify anything under ../QED/; do not commit.",
+    "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file."
+  ],
+  "git_state_guard": true,
+  "sandbox_mode": "enforce",
+  "require_change": true,
+  "allowed_paths": [
+    "evidence/mutation_reports/tether_src_tether_adapters_base_py.json",
+    ".pytest_cache/**",
+    "**/__pycache__/**"
+  ],
+  "forbidden_paths": [
+    ".git/**",
+    ".tether/**",
+    "../.tether-operator/**",
+    "/Users/tom/Documents/apps/.tether-operator/**",
+    "../QED/**"
+  ],
+  "verification": {
+    "clean_room": true,
+    "commands": [
+      "python3 -c \"import json,hashlib; from pathlib import Path; d=json.load(open('evidence/mutation_reports/tether_src_tether_adapters_base_py.json')); h=hashlib.sha256(Path('src/tether/adapters/base.py').read_bytes()).hexdigest(); assert d['schema']=='mutation-measurement/v1' and d['repo']=='tether' and d['module']=='src/tether/adapters/base.py'; assert d['module_sha256']==h; assert d['generated']==d['killed']+d['survived']+d['timeout'] and d['generated']>=1; print('ADAPTERS BASE MEASUREMENT OK', d['generated'], d['killed'], d['survived'], d['timeout'], d['kill_rate'])\""
+    ],
+    "timeout_seconds": 600
+  },
+  "review": {
+    "enabled": true,
+    "required": true,
+    "adapter": "command",
+    "retry_on_rejection": false
+  },
+  "recovery": {
+    "max_attempts": 1
+  },
+  "budget": {
+    "max_wall_seconds": 1800,
+    "max_sends": 4
+  },
+  "adapter": "opencode",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "adapters": {
+    "opencode": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "1800"
+      },
+      "timeout_seconds": 1900
+    },
+    "command": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "1800"
+      },
+      "timeout_seconds": 1900
+    }
+  }
+}
