@@ -10,9 +10,9 @@ This section is the current failure report for this pass; all sections below rem
 **Status: NOT CLOSED. The bounded stopping rule is NOT met.**
 
 ### Live state and complexity
-- Pre-report live HEADs: Tether `ee1c70b602f9b3ddc5b6a1e15115e7f3d700f12d`, QED `876eca19305bf1c446e136aeeeca7011e0784018`; both clean before this report mission. This report mission advances only Tether failure-report documentation and mission metadata.
+- Pre-report live HEADs: Tether `38e3472c750e74da2a3dc5a63a3d09b40c881309`, QED `876eca19305bf1c446e136aeeeca7011e0784018`; both clean before this report mission. This report mission advances only Tether failure-report documentation and mission metadata.
 - Baseline HEADs: Tether `ec8a167`, QED `9fb8ff9`; baseline fresh-clone gate passed. Final fresh-clone gate at final HEADs still required after this report commit.
-- Core LOC: 14,736 -> **13618** (26 core files = 21 Tether + 5 QED; <=13,700 cap MET). Extended total complexity: 87,399 -> **83046** (core=13618, scripts=5449, tools=3320, tests=41848, equivalence_registries=344, mission_files=18467). Test LOC 44,200 -> 41848 (cap MET); mission files 201 files after pruning superseded mission YAMLs and Phase 2 measurement missions (cap <=218 MET); tracked evidence/audit 64 (<500).
+- Core LOC: 14,736 -> **13618** (26 core files = 21 Tether + 5 QED; <=13,700 cap MET). Extended total complexity: 87,399 -> **83126** (core=13618, scripts=5449, tools=3320, tests=41848, equivalence_registries=344, mission_files=18547). Test LOC 44,200 -> 41848 (cap MET); mission files 202 files after pruning superseded mission YAMLs and Phase 2 measurement missions (cap <=218 MET); tracked evidence/audit 64 (<500).
 - Model pin: both `tether.yaml` files use `opencode-go/deepseek-v4.1-flash` via `scripts/opencode_tty.py`; cited successful sessions record that model and review approve; `OPENCODE_MODEL` exported.
 
 ### Landed Phase 0/1 work
@@ -26,12 +26,14 @@ This section is the current failure report for this pass; all sections below rem
 - `two-repo-71` session `68af383cb383` approve commit `68e18cb`: pruned 21 superseded qed-* shard mission YAMLs duplicated in Tether missions, removed stale deleted-module reports/canonical/coverage entries, freed mission-cap slots to 198 total mission files, and updated live complexity to 82,816 total / 13,618 core.
 - `two-repo-72` session `c9d2047af631` approve commit `8807911`: recorded kernel measurement/pruning progress and live complexity/accounting in current report.
 - `two-repo-73` session `5957e2134df0` approve commit `0dd0d2d`: canonical QED `artifact_guard.py` measurement against 15-file canonical suite: 58 generated, 29 killed, 6 survived, 23 timeout (timeout class unresolved), kill rate 0.8286.
+- `two-repo-74` session `52247788a475` approve commit `5923b95`: recorded artifact_guard measurement/timeouts and live accounting in current report/table.
 
 ### Failed/rejected/stopped sessions (preserved; never closure evidence)
 - `two-repo-63` `16103e047e52` timeout; `two-repo-64` `fca919189a2d` verification failed; `two-repo-66` `4b690ee84f3b` review rejected (stale table/manifest/ledger); all reverted/superseded.
 - `two-repo-68` failed attempts: `df4efaaf0c44`, `374a0314acb2`, `9ede667bd6b0`, `5d495524b0a6`, `ab1faf65767a` (clean-room copy, stale docs, sandbox path, test wiring, stale helpers); all reverted; succeeded `565882947164`.
 - `qed-41` attempt `1dcbb4ab2d24` review rejected (index omitted qed-38); reverted; succeeded `04356c30a878`.
 - `two-repo-71` failed attempts: `4b0c582b3580` (verification failed: clean-room lacked QED sibling), `1c06a07576b1` (review rejected: contradictory complexity totals), `f66e989ebcd1` (sandbox violation: Phase 1 table omitted from allowed_paths); all reverted; succeeded `68af383cb383`.
+- `two-repo-75` session `5ba7a780b208`: review rejected because the agent reran the canonical measurement with undocumented `PYTEST_ADDOPTS="-n 4"` after a baseline timeout; report reverted and line stopped; `adapters/base.py` remains stale/unmeasured canonically.
 
 ### Live objective vector (honest, fail-closed)
 | # | Component | Value |
@@ -50,7 +52,7 @@ This section is the current failure report for this pass; all sections below rem
 ### Residual gaps and next smallest mission
 - Refresh canonical operator-v2 mutation reports/registry for changed core modules (`audit`, `cli`, `mission`, `models`, `orchestrator`, `adapters/*`, QED `agentic_pipeline`, `parser`; adjudicate artifact_guard timeouts), close the four remaining unmeasured modules, adjudicate timeouts.
 - Phases 2-7 remain open: Tether public/sealed utility floor, QED sealed 0/3, two saturation passes, final fresh-clone gate and final live-HEAD report.
-- Next smallest mission: remeasure the remaining stale/missing core modules with higher per-mutant timeout budgets (e.g. `cli.py`, `audit.py`, `review_policy.py`, QED `parser.py`/`agentic_pipeline.py`), refresh registry only after all reports are live, then final gate and saturation. Stopping rule NOT met; NOT CLOSED preserved.
+- Next smallest mission: remeasure remaining stale/missing core modules without undocumented test-runner options, using bounded resumable caches/shards (e.g. QED `agentic_pipeline.py` or Tether `review_policy.py`); refresh registry only when all reports are live; then final gate and saturation. Stopping rule NOT met; NOT CLOSED preserved.
 
 ## Historical (superseded) pass update (Phase 0 amendment, Phase 1 substrate freeze, Phase 3 kernel+Lean wiring, and Phase 6 evidence/complexity compression, 2026-12-29)
 
