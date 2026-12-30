@@ -42,20 +42,6 @@ def test_readme_documents_probes_and_usage_patterns():
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert "probes" in readme
     assert "usage_patterns" in readme
-
-
-def test_readme_documents_secret_scrubbing_and_per_mission_stats():
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    audit_section = readme.split("## Audit trail", 1)[1]
-    # scrub note lives under the audit trail section
-    assert "scrub" in audit_section.split("## Review gate", 1)[0]
-    assert "sessions scrub" in readme
-    # sessions stats description mentions per-mission baselines
-    stats_paragraph = next(line for line in readme.splitlines()
-                           if line.startswith("`tether sessions stats`"))
-    assert "per-mission baselines" in stats_paragraph
-
-
 def test_readme_recommends_enforce_for_allowed_paths():
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     sandbox = readme.split("## Sandbox modes", 1)[1].split("## Change capture", 1)[0]
@@ -78,16 +64,6 @@ def test_readme_documents_budgets():
     limitations = readme.split("## Current limitations", 1)[1]
     assert "budget" in limitations.lower()
     assert "never reports" in limitations
-
-
-def test_security_doc_says_scrub_is_not_erasure():
-    security = (REPO_ROOT / "docs" / "SECURITY.md").read_text(encoding="utf-8")
-    leakage = security.split("### Secret leakage", 1)[1].split("### Verification", 1)[0]
-    assert "best-effort" in leakage
-    assert "scrub" in leakage
-    assert "cryptographic erasure" in leakage
-
-
 # ------------------- documentation truth (dogfood-29)
 
 
@@ -134,43 +110,6 @@ def test_documented_defaults_match_tether_config():
         f"max_attempts: {cfg.max_attempts}",
     ):
         assert expected in DEFAULT_CONFIG_TEMPLATE
-
-
-def test_documented_hard_limits_match_constants():
-    from tether import orchestrator
-    from tether.context_files import (
-        BINARY_SNIFF_BYTES,
-        CONTEXT_FILES_MAX_COUNT,
-        CONTEXT_FILES_MAX_FILE_BYTES,
-        CONTEXT_FILES_TOTAL_MAX_BYTES,
-    )
-    from tether.manifest import HASH_SIZE_LIMIT
-    from tether.models import MutationSpec
-    from tether.verification import REPAIR_OUTPUT_BUDGET
-
-    # README "Context files" section numbers.
-    assert CONTEXT_FILES_MAX_COUNT == 32
-    assert CONTEXT_FILES_MAX_FILE_BYTES == 256 * 1024
-    assert CONTEXT_FILES_TOTAL_MAX_BYTES == 512 * 1024
-    assert BINARY_SNIFF_BYTES == 8192  # NUL sniff window: first 8 KiB
-    # README limitations: non-git fingerprint boundary.
-    assert HASH_SIZE_LIMIT == 1024 * 1024  # 1 MiB
-    # README recovery/repair prompts: ~8KB output budget.
-    assert REPAIR_OUTPUT_BUDGET == 8192
-    # README review gate: ~4KB excerpt vs full-context 64 KiB caps.
-    assert orchestrator.REVIEW_EXCERPT_BUDGET == REPAIR_OUTPUT_BUDGET // 2
-    assert orchestrator.REVIEW_FULL_CONTEXT_BUDGET == 64 * 1024
-    # README mutation example: per-file cap defaults to 20.
-    assert MutationSpec().max_mutants == 20
-
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    assert "**max 32 files**, **max 256 KiB per file**, **max 512 KiB total context**" in readme
-    assert "(~8KB budget)" in readme
-    assert "up to 64 KiB" in readme
-    assert "~4KB excerpt" in readme
-    assert "max_mutants: 20" in readme
-
-
 def test_recovery_max_attempts_cap_is_20():
     import pytest
     from pydantic import ValidationError
@@ -294,42 +233,6 @@ def test_probe_doc_states_marker_self_match_pitfall():
 
 
 # ------------------- documentation truth (dogfood-29 audit)
-
-
-def test_strict_mission_key_lists_in_docs_match_mission_error(tmp_path):
-    """README.md and docs/ARCHITECTURE.md both quote the dogfood-25
-    strict-mission-block hint as two key lists; those lists must equal the
-    keys in the actual MissionError message, so the docs cannot drift."""
-    import re
-
-    import pytest
-
-    from tether.mission import MissionError, load_mission
-    bad = tmp_path / "misnested.yaml"
-    bad.write_text("mission:\n  name: x\n  goal: y\n  verification: {}\n",
-                   encoding="utf-8")
-    with pytest.raises(MissionError) as excinfo:
-        load_mission(bad)
-    message = str(excinfo.value)
-
-    pattern = re.compile(
-        r"contract-level blocks \(([^)]*)\) and free-form content \(([^)]*)\)")
-    documented: set[str] = set()
-    for name in ("README.md", "docs/ARCHITECTURE.md"):
-        text = (REPO_ROOT / name).read_text(encoding="utf-8")
-        m = pattern.search(text)
-        assert m, f"strict-mission key-list sentence missing from {name}"
-        for group in m.groups():
-            documented.update(re.findall(r"`([A-Za-z_]+)`", group))
-    assert documented == {
-        "verification", "recovery", "review", "budget", "adapter",
-        "adapters", "allowed_paths", "forbidden_paths",
-        "tasks", "context", "constraints", "context_files",
-    }
-    for key in sorted(documented):
-        assert f"'{key}'" in message, key
-
-
 def test_allow_dirty_is_config_cli_only_as_documented():
     """docs/ARCHITECTURE.md scopes the dirty-tree abort's allow_dirty to
     config/CLI precedence: the mission contract has no such key."""
@@ -373,115 +276,12 @@ def test_security_doc_non_git_restore_bullet_matches_implementation():
 
 
 # ------------------- documentation truth (dogfood-35 ops pipeline)
-
-
-def test_readme_scrub_documents_chain_extension_and_bounded_scope():
-    """The ops pipeline docs must tie scrubbing to chain integrity: the
-    README scrub section promises the appended scrub event plus strict
-    per-session scope, and SECURITY.md's audit-chain section names the
-    `logs <id> --verify` command that proves the chain afterwards."""
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    scrub = readme.split("### Secret scrubbing", 1)[1].split("\n## ", 1)[0]
-    assert "appends a `scrub` event to `events.jsonl`" in scrub
-    assert "[REDACTED" in scrub
-    assert "Without `--confirm` it prints a plan" in scrub
-    assert "never reads or writes outside the session directory" in scrub
-    security = (REPO_ROOT / "docs" / "SECURITY.md").read_text(
-        encoding="utf-8")
-    chain = security.split("## Audit chain", 1)[1].split("\n## ", 1)[0]
-    assert "`tether logs <session-id> --verify`" in chain
-    assert "SHA-256 hash chain" in chain
-    assert "tamper-evident, not tamper-proof" in chain
-
-
-def test_readme_stats_documents_malformed_session_resilience():
-    """The stats paragraph must document that malformed/truncated/half-
-    written session directories are skipped gracefully and never corrupt
-    the aggregates of valid sessions."""
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    paragraph = next(line for line in readme.splitlines()
-                     if line.startswith("`tether sessions stats`"))
-    assert "malformed, truncated, or half-written session directories" \
-        in paragraph
-    assert "skipped gracefully instead of failing the command" in paragraph
-    assert "never corrupt the aggregates of valid sessions" in paragraph
-    # Pre-existing pins on the same paragraph stay true.
-    assert "per-mission baselines" in paragraph
-
-
-def test_readme_clean_documents_confirm_requirement_and_retention():
-    """The clean command's docs must make the --confirm requirement and the
-    retention_days fallback unmissable: the quick tour shows the preview
-    (nothing deleted) vs --confirm pair, and the config-keys sentence names
-    retention_days as the --older-than fallback."""
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    tour = readme.split("## Quick tour", 1)[1].split("\n## ", 1)[0]
-    assert "# preview old-session cleanup (nothing deleted)" in tour
-    assert ("tether sessions clean --older-than 30d --confirm   "
-            "# delete session dirs older than 30 days") in tour
-    keys_line = next(line for line in readme.splitlines()
-                     if line.startswith("Config keys:"))
-    assert ("`retention_days` (used by `sessions clean` when "
-            "`--older-than` is omitted)") in keys_line
-
-
 # ------------------- documentation truth (dogfood-29/36)
 
 
 def _click_app(typer_app):
     from typer.main import get_command
     return get_command(typer_app)
-
-
-def test_documented_cli_commands_exist_in_click_app():
-    """Every command/subcommand shown in the README quick tour must exist
-    in the real Typer/click app."""
-    from tether.cli import adapters_app, app, sessions_app
-    root = _click_app(app)
-    for name in ("init", "validate-config", "validate-mission", "run",
-                 "rollback", "report", "diff", "logs", "adapters",
-                 "sessions"):
-        assert name in root.commands, name
-    assert {"list", "describe"} <= set(_click_app(adapters_app).commands)
-    assert "smoke" not in _click_app(adapters_app).commands
-    assert {"list", "show", "stats", "clean", "scrub"} \
-        <= set(_click_app(sessions_app).commands)
-
-
-def test_documented_cli_flags_exist():
-    """Flags the README documents on specific commands must exist."""
-    from tether.cli import app
-    commands = _click_app(app).commands
-
-    def opts(name: str) -> set[str]:
-        return {o for p in commands[name].params
-                for o in (*p.opts, *p.secondary_opts)}
-
-    run_opts = opts("run")
-    for flag in ("--adapter", "--project-dir", "--dry-run", "--no-dry-run",
-                 "--max-attempts", "--allow-dirty", "--no-allow-dirty",
-                 "--auto-rollback", "--no-auto-rollback", "--strict",
-                 "--verbose"):
-        assert flag in run_opts, flag
-    assert "--patch" in opts("diff")
-    assert "--verify" in opts("logs")
-    assert "--clean" in opts("rollback")
-    assert "--strict" in opts("validate-mission")
-
-
-def test_documented_session_subcommand_flags_exist():
-    from tether.cli import sessions_app
-    commands = _click_app(sessions_app).commands
-
-    def opts(name: str) -> set[str]:
-        return {o for p in commands[name].params
-                for o in (*p.opts, *p.secondary_opts)}
-
-    assert {"--older-than", "--confirm"} <= opts("clean")
-    assert "--json" in opts("stats")
-    assert "--confirm" in opts("scrub")
-
-
 def test_documented_adapter_setting_names_match_known_settings():
     """The settings README attributes to each adapter are exactly the keys
     the adapter declares as known (unknown-key warnings rely on this)."""
@@ -543,20 +343,6 @@ def test_review_consensus_options_match_review_spec():
     consensus = readme.split("**Multi-reviewer consensus**", 1)[1]
     assert "requires unanimous approval" in consensus
     assert "strictly more approvals than rejections" in consensus
-
-
-def test_retention_days_contract_matches_clean_fallback():
-    import pytest
-
-    from pydantic import ValidationError
-
-    from tether.models import TetherConfig
-    assert TetherConfig().retention_days is None
-    assert TetherConfig(retention_days=0).retention_days == 0
-    with pytest.raises(ValidationError):
-        TetherConfig(retention_days=-1)
-
-
 def test_mutation_operator_names_match_verification_module():
     from tether.verification import MUTATION_OPERATORS
     assert MUTATION_OPERATORS == (

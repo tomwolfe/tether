@@ -25,21 +25,10 @@ python3 -m venv .venv && .venv/bin/pip install -e .
 tether init                                        # write a starter tether.yaml
 tether validate-config                             # validate project config
 tether validate-mission examples/hello-success.yaml
-tether adapters list                               # availability, capabilities + verified/experimental status
 tether run examples/hello-success.yaml --adapter mock --project-dir /some/project
 tether report <session-id>                         # print report.json of a past session
-tether sessions list                               # list past sessions
-tether sessions show <session-id-or-prefix>        # human-readable session summary
-tether sessions stats                              # cross-session analytics (--json for machines)
-tether sessions clean --older-than 30d             # preview old-session cleanup (nothing deleted)
-tether sessions clean --older-than 30d --confirm   # delete session dirs older than 30 days
-tether diff <session-id>                           # files changed during a session
-tether diff <session-id> --patch                   # saved patch.diff / manifest_diff.json
-tether logs <session-id>                           # event log of a session
 tether rollback <session-id-or-prefix>             # restore the git checkpoint
 ```
-
-`tether sessions stats` aggregates cross-session analytics from every session's readable `report.json` — malformed, truncated, or half-written session directories are skipped gracefully instead of failing the command, and never corrupt the aggregates of valid sessions — including a `review_gate` block that counts reviewed sessions, `approve`/`request_changes` verdicts, and rejections that caused failures. It also counts sessions that breached a mission budget (a `Budgets:` line in human output when at least one exists; always in the `--json` block). When at least one session reports adapter `usage`, it also totals every numeric usage metric across those sessions (shown in human output and the `--json` block). For every mission with at least two recorded sessions it also prints per-mission baselines: success rate, median/max verification attempts, and a trend that compares the latest session's attempt count to the trailing median of prior sessions (`stable`, `regression`, or `improvement`).
 
 Useful `run` flags: `--adapter`, `--project-dir`, `--dry-run/--no-dry-run`, `--max-attempts`, `--allow-dirty/--no-allow-dirty`, `--auto-rollback/--no-auto-rollback`, `--strict`, `--verbose`. The boolean flags are tri-state: when omitted they do not override project config; when given they always do.
 
@@ -72,13 +61,11 @@ Placeholders: `{prompt}`, `{project_dir}`, `{session_id}`.
 
 Each adapter declares the settings keys it knows (e.g. `command`, `timeout_seconds`, `prompt_via_stdin`, `env`, `usage_patterns` for the generic command adapter; `scenario` for mock). Configured keys outside that set are reported as warnings when the adapter is built, e.g. `adapter 'myagent': unknown setting 'promt_via_stdin'` — handy for typos. Pass `--strict` to `tether run` or `tether validate-config` to turn those warnings into errors that fail validation.
 
-The generic command adapter's optional `usage_patterns` setting extracts usage/cost telemetry from the agent's own output: a list of `{metric, regex}` entries, each searched over the combined stdout+stderr of every send; on a match, capture group 1 (or the whole match without groups) is recorded as the metric's value (float when numeric, else string) alongside the usual `elapsed_seconds`/`exit_code`, flows into `report["usage"]`, and is totaled by `tether sessions stats`.
+The generic command adapter's optional `usage_patterns` setting extracts usage/cost telemetry from the agent's own output: a list of `{metric, regex}` entries, each searched over the combined stdout+stderr of every send; on a match, capture group 1 (or the whole match without groups) is recorded as the metric's value (float when numeric, else string) alongside the usual `elapsed_seconds`/`exit_code`, flows into `report["usage"]`.
 
 ### Inspecting adapters
 
 The `opencode` preset is **verified** (live-probed plus multiple recorded real missions — docs/ADAPTERS.md).
-
-For a machine-readable snapshot without running anything, `tether adapters describe <name>` resolves the name against your project config and prints exactly one indented JSON object to stdout: instance name, adapter class, `verified` flag, capability booleans (`cancel`, `process_tree_kill`, `usage`, `streaming`, `one_shot`), and sorted known settings — e.g. `tether adapters describe mock` reports `"verified": true`, `"one_shot": true`, and `"known_settings": ["scenario"]`. An unknown or unresolvable name prints `unknown adapter: <name>` to stderr and exits with code 2.
 
 ## Configuration precedence
 
@@ -86,7 +73,7 @@ CLI flags > mission file > project config (`tether.yaml|yml|json|toml`) > defaul
 
 Mission values that are **unset** (absent) fall back to the project config; only explicit mission values override it. Adapter settings are deep-merged per adapter name: mission adapter settings override project adapter settings key-by-key.
 
-Config keys: `default_adapter`, `audit_dir`, `backup_dir`, `dry_run`, `log_level`, `command_timeout_seconds`, `verification_timeout_seconds`, `max_attempts`, `allow_dirty`, `auto_rollback`, `redact_prompts`, `sandbox_mode`, `writer_lock_stale_seconds`, `retention_days` (used by `sessions clean` when `--older-than` is omitted), `secret_denylist`, `secret_allowlist`, `retries` (transient-failure tolerance: `max_transient_retries`, `transient_backoff_seconds`), `adapters` (per-adapter settings), `verification` (e.g. `commands`; also `timeout_seconds`, `artifacts`, and the deeper tiers).
+Config keys: `default_adapter`, `audit_dir`, `backup_dir`, `dry_run`, `log_level`, `command_timeout_seconds`, `verification_timeout_seconds`, `max_attempts`, `allow_dirty`, `auto_rollback`, `redact_prompts`, `sandbox_mode`, `writer_lock_stale_seconds`, `retention_days`, `secret_denylist`, `secret_allowlist`, `retries` (transient-failure tolerance: `max_transient_retries`, `transient_backoff_seconds`), `adapters` (per-adapter settings), `verification` (e.g. `commands`; also `timeout_seconds`, `artifacts`, and the deeper tiers).
 
 ## Mission file schema
 
@@ -104,38 +91,17 @@ adapter: opencode   # default adapter for this mission
 adapters: {}        # per-adapter settings overrides
 allowed_paths: []   # write-sandbox globs
 forbidden_paths: []
-context_files: []   # bounded reference context embedded into prompts
 context: []         # free-form context lines shown to the agent
 constraints: []     # free-form constraints shown to the agent
 ```
 
 ### Strict `mission:` block
 
-The `mission:` block accepts ONLY `name` and `goal` — exactly the keys the parser honors. Any other key fails validation with a `MissionError` naming the offending key(s). This is deliberate (dogfood-25): unknown keys used to be silently ignored, so a mis-indented file that nested `verification:` under `mission:` validated as OK and ran with all defaults — a no-op success. The error message hints that every other key belongs at the top level of the mission file: contract-level blocks (`verification`, `recovery`, `review`, `budget`, `adapter`, `adapters`, `allowed_paths`, `forbidden_paths`) and free-form content (`tasks`, `context`, `constraints`, `context_files`). `tether validate-mission` catches this before any run.
+The `mission:` block accepts ONLY `name` and `goal` — exactly the keys the parser honors. Any other key fails validation with a `MissionError` naming the offending key(s). This is deliberate (dogfood-25): unknown keys used to be silently ignored, so a mis-indented file that nested `verification:` under `mission:` validated as OK and ran with all defaults — a no-op success. The error message hints that every other key belongs at the top level of the mission file: contract-level blocks (`verification`, `recovery`, `review`, `budget`, `adapter`, `adapters`, `allowed_paths`, `forbidden_paths`) and free-form content (`tasks`, `context`, `constraints`). `tether validate-mission` catches this before any run.
 
 ### Missions without verification commands
 
 If neither the mission nor project config resolves any verification commands, the run still proceeds and can report success (missions that legitimately declare none), but Tether logs a prominent warning — "mission declares no verification commands; success will not exercise any checks" — and records it in `report["next_steps"]`, so a command-less success is never silent (dogfood-25).
-
-## Context files (mission contracts)
-
-A mission may declare top-level `context_files`: relative paths that Tether reads at mission start (before planning) and embeds into the prompt context delivered to the adapter, each delimited with headers naming the file:
-
-```yaml
-context_files:
-  - docs/ARCHITECTURE.md
-  - src/tether/models.py
-```
-
-Hard limits (constants live in `tether/context_files.py`): **max 32 files**, **max 256 KiB per file**, **max 512 KiB total context**. Violations fail the mission before execution with explicit reasons:
-
-- Paths must be relative and must not escape the project directory: no absolute paths, no `..` components after normalization.
-- Files must exist — a missing file is an error, not a warning.
-- Binary content is refused: any NUL byte within the first 8 KiB marks a file as binary.
-
-`tether validate-mission` checks structure only (must be a list of strings); existence/size/binary checks run at run time against the target project.
-
-Context files are sent verbatim to the agent (modulo redaction) and appear in audit prompts. When `redact_prompts` is enabled, their content is passed through the same redaction helper as other prompts — both what the adapter receives and what the audit trail stores carry only the redacted form. Each run logs a `context_files` audit event listing which files were included and their byte sizes.
 
 ## Verification
 
@@ -182,7 +148,7 @@ verification:
     fail_below: 0.5                          # kill-rate gate; omit for advisory-only mode
 ```
 
-A mutant the suite still passes has **survived** — hard evidence the declared verification is gameable; one that makes it fail is **killed**. The aggregate lands in `report["mutation"]` (`total`, `killed`, `survived`, `skipped`, `kill_rate`, per-file counts) with per-mutant detail in the session's `verification/mutation.json`, and `tether sessions stats` aggregates kill rates across sessions. With `fail_below` set, a `kill_rate` below the gate fails the attempt and recovery proceeds normally; when `fail_below` is unset mutation testing is **advisory only** and never fails an attempt. Either way the surfaced summary spells out the measured kill rate as a percentage (with killed/total counts), the configured threshold (`fail_below` or "advisory"), and the surviving mutant identifiers (`file:site [operator]`, capped display) so operators can act without re-reading the raw JSON.
+A mutant the suite still passes has **survived** — hard evidence the declared verification is gameable; one that makes it fail is **killed**. The aggregate lands in `report["mutation"]` (`total`, `killed`, `survived`, `skipped`, `kill_rate`, per-file counts) with per-mutant detail in the session's `verification/mutation.json`. With `fail_below` set, a `kill_rate` below the gate fails the attempt and recovery proceeds normally; when `fail_below` is unset mutation testing is **advisory only** and never fails an attempt. Either way the surfaced summary spells out the measured kill rate as a percentage (with killed/total counts), the configured threshold (`fail_below` or "advisory"), and the surviving mutant identifiers (`file:site [operator]`, capped display) so operators can act without re-reading the raw JSON.
 
 ### Clean-room verification
 
@@ -247,7 +213,7 @@ retries:
 
 A mission reports `success` **only** if the final agent step completed *and* verification passed. Non-completed agent states (`failed`, `unavailable`, `cancelled`, `needs_input`, `running`) always drive the failure/recovery path, and the orchestrator checks adapter availability itself before starting. A failed planning step aborts the mission before execution.
 
-Repair-prompt outputs are bounded; audit records keep full output. Note that prompts, responses, and logs are stored unredacted — avoid pointing Tether at projects where agents may echo secrets into output, or scrub `.tether/` afterwards.
+Repair-prompt outputs are bounded; audit records keep full output. Note that prompts, responses, and logs are stored unredacted — avoid pointing Tether at projects where agents may echo secrets into output, or delete `.tether/` afterwards.
 
 ## Budgets
 
@@ -293,7 +259,7 @@ Right after every agent send — the initial execution and each recovery attempt
 - Git projects: `patch.diff` (`git diff --no-color --binary <original_head>`, so binary changes are included) plus `untracked.txt`, because a plain diff does not include untracked file contents.
 - Non-git projects: `manifest_diff.json` with added/modified/deleted files and the before/after fingerprints used by the manifest.
 
-`tether diff <session-id> --patch` prints the saved artifact; plain `tether diff <session-id>` keeps listing changed files.
+`tether report <session-id>` prints report metadata including the captured `changed_files` list.
 
 ## Tri-repo ledger (`scripts/audit_system_state.py`)
 
@@ -334,10 +300,6 @@ Each run creates `.tether/sessions/<timestamp>-<mission>-<short-id>/` containing
 ### Secret allow/denylists (config)
 
 Resolved-config redaction can be tuned with two config keys: `secret_denylist` (keys whose values are **always** redacted) and `secret_allowlist` (keys **never** redacted even when they contain a secret marker like `token` or `password`). Matching is exact and case-insensitive; the denylist wins over the allowlist; adapter `env` values are always redacted regardless. With both lists empty (the default), the built-in marker heuristics apply unchanged.
-
-### Secret scrubbing
-
-Because prompts and responses are stored unredacted by default, `tether sessions scrub <session-id-or-prefix> [--confirm]` scans one session's `.txt`/`.json` audit records under `prompts/`, `responses/`, and `verification/` for high-confidence secret patterns (marker-anchored assignments, provider token shapes, bearer credentials). Without `--confirm` it prints a plan — each file path and its match count — and touches nothing; with `--confirm` it rewrites the matched substrings to `[REDACTED ...]` markers in place and appends a `scrub` event to `events.jsonl`. It never reads or writes outside the session directory. Scrub is best-effort pattern redaction, not cryptographic erasure (see docs/SECURITY.md).
 
 ## Review gate
 

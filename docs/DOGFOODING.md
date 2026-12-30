@@ -43,7 +43,7 @@ Session audit trails live under `.tether/sessions/`.
 ```bash
 git status --short            # must be clean; tether aborts on dirty trees
 python -m tether run missions/dogfood-01-interrupt.yaml --project-dir .
-python -m tether sessions list
+python -m tether report <session-id>
 ```
 
 Missions are idempotent-ish: later runs will find the work already done and

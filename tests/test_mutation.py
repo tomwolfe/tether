@@ -700,55 +700,6 @@ def test_git_fixture_tree_clean_after_mutation_run(tmp_path):
 
 
 # ------------------------------------------ task 4: telemetry + docs
-
-
-def test_stats_and_json_carry_mutation_summary(tmp_path):
-    from typer.testing import CliRunner
-
-    from tether.cli import app
-    runner = CliRunner()
-    adapter = WriterAdapter({"mod.py": "flag = True\n"})
-    report = _run(tmp_path, adapter, _mission_text(PASS_CMD, MUTATION_ON))
-    assert report["status"] == "success"
-
-    rj = runner.invoke(app, ["sessions", "stats", "--json",
-                             "--project-dir", str(tmp_path)])
-    assert rj.exit_code == 0, rj.output
-    data = json.loads(rj.output)
-    assert data["mutation"]["sessions_reporting"] == 1
-    assert data["mutation"]["survived"] > 0
-    assert data["mutation"]["kill_rate"] == 0.0
-
-    rh = runner.invoke(app, ["sessions", "stats",
-                             "--project-dir", str(tmp_path)])
-    assert rh.exit_code == 0, rh.output
-    assert "Mutation:" in rh.output
-    assert "kill_rate" in rh.output
-
-
-def test_stats_human_output_unchanged_without_mutation_sessions(tmp_path):
-    from typer.testing import CliRunner
-
-    from tether.cli import app
-    runner = CliRunner()
-    report = _run(tmp_path, WriterAdapter({}), _mission_text(PASS_CMD))
-    assert report["status"] == "success"
-
-    rj = runner.invoke(app, ["sessions", "stats", "--json",
-                             "--project-dir", str(tmp_path)])
-    assert rj.exit_code == 0, rj.output
-    data = json.loads(rj.output)
-    assert data["mutation"] == {
-        "sessions_reporting": 0, "killed": 0, "survived": 0,
-        "skipped": 0, "kill_rate": 0.0}
-
-    rh = runner.invoke(app, ["sessions", "stats",
-                             "--project-dir", str(tmp_path)])
-    assert rh.exit_code == 0, rh.output
-    assert "Mutation:" not in rh.output
-    assert "kill_rate" not in rh.output
-
-
 def test_readme_documents_mutation_testing():
     repo_root = Path(__file__).resolve().parent.parent
     readme = (repo_root / "README.md").read_text(encoding="utf-8")

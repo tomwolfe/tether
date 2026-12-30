@@ -29,7 +29,7 @@ Every adapter declares static capability flags as class attributes on
 | `supports_streaming` | incremental / interactive session support | `False` |
 | `one_shot` | each `send()` is a full prompt→result round trip | `True` |
 
-Built-ins (`tether adapters list` shows these as the CAPABILITIES column):
+Built-ins (static capabilities):
 
 | Adapter | cancel | tree-kill | usage | streaming | one-shot | maturity |
 |---|---|---|---|---|---|---|
@@ -88,7 +88,7 @@ on 2026-08-22 and is promoted accordingly (record below).
    document update itself ships in that session's change set.
 3. **Metadata**: the earned status is recorded here per the promotion
    criteria. The preset's *static* class tag (`OpencodeAdapter.verified`,
-   which `tether adapters list` prints) was flipped to `true` in a direct
+   which adapter metadata records) was flipped to `true` in a direct
    follow-up (2026-08-22) together with the test that pins it, after three
    further end-to-end real missions through the real CLI
    (`dogfood-16-review-gate-live`, `dogfood-17-independent-reviewer-and-routing`,
@@ -212,9 +212,8 @@ adapters:
     command: ["opencode", "run", "--your-actual-flag", "{prompt}"]
 ```
 
-It fails cleanly when the binary is missing; the maturity it reports in
-`tether adapters list` reflects its static class tag (see capability table and
-promotion record above).
+It fails cleanly when the binary is missing; the maturity it reports reflects
+its static class tag (see the capability table and promotion record above).
 
 ### Known limitations & workarounds
 

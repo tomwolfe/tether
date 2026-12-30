@@ -61,22 +61,6 @@ the agent. Tether cannot prevent this. Mitigations are procedural:
 - prefer narrow `allowed_paths`,
 - treat verification commands as the primary trust anchor.
 
-### Secret leakage
-
-Prompts, responses, logs, and audit artifacts may contain secrets present in
-the project (env files, credentials in config). Tether redacts adapter `env`
-settings in resolved config and offers optional prompt redaction, but
-**redaction is best-effort pattern matching, not a guarantee**. Assume anything
-in `.tether/sessions/` may contain sensitive material; treat that directory as
-sensitive and exclude it from backups/syncs you do not control.
-
-`tether sessions scrub <session-id> --confirm` rewrites high-confidence
-secret patterns found in one session's records, but scrub is **best-effort
-pattern redaction, not cryptographic erasure**: patterns it does not recognize
-survive, the sha256-based markers keep a verifiable trace of what was removed,
-and copies of scrubbed material can persist in backups, syncs, or earlier
-exports of the session directory.
-
 ### Verification command risk
 
 Verification commands (`python -m pytest`, etc.) run locally **with your full
@@ -136,14 +120,6 @@ The single-writer lock (atomic `O_CREAT|O_EXCL`, stale takeover) prevents
 accidental concurrent Tether runs against one project directory. It is an
 advisory, per-project, local mechanism — not protection against another tool,
 another user, or a network filesystem race.
-
-## Audit chain
-
-The session event log is a SHA-256 hash chain: tampering breaks verification
-(`tether logs <session-id> --verify`). This makes the audit trail
-**tamper-evident, not tamper-proof** — anyone with filesystem write access can
-rewrite the entire chain consistently. For stronger guarantees, export session
-directories to append-only storage.
 
 ## Reporting
 

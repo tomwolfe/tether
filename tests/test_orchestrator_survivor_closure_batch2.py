@@ -2407,75 +2407,6 @@ def test_run_backup_failure_full_report_and_error_log(
     assert events[-1]["status"] == "failed"
     assert "disk full backing" in caplog.text
     assert adapter.sessions == []
-
-
-def test_run_context_files_invalid_full_report_reasons_and_log(
-        tmp_path, caplog):
-    project = tmp_path / "proj"
-    project.mkdir()
-    adapter = _ScriptedAdapter()
-    mission = _mission(
-        name="ctxbad",
-        context_files=["missing1.txt", "missing2.txt"])
-    orch = Orchestrator(adapter, TetherConfig(
-        audit_dir=".tether/sessions", dry_run=True),
-        project, session_id="ctxbadA001")
-    with caplog.at_level("ERROR", logger="tether"):
-        report = orch.run(mission)
-    reasons = ["context file not found: missing1.txt",
-               "context file not found: missing2.txt"]
-    assert report["status"] == "failed"
-    assert report["session_id"] == "ctxbadA001"
-    assert report["mission_name"] == "ctxbad"
-    assert report["adapter"] == "scripted"
-    assert isinstance(report["started_at"], str) and report["started_at"]
-    assert isinstance(report["finished_at"], str) and report["finished_at"]
-    assert report["verification_results"] == []
-    assert report["recovery_attempts"] == []
-    assert report["changed_files"] == []
-    assert report["plan"] == ""
-    assert report["checkpoint_info"]["is_git_repo"] is False
-    assert report["next_steps"] == [
-        "Mission aborted: invalid context_files. " + "; ".join(reasons)]
-    assert json.loads((Path(report["audit_dir"]) / "report.json").read_text(
-        encoding="utf-8")) == report
-    events = _events(project, report)
-    rejected = [e for e in events if e["kind"] == "context_files_rejected"]
-    assert rejected and rejected[-1]["errors"] == reasons
-    assert events[-1]["kind"] == "session_end"
-    assert events[-1]["status"] == "failed"
-    assert "Aborted: invalid context_files (2 issue(s))." in caplog.text
-    assert adapter.sessions == []
-
-
-def test_run_valid_context_files_exact_plan_prompt_embed(tmp_path):
-    project = tmp_path / "proj"
-    project.mkdir()
-    (project / "notes.txt").write_text("CONTEXT-BODY\n", encoding="utf-8")
-    adapter = _ScriptedAdapter()
-    mission = _mission(name="ctx", context_files=["notes.txt"])
-    orch = Orchestrator(adapter, TetherConfig(
-        audit_dir=".tether/sessions", dry_run=True),
-        project, session_id="ctxokA0001")
-    report = orch.run(mission)
-    assert report["status"] == "success"
-    expected_summary = (
-        "# Mission: ctx\nGoal: g\n\n# Reference context files\n"
-        "## Context file: notes.txt (13 bytes)\n"
-        "<<<BEGIN notes.txt>>>\nCONTEXT-BODY\n<<<END notes.txt>>>")
-    expected_plan = (
-        "You are asked to produce a short step-by-step plan for the "
-        "following mission. Do not modify any files yet.\n\n"
-        f"Mission:\n{expected_summary}")
-    plan_file = next((Path(report["audit_dir"]) / "prompts").glob(
-        "*-plan.txt"))
-    assert plan_file.read_text(encoding="utf-8") == expected_plan
-    events = _events(project, report)
-    ctx = [e for e in events if e["kind"] == "context_files"][-1]
-    assert ctx["files"] == [{"path": "notes.txt", "bytes": 13}]
-    assert ctx["total_bytes"] == 13 and ctx["redacted"] is False
-
-
 def test_run_incomplete_sessions_exact_warning_next_steps_and_log(
         tmp_path, caplog):
     project = tmp_path / "proj"
@@ -2497,8 +2428,8 @@ def test_run_incomplete_sessions_exact_warning_next_steps_and_log(
     assert report["next_steps"] == [
         "Incomplete previous session(s) detected (no session_end event): "
         + ", ".join(names)
-        + "; inspect manually or prune old sessions with `tether sessions "
-          "clean --older-than <duration> --confirm`."]
+        + "; inspect manually or remove old session directories "
+          "under .tether/sessions."]
     assert ("2 incomplete previous session(s) detected (last event is not "
             f"session_end): {', '.join(names)}") in caplog.text
     events = _events(project, report)

@@ -2188,66 +2188,6 @@ def test_run_non_git_backup_success_and_failure_reports(tmp_path, monkeypatch):
     assert events2[-1]["status"] == "failed"
     assert (Path(report2["audit_dir"]) / "report.json").exists()
     assert not writer_lock_path(project2).exists()
-
-
-def test_run_context_files_invalid_rejected_and_valid_embedded_or_redacted(
-        tmp_path):
-    repo = tmp_path / "repo"
-    _git_repo(repo, {"notes.txt": "CONTEXT-BODY\n"})
-    adapter = _ScriptedAdapter()
-    orch = Orchestrator(adapter, TetherConfig(audit_dir=".tether/sessions"),
-                        repo, session_id="ctxbad0001")
-    report = orch.run(_mission(context_files=["missing.txt"]))
-    assert report["status"] == "failed"
-    assert report["verification_results"] == []
-    assert any("Mission aborted: invalid context_files." in s
-               and "missing.txt" in s for s in report["next_steps"])
-    assert adapter.sessions == []
-    events = _events(repo, report)
-    rejected = [e for e in events if e["kind"] == "context_files_rejected"]
-    assert rejected and any("missing.txt" in err
-                            for err in rejected[0]["errors"])
-
-    repo2 = tmp_path / "repo2"
-    _git_repo(repo2, {"notes.txt": "CONTEXT-BODY\n"})
-    adapter2 = _ScriptedAdapter()
-    orch2 = Orchestrator(adapter2, TetherConfig(
-        audit_dir=".tether/sessions"), repo2, session_id="ctxok0001")
-    report2 = orch2.run(_mission(context_files=["notes.txt"]))
-    assert report2["status"] == "success"
-    plan_prompt = adapter2.prompts[0][1]
-    assert "# Reference context files" in plan_prompt
-    assert "## Context file: notes.txt (13 bytes)" in plan_prompt
-    assert "CONTEXT-BODY" in plan_prompt
-    events2 = _events(repo2, report2)
-    ctx_event = [e for e in events2 if e["kind"] == "context_files"][-1]
-    assert ctx_event["files"] == [{"path": "notes.txt", "bytes": 13}]
-    assert ctx_event["total_bytes"] == 13
-    assert ctx_event["redacted"] is False
-
-    repo3 = tmp_path / "repo3"
-    secret_body = "A" * 80 + "SECRET-CONTEXT-TOKEN" + "B" * 80 + "\n"
-    _git_repo(repo3, {"secret.txt": secret_body})
-    adapter3 = _ScriptedAdapter()
-    orch3 = Orchestrator(adapter3, TetherConfig(
-        audit_dir=".tether/sessions", redact_prompts=True),
-        repo3, session_id="ctxred0001")
-    report3 = orch3.run(_mission(context_files=["secret.txt"]))
-    assert report3["status"] == "success"
-    for _, prompt in adapter3.prompts:
-        assert "SECRET-CONTEXT-TOKEN" not in prompt
-        assert "[REDACTED" in prompt
-    events3 = _events(repo3, report3)
-    ctx3 = [e for e in events3 if e["kind"] == "context_files"][-1]
-    assert ctx3["redacted"] is True
-    assert ctx3["files"] == [{"path": "secret.txt",
-                              "bytes": len(secret_body.encode("utf-8"))}]
-    prompt_file = next((Path(report3["audit_dir"]) / "prompts").glob(
-        "*-plan.txt"))
-    assert "SECRET-CONTEXT-TOKEN" not in prompt_file.read_text(
-        encoding="utf-8")
-
-
 def test_run_dry_run_skips_all_tiers_and_records_skip_events(tmp_path):
     project = tmp_path / "proj"
     project.mkdir()

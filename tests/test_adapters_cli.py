@@ -21,25 +21,6 @@ def py_cmd(code: str) -> str:
 
 
 PASS_CMD = py_cmd("import sys; sys.exit(0)")
-
-
-def test_cli_help():
-    result = runner.invoke(app, ["--help"])
-    assert result.exit_code == 0
-    for cmd in ("init", "validate-config", "validate-mission", "adapters",
-                "run", "rollback", "report"):
-        assert cmd in result.output
-
-
-def test_adapters_list():
-    result = runner.invoke(app, ["adapters", "list"])
-    assert result.exit_code == 0
-    assert "mock" in result.output and "verified" in result.output
-    assert "opencode" in result.output and "verified" in result.output
-    assert not any(line.startswith("pi ")
-                   for line in result.output.splitlines())
-
-
 def test_mock_adapter_scenarios(tmp_path):
     s = resolve_adapter("mock", {"mock": {"scenario": "success"}})
     session = s.start_session(str(tmp_path), "sid")
@@ -87,48 +68,6 @@ def test_command_adapter_usage_on_completed_and_failed_sends(tmp_path):
     assert isinstance(failed_usage["elapsed_seconds"], float)
     assert failed_usage["elapsed_seconds"] >= 0
     assert failed_usage["exit_code"] == 3
-
-
-def test_run_report_and_sessions_show_carry_usage(tmp_path):
-    from tether.audit import find_session_dir
-
-    config = {
-        "default_adapter": "command",
-        "adapters": {"command": {"command": [sys.executable, "-c", "print('stub ran')"]}},
-    }
-    (tmp_path / "tether.json").write_text(json.dumps(config))
-    mission = tmp_path / "m.yaml"
-    mission.write_text("mission:\n  name: usage-run\n  goal: g\nadapter: command\n")
-    r = runner.invoke(app, ["run", str(mission), "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0, r.output
-    sid = r.output.split("Session: ")[1].split()[0]
-
-    session_dir = find_session_dir(tmp_path, ".tether/sessions", sid)
-    assert session_dir is not None
-    report = json.loads((session_dir / "report.json").read_text(encoding="utf-8"))
-    usage = report.get("usage")
-    assert usage is not None
-    assert isinstance(usage["elapsed_seconds"], float)
-    assert usage["elapsed_seconds"] >= 0
-    assert usage["exit_code"] == 0
-
-    r = runner.invoke(app, ["sessions", "show", sid, "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0, r.output
-    assert "Usage:" in r.output
-    assert "elapsed_seconds" in r.output and "exit_code" in r.output
-
-
-def test_cli_adapters_smoke_subcommand_removed(tmp_path, monkeypatch):
-    from typer.main import get_command
-
-    from tether.cli import adapters_app
-
-    assert "smoke" not in get_command(adapters_app).commands
-    monkeypatch.chdir(tmp_path)
-    r = runner.invoke(app, ["adapters", "smoke", "mock"])
-    assert r.exit_code != 0
-
-
 def test_known_settings_attributes():
     assert CommandAdapter.known_settings == frozenset(
         {"command", "timeout_seconds", "prompt_via_stdin", "env",
@@ -202,82 +141,6 @@ def _usage_project(tmp_path):
     mission.write_text("mission:\n  name: telemetry\n  goal: g\n"
                        "adapter: command\n")
     return mission
-
-
-def test_full_run_report_and_sessions_show_carry_extracted_usage(tmp_path):
-    from tether.audit import find_session_dir
-    mission = _usage_project(tmp_path)
-    r = runner.invoke(app, ["run", str(mission), "--project-dir",
-                            str(tmp_path)])
-    assert r.exit_code == 0, r.output
-    sid = r.output.split("Session: ")[1].split()[0]
-    session_dir = find_session_dir(tmp_path, ".tether/sessions", sid)
-    report = json.loads(
-        (session_dir / "report.json").read_text(encoding="utf-8"))
-    usage = report.get("usage")
-    assert usage is not None
-    assert usage["tokens"] == 123.0
-    assert usage["cost"] == 0.42
-
-    r = runner.invoke(app, ["sessions", "show", sid,
-                            "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0, r.output
-    assert "Usage:" in r.output
-    assert '"tokens"' in r.output and "123" in r.output
-    assert '"cost"' in r.output and "0.42" in r.output
-
-
-def test_sessions_stats_aggregates_usage_totals(tmp_path):
-    _usage_project(tmp_path)
-    mission = tmp_path / "m.yaml"
-    r = runner.invoke(app, ["run", str(mission), "--project-dir",
-                            str(tmp_path)])
-    assert r.exit_code == 0, r.output
-    r = runner.invoke(app, ["run", str(mission), "--project-dir",
-                            str(tmp_path)])
-    assert r.exit_code == 0, r.output
-
-    rj = runner.invoke(app, ["sessions", "stats", "--json",
-                             "--project-dir", str(tmp_path)])
-    assert rj.exit_code == 0, rj.output
-    data = json.loads(rj.output)
-    assert data["usage"]["sessions_reporting"] == 2
-    assert data["usage"]["totals"]["tokens"] == 246
-    assert data["usage"]["totals"]["cost"] == 0.84
-
-    rh = runner.invoke(app, ["sessions", "stats",
-                             "--project-dir", str(tmp_path)])
-    assert rh.exit_code == 0, rh.output
-    assert "Usage: 2 session(s) reporting;" in rh.output
-    assert "tokens total 246" in rh.output
-    assert "cost total 0.84" in rh.output
-
-
-def test_sessions_stats_unchanged_when_no_usage_present(tmp_path):
-    config = {
-        "default_adapter": "mock",
-        "adapters": {"mock": {"scenario": "success"}},
-    }
-    (tmp_path / "tether.json").write_text(json.dumps(config))
-    mission = tmp_path / "m.yaml"
-    mission.write_text(
-        "mission:\n  name: nousage\n  goal: g\nadapter: mock\n")
-    r = runner.invoke(app, ["run", str(mission), "--project-dir",
-                            str(tmp_path)])
-    assert r.exit_code == 0, r.output
-
-    rj = runner.invoke(app, ["sessions", "stats", "--json",
-                             "--project-dir", str(tmp_path)])
-    assert rj.exit_code == 0, rj.output
-    data = json.loads(rj.output)
-    assert "usage" not in data
-
-    rh = runner.invoke(app, ["sessions", "stats",
-                             "--project-dir", str(tmp_path)])
-    assert rh.exit_code == 0, rh.output
-    assert "Usage:" not in rh.output
-
-
 def test_unknown_adapter_setting_warns_but_still_constructs(caplog):
     with caplog.at_level(logging.WARNING, logger="tether.adapters"):
         adapter = resolve_adapter("mock", {"mock": {"scnario": "success"}})

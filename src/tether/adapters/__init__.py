@@ -27,7 +27,7 @@ def adapter_names() -> list[str]:
 
 
 def capability_flags(adapter: AgentAdapter) -> str:
-    """Compact capability summary for `tether adapters list` rows."""
+    """Compact capability summary string."""
     flags: List[str] = []
     if getattr(adapter, "supports_cancel", False):
         flags.append("cancel")

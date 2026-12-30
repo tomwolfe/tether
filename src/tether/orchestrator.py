@@ -15,14 +15,8 @@ from typing import Any, Dict, Optional
 
 from tether.adapters import resolve_adapter
 from tether.adapters.base import AgentAdapter
-from tether.audit import AuditTrail, new_session_id, redact_body, redact_secrets, utcnow
+from tether.audit import AuditTrail, new_session_id, redact_secrets, utcnow
 from tether.cleanroom import CleanRoomError, materialize_clean_room
-from tether.context_files import (
-    ContextFile,
-    ContextFilesError,
-    load_context_files,
-    render_context_block,
-)
 from tether.git_safety import (
     REF_PREFIX,
     changed_files_since,
@@ -1884,8 +1878,8 @@ class Orchestrator:
             next_steps.append(
                 "Incomplete previous session(s) detected (no session_end "
                 "event): " + ", ".join(incomplete)
-                + "; inspect manually or prune old sessions with "
-                  "`tether sessions clean --older-than <duration> --confirm`."
+                + "; inspect manually or remove old session directories "
+                  "under .tether/sessions."
             )
 
         # Checkpoint / safety phase. Dry-run must not mutate the target project.
@@ -2037,58 +2031,6 @@ class Orchestrator:
         if checkpoint.is_git_repo and not dry_run:
             pre_existing_untracked = _git_untracked_files(self.project_dir)
 
-        # Bounded reference context (mission.context_files): read + validate
-        # against the target project BEFORE planning; any violation fails the
-        # mission here, so no adapter call ever sees an invalid contract.
-        context_block = ""
-        if getattr(mission, "context_files", None):
-            try:
-                ctx_files = load_context_files(
-                    self.project_dir, list(mission.context_files)
-                )
-            except ContextFilesError as e:
-                reasons = [line.strip("- ") for line in str(e).splitlines()
-                           if line.strip() and line != "invalid context_files:"]
-                audit.log_event("context_files_rejected", {"errors": reasons})
-                report = {
-                    "session_id": self.session_id,
-                    "mission_name": mission.name,
-                    "adapter": self.adapter.name,
-                    "status": "failed",
-                    "started_at": started_at,
-                    "finished_at": utcnow(),
-                    "verification_results": [],
-                    "recovery_attempts": [],
-                    "changed_files": [],
-                    "checkpoint_info": _checkpoint_info(),
-                    "plan": "",
-                    "next_steps": ["Mission aborted: invalid context_files. "
-                                   + "; ".join(reasons)],
-                    "audit_dir": str(audit.dir),
-                }
-                audit.write_report(report)
-                audit.log_event("session_end", {"status": "failed"})
-                log.error("Aborted: invalid context_files (%d issue(s)).",
-                          len(reasons))
-                return report
-            audit.log_event("context_files", {
-                "files": [{"path": f.relpath, "bytes": f.size_bytes}
-                          for f in ctx_files],
-                "total_bytes": sum(f.size_bytes for f in ctx_files),
-                "redacted": bool(self.config.redact_prompts),
-            })
-            if self.config.redact_prompts:
-                # Same redaction helper as audit-stored prompts: with
-                # redact_prompts enabled, raw context content never reaches
-                # the adapter either.
-                ctx_files = [
-                    ContextFile(relpath=f.relpath, size_bytes=f.size_bytes,
-                                content=redact_body(f.content))
-                    for f in ctx_files
-                ]
-            if ctx_files:
-                context_block = render_context_block(ctx_files)
-
         session = None
         state: AgentState | None = None
         try:
@@ -2109,8 +2051,6 @@ class Orchestrator:
             # Planning step. Loaded context files (if any) are embedded in
             # the prompt summary so the agent plans against them too.
             planning_summary = self.mission_summary(mission)
-            if context_block:
-                planning_summary += "\n\n" + context_block
             plan_prompt = self.adapter.plan_prompt(planning_summary)
             audit.save_prompt("plan", plan_prompt)
             if dry_run:

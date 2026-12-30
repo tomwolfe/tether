@@ -491,36 +491,6 @@ def test_resolved_config_redacts_secrets(tmp_path):
 
 
 # ---------------------------------------------------------------- Task 11
-
-
-def test_sessions_list_show_diff_logs(tmp_path):
-    mp = _mission(tmp_path, body=(
-        "mission:\n  name: sess-cmds\n  goal: g\n"
-        f"verification:\n  commands:\n    - {PASS_CMD}\nadapter: mock\n"
-        "adapters:\n  mock:\n    scenario: success\n"
-    ))
-    r = runner.invoke(app, ["run", str(mp), "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0, r.output
-    sid = r.output.split("Session: ")[1].split()[0]
-
-    r = runner.invoke(app, ["sessions", "list", "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0 and "sess-cmds" in r.output and "success" in r.output
-
-    r = runner.invoke(app, ["sessions", "show", sid[:6], "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0, r.output
-    assert f"Session:  {sid}" in r.output
-    assert "sess-cmds" in r.output
-
-    r = runner.invoke(app, ["diff", sid, "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0
-
-    r = runner.invoke(app, ["logs", sid, "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0 and "session_start" in r.output
-
-    r = runner.invoke(app, ["sessions", "show", "nope", "--project-dir", str(tmp_path)])
-    assert r.exit_code == 1
-
-
 # ------------------------------------------------- rollback usefulness (B3)
 
 
@@ -578,87 +548,6 @@ def test_rollback_clean_without_report_leaves_untracked_alone(tmp_path):
 
 
 # --------------------------------------------- dogfood-08: tether doctor
-
-
-def test_doctor_clean_project_passes_and_creates_dirs(tmp_path):
-    r = runner.invoke(app, ["doctor", "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0, r.output
-    out = r.output
-    assert "minimum required: 3.11" in out
-    assert "[PASS]" in out
-    # audit/backup dir probes create the directories
-    assert (tmp_path / ".tether/sessions").is_dir()
-    assert (tmp_path / ".tether/backups").is_dir()
-    assert not (tmp_path / ".tether" / "tether.lock").exists()
-    assert "Verdict: OK" in out
-    assert "[FAIL]" not in out
-
-
-def test_doctor_dirty_tree_is_advisory_only(tmp_path):
-    _git_repo(tmp_path)
-    (tmp_path / "f.txt").write_text("dirty\n")
-    r = runner.invoke(app, ["doctor", "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0, r.output  # advisory findings never fail doctor
-    assert "DIRTY" in r.output or "dirty" in r.output
-    assert "allow-dirty" in r.output
-    assert "Verdict: OK" in r.output
-
-
-def test_doctor_reports_invalid_config_and_stale_lock_as_warnings(tmp_path):
-    import json
-    import os
-    import time as _time
-    (tmp_path / "tether.yaml").write_text("max_attempts: [broken\n")
-    lock = tmp_path / ".tether" / "tether.lock"
-    lock.parent.mkdir(exist_ok=True)
-    lock.write_text(json.dumps({
-        "session_id": "deadsess0001",
-        "pid": 2 ** 22,  # nobody owns this PID
-        "created_at": _time.time(),
-    }) + "\n", encoding="utf-8")
-    old = _time.time() - 13 * 3600
-    os.utime(lock, (old, old))
-    r = runner.invoke(app, ["doctor", "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0, r.output
-    assert "INVALID" in r.output
-    assert "stale writer lock" in r.output.lower()
-    assert "safe to remove" in r.output.lower()
-    assert "Verdict: OK" in r.output  # both findings are advisory
-
-
-def test_doctor_live_lock_reported_but_not_fatal(tmp_path):
-    import os
-    lock = tmp_path / ".tether" / "tether.lock"
-    lock.parent.mkdir(exist_ok=True)
-    lock.write_text(f"{os.getpid()}\n", encoding="utf-8")  # legacy live-ish
-    r = runner.invoke(app, ["doctor", "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0, r.output
-    assert "held by session" in r.output
-
-
-def test_doctor_fails_when_git_missing(tmp_path, monkeypatch):
-    import shutil as _shutil
-    real_which = _shutil.which
-    monkeypatch.setattr(_shutil, "which",
-                        lambda name, *a, **k: None if name == "git"
-                        else real_which(name, *a, **k))
-    r = runner.invoke(app, ["doctor", "--project-dir", str(tmp_path)])
-    assert r.exit_code != 0
-    assert "[FAIL] git" in r.output
-    assert "Verdict: FAILED" in r.output
-
-
-def test_doctor_fails_when_directories_not_writable(tmp_path):
-    # A regular file where .tether must be created makes both directory
-    # probes fail -> critical.
-    (tmp_path / ".tether").write_text("not a directory\n")
-    r = runner.invoke(app, ["doctor", "--project-dir", str(tmp_path)])
-    assert r.exit_code != 0
-    assert "[FAIL]" in r.output
-    assert "audit dir" in r.output
-    assert "Verdict: FAILED" in r.output
-
-
 # ------------------------------------- dogfood-08: rollback --dry-run preview
 
 
@@ -1453,80 +1342,6 @@ def test_non_git_session_captures_manifest_diff_json(tmp_path):
     assert data["before"]["seed.txt"] != data["after"]["seed.txt"]
     assert "created-by-agent.txt" not in data["before"]
     assert isinstance(data["after"]["created-by-agent.txt"], list)
-
-
-def test_cli_diff_patch_flag_prints_saved_artifacts(tmp_path):
-    # non-git session -> manifest_diff.json is printable via --patch.
-    # A real CommandAdapter writes the files during execution so the
-    # change capture (which happens pre-verification) sees them.
-    (tmp_path / "seed.txt").write_text("v1")
-    agent_code = (
-        'open("seed.txt", "w").write("v2"); '
-        'open("created-by-agent.txt", "w").write("hi")'
-    )
-    mp = _mission(tmp_path, body=(
-        "mission:\n  name: patchcli\n  goal: g\n"
-        f"verification:\n  commands:\n    - {PASS_CMD}\n"
-        "adapter: command\n"
-        "adapters:\n  command:\n    command:\n"
-        f"      - {json.dumps(sys.executable)}\n"
-        "      - '-c'\n"
-        f"      - '{agent_code}'\n"
-    ))
-    r = runner.invoke(app, ["run", str(mp), "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0, r.output
-    sid = r.output.split("Session: ")[1].split()[0]
-    # default behavior unchanged: lists changed files
-    r = runner.invoke(app, ["diff", sid, "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0
-    assert "seed.txt" in r.output.splitlines()
-    # --patch prints the saved artifact instead
-    r = runner.invoke(app, ["diff", sid, "--patch", "--project-dir", str(tmp_path)])
-    assert r.exit_code == 0, r.output
-    assert '"added"' in r.output and "created-by-agent.txt" in r.output
-
-    # git session -> --patch prints the actual git patch text.
-    # A real CommandAdapter modifies the TRACKED file during execution so the
-    # change capture (which happens pre-verification) sees it.
-    repo = tmp_path / "repo"
-    repo.mkdir()
-    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
-    subprocess.run(["git", "-C", str(repo), "config", "user.email", "t@example.com"],
-                   check=True)
-    subprocess.run(["git", "-C", str(repo), "config", "user.name", "t"], check=True)
-    (repo / "a.txt").write_text("v1\n")
-    mp = _mission(repo, name="g.yaml", body=(
-        "mission:\n  name: gitpatch\n  goal: g\n"
-        f"verification:\n  commands:\n    - {PASS_CMD}\n"
-        "adapter: command\n"
-        "adapters:\n  command:\n    command:\n"
-        f"      - {json.dumps(sys.executable)}\n"
-        "      - '-c'\n"
-        "      - 'open(\"a.txt\", \"w\").write(\"v2\")'\n"
-    ))
-    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
-    subprocess.run(["git", "-C", str(repo), "commit", "-qm", "init"], check=True)
-    r = runner.invoke(app, ["run", str(mp), "--project-dir", str(repo)])
-    assert r.exit_code == 0, r.output
-    gid = r.output.split("Session: ")[1].split()[0]
-    r = runner.invoke(app, ["diff", gid, "--project-dir", str(repo)])
-    assert r.exit_code == 0
-    assert "a.txt" in r.output.splitlines()  # default behavior unchanged
-    r = runner.invoke(app, ["diff", gid, "--patch", "--project-dir", str(repo)])
-    assert r.exit_code == 0, r.output
-    assert "diff --git a/a.txt" in r.output
-
-
-def test_cli_diff_patch_missing_artifact_exits_nonzero(tmp_path):
-    # a session directory without change artifacts (e.g. from older versions)
-    audit = _git_repo_with_session(tmp_path)
-    audit.write_report({"session_id": "aaaa1111aaaa"})
-    r = runner.invoke(app, ["diff", "aaaa1111aaaa", "--patch",
-                            "--project-dir", str(tmp_path)])
-    assert r.exit_code != 0
-    assert "No change artifact" in r.output
-
-
 # -------------------------- dogfood-07: opt-in automatic rollback
 
 

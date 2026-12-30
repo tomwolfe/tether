@@ -185,10 +185,6 @@ class MissionContract(BaseModel):
     # the project dir. None/empty means unrestricted.
     allowed_paths: Optional[List[str]] = None
     forbidden_paths: Optional[List[str]] = None
-    # Optional bounded reference context: relative paths read at mission start
-    # (before planning) and embedded into the prompt context. Limits, path
-    # rules, and binary refusal live in tether.context_files.
-    context_files: List[str] = Field(default_factory=list)
     # Git-state guard (dogfood-41): opt-in strict history/ref integrity.
     # When True, the post-send gate verifies after EVERY send that HEAD
     # still equals the checkpointed original_head and that the session's
@@ -244,9 +240,8 @@ class TetherConfig(BaseModel):
     # check. Best-effort either way — not OS-level containment.
     sandbox_mode: Literal["warn", "enforce"] = "warn"
     writer_lock_stale_seconds: int = 43200  # 12 hours
-    # Optional retention policy for audit sessions (days). Null disables
-    # automatic pruning; `tether sessions clean` uses it when --older-than is
-    # not given.
+    # Optional retention policy field retained for config compatibility;
+    # no automatic pruning is performed by the trimmed CLI.
     retention_days: Optional[int] = Field(default=None, ge=0)
     adapters: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
     verification: VerificationSpec = Field(default_factory=VerificationSpec)

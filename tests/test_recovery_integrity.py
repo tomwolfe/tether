@@ -280,7 +280,7 @@ def test_crashed_prior_session_flagged_in_next_steps_but_never_touched(tmp_path)
     assert report["status"] == "success"
     hits = [s for s in report["next_steps"] if "deadbeef" in s]
     assert len(hits) == 1
-    assert "sessions clean" in hits[0]
+    assert "remove old session directories" in hits[0]
     assert "session_end" in hits[0]
     # advisory only: the incomplete session was neither deleted nor modified
     assert (crashed / "events.jsonl").read_text(encoding="utf-8") == \
