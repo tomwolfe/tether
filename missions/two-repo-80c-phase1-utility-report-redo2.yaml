@@ -1,0 +1,69 @@
+mission:
+  name: two-repo-80c-phase1-utility-report-redo2
+  goal: "Phase 1 report/accounting update (documentation and evidence only; no product code changes). Record the three genuine utility missions, failed/rejected sessions, public and sealed rotation-1 aggregate results, live complexity accounting, delete failed mission YAML files, add evidence/utility_rotation1.json, update TWO_REPO_CURRENT_MISSIONS.json and MISSIONS_INDEX.md, and prepend the current NOT CLOSED failure report section. Run exactly this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md, TWO_REPO_CURRENT_MISSIONS.json, MISSIONS_INDEX.md, evidence/utility_rotation1.json, and delete the three named failed mission YAMLs via the deterministic command; do not commit.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation testing is not applicable: this mission changes only documentation, report/evidence accounting, mission metadata, and deletes failed mission YAMLs; no product or test Python code changes.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- MISSIONS_INDEX.md
+- evidence/utility_rotation1.json
+- missions/two-repo-77-phase1-utility-hardening-sandbox-rollback.yaml
+- missions/two-repo-78-phase1-public-tether-fault-runner.yaml
+- missions/two-repo-78b-phase1-public-tether-fault-runner-redo.yaml
+- missions/two-repo-81-phase1-git-safety-lint-cleanup.yaml
+- missions/two-repo-80-phase1-utility-report.yaml
+- missions/two-repo-80b-phase1-utility-report-redo.yaml
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; assert not Path(''missions/two-repo-77-phase1-utility-hardening-sandbox-rollback.yaml'').exists(); assert not Path(''missions/two-repo-78-phase1-public-tether-fault-runner.yaml'').exists(); assert not Path(''missions/two-repo-78b-phase1-public-tether-fault-runner-redo.yaml'').exists(); assert not Path(''missions/two-repo-81-phase1-git-safety-lint-cleanup.yaml'').exists(); assert not Path(''missions/two-repo-80-phase1-utility-report.yaml'').exists(); assert not Path(''missions/two-repo-80b-phase1-utility-report-redo.yaml'').exists(); r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''f672b038dfc7'' in r and ''39e5f99c53f6'' in r and ''8931cde3a4b9'' in r and ''c67db03bea02'' in r and ''70bf7728cca3'' in r and ''27f9b36afbcc'' in r and ''3206595094ee'' in r and ''97eea1793608'' in r and ''48ffc109152c'' in r and ''e17808f629a9'' in r; assert ''270/270'' in r and ''45/45'' in r and ''sealed rotation 1'' in r and ''NOT CLOSED'' in r; e=json.loads(Path(''evidence/utility_rotation1.json'').read_text()); assert e[''schema'']==''two-repo-utility-rotation1/v1'' and e[''sealed''][''qed''][''semantic_mismatch_count'']==0
+    and e[''sealed''][''tether''][''hard_fault_detection_rate'']==1.0; m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert all(x in m[''current_missions''] for x in [''two-repo-77b-phase1-utility-hardening-redo'',''two-repo-79-phase1-review-verdict-boundary'',''two-repo-78c-phase1-public-tether-fault-runner-redo2'',''two-repo-81b-phase1-git-safety-lint-cleanup-redo'',''two-repo-80b-phase1-utility-report-redo'']); idx=Path(''MISSIONS_INDEX.md'').read_text(); files=list(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(f''`{p.stem}`'' in idx for p in files); print(''M80 REPORT VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
