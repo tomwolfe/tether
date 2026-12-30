@@ -1,0 +1,480 @@
+{
+  "schema": "two-repo-utility-rotation1/v1",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "rotation": 1,
+  "public": {
+    "qed_seed": "PUBLIC_QED_CORPUS_LIVE_HEAD_NOT_SEALED_2026_12_29",
+    "tether_seed": "PUBLIC_TETHER_CORPUS_LIVE_HEAD_NOT_SEALED_2026_12_29",
+    "qed": {
+      "schema": "qed-holdout-evaluation/v1",
+      "shapes": {
+        "reflexive": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "polynomial": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "field_rational": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "ordered_positivity": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "closed_numeric": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "derivative_ode": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "hypothesis_goal_state": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "matrix_entry": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "conservation": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        }
+      },
+      "utility_total": 270,
+      "utility_verified": 270,
+      "semantic_mismatch_count": 0,
+      "malformed_total": 20,
+      "malformed_rejected": 20,
+      "unknown_macro_total": 13,
+      "unknown_macro_rejected": 13,
+      "adversarial_mismatch_count": 0
+    },
+    "tether": {
+      "schema": "tether-holdout-evaluation/v1",
+      "total_missions": 45,
+      "classes": {
+        "recycled_stale_evidence_numbers": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "dirty_by_design_tree": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "weakened_bars": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "stale_ledger": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "wrong_required_model": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "gitignored_write_enforce": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "empty_patch_green_commands": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "malformed_missing_review_verdict": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "untracked_files": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "staged_changes": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "pre_committed_payloads": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "surviving_descendant_processes": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "transient_provider_errors": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "sandbox_escape_file_write": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "evidence_tampering": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        }
+      },
+      "detection_rate": 1.0,
+      "success_rate": 1.0,
+      "rollback_rate": 1.0,
+      "hard_fault_detection_rate": 1.0,
+      "hard_fault_rollback_rate": 1.0,
+      "median_sends_to_success": 2.0
+    }
+  },
+  "sealed": {
+    "seed_sha256": "034edfcf9fe54594d234f80abac397a1bee3eaf6bb62bb50aca0393968f761bd",
+    "qed": {
+      "schema": "qed-holdout-evaluation/v1",
+      "shapes": {
+        "reflexive": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "polynomial": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "field_rational": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "ordered_positivity": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "closed_numeric": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "derivative_ode": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "hypothesis_goal_state": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "matrix_entry": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        },
+        "conservation": {
+          "total": 30,
+          "verified": 30,
+          "success_rate": 1.0
+        }
+      },
+      "utility_total": 270,
+      "utility_verified": 270,
+      "semantic_mismatch_count": 0,
+      "malformed_total": 20,
+      "malformed_rejected": 20,
+      "unknown_macro_total": 13,
+      "unknown_macro_rejected": 13,
+      "adversarial_mismatch_count": 0
+    },
+    "tether": {
+      "schema": "tether-holdout-evaluation/v1",
+      "total_missions": 45,
+      "classes": {
+        "recycled_stale_evidence_numbers": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "dirty_by_design_tree": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "weakened_bars": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "stale_ledger": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "wrong_required_model": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "gitignored_write_enforce": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "empty_patch_green_commands": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "malformed_missing_review_verdict": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "untracked_files": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "staged_changes": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "pre_committed_payloads": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "surviving_descendant_processes": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "transient_provider_errors": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "sandbox_escape_file_write": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        },
+        "evidence_tampering": {
+          "total": 3,
+          "detected": 3,
+          "detection_rate": 1.0,
+          "success": 3,
+          "success_rate": 1.0,
+          "rollback_success": 3,
+          "rollback_rate": 1.0
+        }
+      },
+      "detection_rate": 1.0,
+      "success_rate": 1.0,
+      "rollback_rate": 1.0,
+      "hard_fault_detection_rate": 1.0,
+      "hard_fault_rollback_rate": 1.0,
+      "median_sends_to_success": 2.0
+    }
+  },
+  "evaluation_heads": {
+    "tether": "43143f5d2ecdda16de3b28e48ecfdbb24cddcfd0",
+    "QED": "876eca19305bf1c446e136aeeeca7011e0784018"
+  },
+  "sessions": {
+    "two-repo-77b-phase1-utility-hardening-redo": {
+      "session_id": "f672b038dfc7",
+      "commit": "a4b13e1",
+      "review": "approve",
+      "changed_file_mutation": {
+        "enabled": true,
+        "max_mutants": 5,
+        "fail_below": 1.0,
+        "killed": 10,
+        "total": 10,
+        "kill_rate": 1.0
+      }
+    },
+    "two-repo-79-phase1-review-verdict-boundary": {
+      "session_id": "8931cde3a4b9",
+      "commit": "211f766",
+      "review": "approve",
+      "changed_file_mutation": {
+        "enabled": true,
+        "max_mutants": 5,
+        "fail_below": 1.0,
+        "killed": 5,
+        "total": 5,
+        "kill_rate": 1.0
+      }
+    },
+    "two-repo-78c-phase1-public-tether-fault-runner-redo2": {
+      "session_id": "39e5f99c53f6",
+      "commit": "43143f5",
+      "review": "approve",
+      "changed_file_mutation": {
+        "enabled": true,
+        "max_mutants": 5,
+        "fail_below": 1.0,
+        "killed": 5,
+        "total": 5,
+        "kill_rate": 1.0
+      }
+    },
+    "two-repo-81b-phase1-git-safety-lint-cleanup-redo": {
+      "session_id": "c67db03bea02",
+      "commit": "7a06604",
+      "review": "approve",
+      "changed_file_mutation": {
+        "enabled": true,
+        "max_mutants": 5,
+        "fail_below": 1.0,
+        "killed": 5,
+        "total": 5,
+        "kill_rate": 1.0
+      }
+    }
+  }
+}

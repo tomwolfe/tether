@@ -193,7 +193,12 @@
     "two-repo-68-phase1-tether-subtraction",
     "two-repo-69-phase1-final-accounting",
     "two-repo-71-phase1-prune-missions-evidence",
-    "two-repo-76-phase2-record-base-step"
+    "two-repo-76-phase2-record-base-step",
+    "two-repo-77b-phase1-utility-hardening-redo",
+    "two-repo-79-phase1-review-verdict-boundary",
+    "two-repo-78c-phase1-public-tether-fault-runner-redo2",
+    "two-repo-81b-phase1-git-safety-lint-cleanup-redo",
+    "two-repo-80d-phase1-utility-report-redo3"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",

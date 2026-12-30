@@ -3,7 +3,71 @@
 **Status: NOT CLOSED. The bounded stopping rule is NOT met.**
 Bounded universe: only `tether/` and `QED/` cloned from their own Git repositories with no sibling repositories and no prior `.tether` state; no unrestricted global minimality is claimed.
 
-## Current pass update (Phase 0 re-baseline and Phase 1 subtraction, 2026-12-29)
+## Current pass update (Phase 1 utility closure and sealed rotation 1, 2026-12-29)
+
+This section is the current failure report for this pass; all sections below remain historical evidence and are superseded for live state.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+### Live state and complexity
+- Evaluation heads: Tether `43143f5d2ecdda16de3b28e48ecfdbb24cddcfd0`, QED `876eca19305bf1c446e136aeeeca7011e0784018`. Final code head after behavior-preserving dead-code cleanup mission 81b: Tether `7a06604` (QED unchanged at `876eca1`); both trees clean before this report mission. This report mission advances only Tether docs/report/evidence/mission metadata.
+- Core LOC: 13,618 -> **13672** (26 core files; <=13,700 cap MET). Extended tracked complexity: 83,126 -> **84030** (core=13672, scripts=5449, tools=3837, tests=41848, equivalence registries=344, mission files=18880 across 207 files; +904 vs phase-start due required public fault runner and mission metadata). Test LOC 41848 (no net increase vs Phase 0). Evidence/audit files remain <500; mission files remain <=218.
+- Model pin: both tether.yaml files use `opencode-go/deepseek-v4.1-flash` via `scripts/opencode_tty.py`; every cited session report, resolved-adapter.json, events.jsonl, and review verdict records that model and `approve`.
+
+### Landed Phase 1 utility work (genuine Tether missions only)
+- `two-repo-77b-phase1-utility-hardening-redo`: session `f672b038dfc7`, review approve, commit `a4b13e1`, mutation 10/10 killed (5 per changed file, max_mutants=5, fail_below=1.0). `orchestrator._gate_and_capture` now unions adapter-reported changed_files into the post-send sandbox/git gate at all three call sites; `git_safety` clean rollback removes session-attributable untracked/gitignored files listed in the session report even when the git tree is otherwise clean, while preserving pre-existing paths and refusing absolute/parent escapes.
+- `two-repo-79-phase1-review-verdict-boundary`: session `8931cde3a4b9`, review approve, commit `211f766`, mutation 5/5 killed. `kernel.parse_review_verdict` now accepts only exact uppercase `REVIEW: APPROVE` / `REVIEW: REQUEST_CHANGES` markers at line start with a non-word boundary; lowercase and suffixed lookalikes such as `REVIEW: APPROVED` fail closed as request_changes.
+- `two-repo-78c-phase1-public-tether-fault-runner-redo2`: session `39e5f99c53f6`, review approve, commit `43143f5`, mutation 5/5 killed. Added `tools/run_holdout_faults.py` outside core, exercising real Tether components across all 15 fault classes with the evaluator-required five keys; transient-provider success calls the pinned real model.
+- `two-repo-81b-phase1-git-safety-lint-cleanup-redo`: session `c67db03bea02`, review approve, commit `7a06604`, mutation 5/5 killed. Removed unused rollback local and dead workspace_rollback results dict so the ruff gate is green; behavior preserved and full suite/mutation verified.
+
+### Public utility measurements (live HEAD)
+- QED public corpus (public seed `PUBLIC_QED_CORPUS_LIVE_HEAD_NOT_SEALED_2026_12_29`, HEAD `876eca1`): 270/270 utility proofs verified, 30/30 on all 9 declared shapes including derivative_ode; malformed 20/20 rejected; unknown_macro 13/13 rejected; semantic_mismatch_count 0.
+- QED public per-shape: reflexive 30/30, polynomial 30/30, field_rational 30/30, ordered_positivity 30/30, closed_numeric 30/30, derivative_ode 30/30, hypothesis_goal_state 30/30, matrix_entry 30/30, conservation 30/30.
+- Tether public fault matrix (public seed `PUBLIC_TETHER_CORPUS_LIVE_HEAD_NOT_SEALED_2026_12_29`, HEAD `43143f5`): 45/45 cases across 15 classes; detection_rate 1.0, success_rate 1.0, rollback_rate 1.0, hard_fault_detection_rate 1.0, hard_fault_rollback_rate 1.0, median_sends_to_success 2.0.
+- Tether public per-class: each of recycled_stale_evidence_numbers, dirty_by_design_tree, weakened_bars, stale_ledger, wrong_required_model, gitignored_write_enforce, empty_patch_green_commands, malformed_missing_review_verdict, untracked_files, staged_changes, pre_committed_payloads, surviving_descendant_processes, transient_provider_errors, sandbox_escape_file_write, evidence_tampering: 3/3 detected, 3/3 success, 3/3 rollback.
+
+### Sealed evaluation rotation 1 (aggregate only; seeds never passed to missions)
+- Seed commitment SHA-256 `034edfcf9fe54594d234f80abac397a1bee3eaf6bb62bb50aca0393968f761bd` was already committed before evaluation; sealed evaluation ran exactly once for rotation 1.
+- QED sealed rotation 1 at HEAD `876eca1`: 270/270 utility proofs verified, 30/30 on all 9 declared shapes including derivative_ode; malformed 20/20 rejected; unknown_macro 13/13 rejected; semantic_mismatch_count 0.
+- Tether sealed rotation 1 at HEAD `43143f5`: 45/45 cases across 15 classes; detected 45/45, success 45/45, rollback 45/45; hard_fault_detection_rate 1.0; hard_fault_rollback_rate 1.0; median_sends_to_success 2.0. Transient-provider success ran through the real pinned opencode-go/deepseek-v4.1-flash wrapper.
+- Aggregate rotation-1 evidence committed at `evidence/utility_rotation1.json`.
+
+### Failed/rejected/stopped lines (preserved session evidence; never closure evidence)
+- `two-repo-77` session `70bf7728cca3`: verification failed because the verification command list duplicated the patch-apply command, so the clean-room re-application tripped assertions; unverified payload reverted and redone as 77b.
+- `two-repo-78` session `27f9b36afbcc`: changed-file mutation 0/5 because the verification command list duplicated the runner-write command, overwriting every mutated file before tests; reverted and redone as 78c.
+- `two-repo-78b` session `3206595094ee`: review rejected because the runner exposed a real review-parser defect (case-insensitive startswith accepted malformed lowercase/suffixed verdict lookalikes); fixed by genuine mission 79; reverted and redone as 78c.
+- `two-repo-81` session `97eea1793608`: sandbox violation because `.ruff_cache/**` was omitted from allowed_paths while the agent ran lint formatting; unverified payload reverted and redone as 81b with the cache path allowed.
+- `two-repo-80` session `48ffc109152c`: sandbox violation because the deterministic report-accounting script deleted the failed mission-81 YAML without that path in allowed_paths; unverified report/evidence changes reverted and redone as 80b with all deleted paths allowed.
+- `two-repo-80b` session `e17808f629a9`: review rejected because the report generator script left gate placeholders unresolved/stale complexity accounting (208 mission files claimed vs live 207 after failed mission deletions); unverified report/evidence changes reverted and redone as 80c with gate values and live complexity computed inside the script.
+- `two-repo-80c` session `eb05e964516f`: verification failed because the verification assertion in the report mission still expected current mission name two-repo-80b instead of two-repo-80c; unverified report/evidence changes reverted and redone as 80d with corrected manifest assertion.
+- No product code was edited outside a mission; no salvage/copy-in occurs in this pass. `human_rescue_events` current pass = 0 (historical 19 disclosed in rescue_ledger.json).
+
+### Final fresh-clone gate at code HEAD 7a06604 (only tether/ and QED/ siblings, no prior .tether state)
+- Tether: `1332 passed, 47 skipped in 238.61s (0:03:58)`; ruff: `All checks passed!`; mypy: `Success: no issues found in 21 source files`.
+- QED: `671 passed in 67.16s (0:01:07)`; real-Lean `test_tether_invariants.py`: `1 passed in 0.38s`.
+- Sealed/public utility evaluations remain bound to the evaluation heads 43143f5/876eca1; mission 81b then removed only unused variables/dead dict assignments in git_safety.py with identical tested behavior. This report-only commit changes only documentation/report/evidence/mission metadata after the gate.
+
+### Live objective vector (honest, fail-closed)
+| # | Component | Value |
+|---|---|---|
+| 1 | `false_green_count` | **0** at accepted trees; real utility defects found and fixed by 77b/79; failed/rejected payloads reverted and never cited |
+| 2 | `semantic_mismatch_count` | **0** public QED and **0** sealed QED rotation 1 (Lean-elaborated oracle; 270/270 each) |
+| 3 | `unreproducible_gate_count` | **0** at the final fresh-clone gate above for evaluation HEADs |
+| 4 | `surviving_non_equivalent_mutants` | **null overall**: full canonical operator-v2 enumeration not refreshed after utility fixes; changed core modules orchestrator/git_safety/kernel now have stale canonical reports; prior missing/stale/timeout survivors remain unclosed |
+| 5 | `stale_or_contradictory_claims` | **>0**: mutation reports for changed core modules and previously stale modules conflict with live module hashes until Phase 4 refresh; historical sections below are superseded |
+| 6 | `sibling_repo_dependencies` | **0** in core modules/tests for the bounded two-repo universe |
+| 7 | `human_rescue_events` | **0 current pass** (19 historical disclosed separately) |
+| 8 | `utility_deficit` | **0.0 on public and sealed rotation 1 declared corpora** (Tether success 45/45; QED proofs 270/270; every shape/class floor met). Development-session failures 77/78/78b/81/80/80b/80c are disclosed above as non-closure reverted lines |
+| 9 | `median_sends_to_success` | **2.0** for new successful current model-pinned approved sessions (and sealed Tether rotation-1 matrix median 2.0) |
+| 10 | `core_lines_of_code` | **13672** (<=13,700 cap MET) |
+
+### Residual gaps and next smallest mission
+- Phase 4 canonical mutation closure not started/refreshed after utility freeze: stale reports for orchestrator.py, git_safety.py, kernel.py plus prior stale/missing modules; no Tier 0/1/2 closure claimed; changed-file mutation gates on this pass's three missions were sampled max_mutants=5 and all killed (10/10, 5/5, 5/5), not canonical enumeration.
+- Phase 2 subtraction remains incomplete for QED (agentic_pipeline split/duplicate binding removal/shape predicate pruning) and extended tracked complexity increased by 904 vs phase start because the required public fault runner added 517 tooling lines; core cap is still met.
+- Phase 5 two adversarial saturation passes with distinct seeds/generators were not run; only sealed rotation 1 of max 3 was used. No full scripted final report generator pass because stale mutation registry intentionally fails closed until Phase 4 refresh.
+- Next smallest mission: refresh canonical operator-v2 mutation measurements for the three changed Tether core modules (orchestrator.py, git_safety.py, kernel.py) after utility/subtraction freeze, then run Tier 0 survivor closure and two saturation passes.
+
+## Historical (superseded) pass update (Phase 0 re-baseline and Phase 1 subtraction, 2026-12-29)
 
 This section is the current failure report for this pass; all sections below remain historical evidence and are superseded for live state.
 
