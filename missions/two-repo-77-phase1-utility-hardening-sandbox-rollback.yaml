@@ -1,0 +1,65 @@
+mission:
+  name: two-repo-77-phase1-utility-hardening-sandbox-rollback
+  goal: "Phase 1 utility hardening for the Tether public fault runner (do not commit). Implement two fail-closed fixes by running the deterministic command below: (1) Orchestrator._gate_and_capture unions adapter-reported changed_files into the post-send changed set before the sandbox/git gate so reported escape/ignored writes hit the real sandbox gate; pass state.changed_files at all three call sites. (2) git_safety rollback clean=True removes session-attributable untracked/gitignored files listed in report.json changed_files even when the git tree is otherwise clean, preserving pre-existing files and refusing absolute/parent paths. Run exactly this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('eJzVWEuP2zYQvvtXMLpYRGRtg14KFy4QNClaoG0WSW5bQ6Clkc1YFgWS2sRw/d87JPWipfXupjm0Onhtap4fZz4ON5fiQCqmdwXfEH6ohNTkFn/OZkKmO7KyP8JAyfRGg96BvDHroLRkWsi4OgZ0puGLRknzIpbAssQshFCmIuPldhXUOl/8gHKKbxNRZCg6n89J8yi+KVAq2TAF+AWW5F2luShZcfeGp/oOPUUEP9Zr1PtTlBDNjBoli59IwZUVWC/RoDVfwudvYt48EgwakCXpjpVbUAPVzvGjQTGlACE1iMSpqEsdNihQslqRVy129j06LFgKrQTG5TKKyCs6q0t0PYbPPPAlhUqTdx/eSinkckYungqD6BZZnXEdF2KbwD1gOIHLLktyXoAKInIK3Lclad6cqUnE+R/h+2z/PB8D62k0XtGNslLhyJ4CHTZSdPTyb3JC8ENT0pTkQtriJrwceTWRdJIxfuNVSM+ePfqvURtvf7ePVwqgk4lIB7stApMPLzOMwGQUBsNgMQjvd7dOHb4pK4qmfnpI8+Dk7J0HsEORx8mWaUhYiXCxStcSwr/KYEKtAyciB64UBhshApDuK8FLs8hKniNdJBvA4CEimTwmsi6jh83thNirrmGjUQtTp0j7rFxV/r+z8lXnQ9UtaKaxUhX+Qc1R7RkConQ+QGWqqNr9jzrM6ER5zp/kbG6L93t7RsSfJUdQLeebj4iMmX+25XrqLMHlRLEc9NE7SXD56kGyg6IC6YhoNssgJ4mEg7iHRIHdrQRTkSzdt+xRSfEJUp1kXC5tFI6vW2mb29LwiiXuqNEBBOcesuELy/C6rgroz4Cop/y1a7UgCN7beFoPCwMp39SabQogXXA3fFti+WTEBoAtrXgGBJFpA47RkrXo0sNQOleY/d3aZbHnVfXAOymEAXSQPwKrRHEPoasUwygSCkMnDd16oNClT9xWsEfGJ25Ral7W0C2m2Gg8wzJqtx716dBeJxBzlbANxlVrDAwnCRLEcWB89SIVk/ryqLj0aLneS5fc9CY6MS2PvqEGE8MTxsQFRua5dsaNwrBQNRZfrNwmYBDuSym0O46cgMkLG/2xzNCkUbSnlUHL7I5Dql1RxwPyyD6k9BFTTfFhrgk2mn+8DpDD3i/Uom37YLEAk/miLg9Mpzu3hJ+4pw03rn5hherdeDvd+ERgkXVNP4MhkO8ejfRin2yudenyvNhB2yAxw1YoM7/S/L0jTJkV33DTQ606UjdaOJPwhJJnGtCmCU3wrauoVZo5CpKiKDaYZTgmm45ouCETnDgNbx2Y3FsSC56rHUzwtrN2ZaZwAhFx3BkXbuAJ8NShdrRoCHRywLzM2PJL1HJM+wyp5JKGp4bCiVZF9ZHgqAgGZfWEbpjWvV5MTy2s4QNY+w/7uqivSSsTZTpt8OFi7Uq1fQ5qiyDnwXssL9w3U2FEC3LSTOJBjzr9VEPQSn6mcWCKs6mGyXF/ohoeOX491IcM4501UX+wfJskxl3SF/mVTumFItLj4OZvjrc/v0cwn7SlUp89TTLa8eSOyQy/uYA9unSZmlJGO0N6fOHRY0M9ViVqoLA45AyhQ144WX2lM2Tp7jITDGnro6w71eeg6HL2KuG/n/PXlEwbVVoAK/swvBq1F4mLM7Orem9UDicLnWNN2YuFWaZ0kOvX9tS1fjKhtj1lyPFuTb1TuZ0qR932Ek8l4kbYrJthUxzJcUDsx1fSzM0BeWlvn/EnxLNpn8xz1I6oU47wFvuhSTo0Iw6rtVg0Rn4kCGmGIzNeuGq8tRwpepvkxGEEjTdKx+WPPqeZoevsK8TQyWA1tk1hacHcV55wC6okN/86+OMVuX398edfyevb299/e/sG3/wD7AvpDA==')).decode())\""
+constraints:
+- Only modify src/tether/orchestrator.py and src/tether/git_safety.py via the deterministic command; do not commit; do not edit tests/docs/evidence/missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- Changed-file mutation gate uses the shipped MutationSpec with enabled=true, fail_below=1.0, max_mutants=5 per changed file; full canonical operator-v2 enumeration is deferred to Phase 4 after utility/subtraction freeze. All sampled mutants must be killed; no equivalence suppressions.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- src/tether/orchestrator.py
+- src/tether/git_safety.py
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  mutation:
+    enabled: true
+    fail_below: 1.0
+    max_mutants: 5
+  commands:
+  - python3 -c "import base64,zlib; exec(zlib.decompress(base64.b64decode('eJzVWEuP2zYQvvtXMLpYRGRtg14KFy4QNClaoG0WSW5bQ6Clkc1YFgWS2sRw/d87JPWipfXupjm0Onhtap4fZz4ON5fiQCqmdwXfEH6ohNTkFn/OZkKmO7KyP8JAyfRGg96BvDHroLRkWsi4OgZ0puGLRknzIpbAssQshFCmIuPldhXUOl/8gHKKbxNRZCg6n89J8yi+KVAq2TAF+AWW5F2luShZcfeGp/oOPUUEP9Zr1PtTlBDNjBoli59IwZUVWC/RoDVfwudvYt48EgwakCXpjpVbUAPVzvGjQTGlACE1iMSpqEsdNihQslqRVy129j06LFgKrQTG5TKKyCs6q0t0PYbPPPAlhUqTdx/eSinkckYungqD6BZZnXEdF2KbwD1gOIHLLktyXoAKInIK3Lclad6cqUnE+R/h+2z/PB8D62k0XtGNslLhyJ4CHTZSdPTyb3JC8ENT0pTkQtriJrwceTWRdJIxfuNVSM+ePfqvURtvf7ePVwqgk4lIB7stApMPLzOMwGQUBsNgMQjvd7dOHb4pK4qmfnpI8+Dk7J0HsEORx8mWaUhYiXCxStcSwr/KYEKtAyciB64UBhshApDuK8FLs8hKniNdJBvA4CEimTwmsi6jh83thNirrmGjUQtTp0j7rFxV/r+z8lXnQ9UtaKaxUhX+Qc1R7RkConQ+QGWqqNr9jzrM6ER5zp/kbG6L93t7RsSfJUdQLeebj4iMmX+25XrqLMHlRLEc9NE7SXD56kGyg6IC6YhoNssgJ4mEg7iHRIHdrQRTkSzdt+xRSfEJUp1kXC5tFI6vW2mb29LwiiXuqNEBBOcesuELy/C6rgroz4Cop/y1a7UgCN7beFoPCwMp39SabQogXXA3fFti+WTEBoAtrXgGBJFpA47RkrXo0sNQOleY/d3aZbHnVfXAOymEAXSQPwKrRHEPoasUwygSCkMnDd16oNClT9xWsEfGJ25Ral7W0C2m2Gg8wzJqtx716dBeJxBzlbANxlVrDAwnCRLEcWB89SIVk/ryqLj0aLneS5fc9CY6MS2PvqEGE8MTxsQFRua5dsaNwrBQNRZfrNwmYBDuSym0O46cgMkLG/2xzNCkUbSnlUHL7I5Dql1RxwPyyD6k9BFTTfFhrgk2mn+8DpDD3i/Uom37YLEAk/miLg9Mpzu3hJ+4pw03rn5hherdeDvd+ERgkXVNP4MhkO8ejfRin2yudenyvNhB2yAxw1YoM7/S/L0jTJkV33DTQ606UjdaOJPwhJJnGtCmCU3wrauoVZo5CpKiKDaYZTgmm45ouCETnDgNbx2Y3FsSC56rHUzwtrN2ZaZwAhFx3BkXbuAJ8NShdrRoCHRywLzM2PJL1HJM+wyp5JKGp4bCiVZF9ZHgqAgGZfWEbpjWvV5MTy2s4QNY+w/7uqivSSsTZTpt8OFi7Uq1fQ5qiyDnwXssL9w3U2FEC3LSTOJBjzr9VEPQSn6mcWCKs6mGyXF/ohoeOX491IcM4501UX+wfJskxl3SF/mVTumFItLj4OZvjrc/v0cwn7SlUp89TTLa8eSOyQy/uYA9unSZmlJGO0N6fOHRY0M9ViVqoLA45AyhQ144WX2lM2Tp7jITDGnro6w71eeg6HL2KuG/n/PXlEwbVVoAK/swvBq1F4mLM7Orem9UDicLnWNN2YuFWaZ0kOvX9tS1fjKhtj1lyPFuTb1TuZ0qR932Ek8l4kbYrJthUxzJcUDsx1fSzM0BeWlvn/EnxLNpn8xz1I6oU47wFvuhSTo0Iw6rtVg0Rn4kCGmGIzNeuGq8tRwpepvkxGEEjTdKx+WPPqeZoevsK8TQyWA1tk1hacHcV55wC6okN/86+OMVuX398edfyevb299/e/sG3/wD7AvpDA==')).decode())"
+  - python3 -c "import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())"
+  - python3 -c "import os,sys,pytest; sys.path.insert(0, os.path.abspath('src')); raise SystemExit(pytest.main(['-q','-p','no:cacheprovider','-x','tests/test_multirepo_capture.py','tests/test_orchestrator_survivor_closure.py','tests/test_safety.py','tests/test_cli_session_lookup.py','tests/test_git_state_guard.py']))"
+  timeout_seconds: 900
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 1800
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '600'
+    timeout_seconds: 700
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '600'
+    timeout_seconds: 700
