@@ -1,0 +1,63 @@
+mission:
+  name: two-repo-79-phase1-review-verdict-boundary
+  goal: "Phase 1 utility defect fix from public fault-runner review: tighten Tether's shipped review-verdict parser so malformed lookalike verdicts are rejected fail-closed while exact uppercase markers remain accepted. Run exactly this command to patch src/tether/kernel.py:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('eJztVlFv2zYQftevOKgPkzBZQZKXIkEGGJ3aBg2c1Pa6hyxQaOkUE2FIjaTipL++R1K2nHhG270NmPxgkjp+993ddwc1Wj1Ay+xS8AXwh1ZpC1e0jVo484skNro6sGiXqA/uUUsUefscp5EhgzbXyOrS4pNNUFaq5vLuLO5sM3pLFkrUZBPH8Rt4z7gYGdYgPKKueWWhUtJqRoukYgZHXBqUhlv+iGAqJkE1QC5B4yPHFepfDAh1Z9KT6A0oKZ5BcIkGZvPxdH4++QArbpfANugPTBNXctJJmwGTtQe7GM/mYLpq6W8TUo0Vr9HkxDGSuPphtgNXfHKnXduidm/WjhfkuGb6+Sf5NkoItcIaFs+Asj6QSo5WStdbgRDebigvAmHGIFXR5P5SQlVI4ewMDn3FDFWsFaxCd54BBZ3BoS/VUYi+xob0oA2WIfVlTzFx6T8BY3UKo9/Adq3Aa9pl7ujmJAJ6/ordbzd7Hg8UbUGz1aamoDrbdjaP/OUp2k5LA7e3SX8vI0tmlExvb2FF8hsAuTOLWdtqAo3ptdIegw41/t2hsWW1ZPIODb3MYTyZnQOSrFoSl3svK6oFI0Dizql2NTRcG3JolMeplFCaf6XzQDFEYIByLC2vmKCCWgWVQKfUEAXMqSyCGRvE5WAWeMelpJ7YU+6+aqdrL95Kqi2JOpSG8mnAJ5QZeBXfWrpb1Su9Jsvgo3QwiWvQoXYLpUQoWKP0mguXkMTT4st58ecJjK+uppdfijiDzdG0+PxHMZuX7z6OJx+KWZwGBPdwalVykBvLtDUuiCSAbtm4x1IgRNPZXguUG6OtNfwKhzcvLhG4VDbcJbZunbhNzg0TsntIUnccoCkFZfzKqXu0lxbMdRcy2u/fM2EwiqL/Jf9vJX/pJturEejRXgqdHIeuAC+RdTdsptt6WoYxdwpuBg5YVF7TNQ1/Im5CqXsm+D0Rc22xtyuGZnwk83popu+23A+02+6APdo3YY/8iD1az9jj0KU+3zTLec0sujt9unyzGi+7NNoS/2A7aLvXcLJT/WxH/jHFF9IQZLipTuPy7jr/lTzj3nv9lPluJYYDhetR36G9FvuOzn3RknR7CoTZUfbTpJxffiomaT+w9qXiekM/2fhP/aAa6BDjfRnrs7ZnBgabm/9cbrdyujOj03+W5PE+SR57SR57Sbb5SnOL4QPOZLD7DddqTnjxp2I6KS4g+Iar8XRWTOlv/u6j43FxXvxOtt8AzOlaIA==')).decode())\""
+constraints:
+- Only modify src/tether/kernel.py via the deterministic command; do not commit; do not edit tests/docs/evidence/missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Fix: verdict_lines keeps scanning case-insensitively for callers/tests, but parse_review_verdict now accepts only exact uppercase REVIEW: APPROVE / REVIEW: REQUEST_CHANGES markers at line start with a non-word boundary (rejects lowercase and suffixed lookalikes such as REVIEW: APPROVED). Changed-file mutation gate enabled with fail_below=1.0 and max_mutants=5.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- src/tether/kernel.py
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  mutation:
+    enabled: true
+    fail_below: 1.0
+    max_mutants: 5
+  commands:
+  - python3 -c "import base64,zlib; exec(zlib.decompress(base64.b64decode('eJyNUmFP4kAQ/d5fMekX26RH8CuJl6DuoRGVK9UzEdMsZbAblt11Zwv6791SShSIuaZNm87Me2/fG7E02jrQlAB9UOCfjuGu7AhFaF3UTXyp+cOnVL+jE7LFSRwHc6uX4NCVaDsLtAoliAYsZY/X7F/Oni5YOsry84fLAcsSMNwS5hZXAtf5Cu1MFC6B7UcuhUIKONW0xxHgN3TbhmNYUdiM9aA/GqX3j2yiqBQGhAtjODuDKOTGWL3CMIFwV/k/xJT9fWDjLL+46t8N2Bh+wVy8t7AW3yoklxclV69INfy2Hsy1hSmfgVAQBeCvsGHowVbLRK2tVq+tDVBw8vqa1r3jXE6U0g64Ai6lXuNsN+T0AtX+1HCQ3dYTR6sTtRRE4gvxistqx5yV6A1xRQlS6wWBkbwiMZWYwLTyfKUg8PdGDvgzLrlsgTr7Ov70r4eejsu6z4veyIG1cCXgu7McqJrXZiVB3NtM/hSI9zJ+7r7Uvh+x3VfbOL+tVRQai54DDhYE4CCPJtXn6DQ5CCuMXwJjhfKLccPSOzbcAsKon45ZCvc3PvJP5VEVmw==')).decode())"
+  - python3 -c "import os,sys,pytest; sys.path.insert(0, os.path.abspath('src')); raise SystemExit(pytest.main(['-q','-p','no:cacheprovider','-x','tests/test_review_policy.py','tests/test_kernel_properties.py','tests/test_review_gate.py','tests/test_opencode_tty_fail_closed.py']))"
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
