@@ -1,0 +1,77 @@
+{
+  "mission": {
+    "name": "two-repo-74-phase2-record-artifact-guard",
+    "goal": "Update the current failure report and Phase 1 accounting table with mission 72/73 results, live complexity/tracked evidence counts, QED artifact_guard timeouts, and current pre-report HEADs. Deterministic single command; do not commit.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('eJydV/tP29gS/t1/xYheyTa1nTiBJIR6JRay2mqh5XJTXV1x2eTEniQuju2ec8xDiP99Z/wgD9ql2kqUw3nM85v5xsZcZivIhV4m8QziVZ5JDZf0p1Gvv6osdUCiA6qY5TILUSlaPyqDfjx+6MWpQqmttmOqUMa5VqZtlGLDbJUn+BDrx4kIw6xIdZwuGiV8WGicfPeSIYK/PbfYRMv0TNupV17r36Mz07aNcBaIazMUGheZjFGZN8ekS2K5S78nSZyimmRzkhwhn+pMi4SPy0V1bt4YJEIFpgOm9zWLU2u+93T7HDyFs+vbm2uzvvS8B/NMwi3EKYQz29BShLcYBQmm1jpeXrjE8HaSFZo8sq7NRaxNx0yUO48TkuKYeBdHmIZIS0+jXqI0bxyNDzoYywJtT+VJrEuVlm2//xnh7inLqoLyz1UZehm8pUninZsLqVji76OTsx1xmhBh2ca3twVtm/xzYvOgSv/4v58nV6PLz5PTL1dXo0/jyW8nH8+/XI3Kzauxt4pM+xhkkHsSRTRhSRZFIYsIS4FZ6Lk7INDKQKJHZlrS/NOFS4muxBKrSXyHwFaoIXj7/yJQzM0fXhiXUYXpk14+Tx0gd2j9jdbHMMv0EsIERQozJOAg6GWsoBayipWKs9SD8etNENGdoLQpyNLksdExF3FSrK2IsrBYYaqFLl+k0cvrFWoRCS08Ml06UJZR4JMbiVgo9vriy/n44/nHTyPbSPGe8x8Q4l04ZSPPP58OwT9w+t0euL/A/v4TF9Lz/j5YnV5ZXFDCCwLo+I1t7+GQfT+GD4HfdfrtNoQih4vR2PZgz4Dm33xv9KAxjTCq6nCjaQxh0He6R0e1zvK4VPrEpfm8K2eMSrOpcHDgdEgdveJqNTXtU6muaxasxpLjlwBV9pf3661JVTH0rl4815fEXJN7uSxS7maqyJFQyvY3sv53cnGuyvBfLoVC6FD4haI8cW6aW6qy4kPQ8Qe1LXXzgKZEW6KIYg1P9T7Z/eGw3ba9PUKqk9ZYTSuwfi9PFVLrdL6dd6G4jUMaBL5BUFtmMiCQT/V9VuLL7ftTUFi5OO0NxLw76IYz+m8KIqfKpgqg3K3IYjpFfxDOpsMyTOQSwWIjUN8wcvdBLYXcDVpUUPvh3h1xR62R1ESMaWhFaiJQhASECBOkm+4qiwr6syoC1QpFmqUkJGmFdFmKBQLFnamA/Ja4TpTLCVBJphVBD/yjQY3ALUw4ZSKLPCqNKut8jVB+N+g4A79XP20BYb1HGeWi8ExDRFFgVcF8b/4/NQ3YDmlnI6ThUdRpH/TFvNf1X4d0MGj3j3yfQiqRhHMYb1GmmGyCq9Wgkt4uJAkujd8xurXJxURbhZSMyyp83neM7G4YeXh02MeO3z2I5u3XRrajqB11IjLyJQlV/xNSx3MR6smioKR7+eN0qybEQtAQocE/LHlq47UqYo1DOBzAAlNKJiXBgc4R3MZJwsse3ZB35CBvd0HHKyRaAatZhAnBGoqUgpEldMt2yqfAkqDtDTqDHg0RDfarTHFUJJMBkUWeiBDrDDqUTce3t05MDnAfwqVIF6+gyHglxyq4Eo/x3d7P3AWLo7YdNCBOSLP7Kpszco16C7u89q3xXtnmjpFVDiiCOg4neZwjdwTipmnJsJJX28qmZO1bj46Jk75Sh+Jy3bW1sWTXEAu9hUdQT2LGAKvlFlevifJjvJ/kGbWAx2rvB+Cxybx/JKoynTdar1yrBNNM4d1LAl01JEjn9ZjwjnJFjUQtQYsZJetXocMl7aki0VQpYcm+9zFRfZmrO5EUqF6PKpe/n/xn5E/+GI0uJ2ej89F4VI8p+o0xZSUklX5gvnsHJ2GIOTemyoZfW6ets8YSq56gqwZgmw3Iq+cMcm3oQF8PNU3wET5Y1YF9Y5APQf0Xd62yJVQc68I5u1RR4KZOYiKmKXbdaRpoqyGyhiydH5EiTU3lFFHNFceA2yNBTf3Um/bWhpxhogXcqVpeG2b0i/O4Kcv1D4gMfyTRHfRpvNiRe/ry5TCEatBYnzcDUYhxwu2zGW2GzOA0tzUTCBFLvXVRU03d1mrCrw9H20TP7F6dbCr8okkXUQ19NlF8h9QDUiw/OiKk5ibJJUY2kWnOw6Fcj4aJQpdIAFNYkEvquOHL5sbp+UdKDKpmYGyJVCSPVBHEeTRJamp4VOGC4CXVywDJM0TKuJxssCMbEBFgXf4cBP6sgiiOyFLNrJ/TvPpia2knFLVP2badmJJfYYkIDz5lNKVkbAQPcJRdWinSNsseeBDg+nZYALVRIsGc4HxPDfEexS0RRcQh3Cll7cnqs4GJ2K6B/Z6w/p0Sz2Wcasu86B/A5z9Mh6HklJBx/m5CdOpJzTb+Anj+Lpw=')).decode())\""
+  },
+  "constraints": [
+    "Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md and TWO_REPO_PHASE1_KEEP_DELETE.md via the exact command; do not commit.",
+    "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+  ],
+  "git_state_guard": true,
+  "sandbox_mode": "enforce",
+  "require_change": true,
+  "allowed_paths": [
+    "TWO_REPO_CURRENT_FAILURE_REPORT.md",
+    "TWO_REPO_PHASE1_KEEP_DELETE.md",
+    ".pytest_cache/**",
+    "**/__pycache__/**"
+  ],
+  "forbidden_paths": [
+    ".git/**",
+    ".tether/**",
+    "../.tether-operator/**",
+    "/Users/tom/Documents/apps/.tether-operator/**",
+    "../QED/**"
+  ],
+  "verification": {
+    "clean_room": true,
+    "commands": [
+      "python3 -c \"from pathlib import Path; r=Path('TWO_REPO_CURRENT_FAILURE_REPORT.md').read_text(); assert 'two-repo-73' in r and '0.8286' in r and '23 timeout' in r; assert '6 changed-module reports remain stale' in r; assert 'Pre-report live HEADs: Tether `' in r; assert 'Status: NOT CLOSED' in r; t=Path('TWO_REPO_PHASE1_KEEP_DELETE.md').read_text(); assert 'Phase 2 measurements' in t; print('M74 VERIFY OK')\"",
+      "python3 -m pytest tests/test_docs.py tests/test_complexity_accounting.py -q -p no:cacheprovider"
+    ],
+    "timeout_seconds": 600
+  },
+  "review": {
+    "enabled": true,
+    "required": true,
+    "adapter": "command",
+    "retry_on_rejection": false
+  },
+  "recovery": {
+    "max_attempts": 1
+  },
+  "budget": {
+    "max_wall_seconds": 900,
+    "max_sends": 4
+  },
+  "adapter": "opencode",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "adapters": {
+    "opencode": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    },
+    "command": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    }
+  }
+}
