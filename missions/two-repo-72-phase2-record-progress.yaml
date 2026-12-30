@@ -1,0 +1,76 @@
+{
+  "mission": {
+    "name": "two-repo-72-phase2-record-progress",
+    "goal": "Update the current failure-report section with mission 70/71 accepted work, current pre-report HEADs, failed attempts, and updated measurement residual. Deterministic single command; do not commit.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('eJzNVlFv2zYQfvevuDc7mWxLtizRMfJQtBk2LG2yNMUwYIBFkUebqyypJJXEQ378jpLt2k2KvfRheYhJiuTdfffdd+wpU22g5m5d6Bz0pq6Mg1ua9nZjg7360i8M+vd/3Czvrm5vlm8/3d1dfbhf/vzm1+tPd1ft4t39aCP7Zwswl/XIIJdLh09ugKWopC5Xl/3GqSHrn/XMpaHvdcEFDvpDuDU4pKk3VegHhF+u3ryzF3CPbo0GMjVjsVKTKZ9OlJqpeBpFkqk4j1XO2EyySYgYpmqeBfD71TvIWJqg4NF8Gs5yFYk4TjCaJhyRVtMwimgzi8OIZQvIK7cGUSAvIUdVGQS31hZ2zmy0tboqR3D/chG4fOClQAtVWWz3vspK2DEXompKRxEDL+XhwAYdl9zxUT/owdHffwOQMIyYyDmbJXESJogyTWOMMJ9EPApDPlNpEirxfwBAcV00X6MhPJoNlo679sTraERnPbpoXZlLgiL7gnIYRxlY7DZmYTydJWIacpayDHhdm4ogEtVmo90h1uzCr9QFOoRZODTVYwvF3pouJT6N+j0u5eWgM/ZT/6+y3/PoZ+6xah0epuGRXT4P5QzTKFSTV+xyMQtzJrxdXlalFryAqkbDXWWGDxOKj1sCwgcPleocIUJk1oixa7Eaf0ZTYjGqtxkMopTBCkt/HmUALIXPuij8cB4BXfRAtKBJCE5vsGpc0H4Hvx3CUcwYOxu9Es8xjgnjasqmIqd/L+PZcYziqU1TooSJt0sBWZQ081k5B7vm5msK/3zz/tqCbOqCoie3CeU9DXZbbECk2ZAZCdbxAkGiz5AcbirZ0LRjiR0fIBwL2mz4CoFwMxrpAmWI7/sLh4LXYIvKWXAVRHNGP3TxwSWlC3/GE62pZetUW1AdN5602/pzbBKwKNkdHUM0DZKI0R6DIxInbi0SdTuW+JjMiV516wExyRNX2RPScudwUxOckRR5HvN8IidxRnE+aHykn79ReJ8GLR+hIuTdDtwp87qJFD2tLAh6IbBF/pT/xGFlly2NlX2VwuSFL0I6uXOGhCSL81DM2CSfzhhRfEBWtPJJazFrd190KkCVQ72AAv1MF/gKsjoviLhnAcUkwoSH6SxNcjIy+CYoX4CUMy61oBLYnkJOQFt/hUoSnLM55kL6KywlKq+e4EFXRevMBdyuuUWIwPGcCLJHqO1QvCiqR5RL36ksocV9AbyG2AnTj1Kq7Mt0Kht0gPpsnvSlZ4jhmQq2LT6CYEkcXeKXRj8Qk0u33DSOl85mtOn8vGyKYtyUu6qX0NK4KM7PF+D3tUDv2A4ksyDWvFzRPk866KrBAqdxScrV1Uqrlo11JMxfNYaU1otKZ2VBfCdy72tud8sj0jW88P13C0cuPX/bd35UgNmRkHn3j5097PcKN2bpeB6Nw+BEtwLIG0eu7MI4QYRi5ZSyvXoOsl2hU6fLaA8W1o8qI9ZoXau9ft4xc1lXJEzb7KxFMt1D/o327E10mD/3X9BgCB/oEQN2Q/GQkb3UHOv+ISN7tc9EoT0c5AtvpHbduO3NpG30NBDLWtdIhYUtao+aujBx/B8kRxrtPBfIZ4MkfnaNfrTSFOB2Qe0ZvcyVZHblQfT7LHeNaTk2go+uqmuPlfFBfri595120Q7eXt98JBdquhMNafIrD5HvhHoI0JvfIeZttKCN99k5yVwb0lqvfEqpiww7Mu3bF6VcrpDQH+BoNfoOXqd5PMbQOK24cMtVQ/3IfzgL9mAdoOqeJVw5cqBTii7fvsh8Twh+MJTEm3r0aCh53avXBC/fvbXRpRv036cTuPmN5v8Cw1rmKA==')).decode())\""
+  },
+  "constraints": [
+    "Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md via the exact command; do not commit.",
+    "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+  ],
+  "git_state_guard": true,
+  "sandbox_mode": "enforce",
+  "require_change": true,
+  "allowed_paths": [
+    "TWO_REPO_CURRENT_FAILURE_REPORT.md",
+    ".pytest_cache/**",
+    "**/__pycache__/**"
+  ],
+  "forbidden_paths": [
+    ".git/**",
+    ".tether/**",
+    "../.tether-operator/**",
+    "/Users/tom/Documents/apps/.tether-operator/**",
+    "../QED/**"
+  ],
+  "verification": {
+    "clean_room": true,
+    "commands": [
+      "python3 -c \"from pathlib import Path; r=Path('TWO_REPO_CURRENT_FAILURE_REPORT.md').read_text(); assert '68e18cba8564606eed774e1eb21a100a5f760fc9' in r; assert 'two-repo-70' in r and 'two-repo-71' in r; assert '4b0c582b3580' in r and '1c06a07576b1' in r and 'f66e989ebcd1' in r; assert 'kernel.py' in r and '0.4888' in r; assert 'Status: NOT CLOSED' in r; print('M72 VERIFY OK')\"",
+      "python3 -m pytest tests/test_docs.py tests/test_complexity_accounting.py -q -p no:cacheprovider"
+    ],
+    "timeout_seconds": 600
+  },
+  "review": {
+    "enabled": true,
+    "required": true,
+    "adapter": "command",
+    "retry_on_rejection": false
+  },
+  "recovery": {
+    "max_attempts": 1
+  },
+  "budget": {
+    "max_wall_seconds": 900,
+    "max_sends": 4
+  },
+  "adapter": "opencode",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "adapters": {
+    "opencode": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    },
+    "command": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    }
+  }
+}
