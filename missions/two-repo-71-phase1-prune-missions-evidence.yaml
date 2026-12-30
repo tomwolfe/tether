@@ -33,7 +33,10 @@
       "python3 -c \"from pathlib import Path; import json; cs=json.load(open('evidence/canonical_suites.json')); assert 'src/tether/context_files.py' not in cs['suites']['tether'] and 'src/tether/describe.py' not in cs['suites']['tether']; assert all((Path('tests')/s.split('/')[-1]).exists() for ss in cs['suites']['tether'].values() for s in ss); assert all(Path('../QED',s).exists() for ss in cs['suites']['QED'].values() for s in ss); idx=Path('MISSIONS_INDEX.md').read_text(); files=list(Path('missions').glob('*.yaml')); assert len(files)==148 and 'Retained mission YAML files: 148.' in idx; assert not any(p.name.startswith('qed-') for p in Path('missions').glob('*.yaml')); assert not Path('evidence/mutation_reports/tether_src_tether_context_files_py.json').exists(); assert not Path('evidence/mutation_reports/tether_src_tether_describe_py.json').exists(); fr=Path('TWO_REPO_CURRENT_FAILURE_REPORT.md').read_text(); assert 'mission files 198 files after pruning superseded mission YAMLs' in fr; print('M71 VERIFY OK')\"",
       "python3 -m pytest tests/test_docs.py tests/test_complexity_accounting.py tests/test_core.py::test_shipped_mission_corpus_validates -q -p no:cacheprovider"
     ],
-    "timeout_seconds": 600
+    "timeout_seconds": 600,
+    "clean_room_copy": [
+      "../QED"
+    ]
   },
   "review": {
     "enabled": true,
