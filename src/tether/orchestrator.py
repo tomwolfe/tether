@@ -833,6 +833,7 @@ class Orchestrator:
         dry_run: bool,
         hook_baseline: Optional[Dict[str, tuple[Dict[str, str], Optional[str], Dict[str, Optional[str]], Dict[str, str]]]] = None,
         sibling_baseline: Optional[Dict[str, str]] = None,
+        reported_changes: Optional[list[str]] = None,
     ) -> list[str]:
         """Re-detect changes, refresh forensic artifacts, re-run the gate.
 
@@ -905,6 +906,11 @@ class Orchestrator:
                 )
             except OSError:
                 pass
+        if reported_changes:
+            changed = sorted(
+                set(changed)
+                | {str(path) for path in reported_changes if str(path).strip()}
+            )
         audit.log_event("changed_files", {"files": changed})
 
         # Forensic change capture: persist the diff evidence now, before
@@ -2099,7 +2105,8 @@ class Orchestrator:
             # verification is skipped entirely.
             changed = self._gate_and_capture(
                 audit, mission, checkpoint, manifest_before, dry_run,
-                hooks_baseline, sibling_baseline)
+                hooks_baseline, sibling_baseline,
+                getattr(state, "changed_files", None))
 
             # Clean-room verification (dogfood-23): when enabled and not
             # dry-run, the ENTIRE battery below runs in a throwaway checkout
@@ -2474,7 +2481,8 @@ class Orchestrator:
                     # repair prompt reflects the actual post-reset tree.
                     changed = self._gate_and_capture(
                         audit, mission, checkpoint, manifest_before, dry_run,
-                        hooks_baseline, sibling_baseline)
+                        hooks_baseline, sibling_baseline,
+                        getattr(state, "changed_files", None))
                 # Recovery intelligence: classification header + tailored
                 # guidance, then fold a bounded forensic context (current
                 # changed files, latest change-artifact excerpt, previous
@@ -2506,7 +2514,8 @@ class Orchestrator:
                     prev_changed = list(changed)
                     changed = self._gate_and_capture(
                         audit, mission, checkpoint, manifest_before, dry_run,
-                        hooks_baseline, sibling_baseline)
+                        hooks_baseline, sibling_baseline,
+                        getattr(state, "changed_files", None))
                     recovery_attempt["changed_files_at_attempt"] = list(changed)
                     self._save_attempt_patch(audit, checkpoint, attempt)
                 agent_failed = state.status != "completed"

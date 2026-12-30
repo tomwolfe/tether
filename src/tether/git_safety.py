@@ -230,6 +230,43 @@ def _session_changed_files(project_dir: Path, session_id: str,
     return [f for f in files if isinstance(f, str)] if isinstance(files, list) else []
 
 
+def _remove_session_untracked(
+    project_dir: Path,
+    session_files: set[str],
+    preserved: set[str],
+) -> tuple[list[str], list[str]]:
+    """Remove session-attributable untracked/ignored files inside the project."""
+    removed: list[str] = []
+    skipped: list[str] = []
+    root = project_dir.resolve()
+    for rel in sorted(session_files):
+        if rel in preserved:
+            continue
+        candidate = Path(rel)
+        if candidate.is_absolute() or ".." in candidate.parts:
+            continue
+        path = project_dir / candidate
+        try:
+            resolved = path.resolve()
+        except OSError:
+            continue
+        if resolved != root and root not in resolved.parents:
+            continue
+        if not (path.is_file() or path.is_symlink()):
+            continue
+        tracked = _git(
+            project_dir, "ls-files", "--error-unmatch", "--", rel, check=False
+        )
+        if tracked.returncode == 0:
+            continue
+        try:
+            path.unlink()
+            removed.append(rel)
+        except OSError as exc:
+            skipped.append(f"{rel} ({exc})")
+    return removed, skipped
+
+
 def rollback(project_dir: Path, session_id: str,
              audit_dir: str = ".tether/sessions",
              clean: bool = False,
@@ -277,17 +314,8 @@ def rollback(project_dir: Path, session_id: str,
             proc = _git(project_dir, "reset", "--hard", target, check=False)
             if proc.returncode != 0:
                 return False, f"Rollback failed: {proc.stderr.strip()}"
-            removed, skipped = [], []
-            for rel in session_untracked:
-                path = project_dir / rel
-                try:
-                    if path.is_file() or path.is_symlink():
-                        path.unlink()
-                        removed.append(rel)
-                    else:
-                        skipped.append(rel)
-                except OSError as e:
-                    skipped.append(f"{rel} ({e})")
+            removed, skipped = _remove_session_untracked(
+                project_dir, session_files, preserved)
             msg = f"Rolled back to {target} (checkpoint {ref})."
             if removed:
                 msg += " Removed session-created untracked files: " + ", ".join(removed)
@@ -305,7 +333,18 @@ def rollback(project_dir: Path, session_id: str,
     proc = _git(project_dir, "reset", "--hard", target, check=False)
     if proc.returncode != 0:
         return False, f"Rollback failed: {proc.stderr.strip()}"
-    return True, f"Rolled back to {target} (checkpoint {ref})."
+    msg = f"Rolled back to {target} (checkpoint {ref})."
+    if clean:
+        session_files = set(
+            _session_changed_files(project_dir, session_id, audit_dir))
+        removed, skipped = _remove_session_untracked(
+            project_dir, session_files, set(preserve or []))
+        if removed:
+            msg += " Removed session-created untracked files: " + ", ".join(removed)
+        if skipped:
+            msg += (" Skipped (not auto-removed; handle manually): "
+                    + ", ".join(skipped))
+    return True, msg
 
 
 def _reported_session_id(session_dir: Path) -> str | None:
