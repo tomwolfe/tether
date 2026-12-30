@@ -1,0 +1,61 @@
+mission:
+  name: two-repo-82-phase4-refresh-kernel-mutation
+  goal: "Phase 4 bounded refresh of canonical operator-v2 mutation evidence for src/tether/kernel.py at the live module hash, recomputing the deterministic report and updating the current failure report section/complexity accounting. Mutation testing is not applicable to this evidence/report-only mission (no product or test source changes). Run exactly this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify evidence/mutation_reports/tether_src_tether_kernel_py.json and TWO_REPO_CURRENT_FAILURE_REPORT.md via the deterministic command; do not commit; do not edit product/test code or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation is not applicable: this mission changes only a canonical evidence report JSON and report accounting prose; no core/test Python source is modified.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- evidence/mutation_reports/tether_src_tether_kernel_py.json
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- .pytest_cache/**
+- .ruff_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - python3 -c "import json,hashlib; from pathlib import Path; d=json.loads(Path('evidence/mutation_reports/tether_src_tether_kernel_py.json').read_text()); h=hashlib.sha256(Path('src/tether/kernel.py').read_bytes()).hexdigest(); assert d['module_sha256']==h and d['generated']==d['killed']+d['survived']+d['timeout'] and d['timeout']==0 and d['generated']>0; r=Path('TWO_REPO_CURRENT_FAILURE_REPORT.md').read_text(); assert 'Phase 4 canonical refresh of kernel.py' in r and 'NOT CLOSED' in r; assert 'generated '+str(d['generated']) in r and 'killed '+str(d['killed']) in r; print('M82 REFRESH VERIFY OK')"
+  - python3 -m pytest -q -p no:cacheprovider tests/test_kernel_properties.py
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
