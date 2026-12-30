@@ -114,8 +114,8 @@ model pin is weakened.
 
 ## Accepted Batch B/C/D result (computed live)
 
-- Live after Batch B/C/D subtraction and mission/evidence pruning: core 13618; extended total 82816.
-- Delta vs Phase 0 baseline: core -1118; extended total -4583.
-- Categories: core=13618, scripts=5449, tools=3320, tests=41848, equivalence_registries=344, mission_files=18237.
+- Live after Batch B/C/D subtraction, mission/evidence pruning, and Phase 2 measurements: core 13618; extended total 83046.
+- Delta vs Phase 0 baseline: core -1118; extended total -4353.
+- Categories: core=13618, scripts=5449, tools=3320, tests=41848, equivalence_registries=344, mission_files=18467.
 - Core ceiling <=13,700: MET. Test LOC cap: MET. Mission-file cap <=218: MET. Evidence/audit <500: MET.
 - Utility impact: none for declared QED shapes or Tether false-green gates; deleted Tether CLI presentation/analytics, doctor, adapters metadata, context_files, and QED dead-path code did not supply declared shape utility or false-green enforcement. No floor, test bar, sandbox, review, or model pin was weakened.

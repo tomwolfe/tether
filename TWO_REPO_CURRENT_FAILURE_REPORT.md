@@ -10,9 +10,9 @@ This section is the current failure report for this pass; all sections below rem
 **Status: NOT CLOSED. The bounded stopping rule is NOT met.**
 
 ### Live state and complexity
-- Pre-report live HEADs: Tether `3092b013aa715152c7e198d6b6ed498df4ed8280`, QED `876eca19305bf1c446e136aeeeca7011e0784018`; both clean before this report mission. This report mission advances only Tether failure-report documentation and mission metadata.
+- Pre-report live HEADs: Tether `ee1c70b602f9b3ddc5b6a1e15115e7f3d700f12d`, QED `876eca19305bf1c446e136aeeeca7011e0784018`; both clean before this report mission. This report mission advances only Tether failure-report documentation and mission metadata.
 - Baseline HEADs: Tether `ec8a167`, QED `9fb8ff9`; baseline fresh-clone gate passed. Final fresh-clone gate at final HEADs still required after this report commit.
-- Core LOC: 14,736 -> **13618** (26 core files = 21 Tether + 5 QED; <=13,700 cap MET). Extended total complexity: 87,399 -> **82892** (core=13618, scripts=5449, tools=3320, tests=41848, equivalence_registries=344, mission_files=18313). Test LOC 44,200 -> 41848 (cap MET); mission files 199 files after pruning superseded mission YAMLs and recording Phase 2 progress (cap <=218 MET); tracked evidence/audit 64 (<500).
+- Core LOC: 14,736 -> **13618** (26 core files = 21 Tether + 5 QED; <=13,700 cap MET). Extended total complexity: 87,399 -> **83046** (core=13618, scripts=5449, tools=3320, tests=41848, equivalence_registries=344, mission_files=18467). Test LOC 44,200 -> 41848 (cap MET); mission files 201 files after pruning superseded mission YAMLs and Phase 2 measurement missions (cap <=218 MET); tracked evidence/audit 64 (<500).
 - Model pin: both `tether.yaml` files use `opencode-go/deepseek-v4.1-flash` via `scripts/opencode_tty.py`; cited successful sessions record that model and review approve; `OPENCODE_MODEL` exported.
 
 ### Landed Phase 0/1 work
@@ -24,6 +24,8 @@ This section is the current failure report for this pass; all sections below rem
 - `qed-41` session `04356c30a878` approve commit `876eca1`: complete 50-row QED mission index.
 - `two-repo-70` session `a90d5e710f28` approve commit `ac50b8c`: canonical operator-v2 measurement of missing `src/tether/kernel.py` (178 generated, 87 killed, 91 survived, 0 timeout, kill rate 0.4888).
 - `two-repo-71` session `68af383cb383` approve commit `68e18cb`: pruned 21 superseded qed-* shard mission YAMLs duplicated in Tether missions, removed stale deleted-module reports/canonical/coverage entries, freed mission-cap slots to 198 total mission files, and updated live complexity to 82,816 total / 13,618 core.
+- `two-repo-72` session `c9d2047af631` approve commit `8807911`: recorded kernel measurement/pruning progress and live complexity/accounting in current report.
+- `two-repo-73` session `5957e2134df0` approve commit `0dd0d2d`: canonical QED `artifact_guard.py` measurement against 15-file canonical suite: 58 generated, 29 killed, 6 survived, 23 timeout (timeout class unresolved), kill rate 0.8286.
 
 ### Failed/rejected/stopped sessions (preserved; never closure evidence)
 - `two-repo-63` `16103e047e52` timeout; `two-repo-64` `fca919189a2d` verification failed; `two-repo-66` `4b690ee84f3b` review rejected (stale table/manifest/ledger); all reverted/superseded.
@@ -37,7 +39,7 @@ This section is the current failure report for this pass; all sections below rem
 | 1 | `false_green_count` | **0** at accepted trees; failed/rejected payloads not cited |
 | 2 | `semantic_mismatch_count` | **0 public / null sealed** (sealed rotations 0/3) |
 | 3 | `unreproducible_gate_count` | **0 at baseline gate**; final fresh-clone gate at final HEADs still pending after this report commit |
-| 4 | `surviving_non_equivalent_mutants` | **null/unmeasured overall**; `kernel.py` now canonically measured (178/87/91/0, rate 0.4888), but 4 Tether core modules remain missing (`mission`, `models`, `orchestrator`, `review_policy`) and 7 changed-module reports remain stale |
+| 4 | `surviving_non_equivalent_mutants` | **null/unmeasured overall**; `kernel.py` now canonically measured (178/87/91/0, rate 0.4888), but 4 Tether core modules remain missing (`mission`, `models`, `orchestrator`, `review_policy`) and 6 changed-module reports remain stale (QED artifact_guard is now live but has 23 unresolved timeouts) |
 | 5 | `stale_or_contradictory_claims` | **>0** until canonical mutation evidence/registry is refreshed against the changed core modules; this report/table/ledger/index are current for Phase 1 scope |
 | 6 | `sibling_repo_dependencies` | **0** |
 | 7 | `human_rescue_events` | **0 current** (19 historical disclosed in `evidence/rescue_ledger.json`) |
@@ -46,9 +48,9 @@ This section is the current failure report for this pass; all sections below rem
 | 10 | `core_lines_of_code` | **13618** (<=13,700 cap MET) |
 
 ### Residual gaps and next smallest mission
-- Refresh canonical operator-v2 mutation reports/registry for changed core modules (`audit`, `cli`, `mission`, `models`, `orchestrator`, `adapters/*`, QED `agentic_pipeline`, `parser`, `artifact_guard`), close the four remaining unmeasured modules, adjudicate timeouts.
+- Refresh canonical operator-v2 mutation reports/registry for changed core modules (`audit`, `cli`, `mission`, `models`, `orchestrator`, `adapters/*`, QED `agentic_pipeline`, `parser`; adjudicate artifact_guard timeouts), close the four remaining unmeasured modules, adjudicate timeouts.
 - Phases 2-7 remain open: Tether public/sealed utility floor, QED sealed 0/3, two saturation passes, final fresh-clone gate and final live-HEAD report.
-- Next smallest mission: remeasure the remaining stale/missing core modules with higher per-mutant timeout budgets (e.g. `cli.py`, `audit.py`, `review_policy.py`, QED `artifact_guard.py`), refresh registry only after all reports are live, then final gate and saturation. Stopping rule NOT met; NOT CLOSED preserved.
+- Next smallest mission: remeasure the remaining stale/missing core modules with higher per-mutant timeout budgets (e.g. `cli.py`, `audit.py`, `review_policy.py`, QED `parser.py`/`agentic_pipeline.py`), refresh registry only after all reports are live, then final gate and saturation. Stopping rule NOT met; NOT CLOSED preserved.
 
 ## Historical (superseded) pass update (Phase 0 amendment, Phase 1 substrate freeze, Phase 3 kernel+Lean wiring, and Phase 6 evidence/complexity compression, 2026-12-29)
 
