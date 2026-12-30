@@ -18,7 +18,8 @@
     "evidence/canonical_suites.json",
     "evidence/module_coverage.json",
     "evidence/mutation_reports/tether_src_tether_context_files_py.json",
-    "evidence/mutation_reports/tether_src_tether_describe_py.json"
+    "evidence/mutation_reports/tether_src_tether_describe_py.json",
+    "TWO_REPO_PHASE1_KEEP_DELETE.md"
   ],
   "forbidden_paths": [
     ".git/**",
