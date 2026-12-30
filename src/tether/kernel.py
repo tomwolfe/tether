@@ -23,9 +23,9 @@ REVIEW_REASON_BUDGET = 500
 # asks the reviewer to cite specific hunks/lines. The default excerpt path is
 # unchanged byte-for-byte.
 REVIEW_FULL_CONTEXT_BUDGET = 64 * 1024
-# Fail-safe verdict contract (case-insensitive scan of the reviewer's logs):
-# only lines STARTING with a verdict marker count, and the LAST such line
-# decides. Bare substring matching is unsafe twice over: command adapters
+# Fail-safe verdict contract (case-sensitive exact uppercase marker boundary):
+# only lines STARTING with a verdict marker followed by end/non-word count, and
+# the LAST such line decides. Bare substring matching is unsafe twice over: command adapters
 # echo the full prompt (which mentions both tokens) ahead of the verdict,
 # and captured diffs may legitimately contain marker strings inside test
 # fixtures -- but echoed prompts and diff hunks never BEGIN a line with
@@ -52,26 +52,39 @@ def verdict_lines(logs: str) -> list[tuple[int, str]]:
     return out
 
 
+def _exact_marker_line(text: str) -> bool:
+    for marker in ("REVIEW: APPROVE", "REVIEW: REQUEST_CHANGES"):
+        if text.startswith(marker):
+            tail = text[len(marker):len(marker) + 1]
+            if not tail or not (tail.isalnum() or tail == "_"):
+                return True
+    return False
+
+
 def parse_review_verdict(logs: str) -> tuple[str, str]:
     """Fail-safe verdict parse over raw reviewer output.
 
     Returns ``(verdict, reason)`` where verdict is ``"approve"`` or
     ``"request_changes"``. ANSI escape sequences are stripped first, so
-    colorized output parses identically to clean output. The last line
-    beginning with a verdict marker decides; output with no such line
-    fails safe as request_changes. The reason prefers the decisive
+    colorized output parses identically to clean output. Only exact uppercase
+    verdict markers at line start with a non-word boundary count; lowercase
+    or suffixed lookalikes fail safe as request_changes. The last valid line
+    decides; output with no such line fails safe as request_changes. The reason prefers the decisive
     line's own remainder after the verdict token when it carries
     substance (e.g. ``REVIEW: REQUEST_CHANGES - patch.diff is empty``),
     otherwise it walks forward past blank/escape-only lines to the first
     substantive line; bounded. A short diagnostic is returned when no
     marker is present.
     """
-    candidates = verdict_lines(logs)
+    candidates = [
+        (idx, text) for idx, text in verdict_lines(logs)
+        if _exact_marker_line(text)
+    ]
     if not candidates:
         return ("request_changes",
                 "no valid review verdict found in reviewer output")
     idx, text = candidates[-1]
-    approve = text.lower().startswith(REVIEW_APPROVE_TOKEN)
+    approve = text.startswith("REVIEW: APPROVE")
     verdict = "approve" if approve else "request_changes"
     token = REVIEW_APPROVE_TOKEN if approve else REVIEW_CHANGES_TOKEN
     remainder = text[len(token):].strip()
