@@ -1,0 +1,80 @@
+{
+  "mission": {
+    "name": "two-repo-76-phase2-record-base-step",
+    "goal": "Delete the failed mission75 YAML, update manifest/index, record mission74/75 outcome and stopped adapters-base line in the current failure report, and refresh live complexity/table accounting. Deterministic single command; do not commit.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+  },
+  "constraints": [
+    "Only modify the files named in allowed_paths via the exact command; do not commit.",
+    "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+  ],
+  "git_state_guard": true,
+  "sandbox_mode": "enforce",
+  "require_change": true,
+  "allowed_paths": [
+    "missions/two-repo-75-phase2-measure-adapters-base.yaml",
+    "TWO_REPO_CURRENT_MISSIONS.json",
+    "MISSIONS_INDEX.md",
+    "TWO_REPO_CURRENT_FAILURE_REPORT.md",
+    "TWO_REPO_PHASE1_KEEP_DELETE.md",
+    ".pytest_cache/**",
+    "**/__pycache__/**"
+  ],
+  "forbidden_paths": [
+    ".git/**",
+    ".tether/**",
+    "../.tether-operator/**",
+    "/Users/tom/Documents/apps/.tether-operator/**",
+    "../QED/**"
+  ],
+  "verification": {
+    "clean_room": true,
+    "commands": [
+      "python3 -c \"from pathlib import Path; assert not Path('missions/two-repo-75-phase2-measure-adapters-base.yaml').exists(); r=Path('TWO_REPO_CURRENT_FAILURE_REPORT.md').read_text(); assert '5ba7a780b208' in r and 'PYTEST_ADDOPTS' in r and 'two-repo-75' in r; assert 'Pre-report live HEADs: Tether `' in r; assert 'Status: NOT CLOSED' in r; idx=Path('MISSIONS_INDEX.md').read_text(); files=list(Path('missions').glob('*.yaml')); assert f'Retained mission YAML files: {len(files)}.' in idx; print('M76 VERIFY OK')\"",
+      "python3 -m pytest tests/test_docs.py tests/test_complexity_accounting.py -q -p no:cacheprovider"
+    ],
+    "timeout_seconds": 600
+  },
+  "review": {
+    "enabled": true,
+    "required": true,
+    "adapter": "command",
+    "retry_on_rejection": false
+  },
+  "recovery": {
+    "max_attempts": 1
+  },
+  "budget": {
+    "max_wall_seconds": 900,
+    "max_sends": 4
+  },
+  "adapter": "opencode",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "adapters": {
+    "opencode": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    },
+    "command": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    }
+  }
+}
