@@ -1,0 +1,81 @@
+{
+  "mission": {
+    "name": "two-repo-71-phase1-prune-missions-evidence",
+    "goal": "Delete 21 superseded qed-* shard mission YAMLs duplicated in Tether missions, remove their manifest entries, delete stale mutation reports and canonical/coverage entries for deleted Phase 1 modules, regenerate the Tether mission index, and update the current failure report mission-file complexity accounting. Deterministic single command; do not commit.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('eJy9V21v2zYQ/q5fQbQfKG2SXGfoC5JqQNdmQLC8dEmKbfAMlZaohK1EqiSV1Ejz33dHibLdxu72ZUECy+Ld8e65514SVFo1pGX2uhYLIppWaUvewtdgeP5glIyJWZoA/lIUTIU0XNvwSUxNoUVrDY0CZ6ZQTVvzz8Iuc1YUqpNWyCtvFA87y/MHhQLL7TXXGd4c0pRGB+QTL/3XdPL74Ru45DHRvFE3nJiu5drwkpcolvxAzDXTJWmEMUJJ8terk2MDspYJCSJCkktn3gsYUgod9LbKbDYPKqVJhXIGPOVl2N/rpWmUXtVqEVJ3V7pkTU2jaD8g8DMYSVnbclmGVWosbyJ3VKWdrIX8GEYBM4gYqbkMB4Uoy/amsVdfi8yympOms8xiJJojdoagg40qu5qD77zmtg/r7TUznEyd/5rX+Cqk/EaUXBZ84q3kg5VJD3JudJEPj4WSln+2eSXAct4uU0w3jZ3//uc/GSw5cmLBR1sDTm2fS3CyB0dUpE2BBcaaMNqH5xGrx6RgUklRsBryLCygwdp9UmrVjqF7KJgsCcgmzhCXllhuLHHBBIUZ6DO6P9rNnV0zOHhAygyf0lqx0oSFSTVnZY64hKCnSuBnRjtbJS8g7cGQih5riHwAYbIBZdouabx+6nHBgwGSckZ7P+h8RnsxOk9b1YZgPj5VkkdDYluVf+RLYItS1t0bevl4ME8xcCBqHFIslRiY6hk6+Bv3YBrUrwGtcP16f8U8hRcNZGTQdfqittmsp6DT9nYqEqJDE5OathY2pBMazZLpPBrzijLedJaNMY6mN4/R8f0N5u26GiKcmNVVK6NDraFuDB6O4AEG0Sj0YPAzEJlnqAjkSW81nPcscOwou6Y1YRkLCWyy2V70I/0bSuUbhgCBe3pCx7vhml3xLeR1LbPkRc00vF1AJUMFOLYHTfE1d3ul3JscqdusU7cp/ifqNjOKvo7u5NCOC0BlB5PBt4cRbf4VokyKCmsbK35o5qj2OWiGzkIv/zjLzw/fnuWv352fH55e5idHFxdHZ6cXK6yY3ECr3Y0WiM9o0WkNzuXjLJhnM+kIKRHGLTLIUAmdyVXr0OPngWQNhyq4VQlSLnk+TVrs3/ChO8kTr574pNMAzYCSt7Tltv1tB34qoQ2Ip92WASa/nwPHjWz3fBxn4wEBZzLDbbjFsyg4zmb0sU/lyTC4jzClwD74fd3rkKJWptN8NbrbujMEtMZp7zwjrZA46xdL11KMsEov3TjopwQogNHBEdh3jPlKH4pw3BhScrFaMKA41Xh7TCoG4iVhFholrD4xWL2GFqS0G1g4FitVi3UNvP5TxzTDTYcnUDAbi8pw/y0HB4YWATYtWODcukAhexI96af9M6+duOUJpmWLba7sij58hnsGg1K5ZnUVpQ7Nip77Zejbq/fJHS4m7jm67xXolzEnX9w6CB+/MCMM+YKHSZKMf3RtfertuRaxyEa0fQpHXmN59JsSKoEY4TVEtj091Jk8HrcscO/9XW/h/j249t6jPYG3yHb39m5xD+5GQc9W3w7yo9M3h3+mTQm0XasHpH36QQkZHu/oQ11bMthIvKNIhs4Rx624a0uva+WuTfBb+HKzoqsTmVgFi17Asp1bcdj3UjfNYcPe1uh+fXV0/O780L08v3SRHRCdVXpXfwtUXWZ0swb2pk/JgoPXHHgnVilIfoaj54NQiIR7CdvrC3JyeAk3Wc2Kj8CscVaxrhSWPHtKwpdPnzwBCgYAQlY92rzsjkFjADCvoHT6HWg478cQvhge7n2JVhZ6BTZLRHjtf4DNvf8bByH+voAc6O5i95RjktD+9hh+8jE88js8wOaaekzod7KPTbuCNyUNdIa5aGtW8BAMxIBHPMWUrjNQP8C4VgsJ3Dx5PiVnv9F4VacxogeJ6mPIVQUMKjmdx18HFwX/AFHAxNg=')).decode())\""
+  },
+  "constraints": [
+    "Only modify the files named in allowed_paths via the exact command; do not commit.",
+    "Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/."
+  ],
+  "git_state_guard": true,
+  "sandbox_mode": "enforce",
+  "require_change": true,
+  "allowed_paths": [
+    "missions/qed-*.yaml",
+    "TWO_REPO_CURRENT_MISSIONS.json",
+    "MISSIONS_INDEX.md",
+    "TWO_REPO_CURRENT_FAILURE_REPORT.md",
+    "evidence/canonical_suites.json",
+    "evidence/module_coverage.json",
+    "evidence/mutation_reports/tether_src_tether_context_files_py.json",
+    "evidence/mutation_reports/tether_src_tether_describe_py.json"
+  ],
+  "forbidden_paths": [
+    ".git/**",
+    ".tether/**",
+    "../.tether-operator/**",
+    "/Users/tom/Documents/apps/.tether-operator/**",
+    "../QED/**"
+  ],
+  "verification": {
+    "clean_room": true,
+    "commands": [
+      "python3 -c \"from pathlib import Path; import json; cs=json.load(open('evidence/canonical_suites.json')); assert 'src/tether/context_files.py' not in cs['suites']['tether'] and 'src/tether/describe.py' not in cs['suites']['tether']; assert all((Path('tests')/s.split('/')[-1]).exists() for ss in cs['suites']['tether'].values() for s in ss); assert all(Path('../QED',s).exists() for ss in cs['suites']['QED'].values() for s in ss); idx=Path('MISSIONS_INDEX.md').read_text(); files=list(Path('missions').glob('*.yaml')); assert len(files)==148 and 'Retained mission YAML files: 148.' in idx; assert not any(p.name.startswith('qed-') for p in Path('missions').glob('*.yaml')); assert not Path('evidence/mutation_reports/tether_src_tether_context_files_py.json').exists(); assert not Path('evidence/mutation_reports/tether_src_tether_describe_py.json').exists(); fr=Path('TWO_REPO_CURRENT_FAILURE_REPORT.md').read_text(); assert 'mission files 198 files after pruning superseded mission YAMLs' in fr; print('M71 VERIFY OK')\"",
+      "python3 -m pytest tests/test_docs.py tests/test_complexity_accounting.py tests/test_core.py::test_shipped_mission_corpus_validates -q -p no:cacheprovider"
+    ],
+    "timeout_seconds": 600
+  },
+  "review": {
+    "enabled": true,
+    "required": true,
+    "adapter": "command",
+    "retry_on_rejection": false
+  },
+  "recovery": {
+    "max_attempts": 1
+  },
+  "budget": {
+    "max_wall_seconds": 900,
+    "max_sends": 4
+  },
+  "adapter": "opencode",
+  "required_model": "opencode-go/deepseek-v4.1-flash",
+  "adapters": {
+    "opencode": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    },
+    "command": {
+      "command": [
+        "python3",
+        "scripts/opencode_tty.py",
+        "opencode-go/deepseek-v4.1-flash",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+        "OPENCODE_TTY_TIMEOUT": "600"
+      },
+      "timeout_seconds": 700
+    }
+  }
+}
