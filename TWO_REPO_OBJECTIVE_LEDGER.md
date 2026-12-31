@@ -52,9 +52,10 @@ Phase B deletion note: the live `untracked_helper.py` dogfood fixture was delete
 
 - `parser.py` — declared grammar, tokenizer, macro expansion, AST, canonical
   form, statement-shape predicates.
-- `agentic_pipeline.py` — type inference, Lean statement generation, tactic
-  selection/composition, Lean compilation, sorry/axiom gates, trace/artifact
-  writing.
+- `agentic_pipeline.py` — type inference, Lean statement generation, Lean
+  compilation, sorry/axiom gates, trace/artifact writing.
+- `tactic_selection.py` — pure AST-driven tactic selection policy
+  (StatementShape, GoalState, shape facts, plans, atomic-step composition).
 - `axiom_audit.py` — generic fail-closed multi-theorem axiom audit.
 - `claim_binding.py` — declaration discovery and statement hashing.
 - `artifact_guard.py` — snapshot/restore of generated tracked artifacts.

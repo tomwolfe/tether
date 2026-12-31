@@ -22,6 +22,7 @@ CATEGORY_NAMES = (
 _QED_CORE_FILES = (
     "parser.py",
     "agentic_pipeline.py",
+    "tactic_selection.py",
     "axiom_audit.py",
     "claim_binding.py",
     "artifact_guard.py",

@@ -134,6 +134,7 @@ OBJECTIVE_COMPONENT_KEYS = (
 _QED_DEFAULT_CORE_MODULES = (
     "parser.py",
     "agentic_pipeline.py",
+    "tactic_selection.py",
     "axiom_audit.py",
     "claim_binding.py",
     "artifact_guard.py",
