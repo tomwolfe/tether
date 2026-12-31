@@ -1,3 +1,17 @@
+## Current pass update (Phase 2 shape-table continuation checkpoint, 2026-12-30)
+
+This section supersedes the Phase 0-2 checkpoint section for live state; earlier sections remain historical evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `5e48edcd2f2eb415e0b736c7e074548c8d468ea9`, QED `8c2a0a7abe0ce7023840e80272638c5cfd71e1a2`; trees clean before this report mission.
+- Phase 2 QED subtraction progressed: genuine mission `qed-49b-phase2-shape-classifier-table-redo` (session `7ee85c3e5506`, model `opencode-go/deepseek-v4.1-flash`, review approve) added the single `parser.SHAPE_CLASSIFIERS` table with 14 shape facts and the shared `_is_positivity_claim` classifier, routing `agentic_pipeline._shape_from_node` through it with unchanged shape facts and defaults; failed precursor `qed-49` (session `32b06fe2da6f`) was reverted and its mission YAML deleted. Genuine mission `qed-50-phase2-index-update` (session `43317770031b`, review approve) refreshed the QED mission index.
+- Live complexity: core **13671** (<=13,700 cap MET, -3 vs prior checkpoint); extended total **67005** (core=13671, scripts=4916, tools=3837, tests=40852, equivalence_registries=344, mission_files=3385 across 45 files). Test LOC is 40852 (net -1 vs pass baseline 40,853). Tether mission YAML count refreshed to 26. Tracked tether evidence accounting per v5(c) remains open.
+- Canonical mutation freshness: 12 live, 9 stale (`agentic_pipeline.py`, `artifact_guard.py`, `claim_binding.py`, `parser.py`, `src/tether/adapters/__init__.py`, `src/tether/adapters/base.py`, `src/tether/audit.py`, `src/tether/cli.py`, `src/tether/git_safety.py`), 4 missing (`src/tether/mission.py`, `src/tether/models.py`, `src/tether/orchestrator.py`, `src/tether/review_policy.py`). Timeout adjudication: 373 total, 373 unresolved. Mutation closure is NOT established.
+- Objective vector (live artifacts, fail-closed): false_green_count=0 observed; semantic_mismatch_count=null (`evidence/semantic_closure.json` measured=false); unreproducible_gate_count=0 at the re-baseline fresh-clone gate (final-HEAD gate re-run after this report); surviving_non_equivalent_mutants=null; stale_or_contradictory_claims=0 observed after this refresh; sibling_repo_dependencies=0 observed; human_rescue_events=0 current pass; utility_deficit=null (`evidence/utility_corpus.json` measured=false); median_sends_to_success=2.0; core_lines_of_code=13671.
+- Residual work: split `agentic_pipeline.py` into pure tactic selection, isolated Lean invocation, isolated audit; Tether ablation subtraction and parametrized survivor-closure test tables; mutation refresh and 373 timeout adjudications; public/sealed utility evaluation with real Lean; evidence-complexity accounting; two independent saturation passes.
+- Next smallest mission: split pure tactic selection out of `agentic_pipeline.py` into a declared core module while updating the ledger/accounting and keeping core LOC <=13,700.
+
 ## Current pass update (Phase 0-2 checkpoint, 2026-12-30)
 
 This section supersedes earlier status sections for live state; earlier sections remain historical evidence.
