@@ -1,5 +1,22 @@
 # Bounded Two-Repository Failure Report - Tether / QED
 
+## Current pass update (Phase A instrument, 2026-12-30)
+
+This section supersedes the Phase 0 section for live state; earlier and later sections remain ordered evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `af8b8606287070d039ee8323eb5e27cd13297e2e`, QED `92ac015592a267654115f822e14ff0fab0ef961f`; both trees clean before this report mission.
+- Phase A wrapper/runner offline verification: `pytest -q -p no:cacheprovider tests/test_opencode_tty_fail_closed.py tests/test_enumerate_mutations.py` exit 0, `73 passed in 16.86s`, covering fail-closed wrapper behavior, descendant process-group timeout kill, atomic per-mutant cache, bounded resume, coverage/suite selection, and clean-clone baseline refusal on fake/offline executables.
+- Genuine QED mission through Tether: `qed-42-phase2-fix-lakefile-deleted-targets`, session `47ccb68e658d`, model `opencode-go/deepseek-v4.1-flash`, review `approve`, commit `92ac015592a267654115f822e14ff0fab0ef961f`. It removed the dead `Compartmental` and `VeriTrialExport` lean_lib targets from `lakefile.lean`. Clean-room verification exit 0 with `671 passed in 69.02s (0:01:09)`; send_count 2. Local workspace QED full pytest additionally observed 7 Mathlib-dependent failures caused by untracked local `.lake` cache (not part of a fresh clone); the fresh-clone gate below excludes it.
+- Fresh-clone two-repository gate after qed-42: `python3 tools/two_repo_cleanroom_gate.py --tether-root . --qed-root ../QED` exit 0, `TWO REPO CLEANROOM OK`, Tether clone HEAD `b33bbd00c588a07785ba3bf09075869e4d4ee9fe`, QED clone HEAD `92ac015592a267654115f822e14ff0fab0ef961f`.
+- Live complexity: core **13672** (<=13,700 cap MET); extended total **84268** (core=13672, scripts=5449, tools=3837, tests=41848, equivalence_registries=344, mission_files=19118 across 211 files).
+- Canonical mutation report freshness: 15 live, 7 stale, 4 missing. Stale: tether:src/tether/adapters/__init__.py, tether:src/tether/adapters/base.py, tether:src/tether/audit.py, tether:src/tether/cli.py, tether:src/tether/git_safety.py, QED:parser.py, QED:agentic_pipeline.py. Missing: tether:src/tether/mission.py, tether:src/tether/models.py, tether:src/tether/orchestrator.py, tether:src/tether/review_policy.py. Timeout adjudication remains 350 total / 350 unresolved (including artifact_guard and agentic_pipeline); no refreshed reports were merged, so zero-unadjudicated-timeout exit is NOT met.
+- Objective vector (fail-closed): false_green_count=0 observed at fresh-clone gate; semantic_mismatch_count=null (not re-run); unreproducible_gate_count=0 at fresh-clone gate above; surviving_non_equivalent_mutants=null (11 reports stale/missing; 350 unresolved timeouts); stale_or_contradictory_claims>0 (stale/missing mutation reports and unresolved timeout adjudication); sibling_repo_dependencies=0 observed in live core; human_rescue_events=0 current pass; utility_deficit=null (public/sealed corpora not re-evaluated this pass); median_sends_to_success=2.0 over 1 successful current model-pinned approved session (qed-42 send_count 2); core_lines_of_code=13672.
+- Phase A exit decision: NOT MET. Offline runner verification and one real QED mission green through Tether are satisfied; timeout adjudication and refreshed complete-cache mutation reports remain incomplete. Next smallest mission: refresh canonical operator-v2 measurement for one missing Tether core module (`review_policy.py` or `models.py`) with resumable cache, then adjudicate artifact_guard/agentic_pipeline timeout entries.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
 ## Current pass update (Phase 0 re-baseline, 2026-12-30)
 
 This section supersedes all earlier sections for live state; earlier sections remain historical evidence only.
