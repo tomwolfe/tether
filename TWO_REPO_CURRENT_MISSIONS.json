@@ -60,7 +60,9 @@
     "two-repo-102c-phase3-evidence-complexity-accounting-redo2",
     "two-repo-103-phase3-evidence-accounting-report",
     "qed-56-phase2-docs-truth-update",
-    "two-repo-104-phase2-docs-truth-checkpoint-report"
+    "two-repo-104-phase2-docs-truth-checkpoint-report",
+    "two-repo-105-phase3-delete-unused-capability-flags",
+    "two-repo-106d-phase3-ablation-checkpoint-report-redo3"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
