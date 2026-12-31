@@ -56,7 +56,9 @@
     "qed-54b-phase2-split-invocation-audit-redo",
     "qed-55-phase2-core-scope-update",
     "two-repo-100-phase2-split-core-accounting",
-    "two-repo-101b-phase2-invocation-audit-split-report-redo"
+    "two-repo-101b-phase2-invocation-audit-split-report-redo",
+    "two-repo-102c-phase3-evidence-complexity-accounting-redo2",
+    "two-repo-103-phase3-evidence-accounting-report"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",

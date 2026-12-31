@@ -1,3 +1,17 @@
+## Current pass update (Phase 3 evidence-accounting checkpoint, 2026-12-31)
+
+This section supersedes the prior invocation-audit split checkpoint for live state; earlier sections remain historical evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `24ed73aa69c9a920413a84e2e56e1efba823f3b3`, QED `329b7fe2d1066a4e5cc4cd495e914d34d0c327e6`; trees clean before this report mission.
+- Ledger v5(c) measurement implementation: genuine mission `two-repo-102c-phase3-evidence-complexity-accounting-redo2` (session `3ae0558e323c`, model `opencode-go/deepseek-v4.1-flash`, review approve) upgraded `scripts/complexity_accounting.py` to schema v4 so tracked evidence enters total complexity by files, bytes, and records; it uses `git ls-files` for tracked evidence when a Git repo is present, falls back for isolated fixtures, excludes `mutation_shards` caches, counts JSON leaf records, fails closed on invalid UTF-8/JSON, and rewrites `tests/test_complexity_accounting.py` more compactly with behavioral coverage for shard skipping, tracked-only evidence, and invalid evidence. Failed precursors `two-repo-102` (session `8ef62f0c00fd`) and `two-repo-102b` (session `234a0a81a4ad`) were reverted and their mission YAMLs deleted.
+- Live complexity: core **13698 lines across 28 files** (20 Tether + 8 QED; <=13,700 cap MET); extended total **67834** (core=13698, scripts=5044, tools=3837, tests=40838, equivalence_registries=344, mission_files=4073 across 56 files). Tracked evidence now enters complexity: **31 files / 994698 bytes / 27642 records** (total files including evidence: 194). Test LOC is 40838 (net -15 vs pass baseline 40,853). Tether mission YAML count refreshed to 32.
+- Canonical mutation freshness: 12 live, 9 stale (`agentic_pipeline.py`, `artifact_guard.py`, `claim_binding.py`, `parser.py`, `src/tether/adapters/__init__.py`, `src/tether/adapters/base.py`, `src/tether/audit.py`, `src/tether/cli.py`, `src/tether/git_safety.py`), 7 missing (`lean_audit.py`, `lean_invocation.py`, `src/tether/mission.py`, `src/tether/models.py`, `src/tether/orchestrator.py`, `src/tether/review_policy.py`, `tactic_selection.py`). Timeout adjudication: 373 total, 373 unresolved. Mutation closure is NOT established.
+- Objective vector (live artifacts, fail-closed): false_green_count=0 observed; semantic_mismatch_count=null; unreproducible_gate_count=0 at the re-baseline fresh-clone gate (final gate re-run after this report); surviving_non_equivalent_mutants=null; stale_or_contradictory_claims=0 observed after this refresh; sibling_repo_dependencies=0 observed; human_rescue_events=0 current pass; utility_deficit=null; median_sends_to_success=2.0; core_lines_of_code=13698.
+- Residual work: Fake-Lean fidelity contract and real-Lean public/sealed utility evaluation; Phase 3 Tether ablation subtraction and parametrized survivor-closure test consolidation; Phase 4 mutation refresh and 373 timeout adjudications; two independent saturation passes.
+- Next smallest mission: Phase 3 consolidation of the three `tests/test_orchestrator_survivor_closure*.py` batches into parametrized tables with net-decreasing test LOC, then Phase 4 refresh of canonical mutation starting with `review_policy.py`.
+
 ## Current pass update (Phase 2 invocation-audit split checkpoint, 2026-12-31)
 
 This section supersedes the prior tactic-split checkpoint for live state; earlier sections remain historical evidence.
