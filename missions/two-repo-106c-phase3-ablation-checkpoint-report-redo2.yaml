@@ -1,0 +1,65 @@
+mission:
+  name: two-repo-106c-phase3-ablation-checkpoint-report-redo2
+  goal: "Phase 3 ablation checkpoint report redo2 (documentation/metadata only; no product or test code changes). Prepend the live checkpoint section with correctly computed ablation metrics to TWO_REPO_CURRENT_FAILURE_REPORT.md, regenerate Tether MISSIONS_INDEX.md, register two-repo-105 and this redo mission in TWO_REPO_CURRENT_MISSIONS.json, and delete both failed precursor report mission YAMLs. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md, MISSIONS_INDEX.md, TWO_REPO_CURRENT_MISSIONS.json, and delete missions/two-repo-106-phase3-ablation-checkpoint-report.yaml and missions/two-repo-106b-phase3-ablation-checkpoint-report-redo.yaml via the exact command; do not commit; do not run extra commands; do not edit product code, tests, evidence, or other missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: documentation/metadata only; no Python source is changed.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- missions/two-repo-106-phase3-ablation-checkpoint-report.yaml
+- missions/two-repo-106b-phase3-ablation-checkpoint-report-redo.yaml
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase 3 ablation checkpoint'' in r and ''Status: NOT CLOSED'' in r and ''core **13682 lines across 28 files**'' in r and ''mutants removed **26**'' in r and ''b4bdb154edf2'' in r; idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(''`''+p.stem+''`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert all(n in m[''current_missions''] for n in [''two-repo-105-phase3-delete-unused-capability-flags'',''two-repo-106c-phase3-ablation-checkpoint-report-redo2'']); print(''ABLATION REPORT VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
