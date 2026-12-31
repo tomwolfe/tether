@@ -68,7 +68,8 @@
     "two-repo-107-phase3-qed-dead-code-ablation-report",
     "two-repo-108-phase4-commit-artifact-guard-mutation-report",
     "two-repo-109-phase4-artifact-guard-mutation-checkpoint-report",
-    "two-repo-111-phase4-v5a-cleanup-checkpoint-report"
+    "two-repo-111-phase4-v5a-cleanup-checkpoint-report",
+    "two-repo-113-phase4-v5a-second-cleanup-checkpoint-report"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
