@@ -1,0 +1,75 @@
+mission:
+  name: two-repo-90d-phaseB-delete-audit-system-state-redo3
+  goal: "Phase B subtraction redo3: delete quarantined six-repo portfolio helper `scripts/audit_system_state.py`, its `tests/test_audit_system_state.py`, the README tri-repo ledger section, and the three failed mission YAMLs (`two-repo-90`, `two-repo-90b`, `two-repo-90c`); preserve stale_ledger fault coverage with a minimal sibling-revision fixture that excludes the ledger-host tether HEAD; update fixtures, mission metadata, and report. Run exactly this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify README.md, tools/run_holdout_faults.py, tests/test_antigaming_fault_injection.py, tests/test_mutation.py, tests/conftest.py, MISSIONS_INDEX.md, TWO_REPO_CURRENT_MISSIONS.json, TWO_REPO_CURRENT_FAILURE_REPORT.md and delete scripts/audit_system_state.py, tests/test_audit_system_state.py, missions/two-repo-90-phaseB-delete-audit-system-state.yaml, missions/two-repo-90b-phaseB-delete-audit-system-state-redo.yaml, and missions/two-repo-90c-phaseB-delete-audit-system-state-redo2.yaml via the exact command; do not commit; do not edit core src/tether code or other missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: no declared core module under src/tether is modified; the removed file is a quarantined script and stale-ledger fault coverage is preserved by a minimal sibling-only fixture.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- README.md
+- tools/run_holdout_faults.py
+- tests/test_antigaming_fault_injection.py
+- tests/test_mutation.py
+- tests/conftest.py
+- scripts/audit_system_state.py
+- tests/test_audit_system_state.py
+- missions/two-repo-90-phaseB-delete-audit-system-state.yaml
+- missions/two-repo-90b-phaseB-delete-audit-system-state-redo.yaml
+- missions/two-repo-90c-phaseB-delete-audit-system-state-redo2.yaml
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- .pytest_cache/**
+- .mypy_cache/**
+- .ruff_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; assert not Path(''scripts/audit_system_state.py'').exists() and not Path(''tests/test_audit_system_state.py'').exists(); assert all(not Path(x).exists() for x in [''missions/two-repo-90-phaseB-delete-audit-system-state.yaml'',''missions/two-repo-90b-phaseB-delete-audit-system-state-redo.yaml'',''missions/two-repo-90c-phaseB-delete-audit-system-state-redo2.yaml'']); assert ''audit_system_state.py'' not in Path(''README.md'').read_text(); script=Path(''tools/run_holdout_faults.py'').read_text(); assert ''STALE_LEDGER_SCRIPT'' in script; idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(f''`{p.stem}`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert ''two-repo-90d-phaseB-delete-audit-system-state-redo3'' in m[''current_missions'']; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase B audit_system_state deletion'' in r and ''NOT CLOSED'' in r and ''615c55942f60'' in r and ''2e06b7504b58'' in r and ''072ea9e5c7ac'' in r; print(''M90D AUDIT SYSTEM STATE VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_antigaming_fault_injection.py tests/test_mutation.py tests/test_holdout_fault_generator.py tests/test_docs.py tests/test_complexity_accounting.py tests/test_safety.py tests/test_core.py tests/test_two_repo_holdout_faults.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 600
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 1200
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
