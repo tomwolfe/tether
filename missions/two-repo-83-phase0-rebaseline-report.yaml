@@ -1,0 +1,59 @@
+mission:
+  name: two-repo-83-phase0-rebaseline-report
+  goal: "Phase 0 live re-baseline report update (documentation only; no product or test code changes). Prepend the Phase 0 re-baseline section to TWO_REPO_CURRENT_FAILURE_REPORT.md from live HEADs, live complexity accounting, and live mutation-report hash comparison. Run exactly this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md via the deterministic command; do not commit; do not edit product/test code, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation testing is not applicable: this mission changes only documentation/report accounting prose; no core/test Python source is modified.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "from pathlib import Path; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase 0 re-baseline'' in r and ''NOT CLOSED'' in r; assert ''core **13672**'' in r; assert ''11 core reports stale/missing'' in r; print(''M83 PHASE0 REPORT VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
