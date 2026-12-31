@@ -26,7 +26,6 @@
       "src/tether/git_safety.py": 86.5,
       "src/tether/manifest.py": 95.7,
       "src/tether/reliability.py": 100.0,
-      "src/tether/untracked_helper.py": 100.0,
       "src/tether/verification.py": 94.8
     }
   },

@@ -61,7 +61,6 @@
     },
     "tether": {
       "src/tether/__init__.py": [
-        "test_untracked_helper.py",
         "test_transient_corpus.py",
         "test_review_policy.py",
         "test_mutation_killrate.py",
@@ -525,9 +524,6 @@
         "test_git_state_guard.py",
         "test_safety.py",
         "test_review_gate.py"
-      ],
-      "src/tether/untracked_helper.py": [
-        "test_untracked_helper.py"
       ],
       "src/tether/verification.py": [
         "test_review_policy.py",

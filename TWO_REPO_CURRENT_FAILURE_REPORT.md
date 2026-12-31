@@ -1,5 +1,21 @@
 # Bounded Two-Repository Failure Report - Tether / QED
 
+## Current pass update (Phase B untracked_helper deletion, 2026-12-30)
+
+This section supersedes the Phase B audit_system_state deletion section for live state; earlier sections remain historical evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `4ed372f77d63891aac7050e3eac2112121d78768`, QED `5313d644f2d537d01ea1f9bfc48dc96c2f0012df`; trees clean before this report mission.
+- Failed initial attempt `two-repo-91-phaseB-delete-untracked-helper`, session `7615202ded15`, passed all verification tests but review rejected incomplete mutation-registry coverage-list cleanup; no product change was committed and its failed mission YAML is deleted by this redo.
+- Phase B subtraction: genuine Tether mission `two-repo-91b-phaseB-delete-untracked-helper-redo` deleted the 10-line dogfood fixture `src/tether/untracked_helper.py`, its fixture test `tests/test_untracked_helper.py`, its canonical mutation report, and matching canonical-suite/coverage/inventory/registry entries, updating the live core inventory and keep/delete table (**139 deleted lines** including evidence entries). Untracked-payload capture remains enforced by the review/git guard and covered by `test_two_repo_holdout_faults.py`.
+- Live complexity: core **13662** (<=13,700 cap MET); accounting-v3 extended total **83269** (core=13662, scripts=4916, tools=3837, tests=40853, equivalence_registries=344, mission_files=19657 across 219 files). Total tracked non-LICENSE lines across both repos: Tether 106837 + QED 26232 = 133069. Tether MISSIONS_INDEX.md refreshed to 167 retained mission YAML files.
+- Canonical mutation freshness after removing the deleted fixture module: 14 live, 7 stale, 4 missing. Stale: src/tether/adapters/__init__.py, src/tether/adapters/base.py, src/tether/audit.py, src/tether/cli.py, src/tether/git_safety.py, parser.py, agentic_pipeline.py. Missing: src/tether/mission.py, src/tether/models.py, src/tether/orchestrator.py, src/tether/review_policy.py. Timeout adjudication remains 350 unresolved; no refreshed reports merged.
+- Objective vector (fail-closed): false_green_count=0 observed; semantic_mismatch_count=null (not re-run); unreproducible_gate_count=0 observed at prior fresh-clone gate (later changes delete one dogfood fixture/test/evidence); surviving_non_equivalent_mutants=null; stale_or_contradictory_claims>0 (stale/missing mutation evidence remains); sibling_repo_dependencies=0 observed in core; human_rescue_events=0 current pass; utility_deficit=null; median_sends_to_success=2.0 over current successful model-pinned approved sessions; core_lines_of_code=13662.
+- Phase B exit decision: NOT MET (statement-binding/subtraction work remains). Next smallest mission: refresh canonical operator-v2 measurement for one missing module (`review_policy.py` or `models.py`) with complete resumable cache, then adjudicate artifact_guard/agentic_pipeline timeouts.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
 ## Current pass update (Phase B audit_system_state deletion, 2026-12-30)
 
 This section supersedes the Phase B tool residue section for live state; earlier sections remain historical evidence.

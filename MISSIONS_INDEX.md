@@ -5,7 +5,7 @@ current pass mission files are retained. Superseded redo missions, failed attemp
 historical portfolio missions, and quarantine-era mission YAML files were deleted
 to meet the amended Phase 6 mission-count cap (reduced by at least half).
 
-Retained mission YAML files: 166.
+Retained mission YAML files: 167.
 
 | Mission | Path | Basis |
 |---|---|---|
@@ -175,3 +175,4 @@ Retained mission YAML files: 166.
 | `two-repo-88-phaseB-residue-report` | `missions/two-repo-88-phaseB-residue-report.yaml` | retained mission file |
 | `two-repo-89-phaseB-delete-aurelius-residue` | `missions/two-repo-89-phaseB-delete-aurelius-residue.yaml` | retained mission file |
 | `two-repo-90d-phaseB-delete-audit-system-state-redo3` | `missions/two-repo-90d-phaseB-delete-audit-system-state-redo3.yaml` | retained mission file |
+| `two-repo-91b-phaseB-delete-untracked-helper-redo` | `missions/two-repo-91b-phaseB-delete-untracked-helper-redo.yaml` | retained mission file |

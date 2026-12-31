@@ -310,20 +310,6 @@
       "utility_contribution": "unmeasured"
     },
     {
-      "core_loc": 10,
-      "coverage_percent": 100.0,
-      "decision": "quarantine_keep_tier2_explicit_nonclosure",
-      "kind": "tether_module",
-      "mutants_generated": 6,
-      "mutants_killed": 2,
-      "mutants_survived_non_equivalent": 4,
-      "mutants_timeout": 0,
-      "path": "src/tether/untracked_helper.py",
-      "repo": "tether",
-      "risk_tier": "Tier2",
-      "utility_contribution": "unmeasured"
-    },
-    {
       "core_loc": 1162,
       "coverage_percent": 94.8,
       "decision": "keep_tier0_closure_target",

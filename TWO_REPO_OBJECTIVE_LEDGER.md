@@ -25,7 +25,7 @@ phantom/stale claim and must not be listed as core.
 - `audit.py`, `cleanroom.py`, `cli.py`, `config.py`,
   `git_safety.py`, `kernel.py`, `manifest.py`, `mission.py`, `models.py`,
   `orchestrator.py`, `reliability.py`, `review_policy.py`,
-  `untracked_helper.py`, `verification.py`
+  `verification.py`
 - `adapters/__init__.py`, `adapters/base.py`, `adapters/command.py`,
   `adapters/experimental.py`, `adapters/mock.py`
 
@@ -45,6 +45,8 @@ tree (24 live modules under `tether/src/tether/`), including `kernel.py` and
 deleted `_oscillation_fixture.py` fixture is historical only and is not a
 live module. Canonical-suite, module-coverage, and historical baseline rows
 for deleted modules are historical only.
+
+Phase B deletion note: the live `untracked_helper.py` dogfood fixture was deleted by genuine mission `two-repo-91b-phaseB-delete-untracked-helper-redo` together with its fixture test, mutation report, and evidence registry entries. The live core inventory excludes it; its historical baseline table row remains a baseline record only and no floor, suite, or bar is lowered.
 
 ### 1.2 QED core modules
 

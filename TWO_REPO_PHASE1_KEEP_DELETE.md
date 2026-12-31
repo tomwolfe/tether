@@ -55,7 +55,7 @@ agent, verify/roll back safely, review/audit, or provide declared QED utility.
 | Tether core | `orchestrator.py` | keep | Tier-0 core loop enforces budget, sandbox, git guard, recovery, review and rollback. |
 | Tether core | `reliability.py` | keep | Bounded transient retry classifier is a declared failure class and prevents false provider failures. |
 | Tether core | `review_policy.py` | keep | Tier-0 adversarial review verdict/ANSI parsing prevents malformed verdict false green. |
-| Tether core | `untracked_helper.py` | keep | Captures untracked payloads so changes cannot hide from review/git guard. |
+| Tether core | `untracked_helper.py` | delete | Dogfood fixture removed in Phase B; untracked-payload capture is enforced by the review/git guard and covered by test_two_repo_holdout_faults. |
 | Tether core | `verification.py` | keep | Tier-0 shell-free commands, assertions, probes, mutation and clean-room verification. |
 | QED core | `parser.py` | keep | Tier-0 declared grammar, tokenizer, AST, canonical form and shape predicates bind every statement fail-closed. |
 | QED core | `agentic_pipeline.py` | trim-keep | Tier-0 semantic binding/type/tactic/Lean gates stay; delete the non-required adapter-repair branch and duplicate helper paths with their tests. |
