@@ -47,7 +47,11 @@
     "qed-48-phase2-index-update",
     "qed-49b-phase2-shape-classifier-table-redo",
     "qed-50-phase2-index-update",
-    "two-repo-97b-phase2-continuation-report-redo"
+    "two-repo-97b-phase2-continuation-report-redo",
+    "qed-51-phase2-split-tactic-selection",
+    "qed-52-phase2-core-scope-update",
+    "two-repo-98b-phase2-tactic-core-accounting-redo",
+    "two-repo-99-phase2-tactic-split-report"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",

@@ -5,7 +5,7 @@ current pass final mission files are retained. Superseded redo missions, failed 
 historical portfolio missions, and quarantine-era mission YAML files were deleted
 to meet the amended mission-count cap and minimize tracked complexity.
 
-Retained mission YAML files: 26.
+Retained mission YAML files: 28.
 
 | Mission | Path | Basis |
 |---|---|---|
@@ -35,3 +35,5 @@ Retained mission YAML files: 26.
 | `two-repo-95d-phase0-ledger-v5-redo4` | `missions/two-repo-95d-phase0-ledger-v5-redo4.yaml` | retained final mission |
 | `two-repo-96e-phase0-2-checkpoint-report-redo4` | `missions/two-repo-96e-phase0-2-checkpoint-report-redo4.yaml` | retained final mission |
 | `two-repo-97b-phase2-continuation-report-redo` | `missions/two-repo-97b-phase2-continuation-report-redo.yaml` | retained final mission |
+| `two-repo-98b-phase2-tactic-core-accounting-redo` | `missions/two-repo-98b-phase2-tactic-core-accounting-redo.yaml` | retained final mission |
+| `two-repo-99-phase2-tactic-split-report` | `missions/two-repo-99-phase2-tactic-split-report.yaml` | retained final mission |

@@ -1,3 +1,17 @@
+## Current pass update (Phase 2 tactic-split checkpoint, 2026-12-31)
+
+This section supersedes the prior continuation checkpoint for live state; earlier sections remain historical evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `2a660abd514214d600bde39550c1e3377ec808e4`, QED `2512336f38f24dd9270f468d724e098953a7c83d`; trees clean before this report mission.
+- Phase 2 QED split step 1: genuine mission `qed-51-phase2-split-tactic-selection` (session `7dff31a5dc82`, model `opencode-go/deepseek-v4.1-flash`, review approve) extracted pure tactic selection into `tactic_selection.py` (`_TACTIC_STEPS`, `compose_tactic`, `StatementShape`, `GoalState`, `_shape_from_node`, `_plan_for_shape`) and re-exported it from `agentic_pipeline.py` with unchanged behavior. Genuine mission `qed-52-phase2-core-scope-update` (session `5de739e24654`, review approve) declared `tactic_selection.py` in `CORE_SCOPE.json` and refreshed QED's index. Genuine mission `two-repo-98b-phase2-tactic-core-accounting-redo` (session `e2034785c87c`, review approve) added `tactic_selection.py` to Tether's complexity/report core-module lists and ledger section 1.2. Failed precursor `two-repo-98` (session `ac4d3b41eecb`) was reverted and its mission YAML deleted.
+- Live complexity: core **13683 lines across 26 files** (<=13,700 cap MET; now 26 core files including `tactic_selection.py`); extended total **67267** (core=13683, scripts=4918, tools=3837, tests=40852, equivalence_registries=344, mission_files=3633 across 49 files). Test LOC is 40852 (net -1 vs pass baseline 40,853). Tether mission YAML count refreshed to 28. Tracked tether evidence accounting per v5(c) remains open.
+- Canonical mutation freshness: 12 live, 9 stale (`agentic_pipeline.py`, `artifact_guard.py`, `claim_binding.py`, `parser.py`, `src/tether/adapters/__init__.py`, `src/tether/adapters/base.py`, `src/tether/audit.py`, `src/tether/cli.py`, `src/tether/git_safety.py`), 5 missing (`src/tether/mission.py`, `src/tether/models.py`, `src/tether/orchestrator.py`, `src/tether/review_policy.py`, `tactic_selection.py`). Timeout adjudication: 373 total, 373 unresolved. Mutation closure is NOT established.
+- Objective vector (live artifacts, fail-closed): false_green_count=0 observed; semantic_mismatch_count=null; unreproducible_gate_count=0 at the re-baseline fresh-clone gate (final gate re-run after this report); surviving_non_equivalent_mutants=null; stale_or_contradictory_claims=0 observed after this refresh; sibling_repo_dependencies=0 observed; human_rescue_events=0 current pass; utility_deficit=null; median_sends_to_success=2.0; core_lines_of_code=13683.
+- Residual work: split isolated Lean invocation and isolated audit out of `agentic_pipeline.py`; Tether ablation subtraction and parametrized survivor-closure tables; mutation refresh and 373 timeout adjudications; public/sealed utility evaluation with real Lean; evidence-complexity accounting; saturation passes.
+- Next smallest mission: split the isolated Lean invocation layer out of `agentic_pipeline.py` into a declared core module with unchanged monkeypatch-visible API, then the audit layer.
+
 ## Current pass update (Phase 2 shape-table continuation checkpoint, 2026-12-30)
 
 This section supersedes the Phase 0-2 checkpoint section for live state; earlier sections remain historical evidence.
