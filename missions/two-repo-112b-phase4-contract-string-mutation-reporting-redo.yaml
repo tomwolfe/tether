@@ -1,0 +1,65 @@
+mission:
+  name: two-repo-112b-phase4-contract-string-mutation-reporting-redo
+  goal: "Ledger v5(a) implementation redo: add explicit contract-vs-advisory string-literal site classification to tools/enumerate_mutations.py covering verdict tokens, paths/flags/extensions/error codes, comprehensive Lean keywords/tactics/macros and compound snippets including def/from/return, while keeping ordinary prose, yes/no, multi-slash prose, and bullet-text advisory; report raw_kill_rate and contract_kill_rate side by side in mutation-measurement reports with backward-compatible kill_rate, pass target source from the measurement clone, update/add compact behavioral tests, and delete the failed precursor mission YAML. Run ONLY this exact command and make no other edits:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify tools/enumerate_mutations.py, tests/test_enumerate_mutations.py, and delete missions/two-repo-112-phase4-contract-string-mutation-reporting.yaml via the exact command; do not commit; do not run extra commands; do not edit product code, other tests, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- Mutation gate is not enabled in this mission; full operator-v2 mutation is measured separately in Phase 4.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- tools/enumerate_mutations.py
+- tests/test_enumerate_mutations.py
+- missions/two-repo-112-phase4-contract-string-mutation-reporting.yaml
+- .pytest_cache/**
+- .mypy_cache/**
+- .ruff_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "from pathlib import Path; import sys; sys.path.insert(0,''tools''); import enumerate_mutations as EM; assert all(EM._is_contract_string(x) for x in (''rfl'',''by'',''by simp'',''by rfl'',''patch.diff'',''.tether'',''apply'',''structure'',''inductive'',''match'',''section'',''set_option'',''syntax'',''macro'',''elab'',''deriving'',''def'',''def foo'',''from foo'',''return x'',''by_cases h : p'',''simp [h]'',''theorem foo'',''by_cases'',''simp_rw'',''gcongr'',''native_decide'',''macro_rules'',''elab_rules'',''error-42'',''src/tether'',''../QED'',''dir/file'')); assert not any(EM._is_contract_string(x) for x in (''hello world'',''please use this set by then'',''yes/no'',''yes/no/maybe'',''- bullet'')); t=Path(''tools/enumerate_mutations.py'').read_text(); assert ''contract_kill_rate'' in t and ''raw_kill_rate'' in t; assert len(Path(''tests/test_enumerate_mutations.py'').read_text().splitlines())<=1733; print(''TETHER 112b CONTRACT REPORTING VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_enumerate_mutations.py tests/test_mutation.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
