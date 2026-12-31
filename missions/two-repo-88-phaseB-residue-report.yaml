@@ -1,0 +1,61 @@
+mission:
+  name: two-repo-88-phaseB-residue-report
+  goal: "Phase B residue deletion report and metadata update (documentation/metadata only; no product or test code changes). Prepend the report section, update MISSIONS_INDEX.md and TWO_REPO_CURRENT_MISSIONS.json with live complexity and tracked-line accounting. Run exactly this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify MISSIONS_INDEX.md, TWO_REPO_CURRENT_MISSIONS.json, and TWO_REPO_CURRENT_FAILURE_REPORT.md via the deterministic command; do not commit; do not edit product/test code, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation testing is not applicable: this mission changes only documentation/report/index/metadata; no core/test Python source is modified.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(f''`{p.stem}`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert ''two-repo-87b-phaseB-delete-root-residue-redo'' in m[''current_missions''] and ''two-repo-88-phaseB-residue-report'' in m[''current_missions'']; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase B root residue deletion'' in r and ''7,698 deleted lines'' in r and ''NOT CLOSED'' in r and ''767814943084'' in r; print(''M88 RESIDUE REPORT VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
