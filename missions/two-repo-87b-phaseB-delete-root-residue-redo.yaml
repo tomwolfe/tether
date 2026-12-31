@@ -1,0 +1,79 @@
+mission:
+  name: two-repo-87b-phaseB-delete-root-residue-redo
+  goal: "Phase B subtraction redo: delete quarantined root/portfolio residue, stale historical reports, and the failed two-repo-87 mission YAML. Run exactly this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('eJyNUstum0AU3fMViBWogT42iSJ5gc04nYqHxSNtFUUjEq7jaYAhzOA0f9/LxE7s2E3Lbu455z4OZ9mLxuxKtar5jcmbTvTKXODTWPIapDkxrwwTP+siTKZ+yCIa06iIWEoWSZp7TWWdPOP590QX2ZzGyNvgv6Ro32cc6UAuaUDiGWGRH9M5yfbb+EVKQlpk7M1GIQkuSPpf1H8tMPUz1MUEX7OkiP9yxgtr7tMQJx02LIceaj5I964WN2Xt3tZCYsldf/7iLr6i/NQ90DSDKhUXLYM1r6C9BaZAraDf20HCb8V66MQL6xAeh4EY1CvldYgmyCepoGES5+3LHwbevtf+YSird+DsZ5aTiGW5n5M9oOFS4mXyo3oU7qh3z07dblVKmLoV1KDA7YVQCEleDeA9lU2N2mujh0asocIwfjKWojfbsgGTt6aO6Llu3iE4xtYeMUeXSikBw9x5XLKRaTsnWqnBbcsPE7OG1u68HvAohb7YeJCoeHs3sQa1dM8sx5NdzVXNW5C289y784YWC/e2oxe6B+jGha6slPhBRLTVO1FJpt/ILKeXZJvSN/isSFMS58eSdIQV0SyjSZxtzDWtbYHROCA/NrKQzkicEev6fNcN7dG4rrNry1gwuh5/u23pYLIpS5Mkx7kZDQrCAhKSnAT4DhJsPlqmzUftxknH+ANASE3c')).decode())\""
+constraints:
+- Only delete the named root residue files and the failed two-repo-87 mission YAML via the exact command; do not commit; do not edit product code, tests, docs, or other missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: no Python source file is changed; only quarantined historical residue documents and failed mission metadata are deleted.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- GLOBAL_MINIMUM_REPORT.md
+- TWO_REPO_FINAL_REPORT.json
+- TWO_REPO_FINAL_REPORT.md
+- TWO_REPO_EVIDENCE_MANIFEST.json
+- AURELIUS_GLOBAL_MINIMUM_LEDGER.json
+- AURELIUS_GLOBAL_MINIMUM_FINAL_REPORT.md
+- TWO_REPO_BASELINE_RECOUNT.json
+- TWO_REPO_BASELINE_FAILURE_REPORT.md
+- aurelius-global-closure-v12-PHASE7-REPORT.md
+- mutation_evidence_tether.json
+- sext_repo_evidence.json
+- sext_closeout_evidence.md
+- sext_system_state.json
+- quint_repo_evidence.json
+- quad_repo_evidence.json
+- SYSTEM_STATE.json
+- missions/two-repo-87-phaseB-delete-root-residue.yaml
+- .pytest_cache/**
+- .mypy_cache/**
+- .ruff_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "from pathlib import Path; gone=[''GLOBAL_MINIMUM_REPORT.md'',''TWO_REPO_FINAL_REPORT.json'',''TWO_REPO_FINAL_REPORT.md'',''TWO_REPO_EVIDENCE_MANIFEST.json'',''AURELIUS_GLOBAL_MINIMUM_LEDGER.json'',''AURELIUS_GLOBAL_MINIMUM_FINAL_REPORT.md'',''TWO_REPO_BASELINE_RECOUNT.json'',''TWO_REPO_BASELINE_FAILURE_REPORT.md'',''aurelius-global-closure-v12-PHASE7-REPORT.md'',''mutation_evidence_tether.json'',''sext_repo_evidence.json'',''sext_closeout_evidence.md'',''sext_system_state.json'',''quint_repo_evidence.json'',''quad_repo_evidence.json'',''SYSTEM_STATE.json'',''missions/two-repo-87-phaseB-delete-root-residue.yaml'']; assert all(not Path(x).exists() for x in gone); assert all(Path(x).is_file() for x in [''README.md'',''TWO_REPO_OBJECTIVE_LEDGER.md'',''TWO_REPO_CURRENT_FAILURE_REPORT.md'',''TWO_REPO_CURRENT_MISSIONS.json'',''MISSIONS_INDEX.md'',''LICENSE'']); print(''M87B RESIDUE DELETE VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_audit_system_state.py tests/test_antigaming_fault_injection.py tests/test_objective_evidence_generator.py tests/test_evidence_live_wiring.py tests/test_core.py tests/test_safety.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 600
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 1200
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
