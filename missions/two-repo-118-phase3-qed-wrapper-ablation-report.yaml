@@ -1,0 +1,64 @@
+mission:
+  name: two-repo-118-phase3-qed-wrapper-ablation-report
+  goal: "Phase 3 QED wrapper-ablation checkpoint report (documentation/metadata only; no product or test code changes). Remove to_lean_expression from the ledger v5 critical-functions table, prepend the live checkpoint section with computed ablation metrics to TWO_REPO_CURRENT_FAILURE_REPORT.md, regenerate Tether MISSIONS_INDEX.md, and register qed-116, qed-117, and this mission in TWO_REPO_CURRENT_MISSIONS.json. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify TWO_REPO_OBJECTIVE_LEDGER.md, TWO_REPO_CURRENT_FAILURE_REPORT.md, MISSIONS_INDEX.md, and TWO_REPO_CURRENT_MISSIONS.json via the exact command; do not commit; do not run extra commands; do not edit product code, tests, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: documentation/metadata only; no Python source is changed.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- TWO_REPO_OBJECTIVE_LEDGER.md
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; l=Path(''TWO_REPO_OBJECTIVE_LEDGER.md'').read_text(); assert ''to_lean_expression'' not in l; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase 3 QED wrapper-ablation checkpoint'' in r and ''Status: NOT CLOSED'' in r and ''core **13638 lines across 28 files**'' in r and ''a4537fb94c83'' in r and ''e8cc38428cc4'' in r; idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(''`''+p.stem+''`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert all(n in m[''current_missions''] for n in [''qed-116-phase3-delete-unused-to-lean-expression-wrapper'',''qed-117-phase3-index-update'',''two-repo-118-phase3-qed-wrapper-ablation-report'']); print(''QED WRAPPER ABLATION REPORT VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
