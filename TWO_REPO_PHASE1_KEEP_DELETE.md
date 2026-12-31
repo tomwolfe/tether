@@ -93,6 +93,7 @@ agent, verify/roll back safely, review/audit, or provide declared QED utility.
 | QED shape | `matrix_entry` | keep | Declared utility shape; public/sealed floor stays 30 cases and >=90%. |
 | QED shape | `conservation` | keep | Declared utility shape; public/sealed floor stays 30 cases and >=90%. |
 | Missions | Current mission YAMLs | keep+compress | Keep final mission per line plus index; delete superseded redos so total stays <=218 and halved vs the 437 baseline. |
+| QED artifact | `output.lean` | keep tracked with guard | Explicit Phase B decision: keep `output.lean` tracked; `artifact_guard.py` snapshots/restores it around runs, test fixtures guard it, and tests assert byte-exact verified source with no dirty residue. |
 
 ## Subtraction order and reporting
 

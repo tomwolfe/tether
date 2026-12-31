@@ -37,7 +37,8 @@
     "two-repo-89-phaseB-delete-aurelius-residue",
     "two-repo-90d-phaseB-delete-audit-system-state-redo3",
     "two-repo-91b-phaseB-delete-untracked-helper-redo",
-    "two-repo-92e-phaseB-prune-mission-files-redo"
+    "two-repo-92e-phaseB-prune-mission-files-redo",
+    "two-repo-93c-phaseB-output-lean-decision-redo2"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",

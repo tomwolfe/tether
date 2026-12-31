@@ -1,5 +1,23 @@
 # Bounded Two-Repository Failure Report - Tether / QED
 
+## Current pass update (Phase B output.lean decision, 2026-12-30)
+
+This section supersedes the Phase B mission-file pruning section for live state; earlier sections remain historical evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `1f4863e81de4400be7aeffb933e0045588647602`, QED `4d34adabb53fdd7298c3ddc9aa228fa9875a5e82`; trees clean before this report mission.
+- Failed initial attempt `two-repo-93-phaseB-output-lean-decision`, session `ad64bb0f3806`, placed the decision row after a blank line so Markdown rendered it outside the table; redo `two-repo-93b-phaseB-output-lean-decision-redo`, session `42d5b3b67c54`, fixed the table but computed complexity before deleting the failed YAML, contradicting live counts. Review rejected both; no product change was involved and both failed mission YAMLs are deleted.
+- Explicit Phase B decision recorded in `TWO_REPO_PHASE1_KEEP_DELETE.md`: **KEEP `output.lean` tracked with guard**. `artifact_guard.py` preserves/restores `output.lean` byte-for-byte around runs, `conftest.py` and `run_tests.py` install the guard, and existing tests assert exact verified source and no dirty residue. No untracking was performed; no hash-bound replacement evidence was needed.
+- Prior successful pruning verified: QED mission `qed-45-phaseB-prune-mission-files` session `732e1cfb6896` review approve commit `4d34adabb53fdd7298c3ddc9aa228fa9875a5e82`; Tether mission `two-repo-92e-phaseB-prune-mission-files-redo` session `c2912845fc4d` model `opencode-go/deepseek-v4.1-flash` review approve commit `8cc6464f3e75cfa4d20fa6f5aaaa1247608a85ba`. Live fresh-clone gate at those commits: `TWO REPO CLEANROOM OK` exit 0.
+- Phase E live check: QED `test_tether_invariants.py` passed; `axiom_audit.py TetherInvariants.lean` reports 8 theorem declarations with allowed axioms and no sorry; live hashes kernel.py `f84b04630eef472f3bbd5f9d17969526953b0deb344dbb9b0809a3a9eb3c809e`, TetherInvariants.lean `46651dba65cf0967b4f8e38051d41f949d20a6218b289d2c7d000e387a209fad`.
+- Live complexity: core **13662** (<=13,700 cap MET); accounting-v3 extended total **66435** (core=13662, scripts=4916, tools=3837, tests=40853, equivalence_registries=344, mission_files=2823 across 36 files). Tether MISSIONS_INDEX.md lists 22 retained mission YAML files; combined Tether+QED mission files are 36.
+- Canonical mutation freshness unchanged: 7 stale + 4 missing core reports; 350 unresolved timeout entries; no refreshed reports merged.
+- Objective vector (fail-closed): false_green_count=0 observed; semantic_mismatch_count=null (not re-run); unreproducible_gate_count=0 at the fresh-clone gate above; surviving_non_equivalent_mutants=null; stale_or_contradictory_claims>0 (stale/missing mutation evidence remains); sibling_repo_dependencies=0 observed in core; human_rescue_events=0 current pass; utility_deficit=null; median_sends_to_success=2.0 over current successful model-pinned approved sessions; core_lines_of_code=13662.
+- Phase B exit decision: NOT MET (remaining statement-binding/subtraction work). Next smallest mission: refresh canonical operator-v2 measurement for one missing module (`review_policy.py` or `models.py`) with complete resumable cache, then adjudicate artifact_guard/agentic_pipeline timeouts.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
 ## Current pass update (Phase B mission-file pruning, 2026-12-30)
 
 This section supersedes the Phase B untracked_helper deletion section for live state; earlier sections remain historical evidence.
