@@ -1,0 +1,63 @@
+mission:
+  name: two-repo-107-phase3-qed-dead-code-ablation-report
+  goal: "Phase 3 QED dead-code ablation checkpoint report (documentation/metadata only; no product or test code changes). Prepend the live checkpoint section with computed ablation metrics to TWO_REPO_CURRENT_FAILURE_REPORT.md, regenerate Tether MISSIONS_INDEX.md, and register qed-57b, qed-58, and this mission in TWO_REPO_CURRENT_MISSIONS.json. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md, MISSIONS_INDEX.md, and TWO_REPO_CURRENT_MISSIONS.json via the exact command; do not commit; do not run extra commands; do not edit product code, tests, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: documentation/metadata only; no Python source is changed.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase 3 QED dead-code ablation checkpoint'' in r and ''Status: NOT CLOSED'' in r and ''core **13674 lines across 28 files**'' in r and ''mutants removed **2**'' in r and ''5caf50420cd9'' in r and ''657bf19f2cc8'' in r and ''8616f853d75a'' in r; idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(''`''+p.stem+''`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert all(n in m[''current_missions''] for n in [''qed-57b-phase3-dead-code-cleanup-redo'',''qed-58-phase3-index-update'',''two-repo-107-phase3-qed-dead-code-ablation-report'']); print(''QED ABLATION REPORT VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
