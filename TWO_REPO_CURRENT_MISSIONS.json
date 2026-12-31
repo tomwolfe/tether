@@ -38,7 +38,13 @@
     "two-repo-90d-phaseB-delete-audit-system-state-redo3",
     "two-repo-91b-phaseB-delete-untracked-helper-redo",
     "two-repo-92e-phaseB-prune-mission-files-redo",
-    "two-repo-93c-phaseB-output-lean-decision-redo2"
+    "two-repo-93c-phaseB-output-lean-decision-redo2",
+    "two-repo-94-phase0-reconcile-timeouts",
+    "two-repo-95d-phase0-ledger-v5-redo4",
+    "two-repo-96e-phase0-2-checkpoint-report-redo4",
+    "qed-46d-phase2-artifact-guard-downstream-redo3",
+    "qed-47-phase2-claim-binding-owner",
+    "qed-48-phase2-index-update"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
