@@ -1,0 +1,61 @@
+mission:
+  name: two-repo-85-phaseB-status-report
+  goal: "Phase B/C status report and mission metadata coherence (documentation/metadata only; no product or test code changes). Update MISSIONS_INDEX.md to include every retained mission YAML, add this pass's landed missions to TWO_REPO_CURRENT_MISSIONS.json, and prepend the Phase B/C status section to TWO_REPO_CURRENT_FAILURE_REPORT.md. Run exactly this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify MISSIONS_INDEX.md, TWO_REPO_CURRENT_MISSIONS.json, and TWO_REPO_CURRENT_FAILURE_REPORT.md via the deterministic command; do not commit; do not edit product/test code, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation testing is not applicable: this mission changes only documentation/report/index/metadata; no core/test Python source is modified.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json,re; from pathlib import Path; idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(f''`{p.stem}`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert ''two-repo-85-phaseB-status-report'' in m[''current_missions''] and ''qed-42-phase2-fix-lakefile-deleted-targets'' in m[''current_missions'']; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase B/C status'' in r and ''NOT CLOSED'' in r; assert ''Phase B/C exit decision: NOT MET'' in r; print(''M85 PHASE BC REPORT VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
