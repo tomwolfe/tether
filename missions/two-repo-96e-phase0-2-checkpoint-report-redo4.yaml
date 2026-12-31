@@ -1,0 +1,68 @@
+mission:
+  name: two-repo-96e-phase0-2-checkpoint-report-redo4
+  goal: "Phase 0-2 checkpoint report redo4 (documentation/metadata only; no product or test code changes). Delete all four failed precursor report mission YAMLs first, then compute live complexity, prepend the checkpoint section to TWO_REPO_CURRENT_FAILURE_REPORT.md, regenerate Tether MISSIONS_INDEX.md from the remaining live mission YAML files, and register this phase's genuine final missions in TWO_REPO_CURRENT_MISSIONS.json. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md, MISSIONS_INDEX.md, TWO_REPO_CURRENT_MISSIONS.json, and delete missions/two-repo-96-phase0-2-checkpoint-report.yaml, missions/two-repo-96b-phase0-2-checkpoint-report-redo.yaml, missions/two-repo-96c-phase0-2-checkpoint-report-redo2.yaml, and missions/two-repo-96d-phase0-2-checkpoint-report-redo3.yaml via the exact command; do not commit; do not run extra commands; do not edit product code, tests, evidence, or other missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: documentation/metadata only; no Python source is changed.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- missions/two-repo-96-phase0-2-checkpoint-report.yaml
+- missions/two-repo-96b-phase0-2-checkpoint-report-redo.yaml
+- missions/two-repo-96c-phase0-2-checkpoint-report-redo2.yaml
+- missions/two-repo-96d-phase0-2-checkpoint-report-redo3.yaml
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase 0-2 checkpoint'' in r and ''Status: NOT CLOSED'' in r and ''core_lines_of_code=13674'' in r and ''12 live, 9 stale'' in r and ''26 functions and 10 constants (36 definitions)'' in r and ''c1655a0b6aee'' in r and ''73670dcec049'' in r and ''4b249c1bcae3'' in r and ''cb533498ea63'' in r and ''04938cb07899'' in r and ''42 files'' in r; idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(''`''+p.stem+''`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert all(n in m[''current_missions''] for n in [''two-repo-94-phase0-reconcile-timeouts'',''two-repo-95d-phase0-ledger-v5-redo4'',''two-repo-96e-phase0-2-checkpoint-report-redo4'',''qed-46d-phase2-artifact-guard-downstream-redo3'',''qed-47-phase2-claim-binding-owner'',''qed-48-phase2-index-update'']);
+    print(''PHASE 0-2 REPORT VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
