@@ -1,0 +1,63 @@
+mission:
+  name: two-repo-98-phase2-tactic-core-accounting
+  goal: "Phase 2 accounting/ledger update: add tactic_selection.py to QED's declared core module lists in scripts/complexity_accounting.py and scripts/two_repo_report.py, and list it in the authoritative ledger section 1.2 while updating the agentic_pipeline description. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('eJy1lM+O2jAQxu95ihGXBDVAe2sr9ZBCRGkRIMi2qlQp6zUDaymxLdsUuPUh+oR9ko4d/m1Bq/ZQDmDG429+33gSUWtlHNi9jVZG1aCZe6zEA4gmPqO/UcQZvAvLJLbcCO1sj6taV7gTbl8yztVGOiHXXb2P25HRV9luq0qDuvkyrsmrcHlKLL5My3k+m5bT9x/zfjH6nJfjfDDM5916SaliBXHLMe4ELy1WSAslSaWVxiAkcNY1yJalw51L2sDk8tl0oy/T30ZAH22EdMSRFx/yObx5Ddl4nmeDr5DNZuNRPiAIn0Z96nrXyct2FK2UCf3ymglnKQkf1CwZ8zuXdcKGqrzn2C9bbI3SE2qhsRISA+A3GYdEZi1S/30+qdsQe64LUrmQ2NQ/MlgC0BXjmJBQGtReHKrf1KHqKbxqUAP/1giHjQFLjr0mXdsTWyRaPmyqCp13FscduL/h7B5+/fgJbq+RMFdoUHJMYYyMmB1zWNMJoGNomKdJoeEjkhNhmDllRbMfjvqIqA4nrDJm32M7QWO8JklLIoa895hxYkVyJOb9+EGNCDQ69/hoILRa4vZ/GPJbRPBvyGdgorhxZQ2F3hiEbFF0lkZ8R3no3blzoFUl+J6qJ4sj2+KRaQIeKlaFGMH4CPiqhEFTI+mHOVUL3rEONVy0v9000A/kX1P9OaNX83loegrnCzgNox+6p7N4/cD2+9O7STGaDCGbDKB5fcDdbJAVOUw/0QP8G28qo7s=')).decode())\""
+constraints:
+- Only modify scripts/complexity_accounting.py, scripts/two_repo_report.py, and TWO_REPO_OBJECTIVE_LEDGER.md via the exact command; do not commit; do not run extra commands; do not edit product code, tests, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- Mutation gate is not enabled in this mission; full operator-v2 mutation is measured separately in Phase 4.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- scripts/complexity_accounting.py
+- scripts/two_repo_report.py
+- TWO_REPO_OBJECTIVE_LEDGER.md
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - "python3 -c \"from pathlib import Path; import sys; sys.path.insert(0,'scripts'); import complexity_accounting as ca; assert 'tactic_selection.py' in ca._QED_CORE_FILES; r=Path('scripts/two_repo_report.py').read_text(); assert '\\\"tactic_selection.py\\\",' in r; l=Path('TWO_REPO_OBJECTIVE_LEDGER.md').read_text(); assert '`tactic_selection.py` \u2014 pure AST-driven tactic selection policy' in l; a=ca.compute_complexity_accounting(Path('.'),Path('../QED')); assert a['categories']['core']['files']==26, a; print('TETHER 98 ACCOUNTING VERIFY OK')\""
+  - python3 -m pytest -q -p no:cacheprovider tests/test_complexity_accounting.py tests/test_two_repo_report.py tests/test_docs.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
