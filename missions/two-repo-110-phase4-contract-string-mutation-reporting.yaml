@@ -1,0 +1,64 @@
+mission:
+  name: two-repo-110-phase4-contract-string-mutation-reporting
+  goal: "Ledger v5(a) implementation: add contract-vs-advisory string-literal site classification to tools/enumerate_mutations.py, report raw_kill_rate and contract_kill_rate side by side in mutation-measurement reports with backward-compatible kill_rate, pass target source from the measurement clone, and update/add behavioral tests in tests/test_enumerate_mutations.py. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify tools/enumerate_mutations.py and tests/test_enumerate_mutations.py via the exact command; do not commit; do not run extra commands; do not edit product code, other tests, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- Mutation gate is not enabled in this mission; full operator-v2 mutation is measured separately in Phase 4.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- tools/enumerate_mutations.py
+- tests/test_enumerate_mutations.py
+- .pytest_cache/**
+- .mypy_cache/**
+- .ruff_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - python3 -c "from pathlib import Path; import sys; sys.path.insert(0,'tools'); import enumerate_mutations as EM; c=EM._classify_string_literal_sites('\"\"\"doc\"\"\"\nVERDICT = \"approve\"\nnote = \"plain sentence\"\n'); assert c['1:0']=='advisory' and c['2:10']=='contract' and c['3:6']=='advisory'; t=Path('tools/enumerate_mutations.py').read_text(); assert 'contract_kill_rate' in t and 'raw_kill_rate' in t; assert len(Path('tests/test_enumerate_mutations.py').read_text().splitlines())<=1530; print('TETHER 110 CONTRACT REPORTING VERIFY OK')"
+  - python3 -m pytest -q -p no:cacheprovider tests/test_enumerate_mutations.py tests/test_mutation.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
