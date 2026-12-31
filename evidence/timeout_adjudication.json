@@ -3879,10 +3879,21 @@
    "counted_as_killed": false,
    "file": "artifact_guard.py",
    "module": "artifact_guard.py",
+   "operator": "statement_deletion",
+   "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
+   "repo": "QED",
+   "site": "47:4",
+   "status": "timeout"
+  },
+  {
+   "adjudication": "unresolved",
+   "counted_as_killed": false,
+   "file": "artifact_guard.py",
+   "module": "artifact_guard.py",
    "operator": "string_literal",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "44:16",
+   "site": "47:4",
    "status": "timeout"
   },
   {
@@ -3893,7 +3904,7 @@
    "operator": "statement_deletion",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "56:0",
+   "site": "61:4",
    "status": "timeout"
   },
   {
@@ -3904,51 +3915,7 @@
    "operator": "string_literal",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "56:13",
-   "status": "timeout"
-  },
-  {
-   "adjudication": "unresolved",
-   "counted_as_killed": false,
-   "file": "artifact_guard.py",
-   "module": "artifact_guard.py",
-   "operator": "statement_deletion",
-   "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
-   "repo": "QED",
-   "site": "60:4",
-   "status": "timeout"
-  },
-  {
-   "adjudication": "unresolved",
-   "counted_as_killed": false,
-   "file": "artifact_guard.py",
-   "module": "artifact_guard.py",
-   "operator": "string_literal",
-   "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
-   "repo": "QED",
-   "site": "60:4",
-   "status": "timeout"
-  },
-  {
-   "adjudication": "unresolved",
-   "counted_as_killed": false,
-   "file": "artifact_guard.py",
-   "module": "artifact_guard.py",
-   "operator": "statement_deletion",
-   "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
-   "repo": "QED",
-   "site": "74:4",
-   "status": "timeout"
-  },
-  {
-   "adjudication": "unresolved",
-   "counted_as_killed": false,
-   "file": "artifact_guard.py",
-   "module": "artifact_guard.py",
-   "operator": "string_literal",
-   "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
-   "repo": "QED",
-   "site": "74:4",
+   "site": "61:4",
    "status": "timeout"
   },
   {
@@ -3959,7 +3926,7 @@
    "operator": "break_return",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "75:4",
+   "site": "62:4",
    "status": "timeout"
   },
   {
@@ -3970,7 +3937,7 @@
    "operator": "statement_deletion",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "79:4",
+   "site": "66:4",
    "status": "timeout"
   },
   {
@@ -3981,7 +3948,7 @@
    "operator": "string_literal",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "79:4",
+   "site": "66:4",
    "status": "timeout"
   },
   {
@@ -3992,7 +3959,7 @@
    "operator": "statement_deletion",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "90:8",
+   "site": "77:8",
    "status": "timeout"
   },
   {
@@ -4003,7 +3970,7 @@
    "operator": "exception_handler",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "91:4",
+   "site": "78:4",
    "status": "timeout"
   },
   {
@@ -4014,7 +3981,7 @@
    "operator": "exception_handler",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "98:8",
+   "site": "85:8",
    "status": "timeout"
   },
   {
@@ -4025,7 +3992,29 @@
    "operator": "statement_deletion",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "108:4",
+   "site": "95:4",
+   "status": "timeout"
+  },
+  {
+   "adjudication": "unresolved",
+   "counted_as_killed": false,
+   "file": "artifact_guard.py",
+   "module": "artifact_guard.py",
+   "operator": "string_literal",
+   "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
+   "repo": "QED",
+   "site": "95:4",
+   "status": "timeout"
+  },
+  {
+   "adjudication": "unresolved",
+   "counted_as_killed": false,
+   "file": "artifact_guard.py",
+   "module": "artifact_guard.py",
+   "operator": "exception_handler",
+   "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
+   "repo": "QED",
+   "site": "105:8",
    "status": "timeout"
   },
   {
@@ -4036,7 +4025,7 @@
    "operator": "statement_deletion",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "119:12",
+   "site": "106:12",
    "status": "timeout"
   },
   {
@@ -4047,7 +4036,7 @@
    "operator": "flip_bool",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "119:43",
+   "site": "106:43",
    "status": "timeout"
   },
   {
@@ -4058,7 +4047,18 @@
    "operator": "statement_deletion",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "131:4",
+   "site": "111:12",
+   "status": "timeout"
+  },
+  {
+   "adjudication": "unresolved",
+   "counted_as_killed": false,
+   "file": "artifact_guard.py",
+   "module": "artifact_guard.py",
+   "operator": "statement_deletion",
+   "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
+   "repo": "QED",
+   "site": "118:4",
    "status": "timeout"
   },
   {
@@ -4069,18 +4069,7 @@
    "operator": "string_literal",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "131:4",
-   "status": "timeout"
-  },
-  {
-   "adjudication": "unresolved",
-   "counted_as_killed": false,
-   "file": "artifact_guard.py",
-   "module": "artifact_guard.py",
-   "operator": "statement_deletion",
-   "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
-   "repo": "QED",
-   "site": "161:16",
+   "site": "118:4",
    "status": "timeout"
   },
   {
@@ -4091,7 +4080,18 @@
    "operator": "exception_handler",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "162:12",
+   "site": "144:8",
+   "status": "timeout"
+  },
+  {
+   "adjudication": "unresolved",
+   "counted_as_killed": false,
+   "file": "artifact_guard.py",
+   "module": "artifact_guard.py",
+   "operator": "exception_handler",
+   "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
+   "repo": "QED",
+   "site": "149:12",
    "status": "timeout"
   },
   {
@@ -4102,7 +4102,7 @@
    "operator": "string_literal",
    "reason": "retained as timeout class; no termination behavior test or exact site+operator equivalence established yet",
    "repo": "QED",
-   "site": "168:4",
+   "site": "155:4",
    "status": "timeout"
   }
  ],

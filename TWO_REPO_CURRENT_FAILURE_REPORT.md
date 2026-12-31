@@ -1,3 +1,17 @@
+## Current pass update (Phase 4 artifact_guard mutation refresh checkpoint, 2026-12-31)
+
+This section supersedes the prior Phase 3 QED dead-code ablation checkpoint for live state; earlier sections remain historical evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `372d535e3e3171d9bc717678319904804a211c6a`, QED `92f4f609b357da0f5dfbd20084a30895a51d4c77`; trees clean before this report mission.
+- Phase 4 measurement landed: operator-v2 full canonical-suite enumeration for QED `artifact_guard.py` at QED HEAD `92f4f609b357da0f5dfbd20084a30895a51d4c77` produced a complete report committed by genuine mission `two-repo-108-phase4-commit-artifact-guard-mutation-report` (session `4ab984b8c069`, model `opencode-go/deepseek-v4.1-flash`, review approve). Report metrics: generated **51**, killed **24**, survived **4**, timeout **23**, **raw kill rate 0.8571** (24/28 non-timeout mutants); contract-classified kill rate is not yet emitted by the enumerator (v5(a) classification remains open). All 23 timeout rows were reconciled into `evidence/timeout_adjudication.json` by this mission; total timeouts remain **373** unresolved.
+- Live complexity: core **13674 lines across 28 files** (<=13,700 cap MET); extended total **68376** (core=13674, scripts=5044, tools=3837, tests=40838, equivalence_registries=344, mission_files=4639 across 65 files). Tracked evidence: **31 files / 994498 bytes / 27636 records** (total files 203). Test LOC is 40838 (net -15 vs pass baseline 40,853). Tether mission YAML count refreshed to 38.
+- Canonical mutation freshness: 13 live, 8 stale (`agentic_pipeline.py`, `claim_binding.py`, `parser.py`, `src/tether/adapters/__init__.py`, `src/tether/adapters/base.py`, `src/tether/audit.py`, `src/tether/cli.py`, `src/tether/git_safety.py`), 7 missing (`lean_audit.py`, `lean_invocation.py`, `src/tether/mission.py`, `src/tether/models.py`, `src/tether/orchestrator.py`, `src/tether/review_policy.py`, `tactic_selection.py`). Mutation closure is NOT established.
+- Objective vector (live artifacts, fail-closed): false_green_count=0 observed; semantic_mismatch_count=null; unreproducible_gate_count=0 at the re-baseline fresh-clone gate (final gate re-run after this report); surviving_non_equivalent_mutants=null; stale_or_contradictory_claims=0 observed after this refresh; sibling_repo_dependencies=0 observed; human_rescue_events=0 current pass; utility_deficit=null; median_sends_to_success=2.0; core_lines_of_code=13674.
+- Residual work: v5(a) contract-string classification and raw/contract reporting; Fake-Lean fidelity contract and real-Lean public/sealed utility evaluation; survivor-closure test consolidation; remaining mutation refresh and 373 timeout adjudications; two independent saturation passes.
+- Next smallest mission: implement v5(a) contract-string site classification and raw/contract kill-rate reporting in the mutation enumerator/cache summary, or refresh the next smallest stale QED module after human review of cost.
+
 ## Current pass update (Phase 3 QED dead-code ablation checkpoint, 2026-12-31)
 
 This section supersedes the prior ablation checkpoint for live state; earlier sections remain historical evidence.

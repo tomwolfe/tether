@@ -5,7 +5,7 @@ current pass final mission files are retained. Superseded redo missions, failed 
 historical portfolio missions, and quarantine-era mission YAML files were deleted
 to meet the amended mission-count cap and minimize tracked complexity.
 
-Retained mission YAML files: 36.
+Retained mission YAML files: 38.
 
 | Mission | Path | Basis |
 |---|---|---|
@@ -20,6 +20,8 @@ Retained mission YAML files: 36.
 | `two-repo-105-phase3-delete-unused-capability-flags` | `missions/two-repo-105-phase3-delete-unused-capability-flags.yaml` | retained final mission |
 | `two-repo-106d-phase3-ablation-checkpoint-report-redo3` | `missions/two-repo-106d-phase3-ablation-checkpoint-report-redo3.yaml` | retained final mission |
 | `two-repo-107-phase3-qed-dead-code-ablation-report` | `missions/two-repo-107-phase3-qed-dead-code-ablation-report.yaml` | retained final mission |
+| `two-repo-108-phase4-commit-artifact-guard-mutation-report` | `missions/two-repo-108-phase4-commit-artifact-guard-mutation-report.yaml` | retained final mission |
+| `two-repo-109-phase4-artifact-guard-mutation-checkpoint-report` | `missions/two-repo-109-phase4-artifact-guard-mutation-checkpoint-report.yaml` | retained final mission |
 | `two-repo-65-phase1-keep-delete-table-ode` | `missions/two-repo-65-phase1-keep-delete-table-ode.yaml` | retained final mission |
 | `two-repo-68-phase1-tether-subtraction` | `missions/two-repo-68-phase1-tether-subtraction.yaml` | retained final mission |
 | `two-repo-77b-phase1-utility-hardening-redo` | `missions/two-repo-77b-phase1-utility-hardening-redo.yaml` | retained final mission |
