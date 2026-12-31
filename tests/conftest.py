@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-_INTEGRATION_FILES = {'test_main_entry.py', 'test_adapter_harness.py', 'test_git_state_guard.py', 'test_evidence_live_wiring.py', 'test_cleanroom.py', 'test_holdout_fault_generator.py', 'test_two_repo_review_context.py', 'test_ops_pipeline.py', 'test_two_repo_report.py', 'test_qed_tether_invariants.py', 'test_two_repo_cleanroom_gate.py', 'test_reader_straggler.py', 'test_workspace.py', 'test_recovery_strategy.py', 'test_two_repo_holdout_faults.py', 'test_adapters_cli.py', 'test_antigaming_fault_injection.py', 'test_enumerate_mutations.py', 'test_audit_system_state.py', 'test_mutation_killrate.py', 'test_recovery_integrity.py', 'test_opencode_tty_fail_closed.py', 'test_objective_evidence_generator.py'}
+_INTEGRATION_FILES = {'test_main_entry.py', 'test_adapter_harness.py', 'test_git_state_guard.py', 'test_evidence_live_wiring.py', 'test_cleanroom.py', 'test_holdout_fault_generator.py', 'test_two_repo_review_context.py', 'test_ops_pipeline.py', 'test_two_repo_report.py', 'test_qed_tether_invariants.py', 'test_two_repo_cleanroom_gate.py', 'test_reader_straggler.py', 'test_workspace.py', 'test_recovery_strategy.py', 'test_two_repo_holdout_faults.py', 'test_adapters_cli.py', 'test_antigaming_fault_injection.py', 'test_enumerate_mutations.py', 'test_mutation_killrate.py', 'test_recovery_integrity.py', 'test_opencode_tty_fail_closed.py', 'test_objective_evidence_generator.py'}
 _LIVE_FILES = set()
 
 

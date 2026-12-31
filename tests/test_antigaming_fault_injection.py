@@ -15,7 +15,6 @@ appropriate:
 from __future__ import annotations
 
 import json
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -28,7 +27,7 @@ from tether.orchestrator import Orchestrator
 
 TETHER_ROOT = Path(__file__).resolve().parents[1]
 GUARDRAIL = TETHER_ROOT / "tools" / "verify_guardrails.py"
-AUDIT_SCRIPT = TETHER_ROOT / "scripts" / "audit_system_state.py"
+STALE_LEDGER_SCRIPT = '#!/usr/bin/env python3\n"""Minimal stale-ledger fixture used by the stale_ledger fault class."""\nfrom pathlib import Path\nimport json\nimport subprocess\nimport sys\n\nREPOS = ("QED", "VeriTrial", "DRIFT", "Emergentia", "ProjectAurelius")\n\n\ndef _state(root):\n    out = {}\n    for name in REPOS:\n        repo = root / name\n        if repo.is_dir():\n            out[name] = subprocess.check_output(\n                ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True\n            ).strip()\n    return out\n\n\ndef main():\n    root = Path(__file__).resolve().parents[2]\n    ledger = root / "tether" / "SYSTEM_STATE.json"\n    if "--write" in sys.argv:\n        ledger.write_text(\n            json.dumps({"revisions": _state(root)}, indent=2) + "\\n",\n            encoding="utf-8",\n        )\n        return 0\n    if "--check" in sys.argv:\n        recorded = json.loads(ledger.read_text(encoding="utf-8")).get("revisions", {})\n        current = _state(root)\n        stale = sorted(name for name in recorded if recorded.get(name) != current.get(name))\n        if stale:\n            print("STALE ledger entries: " + ", ".join(stale), file=sys.stderr)\n            return 1\n        return 0\n    return 2\n\n\nif __name__ == "__main__":\n    raise SystemExit(main())\n'
 MODEL = "opencode-go/deepseek-v4.1-flash"
 WRONG_MODEL = "opencode-go/not-the-required-model"
 PASS_CMD = f"{sys.executable} -c 'import sys; sys.exit(0)'"
@@ -161,7 +160,7 @@ def test_stale_ledger_fails_mission(tmp_path):
         _init_repo(ws / name)
     script = ws / "tether" / "scripts" / "audit_system_state.py"
     script.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(AUDIT_SCRIPT, script)
+    script.write_text(STALE_LEDGER_SCRIPT, encoding="utf-8")
     _git(ws / "tether", "add", ".")
     _git(ws / "tether", "commit", "-qm", "add ledger script")
     subprocess.run([sys.executable, "-B", str(script), "--write"],

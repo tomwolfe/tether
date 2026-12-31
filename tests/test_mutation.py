@@ -804,7 +804,7 @@ def test_sibling_duplicate_is_still_dropped(tmp_path):
 
     room = tmp_path / "tether"
     (room / "scripts").mkdir(parents=True)
-    (room / "scripts" / "audit_system_state.py").write_text(
+    (room / "scripts" / "two_repo_report.py").write_text(
         "v = 1\n", encoding="utf-8")
 
     orch = Orchestrator(MockAdapter(), TetherConfig(), room)
@@ -815,8 +815,8 @@ def test_sibling_duplicate_is_still_dropped(tmp_path):
     # provable duplicate and is dropped, NOT respelled to `../tether/...`.
     assert orch._mutation_targets(
         mission,
-        ["scripts/audit_system_state.py", "tether/scripts/audit_system_state.py"],
-    ) == ["scripts/audit_system_state.py"]
+        ["scripts/two_repo_report.py", "tether/scripts/two_repo_report.py"],
+    ) == ["scripts/two_repo_report.py"]
 
 
 def test_mutation_baseline_targets_parsed(tmp_path):

@@ -207,7 +207,8 @@
     "qed-44-cleanup-failed-mission-index",
     "two-repo-87b-phaseB-delete-root-residue-redo",
     "two-repo-88-phaseB-residue-report",
-    "two-repo-89-phaseB-delete-aurelius-residue"
+    "two-repo-89-phaseB-delete-aurelius-residue",
+    "two-repo-90d-phaseB-delete-audit-system-state-redo3"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",

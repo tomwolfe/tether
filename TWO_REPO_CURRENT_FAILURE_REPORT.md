@@ -1,5 +1,21 @@
 # Bounded Two-Repository Failure Report - Tether / QED
 
+## Current pass update (Phase B audit_system_state deletion, 2026-12-30)
+
+This section supersedes the Phase B tool residue section for live state; earlier sections remain historical evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `c1ac1e397c9fb934c8619c0e351dc5e0fee6ea28`, QED `5313d644f2d537d01ea1f9bfc48dc96c2f0012df`; trees clean before this report mission.
+- Failed attempts disclosed: `two-repo-90-phaseB-delete-audit-system-state` session `615c55942f60` passed tests/mypy but failed added non-gate `ruff check tools` (pre-existing tools lint); `two-repo-90b-phaseB-delete-audit-system-state-redo` session `2e06b7504b58` passed tests/ruff/mypy but review rejected because the minimal stale-ledger fixture compared the ledger-host tether HEAD and would false-positive after the mission commit; redo2 `two-repo-90c-phaseB-delete-audit-system-state-redo2` session `072ea9e5c7ac` passed tests/ruff/mypy with the sibling-only fixture but failed only a verification-list quote assertion (no code defect). All three failed mission YAMLs are deleted by this redo. No product change from failed attempts was committed.
+- Phase B subtraction: genuine Tether mission `two-repo-90d-phaseB-delete-audit-system-state-redo3` deleted quarantined six-repo portfolio helper `scripts/audit_system_state.py` and its `tests/test_audit_system_state.py` (**1749 deleted lines** including its README section), replacing the stale-ledger fault fixture with a minimal local revision-check script in `tools/run_holdout_faults.py` and `tests/test_antigaming_fault_injection.py` so the stale_ledger fault class remains covered.
+- Live complexity: core **13672** (<=13,700 cap MET); accounting-v3 extended total **83217** (core=13672, scripts=4916, tools=3837, tests=40866, equivalence_registries=344, mission_files=19582 across 218 files). Total tracked non-LICENSE lines across both repos: Tether 106828 + QED 26232 = 133060. Tether MISSIONS_INDEX.md refreshed to 166 retained mission YAML files.
+- Canonical mutation freshness unchanged: 15 live, 7 stale, 4 missing. Stale: src/tether/adapters/__init__.py, src/tether/adapters/base.py, src/tether/audit.py, src/tether/cli.py, src/tether/git_safety.py, parser.py, agentic_pipeline.py. Missing: src/tether/mission.py, src/tether/models.py, src/tether/orchestrator.py, src/tether/review_policy.py. Timeout adjudication remains 350 unresolved; no refreshed reports merged.
+- Objective vector (fail-closed): false_green_count=0 observed; semantic_mismatch_count=null (not re-run); unreproducible_gate_count=0 observed at prior fresh-clone gate (later changes are portfolio helper/test/docs deletion); surviving_non_equivalent_mutants=null; stale_or_contradictory_claims>0 (stale/missing mutation evidence remains); sibling_repo_dependencies=0 observed in core; human_rescue_events=0 current pass; utility_deficit=null; median_sends_to_success=2.0 over current successful model-pinned approved sessions; core_lines_of_code=13672.
+- Phase B exit decision: NOT MET (statement-binding/subtraction work remains). Next smallest mission: refresh canonical operator-v2 measurement for one missing module (`review_policy.py` or `models.py`) with complete resumable cache, then adjudicate artifact_guard/agentic_pipeline timeouts.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
 ## Current pass update (Phase B tool residue deletion, 2026-12-30)
 
 This section supersedes the Phase B root residue deletion section for live state; earlier sections remain historical evidence.
