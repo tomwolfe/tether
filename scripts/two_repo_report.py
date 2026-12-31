@@ -135,6 +135,8 @@ _QED_DEFAULT_CORE_MODULES = (
     "parser.py",
     "agentic_pipeline.py",
     "tactic_selection.py",
+    "lean_invocation.py",
+    "lean_audit.py",
     "axiom_audit.py",
     "claim_binding.py",
     "artifact_guard.py",

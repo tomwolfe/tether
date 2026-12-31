@@ -23,6 +23,8 @@ _QED_CORE_FILES = (
     "parser.py",
     "agentic_pipeline.py",
     "tactic_selection.py",
+    "lean_invocation.py",
+    "lean_audit.py",
     "axiom_audit.py",
     "claim_binding.py",
     "artifact_guard.py",
