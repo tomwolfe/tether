@@ -1,5 +1,20 @@
 # Bounded Two-Repository Failure Report - Tether / QED
 
+## Current pass update (Phase B tool residue deletion, 2026-12-30)
+
+This section supersedes the Phase B root residue deletion section for live state; earlier sections remain historical evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `d56a7c535b3f6de086fa70970a7dc65167b01ee2`, QED `5313d644f2d537d01ea1f9bfc48dc96c2f0012df`; trees clean before this report mission.
+- Phase B subtraction: genuine Tether mission `two-repo-89-phaseB-delete-aurelius-residue` deleted quarantined portfolio tool residue `tools/aurelius_gap3_impl.patch` and `tools/aurelius_tier1_expected.json` (**548 deleted lines**). Clean-room verification: targeted docs/complexity tests, ruff, and mypy green.
+- Live complexity: core **13672** (<=13,700 cap MET); accounting-v3 extended total **84657** (core=13672, scripts=5449, tools=3837, tests=41848, equivalence_registries=344, mission_files=19507 across 217 files). Total tracked non-LICENSE lines across both repos: Tether 108267 + QED 26232 = 134499. Tether MISSIONS_INDEX.md refreshed to 165 retained mission YAML files.
+- Canonical mutation freshness unchanged: 15 live, 7 stale, 4 missing. Stale: src/tether/adapters/__init__.py, src/tether/adapters/base.py, src/tether/audit.py, src/tether/cli.py, src/tether/git_safety.py, parser.py, agentic_pipeline.py. Missing: src/tether/mission.py, src/tether/models.py, src/tether/orchestrator.py, src/tether/review_policy.py. Timeout adjudication remains 350 unresolved; no refreshed reports merged.
+- Objective vector (fail-closed): false_green_count=0 observed; semantic_mismatch_count=null (not re-run); unreproducible_gate_count=0 observed at prior fresh-clone gate (later changes delete non-code residue only); surviving_non_equivalent_mutants=null; stale_or_contradictory_claims>0 (stale/missing mutation evidence remains); sibling_repo_dependencies=0 observed; human_rescue_events=0 current pass; utility_deficit=null; median_sends_to_success=2.0 over current successful model-pinned approved sessions; core_lines_of_code=13672.
+- Phase B exit decision: NOT MET (statement-binding/subtraction work remains). Next smallest mission: refresh canonical operator-v2 measurement for one missing module (`review_policy.py` or `models.py`) with complete resumable cache, then adjudicate artifact_guard/agentic_pipeline timeouts.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
 ## Current pass update (Phase B root residue deletion, 2026-12-30)
 
 This section supersedes the Phase B cleanup section for live state; earlier sections remain historical evidence.
