@@ -1,0 +1,64 @@
+mission:
+  name: two-repo-114-phase3-delete-unused-validate-mission-file
+  goal: "Phase 3 Tether ablation deletion: delete the unused validate_mission_file wrapper from src/tether/mission.py and remove its name from the ledger v5 Tier 0 critical-functions table, with no behavior change. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('eJx1kUFP4zAQhe/+FaNekkglbCVOIJAKsXa7ZEkVRaA9BdNMqCXHjjxmAYkfzziFCgSbU2K/vPneGz2MzgegZxK9dwOMKmyNvgO9O1/zpxjhdHpJE/Kbw4Bhi/5w0ETa2Xx8TjJBrBhzj6prAz6FNBO6h6TDHv4pozsVsH3Tt702mCZgXQBtgY4F8DN6bUOaNLL5JWtYLI5gWdZyWfyF5XpdrmTBM6KOMXN80iH9kQlnOp6aJIkQ/x8U4xwDBQ8vU4QMDs7gz05x4WzwahN2CLPZrHSqA2W7vdcJeKUJ6f0P6b3z8KjDFhTEtOrOIAxIpO4RnIVeafPgMWezydRjePAWDBu/c01ImYjcigi54xgkVjG1SNziaNQGUz6ec7w5LDIx5o9ec7apXMqEwW6/k+amamu5rtrq/Le8aFbXsi1l8VPW+dBxbSa6sv7Tdti7tWrAWOAcbr/t7vYj4E7NlIbeHD+BTtd72jjtA69h4K8LLni9cFPzfvmgkKVsVtUVVJeM/Aqw5dQv')).decode())\""
+constraints:
+- Only modify src/tether/mission.py and TWO_REPO_OBJECTIVE_LEDGER.md via the exact command; do not commit; do not run extra commands; do not edit other product code, tests, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- Mutation gate is not enabled in this mission; full operator-v2 mutation is measured separately in Phase 4.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- src/tether/mission.py
+- TWO_REPO_OBJECTIVE_LEDGER.md
+- .pytest_cache/**
+- .mypy_cache/**
+- .ruff_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - python3 -c "from pathlib import Path; m=Path('src/tether/mission.py').read_text(); l=Path('TWO_REPO_OBJECTIVE_LEDGER.md').read_text(); assert 'def validate_mission_file(' not in m and 'validate_mission_file' not in l; print('TETHER 114 DELETION VERIFY OK')"
+  - python3 -m pytest -q -p no:cacheprovider tests/test_core.py tests/test_docs.py tests/test_complexity_accounting.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
