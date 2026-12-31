@@ -586,3 +586,77 @@ mission `qed-40-phase1-trim-dead-initial-code-path` (session `ef155bb4265e`,
 review approve) removed `_execute_with_initial_code` and its four tests. These
 are deletions only; no declared QED shape, utility floor, mutation operator,
 sandbox/review rule, or model pin was lowered.
+
+## Ledger v5 amendment - Phase 0 pre-authorized measurement changes
+
+**Status:** appended by genuine mission `two-repo-95d-phase0-ledger-v5-redo4` using
+model `opencode-go/deepseek-v4.1-flash` via `scripts/opencode_tty.py` with
+review approval. This amendment implements exactly the operator pre-authorized
+measurement changes below, verbatim in effect. It may not broaden, narrow, or
+add to them. Old-ledger status remains NOT CLOSED permanently; closure is
+claimed only under these amended rules. Every existing hard zero, utility
+floor, operator-v2 full-enumeration rule, Lean-elaborated oracle rule,
+salvage rule, wrapper fail-closed rule, model pin, sandbox, clean-room,
+review, and six-send rule remains in force.
+
+### (a) String-literal mutant classification by site
+
+String-literal mutants are classified by site: contract strings (verdict
+tokens, paths, flags, Lean keywords, macro names, error codes) are Tier 0;
+docstrings and non-contract strings are advisory. Raw and contract kill rates
+are always reported side by side.
+
+### (b) Mutation execution order
+
+Mutation execution order is by site coverage and baseline runtime, fastest
+likely killers first. A mutant is survived or timed out only after the full
+frozen canonical suite has run. Ordering changes cost, never outcomes.
+
+### (c) Tracked evidence complexity
+
+Tracked evidence enters total complexity by files, bytes, and records.
+Minification is not reduction.
+
+### (d) Trusted computing base Tier 0 scope
+
+The trusted computing base (`scripts/opencode_tty.py`, the clean-room gate
+`tools/two_repo_cleanroom_gate.py`, the mutation enumerator
+`tools/enumerate_mutations.py`, the evidence and report generators
+`scripts/generate_objective_evidence.py`, `scripts/two_repo_report.py`, and
+`scripts/complexity_accounting.py`, and the holdout evaluators
+`tools/evaluate_holdout.py` and `../QED/evaluate_holdout.py`) enters Tier 0
+scope for mutation and fault injection, including tampered HEAD, model,
+verdict, session, and kill-rate inputs that must fail closed.
+
+### (e) Tier 0 critical functions enumerated by name per module
+
+Each Tier 0 module below has its critical functions enumerated by name. A
+non-equivalent surviving mutant in any named function is a Tier 0 survivor
+unless individually proven technically equivalent with file, site, operator,
+and argument.
+
+| Tier | Module | Critical functions by name |
+|---|---|---|
+| Tether | `src/tether/models.py` | `MissionContract._name_not_empty`, `MissionContract._goal_not_empty` |
+| Tether | `src/tether/mission.py` | `_parse`, `load_mission`, `_format_validation_error`, `validate_mission_file` |
+| Tether | `src/tether/verification.py` | `run_verification`, `_run_one`, `_project_files`, `check_artifacts`, `summarize_artifacts`, `check_assertions`, `summarize_assertions`, `run_probes`, `_run_probe`, `summarize_probes`, `clip_output`, `summarize`, `classify_failure`, `_child_slots`, `_site_id`, `_node_at`, `_is_numeric_constant`, `_collect_sites`, `generate_mutants`, `mutation_cache_key`, `load_equivalent_registry`, `_normalize_posix_path`, `load_coverage_map`, `select_targeted_suites`, `_execute_mutant`, `run_mutation_testing`, `summarize_mutation` |
+| Tether | `src/tether/git_safety.py` | `sandbox_write_violation`, `describe_sandbox_violation`, `_git`, `is_git_repo`, `head_sha`, `is_dirty`, `create_checkpoint`, `list_checkpoint_refs`, `resolve_checkpoint_ref`, `_untracked_files`, `_session_changed_files`, `_remove_session_untracked`, `rollback`, `_reported_session_id`, `plan_rollback`, `_plan_backup_restore`, `find_backup_archive`, `restore_from_backup`, `changed_files_since`, `backup_checksum_path`, `_sha256_of_file`, `verify_backup_checksum`, `_write_text_atomically`, `make_file_backup`, `resolve_workspace_repos`, `workspace_create_checkpoint`, `workspace_is_dirty`, `workspace_rollback` |
+| Tether | `src/tether/cleanroom.py` | `_git`, `_run_in`, `_extract_archive`, `_apply_patch`, `_gitignored_paths`, `_is_relative`, `_contained`, `_carry_git_metadata`, `_reset_git_index`, `materialize_clean_room` |
+| Tether | `src/tether/audit.py` | `new_session_id`, `canonical_json`, `event_hash`, `_is_secret_key`, `redact_secrets`, `utcnow`, `redact_body`, `AuditTrail.__init__`, `AuditTrail.log_event`, `AuditTrail.save_prompt`, `AuditTrail.save_response`, `AuditTrail.save_verification`, `AuditTrail.save_json`, `AuditTrail.write_report`, `find_session_dir`, `verify_event_chain` |
+| Tether | `src/tether/review_policy.py` | `_resolved_adapter_model`, `_adapter_log_fields`, `_review_evidence` |
+| Tether | `src/tether/adapters/command.py` | `_spawn_kwargs`, `CommandAdapter.__init__`, `CommandAdapter.command`, `CommandAdapter.is_available`, `CommandAdapter.start_session`, `CommandAdapter._render`, `CommandAdapter._reap_group`, `CommandAdapter._terminate_tree`, `CommandAdapter._windows_terminate_tree`, `CommandAdapter._await_exit`, `CommandAdapter._apply_usage_patterns`, `CommandAdapter.send`, `CommandAdapter._reap_all`, `CommandAdapter.cancel`, `shutil_which` |
+| Tether | `src/tether/orchestrator.py` | `_run_credibility_probe`, `_SandboxViolationError.__init__`, `_GitStateViolationError.__init__`, `_BudgetExceededError.__init__`, `writer_lock_path`, `_read_lock_payload`, `_pid_alive`, `_lock_age_seconds`, `fresh_lock_holder`, `acquire_writer_lock`, `_git_patch_bytes`, `_git_untracked_files`, `_hook_file_digests`, `_core_hooks_path`, `_file_sha256`, `_submodule_shas`, `_snapshot_hook_integrity`, `_release_writer_lock`, `find_incomplete_sessions`, `Orchestrator.__init__`, `Orchestrator.mission_summary`, `Orchestrator._effective_max_attempts`, `Orchestrator._effective_recovery_strategy`, `Orchestrator._effective_verification_commands`, `Orchestrator._effective_verification_timeout`, `Orchestrator._effective_verification_artifacts`, `Orchestrator._effective_verification_assertions`, `Orchestrator._effective_verification_probes`, `Orchestrator._effective_verification_mutation`, `Orchestrator._effective_verification_clean_room`, `Orchestrator._effective_verification_clean_room_copy`, `Orchestrator._sandbox_violations`, `Orchestrator._persist_change_artifact`, `Orchestrator._git_state_violations`, `Orchestrator._hook_integrity_violations`, `Orchestrator._snapshot_sibling_baseline`, `Orchestrator._sibling_state_violations`, `Orchestrator._gate_and_capture`, `Orchestrator._save_attempt_patch`, `Orchestrator._forensic_context`, `Orchestrator._drop_workspace_prefix_duplicates`, `Orchestrator._mutation_targets`, `Orchestrator._run_mutation_check`, `Orchestrator._consult_reviewer`, `Orchestrator._review_evidence`, `Orchestrator._run_review_gate`, `Orchestrator._auto_rollback`, `Orchestrator.run`, `Orchestrator._run_locked` |
+| Tether | `src/tether/kernel.py` | `verdict_lines`, `_exact_marker_line`, `parse_review_verdict`, `failure_signature`, `OscillationDetector.__init__`, `OscillationDetector.record`, `budget_breach`, `budget_message`, `retry_allowed`, `oscillation_count`, `wall_budget_breached`, `send_budget_breached`, `usage_budget_breached`, `oscillation_repeated`, `kill_rate_denominator`, `kill_rate` |
+| QED | `parser.py` | `Num.__init__`, `Num.__repr__`, `Var.__init__`, `Var.__repr__`, `QualifiedApp.__init__`, `QualifiedApp.__repr__`, `Neg.__init__`, `Neg.__repr__`, `BinOp.__init__`, `BinOp.__repr__`, `Eq.__init__`, `Eq.__repr__`, `Ne.__init__`, `Ne.__repr__`, `Lt.__init__`, `Lt.__repr__`, `Le.__init__`, `Le.__repr__`, `Gt.__init__`, `Gt.__repr__`, `Ge.__init__`, `Ge.__repr__`, `ODE.__init__`, `ODE.__repr__`, `Forall.__init__`, `Forall.__repr__`, `Exists.__init__`, `Exists.__repr__`, `Imp.__init__`, `Imp.__repr__`, `_expand_frac_braces`, `_expand_braced_scripts`, `_expand_latex_structures`, `expand_latex_macros`, `normalize_implicit_multiplication_expression`, `_tokenize_checked`, `tokenize`, `_is_identifier_token`, `normalize_implicit_multiplication`, `parse_expression`, `parse_term`, `parse_factor`, `parse_primary`, `_parse_side`, `parse_equation`, `parse_ode`, `ast_to_lean`, `_substitute_ode_state`, `_collect_division_numerator_vars`, `ode_to_lean_consequence`, `_unsupported_latex_macro`, `_unbalanced_delimiter_error`, `_strict_parse_expression_text`, `parse_statement_strict`, `is_ode`, `involves_derivative`, `extract_free_variables`, `contains_op`, `is_inequality`, `has_numeric_ops`, `has_polynomial_structure`, `has_numeric_literal`, `_is_derivative_head`, `_is_time_variable`, `_is_derivative_division`, `is_derivative`, `find_division_variables`, `_collect_vars`, `has_rational_structure`, `extract_positivity_hypotheses`, `has_flow_gradient_structure`, `is_positivity`, `is_nonneg_product`, `is_linear_conservation`, `is_matrix_entry_equality`, `is_discrete_step_conservation`, `parse`, `ast_to_latex`, `canonical_form`, `_is_identity`, `_is_numeric_only`, `is_numeric_equality`, `statement_kind` |
+| QED | `claim_binding.py` | `strip_comments`, `_namespace_map`, `normalize_statement`, `statement_hash`, `discover_statements`, `statement_hashes`, `load_claims`, `claims_for_source` |
+| QED | `axiom_audit.py` | `_default_lean_env`, `_default_lean_cmd`, `discover_declarations`, `_report_regex`, `_no_axioms_regex`, `parse_axiom_reports`, `check_reports`, `_toolchain_version`, `audit_file`, `_maybe_write`, `main` |
+| QED | `artifact_guard.py` | `repository_root`, `artifact_paths`, `snapshot`, `restore`, `preserved_artifact` |
+| QED (statement-binding path) | `agentic_pipeline.py` | `_normalize_statement_whitespace`, `_canonical_statement_for_node`, `_hypothesis_matches_goal`, `build_statement_binding`, `_extract_theorem_header`, `_scan_parenthesized_groups`, `_extract_emitted_binder_groups`, `_split_binder_group`, `_is_plain_type_binder`, `_extract_emitted_binder_propositions`, `_extract_emitted_hypotheses`, `_extract_emitted_positivity_binders`, `_strip_exact_type_ascriptions`, `_verify_ode_statement_binding`, `_verify_statement_binding`, `_canonicalize_type_text`, `_tokenize_lean_expression`, `_normalize_lean_expression`, `_strict_scan_binder_groups`, `_binder_group_parts`, `_expected_statement_parts`, `_split_top_level_arrows`, `_parse_oracle_statement_type`, `compare_oracle_statement`, `_output_line_for_match`, `_validate_clean_axiom_report`, `_collect_division_numerator_vars`, `_join_types`, `_split_relation`, `_ascribe_sides`, `_exact_term_value`, `_nat_term_value`, `_compare`, `_reading_is_faithful`, `to_lean_expression` |
+| TCB | `scripts/opencode_tty.py` | `_diag`, `_process_table`, `_terminate_process_tree`, `_finish_killed_process`, `_run_once`, `is_review_prompt`, `has_verdict`, `_parse_timeout`, `main` |
+| TCB | `tools/two_repo_cleanroom_gate.py` | `CommandFailure.__init__`, `_combined_output`, `_invoke_runner`, `run_command`, `git_head`, `clone_repository`, `verify_clone`, `assert_no_sibling_projects`, `assert_lean_toolchain_file`, `verify_lean_version`, `assert_lean_toolchain`, `qed_test_command`, `run_tether_checks`, `run_qed_checks`, `run_cleanroom_gate`, `build_parser`, `main` |
+| TCB | `tools/enumerate_mutations.py` | `_run_git`, `resolve_head`, `_validate_target`, `_validate_suites`, `_validate_execution_order`, `_normalize_suite_path`, `_filter_execution_order`, `_load_target_source`, `_read_module_metadata`, `_clone_at_head`, `_kill_process_group`, `make_suite_factory`, `selected_suite_hash`, `mutation_cache_key`, `_read_cache_status`, `_write_text_atomic`, `_write_cache_status`, `_build_mutation_summary`, `_measure_target_cached`, `_verify_baseline_suite`, `measure_target`, `build_report`, `report_path`, `enumerate_mutations`, `_build_parser`, `main` |
+| TCB | `scripts/generate_objective_evidence.py` | `run_command`, `_call_runner`, `_returncode`, `_text_attr`, `_resolve_head`, `build_gate_evidence`, `_command_tokens`, `_is_wrapper_token`, `_adapter_pin_ok`, `_yaml_pins_wrapper`, `_missions_pin_ok`, `_class_literal_assignments`, `_adapter_docstrings_match_registry`, `_ledger_section_lines`, `_ledger_bullet_lines`, `_backticked_python_modules`, `_normalize_tether_ledger_module`, `_live_tether_module_paths`, `_ledger_inventory_matches_tree`, `build_claims_audit`, `_load_current_missions`, `_load_json_object`, `_load_live_json_object`, `_require_nonnegative_int`, `load_equivalence_registries`, `_validate_report_module`, `_git_is_ancestor`, `_git_show_file_bytes`, `_declared_tether_modules`, `_declared_qed_modules`, `build_mutation_registry`, `_validate_live_utility_map`, `build_holdout_artifacts`, `build_live_evidence_artifacts`, `write_live_evidence_artifacts`, `_path_safe_session_id`, `_mission_name_has_salvage_token`, `_validate_success_session_contract`, `discover_sessions`, `_read_seed_artifact`, `_artifact_ref`, `_write_bytes`, `_json_bytes`, `generate_objective_evidence`, `build_parser`, `main` |
+| TCB | `scripts/two_repo_report.py` | `_load_json_artifact`, `_git`, `_check_repo_state`, `_require_nonempty_str`, `_validate_objective_evidence_spec`, `_validate_manifest`, `_load_pinned_evidence_artifact`, `_require_evidence_schema`, `_parse_baseline_artifact`, `_parse_semantic_closure`, `_parse_gate_evidence`, `_parse_mutation_registry`, `_parse_claims_audit`, `_parse_rescue_ledger`, `_validate_utility_map`, `_parse_utility_corpus`, `_read_qed_core_module_paths`, `_collect_core_source_metrics`, `_count_false_green_sessions`, `_compute_median_sends_to_success`, `_objective_values_equal`, `_find_session_dir`, `_session_ctx`, `_validate_command_model`, `_mission_name_has_salvage_token`, `_validate_mission_goal_and_name`, `_validate_mission_allowed_paths`, `_require_positive_int`, `_parse_env_timeout`, `_validate_mission_contract`, `_validate_mission_adapter_commands`, `_validate_review`, `_validate_verification`, `_validate_mutation`, `_workspace_head_matches`, `_checkpoint_candidates`, `_is_evidence_artifact_path`, `_validate_checkpoint_head`, `_parse_expected_sha`, `_validate_session_hash_pins`, `_flatten_expected_hash_map`, `_top_level_hash_pins`, `_normalize_ref`, `_artifact_aliases`, `_validate_top_level_hash_pins`, `_validate_session`, `generate_report`, `_markdown_value`, `render_markdown`, `_write_outputs`, `main` |
+| TCB | `scripts/complexity_accounting.py` | `_recursive_files`, `_glob_files`, `_named_files`, `_category_paths`, `_count_lines`, `compute_complexity_accounting` |
+| TCB | `tools/evaluate_holdout.py` | `_rate`, `_validate_matrix`, `_validate_result`, `evaluate_matrix`, `_reject_duplicate_json_keys`, `_reject_json_constant`, `_load_corpus`, `_load_module_from_path`, `_load_runner`, `_write_json_atomic`, `_build_parser`, `main` |
+| TCB | `../QED/evaluate_holdout.py` | `_validate_expected_mapping`, `_validate_corpus`, `_rejected`, `_evaluate_valid_corpus`, `evaluate_corpus`, `main` |
