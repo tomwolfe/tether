@@ -58,7 +58,9 @@
     "two-repo-100-phase2-split-core-accounting",
     "two-repo-101b-phase2-invocation-audit-split-report-redo",
     "two-repo-102c-phase3-evidence-complexity-accounting-redo2",
-    "two-repo-103-phase3-evidence-accounting-report"
+    "two-repo-103-phase3-evidence-accounting-report",
+    "qed-56-phase2-docs-truth-update",
+    "two-repo-104-phase2-docs-truth-checkpoint-report"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",

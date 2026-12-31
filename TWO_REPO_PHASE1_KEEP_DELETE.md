@@ -62,6 +62,9 @@ agent, verify/roll back safely, review/audit, or provide declared QED utility.
 | QED core | `axiom_audit.py` | keep | Tier-0 fail-closed multi-theorem axiom audit is required for every success claim. |
 | QED core | `claim_binding.py` | keep | Tier-0 declaration discovery and statement hashing bind proven claims to requested statements. |
 | QED core | `artifact_guard.py` | keep | Tier-0 snapshot/restore stops generated artifacts from dirtying verification evidence. |
+| QED core | `tactic_selection.py` | keep | Tier-0 pure AST-driven tactic selection policy extracted from `agentic_pipeline.py` with unchanged shape facts and plans. |
+| QED core | `lean_invocation.py` | keep | Tier-0 isolated Lean compiler/process invocation extracted from `agentic_pipeline.py` and monkeypatch-compatible. |
+| QED core | `lean_audit.py` | keep | Tier-0 isolated audit-trail and axiom-report validation helpers extracted from `agentic_pipeline.py`. |
 | Tether script | `scripts/opencode_tty.py` | keep | Mandatory model-pinned TTY wrapper for every agent and review send. |
 | Tether script | `scripts/audit_system_state.py` | delete | Quarantined portfolio ledger helper is not a two-repo core gate. |
 | Tether script | `scripts/complexity_accounting.py` | keep | Fail-closed live complexity accounting is required by the ledger cap. |
