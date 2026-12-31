@@ -1,5 +1,22 @@
 # Bounded Two-Repository Failure Report - Tether / QED
 
+## Current pass update (Phase B cleanup and failed-attempt disclosure, 2026-12-30)
+
+This section supersedes the Phase B/C status section for live state; earlier sections remain historical evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `48bdd3f061bac80ce15eca6bc8a424d29ef921b5`, QED `5313d644f2d537d01ea1f9bfc48dc96c2f0012df`; trees clean before this report mission.
+- Failed/reverted attempt: QED mission `qed-43-phaseB-remove-artifact-guard-downstream`, session `218a54d6c2de`, model pinned, failed clean-room mutation gate at kill rate 0.90 (killed 9/10, timeout 0; artifact_guard.py 5/5 killed, test_axiom_audit.py 4/5 killed with string_literal survivor at 1603:8), so review did not run and no product change was committed. Its dirty payload was discarded via git checkout after rollback refusal; this is disclosed, not closure evidence.
+- Cleanup: genuine QED mission `qed-44-cleanup-failed-mission-index`, session `261c34b6714c`, model pinned, review approve, deleted the failed qed-43 mission YAML and regenerated QED MISSIONS_INDEX.md (52 retained mission YAML files). No product/test code changed.
+- Live complexity: core **13672** (<=13,700 cap MET); extended total **84450** (core=13672, scripts=5449, tools=3837, tests=41848, equivalence_registries=344, mission_files=19300 across 214 files). Tether MISSIONS_INDEX.md refreshed to 162 retained mission YAML files; TWO_REPO_CURRENT_MISSIONS.json records qed-44 and this report mission.
+- Canonical mutation freshness unchanged: 15 live, 7 stale, 4 missing. Stale: src/tether/adapters/__init__.py, src/tether/adapters/base.py, src/tether/audit.py, src/tether/cli.py, src/tether/git_safety.py, parser.py, agentic_pipeline.py. Missing: src/tether/mission.py, src/tether/models.py, src/tether/orchestrator.py, src/tether/review_policy.py. Timeout adjudication remains 350 unresolved; no refreshed reports merged.
+- Phase E live check: QED `test_tether_invariants.py` `1 passed`; `axiom_audit.py TetherInvariants.lean --repo-root .` clean (8 theorem declarations, no sorry); live hashes kernel.py `f84b04630eef472f3bbd5f9d17969526953b0deb344dbb9b0809a3a9eb3c809e`, TetherInvariants.lean `46651dba65cf0967b4f8e38051d41f949d20a6218b289d2c7d000e387a209fad`.
+- Objective vector (fail-closed): false_green_count=0 observed; semantic_mismatch_count=null (not re-run); unreproducible_gate_count=0 observed at prior fresh-clone gate (current HEAD metadata-only advance); surviving_non_equivalent_mutants=null; stale_or_contradictory_claims>0 (stale/missing mutation evidence remains); sibling_repo_dependencies=0 observed; human_rescue_events=0 current pass; utility_deficit=null; median_sends_to_success=2.0 over current successful model-pinned approved sessions; core_lines_of_code=13672.
+- Phase B exit decision: NOT MET (remaining subtraction incomplete). Next smallest mission: refresh canonical operator-v2 measurement for one missing module (`review_policy.py` or `models.py`) with complete resumable cache, then adjudicate artifact_guard/agentic_pipeline timeouts.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
 ## Current pass update (Phase B/C status, 2026-12-30)
 
 This section supersedes the Phase A section for live state; earlier sections remain historical evidence.
