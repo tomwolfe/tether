@@ -71,7 +71,10 @@
     "two-repo-111-phase4-v5a-cleanup-checkpoint-report",
     "two-repo-113-phase4-v5a-second-cleanup-checkpoint-report",
     "two-repo-114-phase3-delete-unused-validate-mission-file",
-    "two-repo-115b-phase3-mission-wrapper-ablation-report-redo"
+    "two-repo-115b-phase3-mission-wrapper-ablation-report-redo",
+    "qed-116-phase3-delete-unused-to-lean-expression-wrapper",
+    "qed-117-phase3-index-update",
+    "two-repo-118-phase3-qed-wrapper-ablation-report"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
