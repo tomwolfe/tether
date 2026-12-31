@@ -1,0 +1,75 @@
+mission:
+  name: two-repo-91b-phaseB-delete-untracked-helper-redo
+  goal: "Phase B subtraction redo and report update: delete the dogfood fixture `src/tether/untracked_helper.py`, its fixture test `tests/test_untracked_helper.py`, its canonical mutation report, and the failed two-repo-91 mission YAML; remove its stale entries from canonical suites, coverage, inventory, mutation registry entries and coverage lists, live ledger inventory, keep/delete table, and refresh report/metadata. Run exactly this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only delete src/tether/untracked_helper.py, tests/test_untracked_helper.py, evidence/mutation_reports/tether_src_tether_untracked_helper_py.json, and missions/two-repo-91-phaseB-delete-untracked-helper.yaml, and modify TWO_REPO_OBJECTIVE_LEDGER.md, TWO_REPO_PHASE1_KEEP_DELETE.md, evidence/canonical_suites.json, evidence/module_coverage.json, evidence/phase3_inventory.json, evidence/mutation_registry.json, MISSIONS_INDEX.md, TWO_REPO_CURRENT_MISSIONS.json, and TWO_REPO_CURRENT_FAILURE_REPORT.md via the exact command; do not commit; do not edit other code/tests/missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: the only changed core file is deleted (no remaining source to mutate); untracked-payload enforcement behavior is unchanged and covered by existing holdout fault tests.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- src/tether/untracked_helper.py
+- tests/test_untracked_helper.py
+- evidence/mutation_reports/tether_src_tether_untracked_helper_py.json
+- missions/two-repo-91-phaseB-delete-untracked-helper.yaml
+- TWO_REPO_OBJECTIVE_LEDGER.md
+- TWO_REPO_PHASE1_KEEP_DELETE.md
+- evidence/canonical_suites.json
+- evidence/module_coverage.json
+- evidence/phase3_inventory.json
+- evidence/mutation_registry.json
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- .pytest_cache/**
+- .mypy_cache/**
+- .ruff_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; assert not Path(''src/tether/untracked_helper.py'').exists() and not Path(''tests/test_untracked_helper.py'').exists() and not Path(''evidence/mutation_reports/tether_src_tether_untracked_helper_py.json'').exists() and not Path(''missions/two-repo-91-phaseB-delete-untracked-helper.yaml'').exists(); assert ''two-repo-91b-phaseB-delete-untracked-helper-redo'' in Path(''TWO_REPO_OBJECTIVE_LEDGER.md'').read_text(); cs=json.loads(Path(''evidence/canonical_suites.json'').read_text()); assert ''src/tether/untracked_helper.py'' not in cs[''suites''][''tether'']; assert all(''test_untracked_helper.py'' not in v for suites in cs[''suites''].values() for v in suites.values()); mc=json.loads(Path(''evidence/module_coverage.json'').read_text()); assert ''src/tether/untracked_helper.py'' not in mc[''line_coverage_percent''][''tether'']; reg=json.loads(Path(''evidence/mutation_registry.json'').read_text()); assert all(''src/tether/untracked_helper.py'' not in reg[''coverage''].get(k, []) for k in (''declared_modules'',''measured_modules'',''missing_modules'')); assert all(e.get(''file'')!=''src/tether/untracked_helper.py'' for e in reg[''entries'']); idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(f''`{p.stem}`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert ''two-repo-91b-phaseB-delete-untracked-helper-redo'' in m[''current_missions'']; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase B untracked_helper deletion'' in r and ''NOT CLOSED'' in r and ''core **13662**'' in r and ''7615202ded15'' in r; print(''M91B UNTRACKED HELPER VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py tests/test_safety.py tests/test_core.py tests/test_evidence_live_wiring.py tests/test_objective_evidence_generator.py tests/test_antigaming_fault_injection.py tests/test_mutation.py tests/test_two_repo_holdout_faults.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 600
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 1200
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
