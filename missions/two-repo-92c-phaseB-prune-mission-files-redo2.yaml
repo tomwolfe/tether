@@ -1,0 +1,93 @@
+mission:
+  name: two-repo-92c-phaseB-prune-mission-files-redo2
+  goal: "Phase B complexity subtraction redo2 and report update: delete superseded\
+    \ Tether mission YAML files (including failed two-repo-92/92b metadata), retain\
+    \ dogfood-test-pinned missions plus selected final missions and this redo, regenerate\
+    \ Tether MISSIONS_INDEX.md, prune TWO_REPO_CURRENT_MISSIONS.json current_missions\
+    \ to retained mission stems, and prepend corrected report section. Run exactly\
+    \ this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only delete superseded files under missions/*.yaml and modify MISSIONS_INDEX.md,
+  TWO_REPO_CURRENT_MISSIONS.json, and TWO_REPO_CURRENT_FAILURE_REPORT.md via the exact
+  command; do not commit; do not edit product code, tests, evidence, or other docs.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator;
+  never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: no Python source file is changed (mission metadata
+  and report only).'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- missions/*.yaml
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; keep=[''dogfood-14-real-adapter-and-operational-intelligence'',
+    ''dogfood-21-budget-guardrails'', ''dogfood-40-cleanroom-killrate-closure'', ''two-repo-65-phase1-keep-delete-table-ode'',
+    ''two-repo-68-phase1-tether-subtraction'', ''two-repo-77b-phase1-utility-hardening-redo'',
+    ''two-repo-78c-phase1-public-tether-fault-runner-redo2'', ''two-repo-79-phase1-review-verdict-boundary'',
+    ''two-repo-80d-phase1-utility-report-redo3'', ''two-repo-81b-phase1-git-safety-lint-cleanup-redo'',
+    ''two-repo-82-phase4-refresh-kernel-mutation'', ''two-repo-83-phase0-rebaseline-report'',
+    ''two-repo-84-phaseA-instrument-report'', ''two-repo-85-phaseB-status-report'',
+    ''two-repo-86-phaseB-cleanup-report'', ''two-repo-87b-phaseB-delete-root-residue-redo'',
+    ''two-repo-88-phaseB-residue-report'', ''two-repo-89-phaseB-delete-aurelius-residue'',
+    ''two-repo-90d-phaseB-delete-audit-system-state-redo3'', ''two-repo-91b-phaseB-delete-untracked-helper-redo'',
+    ''two-repo-92c-phaseB-prune-mission-files-redo2'']; files=sorted(Path(''missions'').glob(''*.yaml''));
+    assert [p.stem for p in files]==sorted(keep), [p.stem for p in files]; assert
+    len(files)==21; assert not Path(''missions/two-repo-92-phaseB-prune-mission-files.yaml'').exists()
+    and not Path(''missions/two-repo-92b-phaseB-prune-mission-files-redo.yaml'').exists();
+    idx=Path(''MISSIONS_INDEX.md'').read_text(); assert f''Retained mission YAML files:
+    {len(files)}.'' in idx; assert all(f''`{p.stem}`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text());
+    assert len(m[''current_missions''])==35, len(m[''current_missions'']); assert
+    ''two-repo-92c-phaseB-prune-mission-files-redo2'' in m[''current_missions''] and
+    ''qed-45-phaseB-prune-mission-files'' in m[''current_missions'']; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text();
+    assert ''Phase B mission-file pruning'' in r and ''NOT CLOSED'' in r and ''core
+    **13662**'' in r and ''0d507ac62d06'' in r and ''cdb6ca0e6fc9'' in r; print(''M92C
+    PRUNE VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+    tests/test_core.py tests/test_safety.py
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
