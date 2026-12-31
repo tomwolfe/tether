@@ -1,0 +1,64 @@
+mission:
+  name: two-repo-105-phase3-delete-unused-capability-flags
+  goal: "Phase 3 Tether ablation deletion: delete the unused dead `capability_flags` helper from src/tether/adapters/__init__.py and its now-unused List import, and annotate the ledger's historical Phase 3 note that this dead helper was later deleted by mission two-repo-105. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('eJylVG1r2zAQ/u5fcfiLbXDcFjYKHRukjbd1C0sIYWN0xaj2JdUmS0I6N82/39lOsvRlS2H6ZPkePff23MnaGkfg1z5YOFODFXSr5A3I/v+Ur4GFt91HHHlXHhHSLbojUQlL6PxRUUgtqSgyu46SwDPWZg5FVRDeU5wEcgFRhQsohRU3UklaFwsllj6OQBsCqcGfBcDHOqkpjub5/GM+g5Pj1zAcz/Lh6DsMp9PxZT5i+hbHsWZ4Lyk+TgKjqmKh2WcUPe9kE+YZDJeoadjfEhi8A0+u9xuG4YWprShp7zn4pq6FW7cwqZcZgzpwx3oGY+npik3X7PrqurNwnkskQeS2TlMIfWPbOvqiFLpEFabwXiiPSe95R5gJa1FXcbiBJS9gtM6U6H1BDrH4JdVh8hY56JAv4W+8WOJBzh71Ej6uFoqaa3mQ8w/yH7xGY+FvDTHb3DV/J2PcoMP1XA6pcRrCNMx+GqnjDpyAcRAOwiAIWEeB8B5Z+xtttQLtZO1Z1laJEuPekrLoUjhJHhmjbo5obTmB7RgN9TqFkSwp7ZSTwsSSNFqoHzpKd4H358D7/Zetc5utnCTsp80ngcJqN67zb5Nilk8nxeT8U34xv/yaF+N89CGfZXXFw6TawBn/YFzb3HgusZ2p2ty1QTweKrhDdyNI1lwbMtAvhGy7EN5AaRzCeHIB0sPJq/T09DgKNK7+jxbiJ/iV8KAEG6FChcSJ849GN56/Kk6JA6kQbtasHt1IjVBL77l4QCsz4HaZAS+Z5Pl49zTQhc0qUL7bZYfD2C02tdlsbY33uqQeKqnlT2FboLap3NWnu/B8PJxfTr7AKB/n8xwmn7mDvwE0Pttp')).decode())\""
+constraints:
+- Only modify src/tether/adapters/__init__.py and TWO_REPO_OBJECTIVE_LEDGER.md via the exact command; do not commit; do not run extra commands; do not edit other product code, tests, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- Mutation gate is not enabled in this mission; full operator-v2 mutation is measured separately in Phase 4.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- src/tether/adapters/__init__.py
+- TWO_REPO_OBJECTIVE_LEDGER.md
+- .pytest_cache/**
+- .mypy_cache/**
+- .ruff_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - python3 -c "from pathlib import Path; s=Path('src/tether/adapters/__init__.py').read_text(); assert 'capability_flags' not in s and 'List' not in s.split('from typing import ')[1].splitlines()[0]; l=Path('TWO_REPO_OBJECTIVE_LEDGER.md').read_text(); assert 'capability_flags was later deleted' in l; print('TETHER 105 ABLATION VERIFY OK')"
+  - python3 -m pytest -q -p no:cacheprovider tests/test_adapters_cli.py tests/test_core.py tests/test_docs.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
