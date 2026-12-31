@@ -1,5 +1,20 @@
 # Bounded Two-Repository Failure Report - Tether / QED
 
+## Current pass update (Phase B/C status, 2026-12-30)
+
+This section supersedes the Phase A section for live state; earlier sections remain historical evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `b2a83b27709c1b6811246997e6e56dd65aa8c998`, QED `92ac015592a267654115f822e14ff0fab0ef961f`; trees clean before this report mission.
+- Phase B partial progress: QED `lakefile.lean` dead deleted-target entries were removed by genuine mission `qed-42-phase2-fix-lakefile-deleted-targets` (session `47ccb68e658d`, model pinned, review approve). Core complexity remains **13672** (<=13,700 cap MET); extended total **84329** (mission_files=19179 across 212 files). Remaining Phase B subtraction (statement-binding collapse, shape predicate unification, artifact_guard downstream-name removal, root/portfolio residue, extra shims) is NOT complete and was not claimed.
+- Phase C measurement NOT complete: canonical operator-v2 freshness is 15 live, 7 stale, 4 missing. Stale: src/tether/adapters/__init__.py, src/tether/adapters/base.py, src/tether/audit.py, src/tether/cli.py, src/tether/git_safety.py, parser.py, agentic_pipeline.py. Missing: src/tether/mission.py, src/tether/models.py, src/tether/orchestrator.py, src/tether/review_policy.py. Timeout adjudication remains 350 unresolved; no refreshed complete-cache reports were merged.
+- Mission metadata repaired: MISSIONS_INDEX.md now lists all 161 retained Tether mission YAML files; TWO_REPO_CURRENT_MISSIONS.json records this pass's four landed missions (`two-repo-83`, `two-repo-84`, `two-repo-85`, `qed-42`).
+- Objective vector (fail-closed): false_green_count=0 observed at fresh-clone gate; semantic_mismatch_count=null (not re-run); unreproducible_gate_count=0 at fresh-clone gate recorded in Phase A section; surviving_non_equivalent_mutants=null; stale_or_contradictory_claims>0 (stale/missing mutation evidence remains); sibling_repo_dependencies=0 observed; human_rescue_events=0 current pass; utility_deficit=null; median_sends_to_success=2.0 over current successful model-pinned approved sessions; core_lines_of_code=13672.
+- Phase B/C exit decision: NOT MET. Next smallest mission: refresh canonical operator-v2 measurement for one missing module (`review_policy.py` or `models.py`) with complete resumable cache, then adjudicate artifact_guard/agentic_pipeline timeouts before claiming Phase C.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
 ## Current pass update (Phase A instrument, 2026-12-30)
 
 This section supersedes the Phase 0 section for live state; earlier and later sections remain ordered evidence.

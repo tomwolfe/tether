@@ -198,7 +198,11 @@
     "two-repo-79-phase1-review-verdict-boundary",
     "two-repo-78c-phase1-public-tether-fault-runner-redo2",
     "two-repo-81b-phase1-git-safety-lint-cleanup-redo",
-    "two-repo-80d-phase1-utility-report-redo3"
+    "two-repo-80d-phase1-utility-report-redo3",
+    "two-repo-83-phase0-rebaseline-report",
+    "two-repo-84-phaseA-instrument-report",
+    "two-repo-85-phaseB-status-report",
+    "qed-42-phase2-fix-lakefile-deleted-targets"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
