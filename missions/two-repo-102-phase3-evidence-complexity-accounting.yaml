@@ -1,0 +1,64 @@
+mission:
+  name: two-repo-102-phase3-evidence-complexity-accounting
+  goal: "Phase 3 measurement accounting per Ledger v5(c): extend scripts/complexity_accounting.py to schema v4 so tracked evidence enters total complexity by files, bytes, and records (recursive evidence scan skipping mutation_shards cache, JSON leaf records, fail-closed UTF-8/JSON errors), update behavioral tests, and keep test LOC net non-increasing. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify scripts/complexity_accounting.py and tests/test_complexity_accounting.py via the exact command; do not commit; do not run extra commands; do not edit product code, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- Mutation gate is not enabled in this mission; full operator-v2 mutation is measured separately in Phase 4.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- scripts/complexity_accounting.py
+- tests/test_complexity_accounting.py
+- .pytest_cache/**
+- .mypy_cache/**
+- .ruff_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - python3 -c "import sys,json; from pathlib import Path; sys.path.insert(0,'scripts'); import complexity_accounting as ca; a=ca.compute_complexity_accounting(Path('.'),Path('../QED')); assert a['schema']=='complexity-accounting/v4'; assert a['tracked_evidence']['files']>=31 and a['tracked_evidence']['bytes']>900000 and a['tracked_evidence']['records']>0; t=Path('tests/test_complexity_accounting.py').read_text(); assert 'tracked_evidence' in t and 'complexity-accounting/v4' in t; print('TETHER 102 EVIDENCE ACCOUNTING VERIFY OK', a['tracked_evidence'])"
+  - python3 -m pytest -q -p no:cacheprovider tests/test_complexity_accounting.py tests/test_docs.py tests/test_two_repo_report.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
