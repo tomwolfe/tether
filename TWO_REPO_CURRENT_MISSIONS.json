@@ -69,7 +69,9 @@
     "two-repo-108-phase4-commit-artifact-guard-mutation-report",
     "two-repo-109-phase4-artifact-guard-mutation-checkpoint-report",
     "two-repo-111-phase4-v5a-cleanup-checkpoint-report",
-    "two-repo-113-phase4-v5a-second-cleanup-checkpoint-report"
+    "two-repo-113-phase4-v5a-second-cleanup-checkpoint-report",
+    "two-repo-114-phase3-delete-unused-validate-mission-file",
+    "two-repo-115b-phase3-mission-wrapper-ablation-report-redo"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
