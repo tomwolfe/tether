@@ -1,0 +1,65 @@
+mission:
+  name: two-repo-101b-phase2-invocation-audit-split-report-redo
+  goal: "Phase 2 invocation-audit split checkpoint report redo (documentation/metadata only; no product or test code changes). Prepend the live checkpoint section with corrected core composition (20 Tether + 8 QED = 28 files) to TWO_REPO_CURRENT_FAILURE_REPORT.md, regenerate Tether MISSIONS_INDEX.md, register qed-53, qed-54b, qed-55, two-repo-100, and this redo mission, and delete the failed precursor mission YAML. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('eJyNWF1T4zgWfc+vUM082GZiE0LT0LA8sDSzSy3dsMDUzBZDOYqtJG781ZIcYGj++54ryY4D9G5TBdj6uLq69+jcI2dFXUnNFlwt8mw6ZF9UVQ6Zaqa1rBKhFJ4f1WAmq4LVXNMYltkpF3gdoDOi9igrlZDaHw2ZpxKZ1Vp5wcCNTKqizsVDph9jniRVU+qsnDOuWMIHA1mzQ2PL965/P48vTy7O4+PfLi9PPl/Hvx6dnv12eWIaL6+jIoXNgss7ITHHu4DTgo1ZVi6rhOusKkPepJlmqs7xN1mI5K6uslJ7g1TwtFumyJTCYLWp76tQiroKt0ZbYU3WxuFLY6ExZoZJHT3yIqd9zRhZjLAnpZUf7A8YfkxTU+ZZeeebMc7VrGSyjiR6Yy0edDu8lnDN9+zeGFxgR2eXJ0cf/8OOLi7OTk8+YiEaRyGm4PmjAPuYsQUM+eSPsyOFbmTZS1lkdh5Xja4b7d9480x7SEt4jL80D89SLMOaSyWo459Y1LsdMnLu8Fo2IoiURgqxCR0vbOTMol7kBQfs64u2aPPfxlekVqM14RHlu9EifjPvvk0CTA1dPloLwSCppIAJsnTj0UuMYAoVVzPYSoV3ewDzWq2GcC3mlcyEoi5daZ53febNzvduB7MsFzRPIYsi9deB4AXRPK+mvrfhEhwMZHVPw29m3jc2eaoREFE8TxheOvSgteSFMK3IAcdKKZtlJXxwY9g3j80qyWqCgPHgdmBX/nR6dXV6/vkqPv388eQPA+zoXmaImUGIyav3M7sWegEAfXLmTstUPPxZ/ll6dsBxI6UogfS8Ug0it7a4YnXeKAYDnTs2CHVWkqfTRwMGlelKPiL3ADLjZUoTugUSt0DNlXqxNWuLY9V27xG7amoBTKWwLkVadZ4M2YxjeMq4RhhBDcNuhQUOEBKYwDIdsFmVZ/155NDXhktO0BGhkLxz4D9Hn86cF/cCbqQiF0htZ1nDjhDaBABpKskrNzc0WASUarNAkZVZkf0lmJY8ucOwFW6jVbRn3mWb5Ncu7LOnXJS+eQ6ee7MAnzZ73wzc8e/vXGWKffuz/BaGYfeLGewX5uFf9AWk5RMCA9cyAO39D5ps0RQRedMRLTCWnqO84qnyizX2CQaESYIuwfLG+yrScGe75T8isdDydpjkgpdNTRxhBr2btqMsKb7iSsq6NzQb737s1J12Jp3qUCVVLcKmTnF+yXqPiEfrS5jhK/J4ZbxP4dMf4nDr5K3lTpC0CURZaQpGcdNCPu64wY2knze7I17XQJdPdihN/XNscpA2RY0cDLFAiqmH4zarAYqfcYmY5unZpEXWgAg8WeMpscwwMxGbRaPNtmI3r0dcNvVtJVrPPxldQ8ABcwZu/PTGo2fifzwWVdrk4NngFhbSgTb8E6O1x52oDf4DzOVwZYmNVobMA8N0D+S7dVrJZNPOh5eydbN+JHYFJFqjN56pQ5J6CAk80VkSKxzmhHbqmgmI8Sqt/VaTYdOwBg2PzxFsmKqzWlAVcHP4Q1YVvUkguZxnRTxFdgCwdpTU2QyuxHOQT0qNKCFSqAXkEMqKGFoOgIrBDhA6+2szaCos7Q7VtrK48n3PhYKqbBfTrgAiJkPme1QFh6wNzqvy6JJLi6Df4BXDVvC8E49wx+8cCLoewJw6Hcpd7vfX4uX206KZpqPYVnTqGtGNTLM5CgXVfqsXI7Xg4533vm92umlWtUibPqKkAGrRQjzYWf7KH9/EktxqDR52iISjty0QY2veu2Uih9QzoQ/6Lg40X4f6iwOjs0JAB8U8/YKMO/DYo7JOicrCDcZmP/30088/s+N+6bNMxfwfVpxDNh6N34db43B7C8f8GmWOtUuotkra4gwZiIRa3Icv7Zhk5zhmtHctDpjgMs8gCZwxhbAVKEqsV0fbzUeDwcbGFaY1KE+fz6/Z8dn51cnHiF1j1SkIlSoiZtU14Vgi3Axe0sBC6GhjYzAI2QXY1ybGekFSEdacLpk8WX34PBkyQBTvX907xJgU2KCpIGwqZiTsNEXBWXP8GdEaLqhkwe3f1F9t3JNNAnnL8/xxn+FENzjJXf2d/N/SNWG+Em7w1u7WeHs8Enu7e2JCSniZiXsGMMlqKYJWP7CtLYszd81xMqoqhdH3LK8oxrmYaVJQlEAgSHKbjYPvuPhDhbPv69402eW777jYfrf9hq9uSVJUCZEwO6Mwr6ziEfJn8po1J0bwmDU3DRO22V2InFDZn9hy5ITI7kEYZVi4AbTekSXYC8evE6vWapxsIZfkWp7D8VA82DBmZZI3RLFs4q4mRpzHgEZccJ0sYGASH32+Oo1Pro6PLujWR01HZ2fnv598jI/+OD3/dOVWmcRLnmd0KOPEOmto3W4G6HN6E86gYKNutXnox3i6O97d+zBK3o1GfBKwe07gXAppwoo1Mji9pvQcQiL2jzeT/H2J0191PHq/92Hvw3v+YSd9E4UoR5LkeQUhUKLLMiGOEh0h8ksKw542IebUkLB4eMOtH5ZVfQd3ZqPZeJRujUfb799wkKdpCwUAwRKBp3qSedMhyvibZ+21AumYr3iLbUVjOvtnBN7V3H07a2Pjif4/M3N7A8ZlBRJ+oqufvRZ6qBBGa3u3z1aAb2ww/2+HW9vD3dHICPtPJ9cHIOGWqn5heyZUxr6V6Qd0jOy9wN4csax5eCZjNPDwxZLuMvkMEWA/cbQD2i8ea2N0VeXdCPPyop+uXF0/vaz3i69NBpQTlQPY84zu5KKb8HbvugUHhNjst5241tgf/yLOr8atBzxAHaHKfXZ+TGXje9tgfok7WLjFlsqW0ilQSJ3s3Wi4t7NtzJgMrR01e0HrIb1av2Cxa3dVs2qqq3ms930JfMaWO34SuBoJEoduINQd87IqTa1sBTUzC8Hl7iZH78GzqXpD22TVx7OrDv4T6UR7VfMmdHV7IFk/8VY6uNPLNC94Dpwdp7RgqdWQP26rnQtriIEVN6wvbuC+5u3HD6d+TB5My9D2NiV2V+UgaepZvUXsUxuP9pOCUwRIK5/iMCMXFMDz6RdhC88S/+Gjb9RBq5rdhT8kIyIN9vEG+RbPIQnK2OTncMSqqa0TB+CEghupjt2ZSuDGlE2eHxj3wD1pk2RTKMK54Xxng9vrPbisg5VJHK2M57kRbfa7hXkmNdOUjM80sNGTI+AC7HaZLRHbGNiIu9OFmx5CUuKgWm9MMmOULJLGkiPs9PkkNncI1dvV+hrGKUzGDmgFWjROBalYgJYOdT8ciwbhwBiVNCJGQaLFwWk9PYqg6Cynz2qpmGVJ1oaqEGmGqQp2Fe5lsWoS+h54OI5GB+z157RDy7KU0EuhsrRBmO4rebfPfuV3IjSaYoZzRSsxu99EuxLEc9tfN9hSsqnQgE07t3Aced4YIB10RzNc0fybp/SgJQIAjTuhPG2VlZUWXOKODZ77i5ShyVclwxapBFCB0HRH2oXdTN3e3Wb6jeOC8SiSTHHSmGYWxVcoislnlAcGQOY58Zyjp32ShbkoKBU/ujM6vxNXIjbf/CZqlNl9hopvBQPKv1jwJS4GSInh1CEBnZT0nC7YRjFvfz9SdsC7V7HAlQC3m4Fc+0jRluRfXnylDgavv1Cf/8sLBv8FxCdUXQ==')).decode())\""
+constraints:
+- Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md, MISSIONS_INDEX.md, TWO_REPO_CURRENT_MISSIONS.json, and delete missions/two-repo-101-phase2-invocation-audit-split-report.yaml via the exact command; do not commit; do not run extra commands; do not edit product code, tests, evidence, or other missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: documentation/metadata only; no Python source is changed.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- missions/two-repo-101-phase2-invocation-audit-split-report.yaml
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase 2 invocation-audit split checkpoint'' in r and ''Status: NOT CLOSED'' in r and ''core **13698 lines across 28 files**'' in r and ''20 Tether + 8 QED core files'' in r and ''1712320e878e'' in r and ''8bc7a74ae343'' in r and ''20689896a95d'' in r and ''5f0f20d12036'' in r and ''b727890c400a'' in r; idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(''`''+p.stem+''`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert all(n in m[''current_missions''] for n in [''qed-53-phase2-dead-import-cleanup'',''qed-54b-phase2-split-invocation-audit-redo'',''qed-55-phase2-core-scope-update'',''two-repo-100-phase2-split-core-accounting'',''two-repo-101b-phase2-invocation-audit-split-report-redo'']); print(''SPLIT
+    REPORT VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
