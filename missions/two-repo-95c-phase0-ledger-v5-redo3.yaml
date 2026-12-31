@@ -1,0 +1,63 @@
+mission:
+  name: two-repo-95c-phase0-ledger-v5-redo3
+  goal: "Phase 0 Ledger v5 amendment redo3 (documentation/metadata only; no product or test code changes). Append exactly the five operator pre-authorized measurement changes (a)-(e) to TWO_REPO_OBJECTIVE_LEDGER.md using the exact command below, including the generated Tier 0 critical-function enumeration by module and the Tier 0 TCB inventory, and delete both failed precursor mission YAMLs. Run ONLY the exact command; make no other edits and do not add or reorder any ledger rows.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify TWO_REPO_OBJECTIVE_LEDGER.md and delete missions/two-repo-95-phase0-ledger-v5.yaml and missions/two-repo-95b-phase0-ledger-v5-redo.yaml, strictly via the exact command; do not manually edit files or commit; do not edit product/test code, evidence, or other missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: documentation/metadata only; no Python source is modified.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- TWO_REPO_OBJECTIVE_LEDGER.md
+- missions/two-repo-95-phase0-ledger-v5.yaml
+- missions/two-repo-95b-phase0-ledger-v5-redo.yaml
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - python3 -c "from pathlib import Path; t=Path('TWO_REPO_OBJECTIVE_LEDGER.md').read_text(); s=' '.join(t.split('## Ledger v5 amendment',1)[1].split()); assert all(x in s for x in ['(a) String-literal mutant classification by site','(b) Mutation execution order','(c) Tracked evidence complexity','(d) Trusted computing base Tier 0 scope','(e) Tier 0 critical functions enumerated by name per module','contract strings','docstrings and non-contract strings are advisory','Raw and contract kill rates are always reported side by side','fastest likely killers first','full frozen canonical suite has run','Minification is not reduction','tampered HEAD, model, verdict, session, and kill-rate inputs that must fail closed','scripts/opencode_tty.py','tools/two_repo_cleanroom_gate.py','tools/enumerate_mutations.py','../QED/evaluate_holdout.py','parse_review_verdict','build_statement_binding']); assert 'src/tether/kernel.py' not in s; assert not Path('missions/two-repo-95-phase0-ledger-v5.yaml').exists();
+    assert not Path('missions/two-repo-95b-phase0-ledger-v5-redo.yaml').exists(); print('LEDGER V5 VERIFY OK')"
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
