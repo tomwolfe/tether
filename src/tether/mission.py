@@ -499,8 +499,3 @@ def _format_validation_error(e: ValidationError) -> str:
         loc = ".".join(str(x) for x in err["loc"]) or "<root>"
         parts.append(f"{loc}: {err['msg']}")
     return "Invalid mission: " + "; ".join(parts)
-
-
-def validate_mission_file(path: str | Path) -> MissionContract:
-    """Load and validate; raises MissionError with a readable message on failure."""
-    return load_mission(path)
