@@ -1,0 +1,161 @@
+mission:
+  name: two-repo-92b-phaseB-prune-mission-files-redo
+  goal: "Phase B complexity subtraction redo and report update: delete superseded\
+    \ Tether mission YAML files (including the failed two-repo-92 metadata), retain\
+    \ dogfood-test-pinned missions plus selected final missions and this redo, regenerate\
+    \ Tether MISSIONS_INDEX.md, prune TWO_REPO_CURRENT_MISSIONS.json current_missions\
+    \ to retained mission stems, and prepend corrected report section. Run exactly\
+    \ this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only delete superseded files under missions/*.yaml and modify MISSIONS_INDEX.md,
+  TWO_REPO_CURRENT_MISSIONS.json, and TWO_REPO_CURRENT_FAILURE_REPORT.md via the exact
+  command; do not commit; do not edit product code, tests, evidence, or other docs.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator;
+  never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: no Python source file is changed (mission metadata
+  and report only).'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- missions/*.yaml
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; keep=['' '', '' '', '' '',
+    '' '', '' '', '' '', '' '', '' '', '' '', '' '', '' '', '' '', '' '', '' '', ''
+    '', '' '', '' '', '' '', '' '', '' '', "''", "''", "''", "''", "''", "''", "''",
+    "''", "''", "''", "''", "''", "''", "''", "''", "''", "''", "''", "''", "''",
+    "''", "''", "''", "''", "''", "''", "''", "''", "''", "''", "''", "''", "''",
+    "''", "''", "''", "''", "''", "''", "''", "''", "''", '','', '','', '','', '','',
+    '','', '','', '','', '','', '','', '','', '','', '','', '','', '','', '','', '','',
+    '','', '','', '','', '','', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'',
+    ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'',
+    ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'',
+    ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'',
+    ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'',
+    ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'',
+    ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'',
+    ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'',
+    ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'',
+    ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'',
+    ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''-'', ''0'', ''0'', ''0'',
+    ''0'', ''1'', ''1'', ''1'', ''1'', ''1'', ''1'', ''1'', ''1'', ''1'', ''1'', ''1'',
+    ''2'', ''2'', ''2'', ''2'', ''3'', ''3'', ''3'', ''4'', ''4'', ''4'', ''4'', ''5'',
+    ''5'', ''6'', ''6'', ''6'', ''7'', ''7'', ''7'', ''7'', ''7'', ''8'', ''8'', ''8'',
+    ''8'', ''8'', ''8'', ''8'', ''8'', ''8'', ''8'', ''8'', ''8'', ''8'', ''9'', ''9'',
+    ''9'', ''9'', ''9'', ''A'', ''B'', ''B'', ''B'', ''B'', ''B'', ''B'', ''B'', ''B'',
+    ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'',
+    ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'',
+    ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'',
+    ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''a'', ''b'', ''b'', ''b'', ''b'', ''b'',
+    ''b'', ''b'', ''b'', ''b'', ''b'', ''b'', ''c'', ''c'', ''c'', ''c'', ''c'', ''c'',
+    ''c'', ''c'', ''c'', ''c'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'',
+    ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'',
+    ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'', ''d'',
+    ''d'', ''d'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'',
+    ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'',
+    ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'',
+    ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'',
+    ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'',
+    ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'',
+    ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'',
+    ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'',
+    ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'',
+    ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''e'', ''f'', ''f'', ''f'', ''f'', ''f'',
+    ''f'', ''f'', ''g'', ''g'', ''g'', ''g'', ''g'', ''g'', ''g'', ''g'', ''h'', ''h'',
+    ''h'', ''h'', ''h'', ''h'', ''h'', ''h'', ''h'', ''h'', ''h'', ''h'', ''h'', ''h'',
+    ''h'', ''h'', ''h'', ''h'', ''h'', ''h'', ''h'', ''h'', ''h'', ''i'', ''i'', ''i'',
+    ''i'', ''i'', ''i'', ''i'', ''i'', ''i'', ''i'', ''i'', ''i'', ''i'', ''i'', ''i'',
+    ''i'', ''i'', ''i'', ''i'', ''i'', ''i'', ''i'', ''i'', ''i'', ''i'', ''i'', ''i'',
+    ''k'', ''k'', ''k'', ''k'', ''l'', ''l'', ''l'', ''l'', ''l'', ''l'', ''l'', ''l'',
+    ''l'', ''l'', ''l'', ''l'', ''l'', ''l'', ''l'', ''l'', ''l'', ''l'', ''l'', ''l'',
+    ''l'', ''l'', ''l'', ''l'', ''l'', ''l'', ''l'', ''m'', ''m'', ''m'', ''m'', ''m'',
+    ''n'', ''n'', ''n'', ''n'', ''n'', ''n'', ''n'', ''n'', ''n'', ''n'', ''n'', ''n'',
+    ''n'', ''n'', ''n'', ''n'', ''n'', ''n'', ''n'', ''n'', ''n'', ''n'', ''o'', ''o'',
+    ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'',
+    ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'',
+    ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'',
+    ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'',
+    ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'',
+    ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''o'', ''p'', ''p'', ''p'',
+    ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'',
+    ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'',
+    ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'',
+    ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''p'', ''r'',
+    ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'',
+    ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'',
+    ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'',
+    ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'',
+    ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'',
+    ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''r'', ''s'', ''s'', ''s'', ''s'', ''s'',
+    ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'',
+    ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'',
+    ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''s'', ''t'', ''t'', ''t'', ''t'',
+    ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'',
+    ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'',
+    ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'',
+    ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'',
+    ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''t'', ''u'', ''u'',
+    ''u'', ''u'', ''u'', ''u'', ''u'', ''u'', ''u'', ''u'', ''u'', ''u'', ''u'', ''u'',
+    ''u'', ''u'', ''u'', ''u'', ''u'', ''u'', ''u'', ''u'', ''u'', ''v'', ''v'', ''w'',
+    ''w'', ''w'', ''w'', ''w'', ''w'', ''w'', ''w'', ''w'', ''w'', ''w'', ''w'', ''w'',
+    ''w'', ''w'', ''w'', ''w'', ''w'', ''w'', ''y'', ''y'', ''y'', ''y'', ''y'', ''{'',
+    ''}'']; files=sorted(Path(''missions'').glob(''*.yaml'')); assert [p.stem for
+    p in files]==sorted(keep), [p.stem for p in files]; assert len(files)>=20; assert
+    not Path(''missions/two-repo-92-phaseB-prune-mission-files.yaml'').exists(); idx=Path(''MISSIONS_INDEX.md'').read_text();
+    assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(f''`{p.stem}`''
+    in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text());
+    assert len(m[''current_missions''])==35, len(m[''current_missions'']); assert
+    ''two-repo-92b-phaseB-prune-mission-files-redo'' in m[''current_missions''] and
+    ''qed-45-phaseB-prune-mission-files'' in m[''current_missions''] and ''two-repo-92-phaseB-prune-mission-files''
+    not in m[''current_missions'']; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text();
+    assert ''Phase B mission-file pruning'' in r and ''NOT CLOSED'' in r and ''core
+    **13662**'' in r and ''0d507ac62d06'' in r; print(''M92B PRUNE VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+    tests/test_core.py tests/test_safety.py
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
