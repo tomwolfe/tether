@@ -1,0 +1,67 @@
+mission:
+  name: two-repo-89-phaseB-delete-aurelius-residue
+  goal: "Phase B subtraction and report update: delete quarantined portfolio tool residue `tools/aurelius_gap3_impl.patch` and `tools/aurelius_tier1_expected.json`, refresh mission metadata, and prepend the report section. Run exactly this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only delete tools/aurelius_gap3_impl.patch and tools/aurelius_tier1_expected.json and modify MISSIONS_INDEX.md, TWO_REPO_CURRENT_MISSIONS.json, and TWO_REPO_CURRENT_FAILURE_REPORT.md via the exact command; do not commit; do not edit product code, tests, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: no Python source file is changed; deleted files are quarantined non-Python portfolio patch/expected residue and the rest is documentation/metadata.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- tools/aurelius_gap3_impl.patch
+- tools/aurelius_tier1_expected.json
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- .pytest_cache/**
+- .mypy_cache/**
+- .ruff_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; assert not Path(''tools/aurelius_gap3_impl.patch'').exists() and not Path(''tools/aurelius_tier1_expected.json'').exists(); idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(f''`{p.stem}`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert ''two-repo-89-phaseB-delete-aurelius-residue'' in m[''current_missions'']; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase B tool residue deletion'' in r and ''548 deleted lines'' in r and ''NOT CLOSED'' in r; print(''M89 TOOL RESIDUE VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py tests/test_safety.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
