@@ -1,0 +1,63 @@
+mission:
+  name: two-repo-99-phase2-tactic-split-report
+  goal: "Phase 2 tactic-split checkpoint report (documentation/metadata only; no product or test code changes). Prepend the live checkpoint section to TWO_REPO_CURRENT_FAILURE_REPORT.md, regenerate Tether MISSIONS_INDEX.md, and register qed-51, qed-52, two-repo-98b, and this mission in TWO_REPO_CURRENT_MISSIONS.json. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md, MISSIONS_INDEX.md, and TWO_REPO_CURRENT_MISSIONS.json via the exact command; do not commit; do not run extra commands; do not edit product code, tests, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: documentation/metadata only; no Python source is changed.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase 2 tactic-split checkpoint'' in r and ''Status: NOT CLOSED'' in r and ''core **13683 lines across 26 files**'' in r and ''7dff31a5dc82'' in r and ''5de739e24654'' in r and ''e2034785c87c'' in r and ''ac4d3b41eecb'' in r; idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(''`''+p.stem+''`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert all(n in m[''current_missions''] for n in [''qed-51-phase2-split-tactic-selection'',''qed-52-phase2-core-scope-update'',''two-repo-98b-phase2-tactic-core-accounting-redo'',''two-repo-99-phase2-tactic-split-report'']); print(''TACTIC SPLIT REPORT VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
