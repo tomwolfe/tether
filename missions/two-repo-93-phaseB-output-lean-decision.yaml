@@ -1,0 +1,66 @@
+mission:
+  name: two-repo-93-phaseB-output-lean-decision
+  goal: "Phase B explicit output.lean decision and report update (documentation/metadata only; no product or test code changes). Record KEEP output.lean tracked with guard in the keep/delete table, refresh mission index/current missions, and prepend the report section. Run exactly this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify TWO_REPO_PHASE1_KEEP_DELETE.md, MISSIONS_INDEX.md, TWO_REPO_CURRENT_MISSIONS.json, and TWO_REPO_CURRENT_FAILURE_REPORT.md via the exact command; do not commit; do not edit product/test code, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: documentation/metadata only; no Python source is modified.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- TWO_REPO_PHASE1_KEEP_DELETE.md
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- .pytest_cache/**
+- .mypy_cache/**
+- .ruff_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; t=Path(''TWO_REPO_PHASE1_KEEP_DELETE.md'').read_text(); assert ''| QED artifact | `output.lean` | keep tracked with guard |'' in t; idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(f''`{p.stem}`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert ''two-repo-93-phaseB-output-lean-decision'' in m[''current_missions'']; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase B output.lean decision'' in r and ''KEEP `output.lean` tracked with guard'' in r and ''NOT CLOSED'' in r and ''core **13662**'' in r; print(''M93 OUTPUT LEAN DECISION VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py tests/test_core.py tests/test_safety.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
