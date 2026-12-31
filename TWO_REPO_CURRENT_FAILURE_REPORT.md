@@ -1,3 +1,17 @@
+## Current pass update (Phase 3 QED dead-code ablation checkpoint, 2026-12-31)
+
+This section supersedes the prior ablation checkpoint for live state; earlier sections remain historical evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `86cca776f6cf8e402046006e32fb8d719c0e50b5`, QED `92f4f609b357da0f5dfbd20084a30895a51d4c77`; trees clean before this report mission.
+- Phase 3 QED ablation deletion: genuine mission `qed-57b-phase3-dead-code-cleanup-redo` (session `5caf50420cd9`, model `opencode-go/deepseek-v4.1-flash`, review approve) deleted the unused `TRACE_NAME` constant and comment from `artifact_guard.py`, the unused top-level `tempfile` import from `lean_invocation.py`, and the unused `json` and `Path` imports from `agentic_pipeline.py`; failed precursor `qed-57` (session `8616f853d75a`) was reverted and its mission YAML deleted. Genuine mission `qed-58-phase3-index-update` (session `657bf19f2cc8`, review approve) refreshed QED's mission index. Ablation report: core delta **-8 LOC** (13682 -> 13674); mutants removed **2** deterministic operator-v2 mutants; tests deleted **0**; utility effect **none** (dead code, full 671-test QED suite passed).
+- Live complexity: core **13674 lines across 28 files** (<=13,700 cap MET); extended total **68250** (core=13674, scripts=5044, tools=3837, tests=40838, equivalence_registries=344, mission_files=4513 across 63 files). Tracked evidence: **31 files / 994698 bytes / 27642 records** (total files 201). Test LOC is 40838 (net -15 vs pass baseline 40,853). Tether mission YAML count refreshed to 36.
+- Canonical mutation freshness: 12 live, 9 stale (`agentic_pipeline.py`, `artifact_guard.py`, `claim_binding.py`, `parser.py`, `src/tether/adapters/__init__.py`, `src/tether/adapters/base.py`, `src/tether/audit.py`, `src/tether/cli.py`, `src/tether/git_safety.py`), 7 missing (`lean_audit.py`, `lean_invocation.py`, `src/tether/mission.py`, `src/tether/models.py`, `src/tether/orchestrator.py`, `src/tether/review_policy.py`, `tactic_selection.py`). Timeout adjudication: 373 total, 373 unresolved. Mutation closure is NOT established.
+- Objective vector (live artifacts, fail-closed): false_green_count=0 observed; semantic_mismatch_count=null; unreproducible_gate_count=0 at the re-baseline fresh-clone gate (final gate re-run after this report); surviving_non_equivalent_mutants=null; stale_or_contradictory_claims=0 observed after this refresh; sibling_repo_dependencies=0 observed; human_rescue_events=0 current pass; utility_deficit=null; median_sends_to_success=2.0; core_lines_of_code=13674.
+- Residual work: Fake-Lean fidelity contract and real-Lean public/sealed utility evaluation; survivor-closure test consolidation; Phase 4 mutation refresh and 373 timeout adjudications; two independent saturation passes.
+- Next smallest mission: Phase 4 canonical mutation refresh for `src/tether/review_policy.py` with a resumable gitignored cache and complete summary committed through a no-product-code mission.
+
 ## Current pass update (Phase 3 ablation checkpoint, 2026-12-31)
 
 This section supersedes the prior docs-truth checkpoint for live state; earlier sections remain historical evidence.

@@ -62,7 +62,10 @@
     "qed-56-phase2-docs-truth-update",
     "two-repo-104-phase2-docs-truth-checkpoint-report",
     "two-repo-105-phase3-delete-unused-capability-flags",
-    "two-repo-106d-phase3-ablation-checkpoint-report-redo3"
+    "two-repo-106d-phase3-ablation-checkpoint-report-redo3",
+    "qed-57b-phase3-dead-code-cleanup-redo",
+    "qed-58-phase3-index-update",
+    "two-repo-107-phase3-qed-dead-code-ablation-report"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
