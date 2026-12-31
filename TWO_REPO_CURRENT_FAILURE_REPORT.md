@@ -1,3 +1,17 @@
+## Current pass update (Phase 2 invocation-audit split checkpoint, 2026-12-31)
+
+This section supersedes the prior tactic-split checkpoint for live state; earlier sections remain historical evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `4f279073464beb37670b865e73cb1a2fc1346033`, QED `329b7fe2d1066a4e5cc4cd495e914d34d0c327e6`; trees clean before this report mission.
+- Phase 2 QED split completed structurally: genuine mission `qed-53-phase2-dead-import-cleanup` (session `1712320e878e`, review approve) deleted 11 stale imports plus one dead local left by the extractions; genuine mission `qed-54b-phase2-split-invocation-audit-redo` (session `8bc7a74ae343`, review approve) extracted active Lean invocation into `lean_invocation.py` and audit/axiom-report helpers into `lean_audit.py`, mixed them into `LeanAgenticPipeline`, and preserved all re-exports including `_output_line_for_match`, `_ANSI_ESCAPE_RE`, `ALLOWED_AXIOMS`, and `_validate_clean_axiom_report`; failed precursor `qed-54` (session `b727890c400a`) was reverted and its mission YAML deleted. Genuine mission `qed-55-phase2-core-scope-update` (session `20689896a95d`, review approve) declared both new modules core and refreshed the QED index. Genuine mission `two-repo-100-phase2-split-core-accounting` (session `5f0f20d12036`, review approve) added them to Tether's complexity/report core lists and ledger section 1.2.
+- Live complexity: core **13698 lines across 28 files** (<=13,700 cap MET; 20 Tether + 8 QED core files); extended total **67597** (core=13698, scripts=4922, tools=3837, tests=40852, equivalence_registries=344, mission_files=3944 across 54 files). Test LOC is 40852 (net -1 vs pass baseline 40,853). Tether mission YAML count refreshed to 30. Tracked tether evidence accounting per v5(c) remains open.
+- Canonical mutation freshness: 12 live, 9 stale (`agentic_pipeline.py`, `artifact_guard.py`, `claim_binding.py`, `parser.py`, `src/tether/adapters/__init__.py`, `src/tether/adapters/base.py`, `src/tether/audit.py`, `src/tether/cli.py`, `src/tether/git_safety.py`), 7 missing (`lean_audit.py`, `lean_invocation.py`, `src/tether/mission.py`, `src/tether/models.py`, `src/tether/orchestrator.py`, `src/tether/review_policy.py`, `tactic_selection.py`). Timeout adjudication: 373 total, 373 unresolved. Mutation closure is NOT established.
+- Objective vector (live artifacts, fail-closed): false_green_count=0 observed; semantic_mismatch_count=null; unreproducible_gate_count=0 at the re-baseline fresh-clone gate (final gate re-run after this report); surviving_non_equivalent_mutants=null; stale_or_contradictory_claims=0 observed after this refresh; sibling_repo_dependencies=0 observed; human_rescue_events=0 current pass; utility_deficit=null; median_sends_to_success=2.0; core_lines_of_code=13698.
+- Residual work: Fake-Lean fidelity contract and real-Lean public/sealed utility evaluation; evidence-complexity accounting per v5(c); Tether ablation subtraction and parametrized survivor-closure tables; mutation refresh and 373 timeout adjudications; two saturation passes.
+- Next smallest mission: implement evidence-complexity accounting per v5(c) in `scripts/complexity_accounting.py` with updated behavioral tests, then begin Phase 3 ablation subtraction and Phase 4 mutation refresh.
+
 ## Current pass update (Phase 2 tactic-split checkpoint, 2026-12-31)
 
 This section supersedes the prior continuation checkpoint for live state; earlier sections remain historical evidence.

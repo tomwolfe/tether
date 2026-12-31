@@ -5,13 +5,15 @@ current pass final mission files are retained. Superseded redo missions, failed 
 historical portfolio missions, and quarantine-era mission YAML files were deleted
 to meet the amended mission-count cap and minimize tracked complexity.
 
-Retained mission YAML files: 28.
+Retained mission YAML files: 30.
 
 | Mission | Path | Basis |
 |---|---|---|
 | `dogfood-14-real-adapter-and-operational-intelligence` | `missions/dogfood-14-real-adapter-and-operational-intelligence.yaml` | retained final mission |
 | `dogfood-21-budget-guardrails` | `missions/dogfood-21-budget-guardrails.yaml` | retained final mission |
 | `dogfood-40-cleanroom-killrate-closure` | `missions/dogfood-40-cleanroom-killrate-closure.yaml` | retained final mission |
+| `two-repo-100-phase2-split-core-accounting` | `missions/two-repo-100-phase2-split-core-accounting.yaml` | retained final mission |
+| `two-repo-101b-phase2-invocation-audit-split-report-redo` | `missions/two-repo-101b-phase2-invocation-audit-split-report-redo.yaml` | retained final mission |
 | `two-repo-65-phase1-keep-delete-table-ode` | `missions/two-repo-65-phase1-keep-delete-table-ode.yaml` | retained final mission |
 | `two-repo-68-phase1-tether-subtraction` | `missions/two-repo-68-phase1-tether-subtraction.yaml` | retained final mission |
 | `two-repo-77b-phase1-utility-hardening-redo` | `missions/two-repo-77b-phase1-utility-hardening-redo.yaml` | retained final mission |

@@ -51,7 +51,12 @@
     "qed-51-phase2-split-tactic-selection",
     "qed-52-phase2-core-scope-update",
     "two-repo-98b-phase2-tactic-core-accounting-redo",
-    "two-repo-99-phase2-tactic-split-report"
+    "two-repo-99-phase2-tactic-split-report",
+    "qed-53-phase2-dead-import-cleanup",
+    "qed-54b-phase2-split-invocation-audit-redo",
+    "qed-55-phase2-core-scope-update",
+    "two-repo-100-phase2-split-core-accounting",
+    "two-repo-101b-phase2-invocation-audit-split-report-redo"
   ],
   "quarantined_historical_artifacts": [
     "TWO_REPO_FINAL_REPORT.md",
