@@ -1,0 +1,64 @@
+mission:
+  name: two-repo-104-phase2-docs-truth-checkpoint-report
+  goal: "Phase 2 docs-truth checkpoint report (documentation/metadata only; no product or test code changes). Add the three new QED core keep rows to TWO_REPO_PHASE1_KEEP_DELETE.md, prepend the live checkpoint section to TWO_REPO_CURRENT_FAILURE_REPORT.md, regenerate Tether MISSIONS_INDEX.md, and register qed-56 and this mission in TWO_REPO_CURRENT_MISSIONS.json. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify TWO_REPO_PHASE1_KEEP_DELETE.md, TWO_REPO_CURRENT_FAILURE_REPORT.md, MISSIONS_INDEX.md, and TWO_REPO_CURRENT_MISSIONS.json via the exact command; do not commit; do not run extra commands; do not edit product code, tests, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: documentation/metadata only; no Python source is changed.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- TWO_REPO_PHASE1_KEEP_DELETE.md
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; k=Path(''TWO_REPO_PHASE1_KEEP_DELETE.md'').read_text(); assert ''`tactic_selection.py` | keep'' in k and ''`lean_invocation.py` | keep'' in k and ''`lean_audit.py` | keep'' in k; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase 2 docs-truth checkpoint'' in r and ''Status: NOT CLOSED'' in r and ''core **13698 lines across 28 files**'' in r and ''8c51c41db85d'' in r; idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(''`''+p.stem+''`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text()); assert all(n in m[''current_missions''] for n in [''qed-56-phase2-docs-truth-update'',''two-repo-104-phase2-docs-truth-checkpoint-report'']); print(''DOCS TRUTH REPORT VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
