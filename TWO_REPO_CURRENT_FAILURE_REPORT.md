@@ -1,5 +1,21 @@
 # Bounded Two-Repository Failure Report - Tether / QED
 
+## Current pass update (Phase B mission-file pruning, 2026-12-30)
+
+This section supersedes the Phase B untracked_helper deletion section for live state; earlier sections remain historical evidence.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Pre-report live HEADs: Tether `19f4accdb745a79bc7f66e5053efd047bc25654f`, QED `4d34adabb53fdd7298c3ddc9aa228fa9875a5e82`; trees clean before this report mission.
+- Failed initial pruning report `two-repo-92-phaseB-prune-mission-files`, session `0d507ac62d06`, mistakenly stated 38 QED deletions while commit `4d34ada` deleted 39 mission YAMLs, omitted the report lines from tracked-line totals, and left pruned names in current_missions; review rejected it. Redo `two-repo-92b-phaseB-prune-mission-files-redo`, session `cdb6ca0e6fc9`, fixed the report/metadata and passed tests but failed verification because its verification keep-list literal was malformed; no product change from either failed attempt was committed. Subsequent `two-repo-92c-phaseB-prune-mission-files-redo2` session `67107cf95240` failed before changes because its KEEP entry named `...redo` instead of `...redo2`; `two-repo-92d-phaseB-prune-mission-files-redo3` session `64afd453b1a9` passed tests but failed verification because its checked-in verification list still named `...redo2` instead of the actual mission stem; no product change from any failed attempt was committed. This redo fixes the retained mission stem in both script and verification.
+- Phase B mission-file pruning: QED mission `qed-45-phaseB-prune-mission-files` (session `732e1cfb6896`, model pinned, review approve, commit `4d34adabb53fdd7298c3ddc9aa228fa9875a5e82`) retained 14 QED mission YAML files and deleted 39 superseded mission files (commit 4d34ada changed 40 files with 18 insertions and 3,863 deletions). Genuine Tether mission `two-repo-92e-phaseB-prune-mission-files-redo` retained 21 Tether mission YAML files and deleted 151 superseded files (13721 lines), refreshing Tether MISSIONS_INDEX.md. Combined retained mission files are 35 (cap met).
+- Live complexity: core **13662** (<=13,700 cap MET); accounting-v3 extended total **66345** (core=13662, scripts=4916, tools=3837, tests=40853, equivalence_registries=344, mission_files=2733 across 35 files). Total tracked non-LICENSE lines across both repos after this report write: Tether 93359 + QED 22464 = 115823.
+- Canonical mutation freshness unchanged: 14 live, 7 stale, 4 missing. Stale: src/tether/adapters/__init__.py, src/tether/adapters/base.py, src/tether/audit.py, src/tether/cli.py, src/tether/git_safety.py, parser.py, agentic_pipeline.py. Missing: src/tether/mission.py, src/tether/models.py, src/tether/orchestrator.py, src/tether/review_policy.py. Timeout adjudication remains 350 unresolved; no refreshed reports merged.
+- Objective vector (fail-closed): false_green_count=0 observed; semantic_mismatch_count=null (not re-run); unreproducible_gate_count=0 observed at prior fresh-clone gate (later changes delete superseded mission metadata/docs only); surviving_non_equivalent_mutants=null; stale_or_contradictory_claims>0 (stale/missing mutation evidence remains); sibling_repo_dependencies=0 observed in core; human_rescue_events=0 current pass; utility_deficit=null; median_sends_to_success=2.0 over current successful model-pinned approved sessions; core_lines_of_code=13662.
+- Phase B exit decision: NOT MET (statement-binding/subtraction work remains). Next smallest mission: refresh canonical operator-v2 measurement for one missing module (`review_policy.py` or `models.py`) with complete resumable cache, then adjudicate artifact_guard/agentic_pipeline timeouts.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
 ## Current pass update (Phase B untracked_helper deletion, 2026-12-30)
 
 This section supersedes the Phase B audit_system_state deletion section for live state; earlier sections remain historical evidence.
