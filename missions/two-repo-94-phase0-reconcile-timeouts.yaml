@@ -1,0 +1,61 @@
+mission:
+  name: two-repo-94-phase0-reconcile-timeouts
+  goal: "Phase 0 timeout reconciliation (evidence only; no product or test code changes). Reconcile the 373 timeout rows in evidence/mutation_reports with the timeout adjudication registry by adding the 23 missing QED artifact_guard.py timeout entries and updating total_timeouts/unresolved to 373. Run exactly this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('eJytVU1v2zAMvftXcNhB9pq663oYkCGnrgOKfXQbulNXGKrFpNpsyZPktEGx/z7qI4ndptiALpdIIvVIPlLPsu20cfDDapXNjW6h4+66kVcgo+EzbbMOZmGRM1xKgarGAydb1L2ruPjRC1lzJ7UqPQorMkHuflk2mgubd6VBLiqHty4viow2ZCMXZtBxqVAAt5DwoG64tW9AaXBoWqkCMFzhNV9KbejQOqB/vOW1Aysd7ukODXf+7Fcvl7zx6QG58atG2mtCX6FjFLUbZ3WvnrZ3IVRFjlS3Pfhy8rbixsk5BaoWPTei6lapwnFBeCutk2pR/cSVpSB3OV4wD8MuJ0DLVou+wbTxKaflOnF2WcDc5w9SgbhgqJyRaNnl74wLgZ7Nl5l3MN6BgAmlN0u51IacphnQT87BlAt0OaPCXW9ZAc+I4cQqi07+V2tFufYYDihhAs8D5DrhsNmmbLYpm1HK67Aeg9IakfBIuGFtJe86VCK/27iy4SixKbBeGbS6WaJgk61XrXvlUFTcVj9l05BxCu94Y3HgM5eU/PReKVtzOnrcYVPmdFz0wCVOccDwi5GFiEzYidStMXA5HbA6MMXGTbddi8bfkeoRwSUNRk6LaIpTsjeDw4weD9KrTXMzg1dHk7jJiHynHW+qhE49oN7Ta8mHbSm834B472P7Nj/cPaF+ADDO3ah7hY89xAm4mwfqnoY7wAm4QvKF0paGQtED3uiGWjwtzOOwIerDQfz3aA/vko6k3u1s1AyOXh8BVwIe9CeYsufwFemx1TT5wBckq6STuESzAkujS8MQdQ2MvoEb6a6h7Rsnu0bW0q3KKP21plRqz4Bdy/9xSNRkdM1LW9rmRdSjzpdoyQ/F3/SURHPR6KucvUgaWkSRMGNVNvc+Ft7Fh7JB+nYIX1Ihe0/8ZjvFLwSkSi5yMxC8odzZrdzZkdxdxveVmjmg4n+J/ab/keoZJMsEcj9T/rSkoe/REi+TMGfJY3gcLu9v767z3Q+WIuvKG0NJRX4D76JvO5uLCeVDnXOzw0noaJCZ2bnpsYA9YN/9d70zUhHJ56cfT86+ncPXk+OzT8enH07g7D2b7JrbIvsDMTm78g==')).decode())\""
+constraints:
+- Only modify evidence/timeout_adjudication.json via the exact command; do not commit; do not edit product/test code, other evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: no Python source is modified (evidence registry only).'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- evidence/timeout_adjudication.json
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - python3 -c "import json; from pathlib import Path; d=json.loads(Path('evidence/timeout_adjudication.json').read_text()); assert d['total_timeouts']==373 and d['unresolved']==373 and len(d['entries'])==373; assert sum(1 for e in d['entries'] if e['module']=='artifact_guard.py')==23; print('TIMEOUT RECONCILE VERIFY OK')"
+  - python3 -m pytest -q -p no:cacheprovider tests/test_enumerate_mutations.py tests/test_complexity_accounting.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
