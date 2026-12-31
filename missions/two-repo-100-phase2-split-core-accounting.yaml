@@ -1,0 +1,63 @@
+mission:
+  name: two-repo-100-phase2-split-core-accounting
+  goal: "Phase 2 accounting/ledger update: add lean_invocation.py and lean_audit.py to QED's declared core module lists in scripts/complexity_accounting.py and scripts/two_repo_report.py, and list both modules and the revised agentic_pipeline description in ledger section 1.2. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('eJy1VU1vGjEQvfMrRrnsoi6QXiv1QJNVmhYFRGirSpE2jncIVoxt2YbArT+iv7C/pGMbNnyEU1MOsGs/v3nzZjyIudHWg1u71tTqORjmZ1I8gEjrI3ptcQYf41OeOW6F8a7H9dxIXAm/rhjneqG8UI9ds87aLWuO0P5ZVxZN+rI+4STWDXDyY1iNy9GwGn76Ul5Mrr+X1aC8vCrH3XlNUDEFJmWenUlkqhJqqTnzQisiOisyEApM1yKrK48rn7eBqRo2YLaohT+Fm2oLJiznnBVgTbv9oQX0MVYoT6rKyedyDO/Pz6E/GJf9y5/QH40G1+UlaQo4cq0bTMjP263IRcns0iU2R2mGnd3QcUPL4EAWHs88417wyqFE3qR2p7IIZM4hFSPgid3FNfLklB9K+4hL4bcSHMU3knHMiaeIZO82wV+juVMvWy8mkqIC3if5MadnKzympFy7FeJQXfcy3WTZgftXcryHP79+g1lYhP7tpFNbsUQFCQgNEIyWgq+DpPzWM49zVP52xgwWcKWZjGsFuLACUzrsCqBUFf0wr+eCd5xHA6FptROBsd0N3h76qvCZpOZvozXbup+9seotLak8LlwSKZyWRF7DgACRQUi0PWM1R+fg5QTkAbEvthaO6yXadQED9oSAaimsVkE9tY1lXCLwGfIn0rkSNDPSrQZcIV+clrltogOFcTne2EjW2ZAtmRR1kjhDadC6A0edtnYNNfpkewF+htrivKPYHHdz8KQYe8x6ETyG0LA0q6LGOFmyf3fx8MpRQ1Xskfyixkitv3mrjDAohcImhl9T8YWaokXFqRtiKLftFqBjaFlKMFUKNkI2i9GGXqrDI51ypxJuakJN/h/EpWsQ5GlLzeH8dmMqFJPwIFRNInp2oZLM7vFsa1Q1M+5obG0hxW4WYSDtzzbabKZUGEf7Q+qV6X5xMfx2M7m+ueqlvx0YfqXm+AuOH2Pt')).decode())\""
+constraints:
+- Only modify scripts/complexity_accounting.py, scripts/two_repo_report.py, and TWO_REPO_OBJECTIVE_LEDGER.md via the exact command; do not commit; do not run extra commands; do not edit product code, tests, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- Mutation gate is not enabled in this mission; full operator-v2 mutation is measured separately in Phase 4.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- scripts/complexity_accounting.py
+- scripts/two_repo_report.py
+- TWO_REPO_OBJECTIVE_LEDGER.md
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - "python3 -c \"from pathlib import Path; import sys; sys.path.insert(0,'scripts'); import complexity_accounting as ca; assert 'lean_invocation.py' in ca._QED_CORE_FILES and 'lean_audit.py' in ca._QED_CORE_FILES; r=Path('scripts/two_repo_report.py').read_text(); assert '\\\"lean_invocation.py\\\",' in r and '\\\"lean_audit.py\\\",' in r; l=Path('TWO_REPO_OBJECTIVE_LEDGER.md').read_text(); assert '`lean_invocation.py` \u2014 isolated Lean compiler/process invocation' in l and '`lean_audit.py` \u2014 isolated audit and axiom-report validation helpers' in l; print('TETHER 100 ACCOUNTING VERIFY OK')\""
+  - python3 -m pytest -q -p no:cacheprovider tests/test_complexity_accounting.py tests/test_two_repo_report.py tests/test_docs.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
