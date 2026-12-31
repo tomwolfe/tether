@@ -1,0 +1,65 @@
+mission:
+  name: two-repo-109-phase4-artifact-guard-mutation-checkpoint-report
+  goal: "Phase 4 artifact_guard measurement checkpoint (evidence + report metadata only; no product or test code changes). Reconcile artifact_guard timeout adjudication entries to the newly committed report sites, prepend the live checkpoint section to TWO_REPO_CURRENT_FAILURE_REPORT.md, regenerate Tether MISSIONS_INDEX.md, and register two-repo-108 and this mission in TWO_REPO_CURRENT_MISSIONS.json. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify evidence/timeout_adjudication.json, TWO_REPO_CURRENT_FAILURE_REPORT.md, MISSIONS_INDEX.md, and TWO_REPO_CURRENT_MISSIONS.json via the exact command; do not commit; do not run extra commands; do not edit product code, evidence reports, or other missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation gate is not applicable: documentation/evidence-registry metadata only; no Python source is changed.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- evidence/timeout_adjudication.json
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- MISSIONS_INDEX.md
+- TWO_REPO_CURRENT_MISSIONS.json
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "import json; from pathlib import Path; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase 4 artifact_guard mutation refresh checkpoint'' in r and ''raw kill rate 0.8571'' in r and ''13 live, 8 stale'' in r and ''4ab984b8c069'' in r; t=json.loads(Path(''evidence/timeout_adjudication.json'').read_text()); assert t[''total_timeouts'']==373 and t[''unresolved'']==373 and len(t[''entries''])==373; rep=json.loads(Path(''evidence/mutation_reports/QED_artifact_guard_py.json'').read_text()); old={(e[''site''],e[''operator'']) for e in t[''entries''] if e[''module'']==''artifact_guard.py''}; new={(s[''site''],s[''operator'']) for s in rep[''survivors''] if s[''status'']==''timeout''}; assert old==new and len(new)==23; idx=Path(''MISSIONS_INDEX.md'').read_text(); files=sorted(Path(''missions'').glob(''*.yaml'')); assert f''Retained mission YAML files: {len(files)}.'' in idx; assert all(''`''+p.stem+''`'' in idx for p in files); m=json.loads(Path(''TWO_REPO_CURRENT_MISSIONS.json'').read_text());
+    assert ''two-repo-108-phase4-commit-artifact-guard-mutation-report'' in m[''current_missions'']; print(''PHASE4 CHECKPOINT VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
