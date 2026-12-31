@@ -1,0 +1,66 @@
+mission:
+  name: two-repo-102c-phase3-evidence-complexity-accounting-redo2
+  goal: "Phase 3 measurement accounting redo2 per Ledger v5(c): extend scripts/complexity_accounting.py to schema v4 so tracked evidence enters total complexity by files, bytes, and records (git ls-files when a Git repo is present, filesystem fallback for fixtures, skipping mutation_shards cache, JSON leaf records, fail-closed UTF-8/JSON errors), rewrite behavioral tests compactly with lint-clean lines to cover shard skipping, tracked-only evidence, and invalid evidence while net-decreasing test LOC, and delete both failed precursor mission YAMLs. Execute ONLY the exact command once.\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify scripts/complexity_accounting.py, tests/test_complexity_accounting.py, and delete missions/two-repo-102-phase3-evidence-complexity-accounting.yaml and missions/two-repo-102b-phase3-evidence-complexity-accounting-redo.yaml via the exact command; do not commit; do not run extra commands; do not edit product code, evidence, or other missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- Mutation gate is not enabled in this mission; full operator-v2 mutation is measured separately in Phase 4.
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- scripts/complexity_accounting.py
+- tests/test_complexity_accounting.py
+- missions/two-repo-102-phase3-evidence-complexity-accounting.yaml
+- missions/two-repo-102b-phase3-evidence-complexity-accounting-redo.yaml
+- .pytest_cache/**
+- .mypy_cache/**
+- .ruff_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - python3 -c "import sys; from pathlib import Path; sys.path.insert(0,'scripts'); import complexity_accounting as ca; a=ca.compute_complexity_accounting(Path('.'),Path('../QED')); assert a['schema']=='complexity-accounting/v4'; assert a['tracked_evidence']['files']==31 and a['tracked_evidence']['bytes']==994698 and a['tracked_evidence']['records']==27642, a; assert len(Path('tests/test_complexity_accounting.py').read_text().splitlines())<=183; assert not Path('missions/two-repo-102b-phase3-evidence-complexity-accounting-redo.yaml').exists(); print('TETHER 102c EVIDENCE ACCOUNTING VERIFY OK', a['tracked_evidence'])"
+  - python3 -m pytest -q -p no:cacheprovider tests/test_complexity_accounting.py tests/test_docs.py tests/test_two_repo_report.py
+  - ruff check src tests
+  - mypy src/tether
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
