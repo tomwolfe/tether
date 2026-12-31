@@ -1,5 +1,20 @@
 # Bounded Two-Repository Failure Report - Tether / QED
 
+## Current pass update (Phase 0 re-baseline, 2026-12-30)
+
+This section supersedes all earlier sections for live state; earlier sections remain historical evidence only.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
+- Re-baseline live HEADs before this report mission: Tether `02a28078b670c1e3d2ec272afa77fec11c14bd0b`, QED `876eca19305bf1c446e136aeeeca7011e0784018`. Both trees clean (`git status --porcelain` empty: tether='', QED='').
+- Live complexity measured at those HEADs: core **13672** lines across 26 files (<=13,700 cap MET); extended total **84150** (core=13672, scripts=5449, tools=3837, tests=41848, equivalence_registries=344, mission_files=19000 across 209 files).
+- Tether live baseline commands at pre-report HEAD: `pytest -q -p no:cacheprovider` exit 0 with `1379 passed in 279.94s`; `ruff check src tests` exit 0 (`All checks passed!`); `mypy src/tether` exit 0 (`Success: no issues found in 21 source files`). QED full pytest was started at live HEAD but did not finish within the Phase 0 measurement window and is not counted as green; fresh-clone gate remains pending.
+- Canonical operator-v2 mutation report freshness at live module hashes: 15 live, 7 stale, 4 missing. Stale: tether:src/tether/adapters/__init__.py, tether:src/tether/adapters/base.py, tether:src/tether/audit.py, tether:src/tether/cli.py, tether:src/tether/git_safety.py, QED:parser.py, QED:agentic_pipeline.py. Missing: tether:src/tether/mission.py, tether:src/tether/models.py, tether:src/tether/orchestrator.py, tether:src/tether/review_policy.py. Timeout adjudication evidence still records 350 unresolved timeout entries; none are counted killed.
+- Objective vector (fail-closed; null where unmeasured this pass): false_green_count=0 observed in live Tether baseline (QED live gate unmeasured); semantic_mismatch_count=null (utility oracle not re-run this pass); unreproducible_gate_count=null (fresh-clone gate pending); surviving_non_equivalent_mutants=null (11 core reports stale/missing and timeout adjudication unresolved); stale_or_contradictory_claims>0 (mutation reports conflict with live core hashes); sibling_repo_dependencies=0 observed in live core scan; human_rescue_events=0 current pass; utility_deficit=null (public/sealed corpora not re-evaluated this pass, historical 0 not trusted); median_sends_to_success=null (no successful current closure mission yet); core_lines_of_code=13672.
+- Phase 0 exit decision: trees clean before this report mission and live vector recorded; Phase 0 complete for accounting only, stopping rule NOT met. Next smallest mission: Phase A verify mutation runner fail-closed/descendant-kill negative controls with offline fake executables, then refresh canonical operator-v2 reports for missing modules and stale changed modules.
+
+**Status: NOT CLOSED. The bounded stopping rule is NOT met.**
+
 ## Current pass update (Phase 4 canonical refresh of kernel.py, 2026-12-30)
 
 This section supersedes the previous current-pass section for live state; all earlier sections remain historical/superseded evidence.
