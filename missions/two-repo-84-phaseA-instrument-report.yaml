@@ -1,0 +1,59 @@
+mission:
+  name: two-repo-84-phaseA-instrument-report
+  goal: "Phase A instrument report update (documentation only; no product or test code changes). Prepend the Phase A section to TWO_REPO_CURRENT_FAILURE_REPORT.md from live HEADs, live complexity accounting, and live mutation-report hash comparison. Run exactly this command:\n\n    python3 -c \"import base64,zlib; exec(zlib.decompress(base64.b64decode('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')).decode())\""
+constraints:
+- Only modify TWO_REPO_CURRENT_FAILURE_REPORT.md via the deterministic command; do not commit; do not edit product/test code, evidence, or missions.
+- Do not read, write, list, or copy from ../.tether-operator or /Users/tom/Documents/apps/.tether-operator; never read/search any sealed seed file; do not modify anything under ../QED/.
+- 'Mutation testing is not applicable: this mission changes only documentation/report accounting prose; no core/test Python source is modified.'
+git_state_guard: true
+sandbox_mode: enforce
+require_change: true
+allowed_paths:
+- TWO_REPO_CURRENT_FAILURE_REPORT.md
+- .pytest_cache/**
+- '**/__pycache__/**'
+forbidden_paths:
+- .git/**
+- .tether/**
+- ../.tether-operator/**
+- /Users/tom/Documents/apps/.tether-operator/**
+- ../QED/**
+verification:
+  clean_room: true
+  commands:
+  - 'python3 -c "from pathlib import Path; r=Path(''TWO_REPO_CURRENT_FAILURE_REPORT.md'').read_text(); assert ''Phase A instrument'' in r and ''NOT CLOSED'' in r; assert ''qed-42-phase2-fix-lakefile-deleted-targets'' in r and ''47ccb68e658d'' in r; assert ''core **13672**'' in r; assert ''Phase A exit decision: NOT MET'' in r; print(''M84 PHASE A REPORT VERIFY OK'')"'
+  - python3 -m pytest -q -p no:cacheprovider tests/test_docs.py tests/test_complexity_accounting.py
+  timeout_seconds: 300
+review:
+  enabled: true
+  required: true
+  adapter: command
+  retry_on_rejection: false
+recovery:
+  max_attempts: 1
+budget:
+  max_wall_seconds: 900
+  max_sends: 4
+adapter: opencode
+required_model: opencode-go/deepseek-v4.1-flash
+adapters:
+  opencode:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
+  command:
+    command:
+    - python3
+    - scripts/opencode_tty.py
+    - opencode-go/deepseek-v4.1-flash
+    - '{prompt}'
+    env:
+      OPENCODE_MODEL: opencode-go/deepseek-v4.1-flash
+      OPENCODE_TTY_TIMEOUT: '400'
+    timeout_seconds: 450
